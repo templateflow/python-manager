@@ -259,9 +259,12 @@ Populated contents after NIfTI sanitizing by the TF Manager.
         # dataset's common data source records it in the dataset, so anyone cloning the
         # GitHub repository (reviewers, the intake previews, the Archive's intake) gets
         # the data from GIN.
+        # DataLad looks up tokens by credential name; without one, it uses the API host
+        # (gin.g-node.org, api.github.com) and ignores DATALAD_CREDENTIAL_{GIN,GITHUB}_TOKEN
         dl.create_sibling_gin(
             f"tpl-{template_id}",
             dataset=dataset,
+            credential="gin",
             name="gin",
             access_protocol="https-ssh",
             description=metadata["Name"],
@@ -277,6 +280,7 @@ Populated contents after NIfTI sanitizing by the TF Manager.
         dl.create_sibling_github(
             reponame=f"tpl-{template_id}",
             dataset=dataset,
+            credential="github",
             publish_depends="gin",
             existing="replace",
             access_protocol="ssh"
