@@ -1,26 +1,28 @@
-"""I/O support."""
-from typing import Mapping
+"""Running external commands (git, gh)."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+from collections.abc import Mapping, Sequence
+
+
+class CommandError(RuntimeError):
+    """A command failed."""
 
 
 def run_command(
-    cmd: str,
-    env: Mapping[str, str] = None,
-    cwd: str = None,
-    capture_output: bool = True,
-) -> str:
-    """
-    Run prepared behave command in shell and return its output.
-
-    :param cmd: Well-formed behave command to run.
-    :return: Command output as string.
-    """
-    import os
-    from subprocess import run
-
-    if env:
-        _env = dict(os.environ)
-        _env.update(env)
-        env = _env
-
-    proc = run(cmd, capture_output=capture_output, shell=True, env=env, cwd=cwd,)
+    cmd: Sequence[str],
+    env: Mapping[str, str] | None = None,
+    cwd: str | os.PathLike | None = None,
+    check: bool = True,
+) -> subprocess.CompletedProcess:
+    """Run ``cmd`` (no shell); raise :class:`CommandError` with its output if it fails."""
+    full_env = {**os.environ, **env} if env else None
+    proc = subprocess.run(  # noqa: S603
+        list(cmd), capture_output=True, text=True, env=full_env, cwd=cwd, check=False
+    )
+    if check and proc.returncode != 0:
+        output = (proc.stderr or proc.stdout or '').strip()
+        raise CommandError(f'`{" ".join(cmd[:2])}` failed: {output}')
     return proc
