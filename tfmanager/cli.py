@@ -1,13 +1,13 @@
 """CLI."""
 import os
-from os import cpu_count, getcwd, chdir, getenv
+from os import cpu_count, getcwd, chdir
 import datetime
 import json
 from pathlib import Path
 import click
 from tempfile import TemporaryDirectory
 import toml
-from pkg_resources import resource_filename as pkgr_fn
+from importlib.resources import files as _pkg_files
 
 
 def validate_name(ctx, param, value):
@@ -22,15 +22,6 @@ def validate_name(ctx, param, value):
     return value
 
 
-def is_set(ctx, param, value):
-    """Check that an argument is set."""
-    if not value:
-        raise click.BadParameter(
-            f"Please set it explicitly or define the corresponding environment variable."
-        )
-    return value
-
-
 @click.group()
 @click.version_option(message="TF Archive manager %(version)s")
 def cli():
@@ -40,14 +31,6 @@ def cli():
 
 @cli.command()
 @click.argument("template_id", callback=validate_name)
-@click.option("--osf-user", envvar="OSF_USERNAME", callback=is_set)
-@click.password_option(
-    "--osf-password",
-    envvar="OSF_PASSWORD",
-    prompt="OSF password",
-    confirmation_prompt=False,
-)
-@click.option("--osf-overwrite", is_flag=True)
 @click.option(
     "--gh-user",
     envvar="GITHUB_USER",
@@ -58,19 +41,27 @@ def cli():
     confirmation_prompt=False,
     envvar="GITHUB_TOKEN",
 )
+@click.password_option(
+    "--gin-token",
+    prompt="GIN access token (https://gin.g-node.org/user/settings/applications)",
+    confirmation_prompt=False,
+    envvar="GIN_TOKEN",
+)
 @click.option("--path", type=click.Path(exists=True))
 @click.option("-j", "--nprocs", type=click.IntRange(min=1), default=cpu_count())
 def add(
     template_id,
-    osf_user,
-    osf_password,
-    osf_overwrite,
     gh_user,
     gh_token,
+    gin_token,
     path,
     nprocs,
 ):
-    """Add a new template."""
+    """Add a new template.
+
+    The template's data are uploaded to GIN (https://gin.g-node.org), its DataLad dataset
+    is published on GitHub, and a pull request proposes it to the TemplateFlow Archive.
+    """
     from .io import run_command
     from .utils import copy_template
     import shutil
@@ -78,8 +69,11 @@ def add(
 
     if not gh_user or not gh_token:
         raise click.BadParameter("Insufficient secrets to login into GitHub")
+    if not gin_token:
+        raise click.BadParameter("A GIN access token is needed to upload the data")
 
     os.environ["DATALAD_CREDENTIAL_GITHUB_TOKEN"] = gh_token
+    os.environ["DATALAD_CREDENTIAL_GIN_TOKEN"] = gin_token
 
     path = Path(path or f"tpl-{template_id}").absolute()
     cwd = Path.cwd()
@@ -115,7 +109,7 @@ set a license (either CC0 or CC-BY) for you.""",
                 "file before uploading."
             )
 
-        license_path = Path(pkgr_fn("tfmanager", f"data/{license_prompt}.LICENSE"))
+        license_path = Path(str(_pkg_files("tfmanager") / "data" / f"{license_prompt}.LICENSE"))
         metadata["License"] = license_prompt
 
     # Check RRID
@@ -253,30 +247,39 @@ Populated contents after NIfTI sanitizing by the TF Manager.
             changes += [changelog.read_text()]
         changelog.write_text("\n".join(changes))
 
-        # Init OSF sibling
-        rrid_str = f" (RRID: {metadata['RRID']})" if metadata.get("RRID") else ""
-        dl.create_sibling_osf(
-            title=f"TemplateFlow resource: <{template_id}>{rrid_str}",
-            name="osf",
-            dataset=f"./tpl-{template_id}",
-            public=True,
-            category="data",
-            description=metadata["Name"],
-            tags=["TemplateFlow dataset", template_id]
-        )
-        # Init GH sibling
-        dl.create_sibling_github(
-            reponame=f"tpl-{template_id}",
-            dataset=str(repodir / f"tpl-{template_id}"),
-            publish_depends="osf-storage",
-            existing="replace",
-            access_protocol="ssh"
-        )
+        dataset = str(repodir / f"tpl-{template_id}")
 
         # Save added contents
         dl.save(
-            dataset=str(repodir / f"tpl-{template_id}"),
+            dataset=dataset,
             message="ADD: TemplateFlow Manager initialized contents"
+        )
+
+        # GIN stores the data (annexed files). Once it holds them, publishing it as the
+        # dataset's common data source records it in the dataset, so anyone cloning the
+        # GitHub repository (reviewers, the intake previews, the Archive's intake) gets
+        # the data from GIN.
+        dl.create_sibling_gin(
+            f"tpl-{template_id}",
+            dataset=dataset,
+            name="gin",
+            access_protocol="https-ssh",
+            description=metadata["Name"],
+        )
+        dl.push(dataset=dataset, to="gin", jobs=cpu_count())
+        dl.siblings(
+            action="configure",
+            dataset=dataset,
+            name="gin",
+            as_common_datasrc="gin-src",
+        )
+        # GitHub holds the dataset (pushing to it updates GIN first)
+        dl.create_sibling_github(
+            reponame=f"tpl-{template_id}",
+            dataset=dataset,
+            publish_depends="gin",
+            existing="replace",
+            access_protocol="ssh"
         )
 
         # Push to siblings
@@ -349,82 +352,7 @@ Datalad: https://github.com/{gh_user}/tpl-{template_id}
         )
 
     del os.environ["DATALAD_CREDENTIAL_GITHUB_TOKEN"]
-
-
-@cli.command()
-@click.argument("template_id", callback=validate_name)
-@click.option("--osf-project", envvar="OSF_PROJECT", callback=is_set)
-@click.option("--osf-user", envvar="OSF_USERNAME", callback=is_set)
-@click.password_option(
-    "--osf-password",
-    envvar="OSF_PASSWORD",
-    prompt="OSF password",
-    confirmation_prompt=False,
-)
-@click.option("--osf-overwrite", is_flag=True)
-@click.option("--path", type=click.Path(exists=True))
-@click.option("-j", "--nprocs", type=click.IntRange(min=1), default=cpu_count())
-def push(
-    template_id, osf_project, osf_user, osf_password, osf_overwrite, path, nprocs,
-):
-    """Push a new template, but do not create PR."""
-    from .osf import upload as _upload
-    path = Path(path or f"tpl-{template_id}")
-
-    if not path.exists():
-        raise click.UsageError(f"<{path}> does not exist.")
-
-    _upload(
-        template_id, osf_project, osf_user, osf_password, osf_overwrite, path, nprocs,
-    )
-
-
-@cli.command()
-@click.argument("template_id")
-@click.option("--osf-project", envvar="OSF_PROJECT", callback=is_set)
-@click.option("--overwrite", is_flag=True)
-@click.option("--path", type=click.Path(exists=False))
-@click.option("-j", "--nprocs", type=click.IntRange(min=1), default=cpu_count())
-def get(
-    template_id, osf_project, overwrite, path, nprocs,
-):
-    """Add a new template."""
-    from .osf import get_template as _get
-    if template_id.startswith("tpl-"):
-        template_id = template_id[4:]
-
-    path = Path(path or f"tpl-{template_id}")
-
-    if path.name != f"tpl-{template_id}":
-        path = path / f"tpl-{template_id}"
-
-    if path.exists():
-        click.echo(f"WARNING: <{path}> exists.")
-
-    _get(template_id, osf_project, overwrite, path, nprocs)
-
-
-@cli.command()
-@click.argument("template_id")
-@click.option("--osf-project", envvar="OSF_PROJECT", default="ue5gx")
-@click.option("-o", "--out-csv", type=click.Path(exists=False))
-def geturls(template_id, osf_project, out_csv):
-    """Add a new template."""
-    from .osf import get_project_urls
-
-    if template_id.startswith("tpl-"):
-        template_id = template_id[4:]
-
-    urls = get_project_urls(
-        f"""\
-https://files.osf.io/v1/resources/{osf_project}/providers/osfstorage/\
-""",
-        f"tpl-{template_id}",
-    )
-    if out_csv:
-        Path(out_csv).write_text(urls)
-        return
-    print(urls)
+    del os.environ["DATALAD_CREDENTIAL_GIN_TOKEN"]
 
 
 @cli.command()

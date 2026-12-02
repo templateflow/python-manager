@@ -8,8 +8,8 @@ if __name__ == "__main__":
     extra_args = {}
     if "bdist_wheel" in sys.argv:
         extra_args["setup_requires"] = [
-            "setuptools >= 42.0",
+            "setuptools >= 64",
             "wheel",
-            "setuptools_scm[toml] >= 3.4",
+            "setuptools_scm[toml] >= 8",
         ]
     setup(**extra_args)

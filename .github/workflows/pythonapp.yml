@@ -12,13 +12,13 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       matrix:
-        python-version: [3.7, 3.8, 3.9]
+        python-version: ['3.10', '3.11', '3.12']
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       with:
         ssh-key: "${{ secrets.NIPREPS_BOT }}"
     - name: Fetch all tags (for setuptools_scm to work)
@@ -26,14 +26,14 @@ jobs:
       run: |
         /usr/bin/git -c protocol.version=2 fetch --tags --prune --unshallow origin
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
     - name: Build in confined environment and interpolate version
       run: |
         python -m venv /tmp/buildenv
         source /tmp/buildenv/bin/activate
-        python -m pip install "setuptools ~= 42.0" wheel "setuptools_scm[toml] >= 3.4" \
+        python -m pip install "setuptools >= 64" wheel "setuptools_scm[toml] >= 8" \
                               setuptools_scm_git_archive "pip>=10.0.1" twine docutils
         python setup.py sdist bdist_wheel
         python -m twine check dist/tfmanager*
@@ -49,7 +49,7 @@ jobs:
       run: |
         python -m venv /tmp/install_sdist
         source /tmp/install_sdist/bin/activate
-        python -m pip install "setuptools ~= 42.0" "pip>=10.0.1"
+        python -m pip install "setuptools >= 64" "pip>=10.0.1"
         python -m pip install dist/tfmanager*.tar.gz
         INSTALLED_VERSION=$( tfmgr --version )
         INSTALLED_VERSION=${INSTALLED_VERSION##* }
@@ -61,7 +61,7 @@ jobs:
         python -m venv /tmp/install_wheel
         source /tmp/install_wheel/bin/activate
         # CRUCIAL: pip does not install console scripts from wheels before 20.1b1
-        python -m pip install "setuptools ~= 42.0" "pip>=20.1b1"
+        python -m pip install "setuptools >= 64" "pip>=20.1b1"
         python -m pip install dist/tfmanager*.whl
         INSTALLED_VERSION=$( tfmgr --version )
         INSTALLED_VERSION=${INSTALLED_VERSION##* }
