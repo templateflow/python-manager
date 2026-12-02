@@ -1,0 +1,322 @@
+"""Each rule on a template that breaks it, and only it."""
+
+from __future__ import annotations
+
+import pytest
+
+from tfmanager.tests.conftest import (
+    ATLASES_TSV,
+    LABEL,
+    LICENSE,
+    description,
+    make_tree,
+    with_description,
+)
+from tfmanager.validate import validate_template
+
+T = f'tpl-{LABEL}'
+
+
+def codes(tree, mode='strict', severities=('error', 'warning')) -> set[str]:
+    return {i.code for i in validate_template(tree, mode=mode) if i.severity in severities}
+
+
+def test_valid_template(tree):
+    issues = validate_template(tree, mode='strict')
+    assert [i for i in issues if i.severity != 'info'] == []
+
+
+def test_auto_mode_is_strict_for_2_0(tree):
+    assert codes(tree, mode='auto') == set()
+
+
+def test_auto_mode_is_legacy_before_2_0():
+    tree = with_description(TemplateFlowVersion='1.0.0')
+    issues = validate_template(tree, mode='auto')
+    assert {(i.code, i.severity) for i in issues} == {('TF314', 'info')}
+
+
+# (files to add or remove, expected code)
+NAME_CASES = [
+    ({f'{T}_res-1_atlas-Smith2020_dseg.nii.gz': None}, 'TF103'),
+    ({'tpl-Other_res-1_T1w.nii.gz': None}, 'TF101'),
+    ({f'{T}_res-1_res-2_T1w.nii.gz': None}, 'TF104'),
+    ({f'{T}_res-1_stat-mean_T1w.nii.gz': None}, 'TF102'),
+    ({f'{T}_res-iso4mm_T1w.nii.gz': None}, 'TF105'),
+    ({f'{T}_res-1_desc-a_b_T1w.nii.gz': None}, 'TF100'),
+    ({f'{T}_res-1_desc-brain.nii.gz': None}, 'TF108'),
+    ({f'{T}_res-1_PET.nii.gz': None}, 'TF107'),
+    ({f'{T}_res-1_T1w.mgz': None}, 'TF109'),
+    ({f'{T}_hemi-L_den-32k_dparc.label.gii': None}, 'TF107'),
+    ({f'{T}_hemi-L_den-32k_myelinmap.func.gii': None}, 'TF109'),
+    ({f'{T}_hemi-L_den-32k_sulc.surf.gii': None}, 'TF110'),
+    ({f'{T}_T2w.nii.gz': None}, 'TF111'),
+    ({f'{T}_from-MNI152NLin6Asym_xfm.h5': None}, 'TF111'),
+    (
+        {f'{T}_atlas-v3_res-1_dseg.nii.gz': None, f'{T}_atlas-v3_dseg.tsv': 'index\tname\n1\ta\n'},
+        'TF113',
+    ),
+    ({f'{T}_res-1_T1W.nii.gz': None}, 'TF115'),
+    ({f'{T}_res-1_desc-a b_T1w.nii.gz': None}, 'TF116'),
+    ({f'{T}_hemi-X_den-32k_sulc.shape.gii': None}, 'TF105'),
+    ({f'{T}_label-a_b_probseg.nii.gz': None}, 'TF100'),
+]
+
+
+@pytest.mark.parametrize(('changes', 'code'), NAME_CASES)
+def test_names(changes, code):
+    assert code in codes(make_tree(**changes))
+
+
+def test_order_suggestion():
+    tree = make_tree(**{f'{T}_res-1_atlas-Smith2020_dseg.nii.gz': None})
+    (issue,) = [i for i in validate_template(tree, mode='strict') if i.code == 'TF103']
+    assert issue.suggestion == f'{T}_atlas-Smith2020_res-1_dseg.nii.gz'
+
+
+def test_legacy_downgrades_names():
+    tree = make_tree(**{f'{T}_res-1_atlas-Smith2020_dseg.nii.gz': None})
+    issues = validate_template(tree, mode='legacy')
+    assert {i.severity for i in issues if i.code == 'TF103'} == {'warning'}
+
+
+def test_legacy_pairs_only_in_legacy_mode():
+    tree = make_tree(**{f'{T}_hemi-L_den-32k_myelinmap.func.gii': None})
+    assert 'TF109' in codes(tree)
+    assert not {'TF109', 'TF110'} & codes(
+        tree, mode='legacy', severities=('error', 'warning', 'info')
+    )
+
+
+def test_renamed_file():
+    row = f'{T}/{T}_res-1_T1w.nii.gz\t{T}/x.nii.gz\t2027-01-01\n'
+    tree = make_tree(
+        **{
+            '.renames.tsv': 'old_path\tnew_path\tdate\n' + row,
+        }
+    )
+    assert 'TF112' in codes(tree)
+
+
+LAYOUT_CASES = [
+    ({'anat/tpl-Test_res-1_T1w.nii.gz': None}, 'TF201'),
+    ({f'cohort-1/{T}_res-1_T1w.nii.gz': None}, 'TF202'),
+    ({f'{T}_cohort-1_res-1_T1w.nii.gz': None}, 'TF202'),
+    ({'template_sample.tsv': 'participant_id\nsub-01\n'}, 'TF203'),
+    ({'notes.txt': 'hello\n'}, 'TF203'),
+    ({'docs/atlases/Smith 2020.md': 'x'}, 'TF203'),
+]
+
+
+@pytest.mark.parametrize(('changes', 'code'), LAYOUT_CASES)
+def test_layout(changes, code):
+    assert code in codes(make_tree(**changes))
+
+
+def test_scripts_and_docs_allowed():
+    tree = make_tree(**{'scripts/build.py': 'print()\n', 'scripts/sub/x.sh': 'true\n'})
+    assert codes(tree) == set()
+
+
+METADATA_CASES = [
+    ({'Authors': ['Oscar Esteban']}, 'TF310'),
+    ({'Curators': ['Esteban, O.']}, 'TF310'),
+    ({'RRID': 'SCR_008796'}, 'TF312'),
+    ({'Species': 'human'}, 'TF313'),
+    ({'Species': ['Homo sapiens', 'Macaca mulatta']}, None),
+    ({'ReferencesAndLinks': ['doi:10.1038/x']}, 'TF311'),
+    ({'ReferencesAndLinks': ['https://dx.doi.org/10.1038/x']}, 'TF311'),
+    ({'ReferencesAndLinks': ['https://www.templateflow.org']}, None),
+    ({'BIDSVersion': '1.1.0'}, 'TF314'),
+    ({'Name': None}, 'TF301'),
+    ({'Identifier': 'Other'}, 'TF301'),
+    ({'Funding': {'NIH': 'R01'}}, 'TF301'),
+    ({'gender': 'x'}, 'TF309'),
+    ({'res': {'1': description()['res']['1']}}, 'TF330'),
+    ({'res': {**description()['res'], '3': description()['res']['1']}}, 'TF330'),
+    ({'res': {'01': description()['res']['1'], '2': description()['res']['2']}}, 'TF330'),
+    ({'cohort': {'1': {'age': [20, 40], 'units': 'years'}}}, 'TF332'),
+    ({'License': None}, 'TF501'),
+    ({'License': 'CC-BY-4'}, 'TF502'),
+    ({'License': 'GPL-2.0'}, 'TF503'),
+    ({'License': 'GPL-2.0-only'}, 'TF508'),
+]
+
+
+@pytest.mark.parametrize(('changes', 'code'), METADATA_CASES)
+def test_metadata(changes, code):
+    found = codes(with_description(**changes)) - {'TF505'}
+    if code is None:
+        assert found == set()
+    else:
+        assert code in found
+
+
+def test_invalid_json():
+    assert 'TF300' in codes(make_tree(**{f'{T}_res-1_T1w.json': '{"a": 1,}'}))
+
+
+def test_missing_description():
+    assert 'TF302' in codes(make_tree(**{'template_description.json': False}))
+
+
+def test_local_path():
+    tree = make_tree(**{f'{T}_res-1_T1w.json': '{"Sources": ["/home/me/data/t1.nii.gz"]}'})
+    assert 'TF320' in codes(tree)
+
+
+def test_readme():
+    assert 'TF340' in codes(make_tree(**{'README.md': False}))
+    assert 'TF341' in codes(make_tree(**{'README.md': '# Test\n\nTODO\n'}))
+
+
+def test_cohort_res_overrides():
+    cohorts = {'1': {'age': [20, 40], 'units': 'years', 'res': {'1': {'shape': [11, 12, 10]}}}}
+    from tfmanager.generate import cohorts_table
+
+    tsv, sidecar = cohorts_table({'cohort': cohorts})
+    tree = make_tree(
+        **{
+            'template_description.json': __import__('json').dumps(description(cohort=cohorts)),
+            f'cohort-1/{T}_cohort-1_res-1_T1w.nii.gz': None,
+            f'{T}_cohorts.tsv': tsv,
+            f'{T}_cohorts.json': sidecar,
+        }
+    )
+    assert codes(tree) == set()
+    stale = make_tree(
+        **{
+            'template_description.json': __import__('json').dumps(description(cohort=cohorts)),
+            f'cohort-1/{T}_cohort-1_res-1_T1w.nii.gz': None,
+            f'{T}_cohorts.tsv': tsv.replace('20', '21'),
+            f'{T}_cohorts.json': sidecar,
+        }
+    )
+    assert 'TF410' in codes(stale)
+
+
+TABLE_CASES = [
+    ({f'{T}_atlas-Smith2020_dseg.tsv': False}, 'TF401'),
+    ({f'{T}_res-1_desc-tissue_probseg.nii.gz': None}, 'TF407'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'label\tname\n1\ta\n'}, 'TF402'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\n1\ta\n1\tb\n'}, 'TF403'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\n1.5\ta\n'}, 'TF403'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\tcolor\n1\ta\t255,0,0\n'}, 'TF404'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\tmapping\n1\ta\tGM\n'}, 'TF405'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\r\n1\ta\r\n'}, 'TF406'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\n1\t\n'}, 'TF406'),
+    ({f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\tlobe\n1\ta\tfrontal\n'}, 'TF408'),
+]
+
+
+@pytest.mark.parametrize(('changes', 'code'), TABLE_CASES)
+def test_tables(changes, code):
+    assert code in codes(make_tree(**changes))
+
+
+def test_lookup_inheritance():
+    """A table at the top applies to the same atlas in a cohort folder."""
+    tree = make_tree(
+        **{
+            f'{T}_res-1_desc-tissue_probseg.nii.gz': None,
+            f'{T}_desc-tissue_probseg.tsv': 'index\tname\n0\tCSF\n1\tGM\n',
+        }
+    )
+    assert codes(tree) == set()
+
+
+def test_described_columns():
+    tree = make_tree(
+        **{
+            f'{T}_atlas-Smith2020_dseg.tsv': 'index\tname\tlobe\n1\ta\tfrontal\n',
+            f'{T}_atlas-Smith2020_dseg.json': '{"lobe": {"Description": "Lobe of the region"}}',
+        }
+    )
+    assert codes(tree) == set()
+
+
+LICENSE_CASES = [
+    ({'LICENSE': False}, 'TF504'),
+    ({'LICENSE': 'Creative Commons Attribution 4.0\n'}, 'TF505'),
+    ({'LICENSE': 'SPDX-License-Identifier: CC0-1.0\n'}, 'TF505'),
+    ({f'{T}_desc-SPM_res-1_T1w.json': '{"License": "MIT"}'}, 'TF506'),
+    (
+        {
+            f'{T}_desc-SPM_res-1_T1w.json': '{"License": "GPL-2.0-only"}',
+            'docs/licenses/GPL-2.0-only.txt': 'GPL',
+        },
+        'TF508',
+    ),
+    ({'docs/licenses/MIT.txt': 'MIT'}, 'TF507'),
+]
+
+
+@pytest.mark.parametrize(('changes', 'code'), LICENSE_CASES)
+def test_licenses(changes, code):
+    assert code in codes(make_tree(**changes))
+
+
+def test_part_license_with_text():
+    tree = make_tree(
+        **{
+            f'{T}_res-1_desc-SPM_T1w.nii.gz': None,
+            f'{T}_desc-SPM_T1w.json': '{"License": "MIT"}',
+            'docs/licenses/MIT.txt': 'MIT License\n',
+        }
+    )
+    assert codes(tree) == set()
+
+
+def test_license_ref():
+    tree = with_description(License='LicenseRef-MNI')
+    tree = make_tree(
+        **{
+            'template_description.json': tree.read_text('template_description.json'),
+            'LICENSE': 'SPDX-License-Identifier: LicenseRef-MNI\n\nCopyright (C) 1993-2009 ...\n',
+        }
+    )
+    assert codes(tree) == set()
+
+
+HEADER, ATLAS_ROW = (f'{line}\n' for line in ATLASES_TSV.splitlines())
+
+ATLAS_CASES = [
+    ({f'{T}_atlases.tsv': False}, 'TF601'),
+    ({f'{T}_atlases.tsv': HEADER}, 'TF602'),
+    (
+        {f'{T}_atlases.tsv': HEADER + ATLAS_ROW + ATLAS_ROW.replace('Smith2020', 'Jones2021')},
+        'TF603',
+    ),
+    (
+        {
+            f'{T}_atlases.tsv': 'name\tatlas_id\tlicense\n'
+            + 'The Smith atlas\tatlas-Smith2020\tCC0-1.0\n'
+        },
+        'TF604',
+    ),
+    ({f'{T}_atlases.tsv': HEADER + ATLAS_ROW.replace('atlas-Smith2020', 'Smith2020')}, 'TF604'),
+    ({f'{T}_atlases.tsv': HEADER + ATLAS_ROW.replace('["Smith J"]', 'Smith J')}, 'TF604'),
+    ({f'{T}_atlases.tsv': HEADER + ATLAS_ROW.replace('\t20\t', '\ttwenty\t')}, 'TF604'),
+    ({f'{T}_atlases.tsv': HEADER + ATLAS_ROW.replace('["Smith J"]', '["John Smith"]')}, 'TF310'),
+    ({f'{T}_atlases.tsv': HEADER + ATLAS_ROW.replace('CC0-1.0', 'Public domain')}, 'TF605'),
+    ({'docs/atlases/Smith2020.md': False}, 'TF606'),
+    ({'atlas-Smith2020_description.json': '{"Name": "Old"}'}, 'TF607'),
+    ({'atlas-Smith2020_description.json': False}, 'TF607'),
+    ({f'{T}_atlas-Smith2020_dseg.json': '{"Authors": ["Smith J"]}'}, 'TF608'),
+]
+
+
+@pytest.mark.parametrize(('changes', 'code'), ATLAS_CASES)
+def test_atlases(changes, code):
+    assert code in codes(make_tree(**changes))
+
+
+def test_atlas_license_needs_text_when_different():
+    """The fixture's atlas is CC0-1.0 in a CC-BY-4.0 template: its text is required."""
+    issues = validate_template(make_tree(**{'docs/licenses/CC0-1.0.txt': False}), mode='strict')
+    assert [i.path for i in issues if i.code == 'TF506'] == ['docs/licenses/CC0-1.0.txt']
+
+
+def test_license_header_matches():
+    tree = make_tree(LICENSE=LICENSE.replace('CC-BY-4.0', 'CC-BY-4.0 '))
+    assert codes(tree) == set()

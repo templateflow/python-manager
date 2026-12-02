@@ -1,0 +1,81 @@
+# Entities allowed in TemplateFlow file names.
+#
+# The order of entities in file names comes from the vendored BIDS schema
+# (``rules.entities`` in bids-<version>.json). TemplateFlow-only entities are inserted
+# where ``inserts`` says.
+#
+# For each entity:
+#   query:   the argument of ``templateflow.api.get()`` that selects it
+#   format:  TemplateFlow's format for its value (BIDS uses ``label`` for most entities):
+#            ``index`` (non-negative integer), ``label`` ([0-9a-zA-Z+]+), or a ``pattern``
+#   client:  the regular expression the Python client (>= 26.0) uses to read the value;
+#            values it cannot read whole cannot be queried
+#   dtype:   ``int`` when the client compares values as integers (``res-01`` == ``res-1``)
+bids_version: 1.11.0
+inserts:
+  - entities: [from, to, mode]
+    before: desc
+entities:
+  tpl:
+    query: template
+    pattern: '^[A-Za-z0-9]+$'
+    client: '[a-zA-Z0-9]+'
+  cohort:
+    query: cohort
+    format: index
+    client: '[0-9]+'
+    dtype: int
+  inv:
+    query: inversion
+    format: index
+    client: '[0-9]+'
+    dtype: int
+  hemi:
+    query: hemi
+    enum: [L, R]
+    client: 'L|R'
+  space:
+    query: space
+    format: label
+    client: '[a-zA-Z0-9]+'
+  atlas:
+    query: atlas
+    format: label
+    client: '[a-zA-Z0-9]+'
+  seg:
+    query: segmentation
+    format: label
+    client: '[a-zA-Z0-9]+'
+  scale:
+    query: scale
+    format: index
+    client: '[a-zA-Z0-9]+'
+  res:
+    query: resolution
+    format: index
+    client: '0*[0-9]+'
+    dtype: int
+  den:
+    query: density
+    pattern: '^[0-9]+k?$'
+    client: '[a-zA-Z0-9]+'
+  label:
+    query: label
+    format: label
+    client: '[a-zA-Z0-9+]+'
+  from:
+    query: from
+    pattern: '^[A-Za-z0-9]+(\+[0-9]+)?$'
+    client: '[a-zA-Z0-9+]+'
+  to:
+    query: to
+    pattern: '^[A-Za-z0-9]+(\+[0-9]+)?$'
+    client: '[a-zA-Z0-9+]+'
+  mode:
+    query: mode
+    enum: [image, points]
+    client: '[a-zA-Z0-9]+'
+  desc:
+    query: desc
+    format: label
+    client: '[a-zA-Z0-9]+'

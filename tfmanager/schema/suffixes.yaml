@@ -1,0 +1,60 @@
+# Suffixes TemplateFlow accepts, grouped by the kind of file, with the extensions each
+# group may take. ``bids: true`` groups only list suffixes defined by the vendored BIDS
+# schema (a test checks this); the others are TemplateFlow suffixes.
+groups:
+  anatomical:
+    bids: true
+    description: Images of a template (volumes)
+    extensions: [.nii.gz, .json]
+    suffixes: [T1w, T2w, PDw, PD, T2star, T2starw, FLAIR, PDT2, T1rho, T1map, T2map,
+               T2starmap, R1map, R2map, R2starmap, PDmap, MTsat, UNIT1, MP2RAGE, angio,
+               FA, ADC, epi, pet]
+  volumes:
+    description: Images without a BIDS suffix
+    extensions: [.nii.gz, .json]
+    suffixes:
+      boldref: Average BOLD reference image
+      MD: Mean diffusivity map
+      SPECT: Single-photon emission computed tomography image
+  segmentations:
+    bids: true
+    description: Segmentations, parcellations and masks, with their lookup tables
+    extensions: [.nii.gz, .label.gii, .dlabel.nii, .tsv, .json]
+    suffixes: [dseg, probseg, mask]
+  meshes:
+    description: Surface meshes (GIFTI pointset and triangles)
+    extensions: [.surf.gii, .json]
+    suffixes:
+      white: White-matter surface
+      pial: Pial surface
+      midthickness: Surface halfway between the white and pial surfaces
+      inflated: Inflated surface
+      veryinflated: Very inflated surface
+      flat: Flattened surface
+      sphere: Spherical surface (registration and resampling)
+      boundary: Closed surface around one region of an atlas
+  surface_data:
+    description: Anatomical scalars sampled on the vertices of a mesh (parcellations are dseg)
+    extensions: [.shape.gii, .json]
+    suffixes:
+      curv: Curvature
+      sulc: Sulcal depth
+      thickness: Cortical thickness
+      area: Vertex area
+      myelinmap: Myelin map (T1w/T2w ratio)
+  transforms:
+    description: Spatial transforms between templates
+    extensions: [.h5, .mat, .txt, .json]
+    suffixes:
+      xfm: Transform from the space of ``from`` (or into ``to``)
+  tables:
+    description: Tables about the template
+    extensions: [.tsv, .json]
+    suffixes:
+      participants: The participants averaged into the template
+      atlases: The atlases of the template (one row per atlas)
+      cohorts: The cohorts of the template (one row per cohort)
+# Pairs found in the Archive before TemplateFlow 2.0, accepted in legacy mode only
+legacy:
+  - {suffix: midthickness, extension: .shape.gii}
+  - {suffix: myelinmap, extension: .func.gii}

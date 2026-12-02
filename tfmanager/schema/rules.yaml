@@ -1,0 +1,394 @@
+# Validation rules. Each code has a slug, a severity for TemplateFlow 2.0 templates
+# (``severity``), and the severity used for templates that predate 2.0 (``legacy``,
+# defaults to ``severity``). ``summary`` is shown with each issue; ``fix`` explains the
+# remedy in the documentation.
+#
+# Ranges: TF1xx names, TF2xx layout, TF3xx metadata, TF4xx lookup tables, TF5xx licenses,
+# TF6xx atlases, TF7xx image content, TF8xx superdataset.
+TF100:
+  slug: unparseable-name
+  severity: error
+  legacy: warning
+  summary: The file name is not a valid TemplateFlow name.
+  fix: Name files `tpl-<label>[_<key>-<value>]..._<suffix><extension>`.
+TF101:
+  slug: template-mismatch
+  severity: error
+  summary: The `tpl` entity does not match the template directory, or is not the first entity.
+  fix: Start every file name with `tpl-<label>_`, where `<label>` is the template's identifier.
+TF102:
+  slug: unknown-entity
+  severity: error
+  legacy: warning
+  summary: The entity is not one TemplateFlow allows.
+  fix: Use only the entities listed in the naming conventions.
+TF103:
+  slug: entity-order
+  severity: error
+  legacy: warning
+  summary: Entities are not in the BIDS order.
+  fix: Rename the file with its entities in the order of the naming conventions.
+TF104:
+  slug: duplicate-entity
+  severity: error
+  summary: An entity appears more than once.
+  fix: Keep one value per entity.
+TF105:
+  slug: entity-value
+  severity: error
+  legacy: warning
+  summary: The value of the entity does not have the required format.
+  fix: Use an integer index for `cohort`, `res`, `scale` and `inv`; `L` or `R` for `hemi`; letters and digits elsewhere.
+TF106:
+  slug: not-queryable
+  severity: error
+  legacy: warning
+  summary: The Python client cannot read the value of this entity, so the file cannot be selected with it.
+  fix: Use only letters and digits (and `+` in `label`, `from` and `to`).
+TF107:
+  slug: unknown-suffix
+  severity: error
+  legacy: warning
+  summary: The suffix is not one TemplateFlow allows.
+  fix: Use a suffix listed in the naming conventions.
+TF108:
+  slug: missing-suffix
+  severity: error
+  legacy: warning
+  summary: The file name has no suffix.
+  fix: End the name with `_<suffix>` before the extension.
+TF109:
+  slug: unknown-extension
+  severity: error
+  legacy: warning
+  summary: The extension is not one TemplateFlow allows.
+  fix: Use a supported format (NIfTI `.nii.gz`, GIFTI, TSV, JSON, transforms `.h5`/`.mat`/`.txt`).
+TF110:
+  slug: suffix-extension
+  severity: error
+  legacy: warning
+  summary: This suffix cannot take this extension.
+  fix: Check the extensions allowed for the suffix in the naming conventions.
+TF111:
+  slug: missing-entity
+  severity: error
+  legacy: warning
+  summary: A required entity is missing (`res` on images; `mode` and `from` or `to` on transforms).
+  fix: Add the entity; image grids are described under `res` in template_description.json.
+TF112:
+  slug: renamed-file
+  severity: error
+  summary: This path was renamed; it is listed as an old name in `renames.tsv`.
+  fix: Use the new name, or remove the row from the renames table.
+TF113:
+  slug: atlas-label
+  severity: warning
+  summary: The atlas label is not a name (e.g. `v3`) or does not start with a capital letter.
+  fix: Name atlases by their name or first author and year (e.g. `Schaefer2018`).
+TF115:
+  slug: case-collision
+  severity: error
+  summary: Two paths differ only in letter case.
+  fix: Rename one of them; they collide on case-insensitive file systems.
+TF116:
+  slug: illegal-characters
+  severity: error
+  summary: The path has characters other than letters, digits, `-`, `_`, `+` and `.`.
+  fix: Rename the file.
+TF201:
+  slug: unexpected-directory
+  severity: error
+  legacy: warning
+  summary: The directory is not part of the template layout (e.g. a BIDS datatype folder).
+  fix: Keep files at the top of the template, or in `cohort-<index>/`, `docs/` or `scripts/`.
+TF202:
+  slug: cohort-directory
+  severity: error
+  summary: The file's `cohort` entity and its `cohort-<index>/` directory disagree.
+  fix: Files of cohort N go in `cohort-N/` and carry `cohort-N` in their name.
+TF203:
+  slug: unexpected-file
+  severity: error
+  legacy: warning
+  summary: The file is not part of the template layout.
+  fix: Remove it, or rename it following the naming conventions.
+TF300:
+  slug: invalid-json
+  severity: error
+  summary: The JSON file cannot be parsed.
+  fix: Fix the syntax (UTF-8, no trailing commas or comments).
+TF301:
+  slug: description-schema
+  severity: error
+  legacy: warning
+  summary: template_description.json does not follow its schema.
+  fix: See the metadata documentation for the fields and their formats.
+TF302:
+  slug: missing-description
+  severity: error
+  summary: The template has no template_description.json.
+  fix: Add template_description.json.
+TF309:
+  slug: unknown-field
+  severity: warning
+  summary: The field is not part of template_description.json.
+  fix: Remove it, or move it to the README.
+TF310:
+  slug: author-format
+  severity: error
+  legacy: warning
+  summary: Authors and Curators (of templates and atlases) are written "Family I" (family name, then initials).
+  fix: For example `Fonov V`, `Alemán-Gómez Y`, `Bach Cuadra M`.
+TF311:
+  slug: doi-format
+  severity: error
+  legacy: warning
+  summary: DOIs are written as `https://doi.org/<DOI>` URLs.
+  fix: Replace `doi:`, `dx.doi.org` and `http://` forms.
+TF312:
+  slug: rrid-format
+  severity: error
+  legacy: warning
+  summary: RRIDs keep their `RRID:` prefix (e.g. `RRID:SCR_008796`).
+  fix: Add the prefix.
+TF313:
+  slug: species-format
+  severity: error
+  legacy: warning
+  summary: Species is an NCBI Taxonomy binomial (e.g. `Homo sapiens`), or a list of them.
+  fix: Use the scientific name.
+TF314:
+  slug: versions
+  severity: error
+  legacy: info
+  summary: BIDSVersion and TemplateFlowVersion must be the current ones.
+  fix: Set `BIDSVersion` and `TemplateFlowVersion` as in the metadata documentation.
+TF320:
+  slug: local-path
+  severity: warning
+  summary: The JSON file contains a path of the author's computer.
+  fix: Replace it with a path relative to the template, or remove it.
+TF330:
+  slug: resolution-mismatch
+  severity: error
+  legacy: warning
+  summary: The `res` values of file names and the `res` block of template_description.json disagree.
+  fix: Describe every `res-<index>` of the file names under `res`, and nothing else.
+TF332:
+  slug: cohort-mismatch
+  severity: error
+  legacy: warning
+  summary: The cohorts of file names and the `cohort` block of template_description.json disagree.
+  fix: Describe every `cohort-<index>` of the file names under `cohort`, and nothing else.
+TF340:
+  slug: missing-readme
+  severity: error
+  legacy: info
+  summary: The template has no README.md (methods summary).
+  fix: Describe how the template was built and from whom (sample size, cohorts, methods).
+TF341:
+  slug: readme-stub
+  severity: warning
+  summary: README.md is too short to be a methods summary.
+  fix: Describe how the template was built and from whom (sample size, cohorts, methods).
+TF401:
+  slug: missing-lookup
+  severity: error
+  legacy: warning
+  summary: The segmentation has no lookup table (`_dseg.tsv` or `_probseg.tsv`) that applies to it.
+  fix: Add a TSV with the same entities (except `res`, `den` and `hemi`) and the columns `index` and `name`.
+TF402:
+  slug: lookup-columns
+  severity: error
+  legacy: warning
+  summary: The lookup table does not have the BIDS columns (`index`, `name`; optional `abbreviation`, `color`, `mapping`).
+  fix: Rename the columns; other columns need a description in the table's JSON sidecar.
+TF403:
+  slug: lookup-index
+  severity: error
+  legacy: warning
+  summary: The `index` column must hold unique non-negative integers.
+  fix: Fix the values of `index`.
+TF404:
+  slug: lookup-color
+  severity: error
+  legacy: warning
+  summary: The `color` column holds hexadecimal colors (`#RRGGBB`).
+  fix: Convert the colors.
+TF405:
+  slug: lookup-mapping
+  severity: error
+  legacy: warning
+  summary: The `mapping` column holds integers of the BIDS standard labels.
+  fix: Fix the values of `mapping`.
+TF406:
+  slug: tsv-format
+  severity: error
+  legacy: warning
+  summary: The TSV file is malformed (encoding, line endings, separators or empty cells).
+  fix: Use UTF-8 without BOM, LF line endings, tabs between columns, and `n/a` for missing values.
+TF407:
+  slug: probseg-lookup
+  severity: error
+  legacy: warning
+  summary: A probabilistic segmentation without a `label` entity holds several classes (4D) and needs a `_probseg.tsv`, one row per volume, in volume order.
+  fix: Add a `_probseg.tsv` with the same entities; a file with one class is named `label-<class>`.
+TF408:
+  slug: undocumented-columns
+  severity: warning
+  summary: The table has columns that are not described in a JSON sidecar.
+  fix: "Describe each extra column in the sidecar: `{\"<column>\": {\"Description\": \"...\"}}`."
+TF410:
+  slug: cohorts-table
+  severity: error
+  legacy: info
+  summary: The cohorts table is missing or does not match template_description.json.
+  fix: Run `tfmgr generate cohorts`.
+TF501:
+  slug: missing-license
+  severity: error
+  legacy: warning
+  summary: template_description.json has no `License`.
+  fix: Add the SPDX identifier of the license (e.g. `CC-BY-4.0`).
+TF502:
+  slug: spdx-expression
+  severity: error
+  legacy: warning
+  summary: The license is not a valid SPDX expression.
+  fix: Use SPDX identifiers (https://spdx.org/licenses/), or `LicenseRef-<Name>` for custom terms.
+TF503:
+  slug: deprecated-license-id
+  severity: error
+  legacy: warning
+  summary: The SPDX identifier is deprecated.
+  fix: Use the current identifier (e.g. `GPL-2.0-only` instead of `GPL-2.0`).
+TF504:
+  slug: missing-license-file
+  severity: error
+  legacy: warning
+  summary: The template has no LICENSE file.
+  fix: Add the license text as LICENSE.
+TF505:
+  slug: license-header
+  severity: error
+  legacy: warning
+  summary: The first line of LICENSE must be `SPDX-License-Identifier:` followed by the template's `License`.
+  fix: Add or fix the header line.
+TF506:
+  slug: missing-license-text
+  severity: error
+  legacy: warning
+  summary: A license used by part of the template has no text in `docs/licenses/`.
+  fix: Add `docs/licenses/<SPDX id>.txt`.
+TF507:
+  slug: unused-license-text
+  severity: warning
+  summary: A license text in `docs/licenses/` is not used by any file.
+  fix: Remove it.
+TF508:
+  slug: license-not-for-data
+  severity: error
+  legacy: warning
+  summary: Software licenses (GPL, LGPL, AGPL) don't fit image data; TemplateFlow does not redistribute data under them.
+  fix: Ask the authors to release the data under an open data license (e.g. CC-BY-4.0, CC0-1.0).
+TF601:
+  slug: missing-atlases-table
+  severity: error
+  legacy: info
+  summary: The template has atlases but no atlases table (`tpl-<label>_atlases.tsv`).
+  fix: Describe each atlas in the table (atlas_id, name, license, ...).
+TF602:
+  slug: atlas-not-described
+  severity: error
+  legacy: info
+  summary: An atlas used in file names has no row in the atlases table.
+  fix: Add a row for it.
+TF603:
+  slug: atlas-without-files
+  severity: warning
+  summary: A row of the atlases table matches no file.
+  fix: Remove the row, or fix its `atlas_id`.
+TF604:
+  slug: atlases-columns
+  severity: error
+  summary: The atlases table has missing or malformed columns.
+  fix: See the metadata documentation for the columns and their formats.
+TF605:
+  slug: atlas-license
+  severity: error
+  summary: The license of an atlas is not a valid SPDX expression.
+  fix: Use SPDX identifiers, or `LicenseRef-<Name>` for custom terms.
+TF606:
+  slug: atlas-readme
+  severity: error
+  summary: The `readme` of an atlas does not point to an existing file in `docs/atlases/`.
+  fix: Add the file or fix the path.
+TF607:
+  slug: atlas-description
+  severity: error
+  legacy: info
+  summary: The atlas description (`atlas-<label>_description.json`) is missing or does not match the atlases table.
+  fix: Run `tfmgr generate atlases`.
+TF608:
+  slug: sidecar-atlas-fields
+  severity: error
+  legacy: info
+  summary: A JSON sidecar repeats atlas-level fields that belong in the atlases table.
+  fix: Move the fields to the atlases table (long texts to `docs/atlases/<label>.md`).
+TF700:
+  slug: content-unavailable
+  severity: info
+  summary: Image content was not checked (nibabel is not installed).
+  fix: Install `tfmanager[content]`.
+TF701:
+  slug: grid-mismatch
+  severity: error
+  summary: The image's voxel size, shape or origin disagree with its `res` block.
+  fix: Fix template_description.json, or the image header.
+TF702:
+  slug: image-orientation
+  severity: warning
+  summary: The image has no valid sform/qform code, or the two disagree.
+  fix: Set the sform and qform of the image consistently.
+TF703:
+  slug: probseg-range
+  severity: error
+  summary: A probabilistic segmentation has values outside [0, 1].
+  fix: Rescale the probabilities.
+TF704:
+  slug: dseg-values
+  severity: error
+  summary: A discrete segmentation has non-integer values.
+  fix: Store labels as integers.
+TF705:
+  slug: dseg-labels
+  severity: warning
+  summary: Labels in the image and rows of its lookup table disagree.
+  fix: Add the missing rows, or remove the labels that do not exist.
+TF706:
+  slug: probseg-volumes
+  severity: error
+  summary: The number of volumes of a 4D probabilistic segmentation and the rows of its table disagree.
+  fix: Give the table one row per volume, in volume order.
+TF801:
+  slug: templates-table
+  severity: error
+  legacy: info
+  summary: templates.tsv is missing or out of date.
+  fix: Run `tfmgr generate templates`.
+TF802:
+  slug: submodules
+  severity: error
+  summary: The template directories and the registered subdatasets (.gitmodules) disagree.
+  fix: Register every template as a subdataset.
+TF803:
+  slug: transform-target
+  severity: error
+  legacy: warning
+  summary: A transform refers to a template (or cohort) that is not in the Archive.
+  fix: Check the `from`/`to` entity.
+TF804:
+  slug: renames-table
+  severity: error
+  summary: The renames table is inconsistent (old paths still present, new paths missing, duplicates).
+  fix: Fix `renames.tsv` (old_path, new_path, date).

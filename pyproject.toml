@@ -8,3 +8,15 @@ write_to_template = """\
 __version__ = "{version}"
 """
 fallback_version = "0.0"
+
+[tool.ruff]
+line-length = 99
+extend-exclude = ["docs", "tfmanager/_version.py"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# cli.py, io.py and utils.py predate the linter
+per-file-ignores = { "{setup.py,tfmanager/cli.py,tfmanager/io.py,tfmanager/utils.py}" = ["E", "W", "I", "UP", "B"] }

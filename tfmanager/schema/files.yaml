@@ -1,0 +1,32 @@
+# Layout of a template directory (``tpl-<label>/``).
+#
+# Files that are not BIDS-like names (``tpl-<label>_...``) must match ``root_files``
+# (at the top of the template) or sit in one of ``directories``.
+root_files:
+  template_description.json: "REQUIRED. Metadata of the template."
+  LICENSE: "REQUIRED. License text; its first line is `SPDX-License-Identifier: <License>`."
+  README.md: "REQUIRED. Methods summary of the template (how it was built, from whom)."
+  CHANGES: "Changelog of the template."
+root_patterns:
+  '^atlas-[0-9a-zA-Z+]+_description\.json$': "Atlas description (BIDS 1.11), generated from the atlases table."
+directories:
+  # Directories, by regular expression of their path, with the files they may contain
+  '^cohort-[0-9]+$':
+    files: '^tpl-'
+    description: Files of one cohort (``cohort-<index>/``)
+  '^docs/atlases$':
+    files: '^[0-9a-zA-Z+]+\.md$'
+    description: Methods summary of each atlas (``<atlas label>.md``)
+  '^docs/licenses$':
+    files: '^[A-Za-z0-9.+-]+\.txt$'
+    description: Texts of licenses other than the template's (``<SPDX id>.txt``)
+  '^docs$':
+    files: '^$'
+    description: Documentation
+  '^scripts(/.*)?$':
+    files: '.*'
+    description: Scripts used to build or curate the template
+# Entities required on some kinds of files
+required:
+  volume: [res]
+  xfm: [mode]
