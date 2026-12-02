@@ -360,6 +360,64 @@ Datalad: https://github.com/{gh_user}/tpl-{template_id}
 
 
 @cli.command()
+@click.argument("paths", nargs=-1, type=click.Path(exists=True))
+@click.option(
+    "--mode",
+    type=click.Choice(("auto", "strict", "legacy")),
+    default="auto",
+    show_default=True,
+    help="strict: TemplateFlow 2.0 rules; legacy: naming problems are warnings; "
+    "auto: legacy for templates older than TemplateFlowVersion 2.0.0.",
+)
+@click.option(
+    "--level",
+    type=click.Choice(("names", "metadata", "content")),
+    default="metadata",
+    show_default=True,
+    help="content opens images (needs their data and tfmanager[content]).",
+)
+@click.option(
+    "--format",
+    "fmt",
+    type=click.Choice(("human", "json", "github", "markdown")),
+    default="human",
+    show_default=True,
+)
+@click.option("--archive/--no-archive", default=None, help="Also check the Archive (TF8xx).")
+@click.option("--show-info", is_flag=True, help="Also show informational issues.")
+@click.option(
+    "--trusted",
+    is_flag=True,
+    help="Follow git-annex links to open image data (do not use on untrusted clones).",
+)
+@click.option("-o", "--output", type=click.Path(dir_okay=False, writable=True))
+def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
+    """Validate templates against the TemplateFlow rule set.
+
+    PATHS are template directories (tpl-<label>), Archive checkouts, or skeleton zips
+    (default: the current directory). Exits with 1 if there are errors, 2 on usage errors.
+    """
+    from .validate import render, summary, validate_path
+
+    issues, meta = [], {}
+    try:
+        for path in paths or (getcwd(),):
+            found, meta = validate_path(
+                path, mode=mode, level=level, archive=archive, trusted=trusted
+            )
+            issues += found
+    except Exception as exc:  # an internal error must not read as "errors found"
+        click.echo(f"tfmgr validate failed: {exc!r}", err=True)
+        raise SystemExit(2) from exc
+    text = render(issues, fmt=fmt, meta=meta, show_info=show_info)
+    if output:
+        Path(output).write_text(text + "\n")
+    else:
+        click.echo(text)
+    raise SystemExit(1 if summary(issues)["error"] else 0)
+
+
+@cli.command()
 @click.argument("template_dir", type=click.Path(exists=True), default=getcwd())
 @click.option("--normalize/--no-normalize", default=True)
 @click.option("--force-dtype/--no-force-dtype", default=True)
