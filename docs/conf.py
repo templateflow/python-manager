@@ -37,7 +37,7 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx_click.ext",
     "sphinxcontrib.apidoc",
-    "sphinxcontrib.napoleon",
+    "sphinx.ext.napoleon",
 ]
 
 autodoc_mock_imports = [
@@ -54,9 +54,7 @@ autodoc_mock_imports = [
 ]
 
 # Accept custom section names to be parsed for numpy-style docstrings
-# of parameters.
-# Requires pinning sphinxcontrib-napoleon to a specific commit while
-# https://github.com/sphinx-contrib/napoleon/pull/10 is merged.
+# of parameters (supported by Sphinx's built-in napoleon).
 napoleon_use_param = False
 napoleon_custom_sections = [
     ("Inputs", "Parameters"),
@@ -216,7 +214,7 @@ apidoc_extra_args = ["--module-first", "-d 1", "-T"]
 # -- Options for intersphinx extension ---------------------------------------
 
 # Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {"https://docs.python.org/": None}
+intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 
 # -- Options for versioning extension ----------------------------------------
 scv_show_banner = True

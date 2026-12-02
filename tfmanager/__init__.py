@@ -6,14 +6,14 @@ __copyright__ = "2020, The TemplateFlow developers"
 try:
     from ._version import __version__
 except ModuleNotFoundError:
-    from pkg_resources import get_distribution, DistributionNotFound
+    from importlib.metadata import PackageNotFoundError, version
 
     try:
-        __version__ = get_distribution(__packagename__).version
-    except DistributionNotFound:
+        __version__ = version(__packagename__)
+    except PackageNotFoundError:
         __version__ = "unknown"
-    del get_distribution
-    del DistributionNotFound
+    del version
+    del PackageNotFoundError
 
 __all__ = [
     "__copyright__",
