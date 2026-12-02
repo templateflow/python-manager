@@ -62,9 +62,13 @@ def check_images(ctx: Context):
     for path, f, local in nifti_files(ctx):
         try:
             img = nb.load(local)
-            findings = images.inspect(img, f.suffix, f.suffix in anatomical)
+            problem = images.payload_problem(local, img)
+            if problem is None:
+                findings = images.inspect(img, f.suffix, f.suffix in anatomical)
         except Exception as exc:  # any reading error is the file's problem
-            ctx.report('TF711', path, f'{type(exc).__name__}: {exc}'[:300])
+            problem = f'{type(exc).__name__}: {exc}'
+        if problem is not None:
+            ctx.report('TF711', path, problem[:300])
             continue
         for finding in findings:
             ctx.report(finding.code, path, finding.message, autofix=finding.fix)

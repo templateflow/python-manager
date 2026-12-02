@@ -118,3 +118,26 @@ def test_cohort_override(template):
 def test_unreadable_image(template):
     (template / f'{T}_res-1_T1w.nii.gz').write_bytes(b'not an image')
     assert content_codes(template) == {'TF711'}
+
+
+def _truncate(path):
+    """Keep the header and half of the voxel data (a valid gzip stream)."""
+    import gzip
+
+    raw = gzip.decompress(path.read_bytes())
+    path.write_bytes(gzip.compress(raw[: 352 + (len(raw) - 352) // 2]))
+
+
+def test_truncated_payloads(template):
+    """nibabel reads lazily: images whose data are never read are streamed in full."""
+    boldref = template / f'{T}_res-1_boldref.nii.gz'
+    _image(boldref, np.ones((10, 12, 10), dtype='int16'))
+    assert 'TF711' not in content_codes(template)
+    _truncate(boldref)
+    issues = validate_template(DirectoryTree(template), mode='strict', level='content')
+    assert [i.message for i in issues if i.code == 'TF711'] == [
+        'Truncated: 1552 bytes, the header needs 2752.'
+    ]
+    # A broken gzip stream
+    boldref.write_bytes(boldref.read_bytes()[:-12])
+    assert 'TF711' in content_codes(template)

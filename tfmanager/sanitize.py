@@ -26,8 +26,13 @@ def _context(root: Path) -> Context:
 
 
 def lint(root: str | os.PathLike) -> list[Issue]:
-    """The image problems of the template at ``root`` (errors and warnings)."""
+    """The image problems of the template at ``root`` (errors and warnings).
+
+    Raises :class:`ImportError` when the images could not be checked (no nibabel).
+    """
     issues = run_checks(_context(Path(root)))
+    if any(i.code == 'TF700' for i in issues):
+        raise ImportError('nibabel and numpy are needed to check images')
     return [i for i in issues if i.code.startswith(PREFIX) and i.severity != 'info']
 
 
@@ -79,6 +84,8 @@ def fix(root: str | os.PathLike, unsafe: bool = False) -> tuple[dict[str, list[s
     for path, f, local in list(nifti_files(ctx)):
         try:
             img = nb.load(local)
+            if images.payload_problem(local, img):
+                continue  # lint reports it (TF711)
             findings = images.inspect(img, f.suffix, f.suffix in anatomical)
         except Exception:  # lint reports it (TF711)
             continue

@@ -284,3 +284,13 @@ def test_source_changes_restart_from_the_copy(template, tmp_path, datalad, comma
     _add(template, workdir).run()
     assert datalad.names()[0] == 'save'
     assert (workdir / f'tpl-{LABEL}' / 'CHANGES').read_text() == '2.0.1: fixed\n'
+
+
+def test_fingerprint_sees_content(tmp_path):
+    """An edit that keeps the size and the modification time still counts."""
+    (tmp_path / 'a.txt').write_text('first')
+    before = add_mod.fingerprint(tmp_path)
+    stat = (tmp_path / 'a.txt').stat()
+    (tmp_path / 'a.txt').write_text('other')
+    os.utime(tmp_path / 'a.txt', ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    assert add_mod.fingerprint(tmp_path) != before

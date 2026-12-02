@@ -62,11 +62,14 @@ def _visible(root: Path):
 
 
 def fingerprint(source: Path) -> str:
-    """Changes when a file of ``source`` is added, removed, or modified."""
+    """Changes when a file of ``source`` is added, removed, or its content changes.
+
+    Contents are hashed: sizes and modification times can stay the same after an edit
+    (``cp -p``, ``touch -r``).
+    """
     digest = hashlib.sha256()
     for rel in _visible(source):
-        info = (source / rel).stat()
-        digest.update(f'{rel.as_posix()}\0{info.st_size}\0{info.st_mtime_ns}\n'.encode())
+        digest.update(f'{rel.as_posix()}\0{_md5(source / rel)}\n'.encode())
     return digest.hexdigest()
 
 
@@ -426,6 +429,8 @@ class Add:
         issues = validate_template(
             DirectoryTree(self.dataset, trusted=True), mode='strict', level='content'
         )
+        if any(i.code == 'TF700' for i in issues):
+            raise AddError('The images could not be checked: install tfmanager[add].')
         meta = {'ruleset': _ruleset_version(), 'mode': 'strict', 'level': 'content'}
         state.data['validation'] = render(issues, 'markdown', meta)
         state.save()

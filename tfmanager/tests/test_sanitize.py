@@ -122,3 +122,12 @@ def test_annexed_images_become_regular_files(template):
     assert not (template / name).is_symlink()
     assert ''.join(nb.aff2axcodes(nb.load(template / name).affine)) == 'RAS'
     assert (objects / key).read_bytes() == original
+
+
+def test_without_nibabel_sanitize_fails(template, monkeypatch):
+    import sys
+
+    monkeypatch.setitem(sys.modules, 'nibabel', None)
+    result = _run(template, '--check')
+    assert result.exit_code == 2
+    assert 'needs tfmanager[content]' in result.output

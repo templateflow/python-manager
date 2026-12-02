@@ -63,6 +63,34 @@ def _label_dtype(data):
     return None
 
 
+def payload_problem(path, img) -> str | None:
+    """Why the voxel data of the NIfTI file at ``path`` cannot be read in full, if so.
+
+    nibabel reads data lazily, so a valid header can hide a truncated or corrupt payload.
+    The file is streamed (and decompressed) in chunks, without holding it in memory.
+    """
+    import gzip
+    import zlib
+
+    hdr = img.header
+    # The proxy's offset: a loaded header resets vox_offset to 0
+    offset = getattr(img.dataobj, 'offset', None) or int(hdr.get_data_offset())
+    expected = int(offset) + int(np.prod(hdr.get_data_shape(), dtype=np.int64)) * int(
+        hdr.get_data_dtype().itemsize
+    )
+    opener = gzip.open if str(path).endswith('.gz') else open
+    size = 0
+    try:
+        with opener(path, 'rb') as stream:
+            while chunk := stream.read(1 << 22):
+                size += len(chunk)
+    except (OSError, EOFError, zlib.error) as exc:
+        return f'{type(exc).__name__}: {exc}'
+    if size < expected:
+        return f'Truncated: {size} bytes, the header needs {expected}.'
+    return None
+
+
 def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
     """The problems of an image (``anatomical``: a T1w, T2w... image of the template)."""
     found = []
@@ -103,6 +131,17 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
                     Finding(
                         'TF709', f'Labels stored as {dtype} (fix: {target}).', 'safe', 'labels'
                     )
+                )
+        elif anatomical and np.issubdtype(dtype, np.integer):
+            if (
+                dtype.itemsize > 2
+                and integer
+                and data.size
+                and INT16.min <= data.min()
+                and data.max() <= INT16.max
+            ):
+                found.append(
+                    Finding('TF709', f'Values stored as {dtype} fit in int16.', 'safe', 'int16')
                 )
         elif anatomical and np.issubdtype(dtype, np.floating):
             if not np.all(np.isfinite(data)):

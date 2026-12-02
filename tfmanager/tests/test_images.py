@@ -102,6 +102,14 @@ def test_float_anatomical_to_int16():
     assert slope not in (0, 1)
     assert np.max(np.abs(stored.get_fdata() - floats)) <= slope / 2 + 1e-6
 
+    wide = np.arange(np.prod(SHAPE), dtype='int32').reshape(SHAPE)
+    finding = _codes(_img(wide))['TF709']
+    assert (finding.fix, finding.action) == ('safe', 'int16')
+    fixed = images.apply(_img(wide), [finding])
+    assert fixed.image.get_data_dtype() == np.int16
+    assert np.array_equal(np.asanyarray(fixed.image.dataobj), wide)
+    assert 'TF709' not in _codes(_img(wide * 1000))  # beyond int16: int32 is needed
+
     with_nan = floats.copy()
     with_nan[0, 0, 0] = np.nan
     assert _codes(_img(with_nan))['TF709'].fix is None
