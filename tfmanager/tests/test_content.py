@@ -1,0 +1,114 @@
+"""TF7xx on synthetic images."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from tfmanager.tests.conftest import LABEL, template_files
+from tfmanager.tree import DirectoryTree
+from tfmanager.validate import validate_template
+
+nb = pytest.importorskip('nibabel')
+np = pytest.importorskip('numpy')
+
+T = f'tpl-{LABEL}'
+
+
+def _write(root, files):
+    for path, content in files.items():
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if content is None:
+            continue
+        target.write_text(content) if isinstance(content, str) else target.write_bytes(content)
+
+
+def _image(path, data, zooms=(1.0, 1.0, 1.0), origin=(-5.0, -6.0, -5.0)):
+    affine = np.diag([*zooms, 1.0])
+    affine[:3, 3] = origin
+    img = nb.Nifti1Image(np.asarray(data), affine)
+    img.header.set_sform(affine, 4)
+    img.header.set_qform(affine, 4)
+    img.to_filename(path)
+
+
+@pytest.fixture
+def template(tmp_path):
+    root = tmp_path / T
+    files = {k: v for k, v in template_files().items() if v is not None}
+    _write(root, files)
+    seg = np.zeros((10, 12, 10), dtype='uint8')
+    seg[2:4, 2:4, 2:4] = 1
+    seg[5:7, 5:7, 5:7] = 2
+    _image(root / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 10), dtype='float32'))
+    _image(
+        root / f'{T}_res-2_T1w.nii.gz', np.ones((5, 6, 5), dtype='float32'), zooms=(2.0, 2.0, 2.0)
+    )
+    _image(root / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz', seg)
+    _image(
+        root / f'{T}_res-1_label-GM_probseg.nii.gz', np.full((10, 12, 10), 0.5, dtype='float32')
+    )
+    return root
+
+
+def content_codes(root):
+    issues = validate_template(DirectoryTree(root), mode='strict', level='content')
+    return {i.code for i in issues if i.severity != 'info'}
+
+
+def test_valid(template):
+    assert content_codes(template) == set()
+
+
+def test_grid_mismatch(template):
+    _image(template / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 11), dtype='float32'))
+    assert 'TF701' in content_codes(template)
+
+
+def test_probseg_range(template):
+    _image(
+        template / f'{T}_res-1_label-GM_probseg.nii.gz',
+        np.full((10, 12, 10), 2.0, dtype='float32'),
+    )
+    assert 'TF703' in content_codes(template)
+
+
+def test_dseg_values(template):
+    _image(
+        template / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz',
+        np.full((10, 12, 10), 0.5, dtype='float32'),
+    )
+    assert 'TF704' in content_codes(template)
+
+
+def test_dseg_labels(template):
+    seg = np.zeros((10, 12, 10), dtype='uint8')
+    seg[0, 0, 0] = 7
+    _image(template / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz', seg)
+    assert 'TF705' in content_codes(template)
+
+
+def test_probseg_volumes(template):
+    _image(
+        template / f'{T}_res-1_desc-tissue_probseg.nii.gz',
+        np.full((10, 12, 10, 3), 0.3, dtype='float32'),
+    )
+    (template / f'{T}_desc-tissue_probseg.tsv').write_text('index\tname\n0\tCSF\n1\tGM\n')
+    assert 'TF706' in content_codes(template)
+
+
+def test_cohort_override(template):
+    desc = json.loads((template / 'template_description.json').read_text())
+    desc['cohort'] = {
+        '1': {'age': [1, 2], 'units': 'years', 'res': {'1': {'shape': [10, 12, 11]}}}
+    }
+    (template / 'template_description.json').write_text(json.dumps(desc))
+    (template / 'cohort-1').mkdir()
+    _image(
+        template / 'cohort-1' / f'{T}_cohort-1_res-1_T1w.nii.gz',
+        np.ones((10, 12, 11), dtype='float32'),
+    )
+    issues = validate_template(DirectoryTree(template), mode='strict', level='content')
+    assert 'TF701' not in {i.code for i in issues}
