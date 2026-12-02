@@ -28,6 +28,8 @@ class Issue:
     """Path relative to the template directory (or to the Archive for TF8xx)."""
     suggestion: str | None = None
     """A suggested value, e.g. the file's name in BIDS order."""
+    autofix: str | None = None
+    """``'safe'`` or ``'unsafe'`` when ``tfmgr sanitize --fix`` / ``--fix-unsafe`` corrects it."""
 
     def as_dict(self) -> dict:
         return {k: v for k, v in asdict(self).items() if v is not None}
@@ -95,7 +97,14 @@ class Context:
         except ValueError:
             return None
 
-    def report(self, code: str, path: str | None, message: str, suggestion: str | None = None):
+    def report(
+        self,
+        code: str,
+        path: str | None,
+        message: str,
+        suggestion: str | None = None,
+        autofix: str | None = None,
+    ):
         rule = self.ruleset.rule(code)
         severity = rule.legacy if self.legacy else rule.severity
         self.issues.append(
@@ -107,6 +116,7 @@ class Context:
                 template=self.tree.name,
                 path=path,
                 suggestion=suggestion,
+                autofix=autofix,
             )
         )
 

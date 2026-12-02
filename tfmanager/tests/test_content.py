@@ -31,6 +31,7 @@ def _image(path, data, zooms=(1.0, 1.0, 1.0), origin=(-5.0, -6.0, -5.0)):
     img = nb.Nifti1Image(np.asarray(data), affine)
     img.header.set_sform(affine, 4)
     img.header.set_qform(affine, 4)
+    img.header.set_xyzt_units('mm')
     img.to_filename(path)
 
 
@@ -42,9 +43,9 @@ def template(tmp_path):
     seg = np.zeros((10, 12, 10), dtype='uint8')
     seg[2:4, 2:4, 2:4] = 1
     seg[5:7, 5:7, 5:7] = 2
-    _image(root / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 10), dtype='float32'))
+    _image(root / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 10), dtype='int16'))
     _image(
-        root / f'{T}_res-2_T1w.nii.gz', np.ones((5, 6, 5), dtype='float32'), zooms=(2.0, 2.0, 2.0)
+        root / f'{T}_res-2_T1w.nii.gz', np.ones((5, 6, 5), dtype='int16'), zooms=(2.0, 2.0, 2.0)
     )
     _image(root / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz', seg)
     _image(
@@ -112,3 +113,8 @@ def test_cohort_override(template):
     )
     issues = validate_template(DirectoryTree(template), mode='strict', level='content')
     assert 'TF701' not in {i.code for i in issues}
+
+
+def test_unreadable_image(template):
+    (template / f'{T}_res-1_T1w.nii.gz').write_bytes(b'not an image')
+    assert content_codes(template) == {'TF711'}
