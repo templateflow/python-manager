@@ -1,5 +1,24 @@
 Unreleased
 ==========
+``tfmgr sanitize`` becomes a linter, and ``tfmgr add`` stops changing data silently.
+
+* ``tfmgr sanitize`` reports the image rules (TF701 to TF711) and fixes what it can:
+  ``--check`` (the default) lists the problems, ``--fix`` applies the safe fixes (values
+  and world coordinates kept), ``--fix-unsafe`` also those that rescale, round or move.
+  The silent int16 cast, probseg rescaling and intensity normalization are gone (the
+  latter for good), and the swapped ``--force-dtype``/``--deoblique`` options with them.
+* New rules: TF707 not-ras, TF708 oblique, TF709 storage-dtype, TF710 image-units and
+  TF711 unreadable-image. Issues say whether ``--fix`` or ``--fix-unsafe`` corrects them.
+* ``tfmgr add`` copies the template without changing it, validates it strictly (images
+  included) before uploading anything, and records each step in a work directory
+  (``--workdir``, by default in the user cache directory), so a failed run resumes where
+  it stopped. Failing commands stop it. It reconfigures existing GIN and GitHub
+  siblings instead of replacing them, opens the pull request with ``gh`` (``hub`` is no
+  longer needed), names the intake file ``tpl-<ID>.toml``, honours ``--nprocs``, asks
+  for an SPDX license identifier, and writes the ``SPDX-License-Identifier`` header.
+
+26.0.0rc1 (December 2, 2026)
+============================
 TemplateFlow 2.0 rule set and validator.
 
 * New ``tfmgr validate`` checks templates (directories, Archive checkouts or skeleton zips)

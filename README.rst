@@ -19,4 +19,36 @@ and values are only checked with ``--level content``, which needs ``tfmanager[co
 and the images' data. The command exits with 1 when there are errors, and 2 when it
 could not run.
 
-Adding a template needs DataLad and the TemplateFlow client: ``pip install tfmanager[add]``.
+Checking and fixing images
+--------------------------
+``tfmgr sanitize`` works like a linter on the images of a template (rules TF701 to
+TF711; needs ``tfmanager[content]``)::
+
+    tfmgr sanitize tpl-MyTemplate               # --check (the default): list the problems
+    tfmgr sanitize --fix tpl-MyTemplate         # apply the safe fixes
+    tfmgr sanitize --fix-unsafe tpl-MyTemplate  # apply all of them
+
+Safe fixes keep the values and the world coordinates of every voxel: reorienting to RAS,
+setting unset units to mm, storing labels as the smallest unsigned integer type, and
+integer-valued images as int16. Unsafe fixes change values or move the image: rescaling
+probabilities into [0, 1], removing the rotation of oblique images, setting the qform to
+the sform when they disagree, and storing floating-point images as int16 with a slope and
+an intercept. When a fix moves the grid of every image of a resolution, the ``res`` block
+of template_description.json is updated to match. Annexed images are replaced by regular
+files (``datalad save`` annexes them again).
+
+Adding a template
+-----------------
+Adding a template needs DataLad, the GitHub CLI (``gh``) and the TemplateFlow client:
+``pip install tfmanager[add]``::
+
+    tfmgr add MyTemplate --path tpl-MyTemplate
+
+``tfmgr add`` asks for the metadata that template_description.json misses (with an SPDX
+license identifier), copies the template into a DataLad dataset without changing it
+(``--fix`` and ``--fix-unsafe`` apply ``tfmgr sanitize`` fixes to the copies), and checks
+it with ``tfmgr validate --mode strict --level content``: errors stop it before anything
+is uploaded. The data then go to GIN, the dataset to GitHub, and a pull request proposes
+the template to the Archive. Each step is recorded in a work directory (by default in
+the user's cache directory; ``--workdir`` sets another one), so a run that fails resumes
+where it stopped; ``--restart`` starts again.

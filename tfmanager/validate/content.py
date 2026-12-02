@@ -17,58 +17,81 @@ def _grid(ctx: Context, res: str, cohort: str | None) -> dict | None:
     return grid or None
 
 
-@check('content')
-def check_images(ctx: Context):
-    """TF701-TF706: headers against the res block; segmentation values against tables."""
-    try:
-        import nibabel as nb
-        import numpy as np
-    except ImportError:  # pragma: no cover
-        ctx.report('TF700', None, 'Install tfmanager[content] to check image content.')
-        return
+def grid_mismatch(described: dict | None, actual: dict) -> list[str]:
+    """The keys (zooms, shape, origin) where an image's grid and its ``res`` block differ."""
+    import numpy as np
 
+    return [
+        key
+        for key in ('zooms', 'shape', 'origin')
+        if described
+        and key in described
+        and not (
+            isinstance(described[key], list)
+            and len(described[key]) == len(actual[key])
+            and np.allclose(described[key], actual[key], atol=ATOL)
+        )
+    ]
+
+
+def nifti_files(ctx: Context):
+    """``(path, parsed name, local path)`` of the NIfTI images whose content is available."""
     for path, f in ctx.bids_files.items():
         if f.extension not in ('.nii.gz', '.nii'):
             continue
         local = ctx.tree.local_path(path)
-        if local is None:
-            continue
-        img = nb.load(local)
-        hdr = img.header
+        if local is not None:
+            yield path, f, local
 
-        sform, scode = hdr.get_sform(coded=True)
-        qform, qcode = hdr.get_qform(coded=True)
-        if scode == 0 and qcode == 0:
-            ctx.report('TF702', path, 'Neither sform nor qform is set.')
-        elif scode and qcode and not np.allclose(sform, qform, atol=ATOL):
-            ctx.report('TF702', path, 'sform and qform disagree.')
+
+@check('content')
+def check_images(ctx: Context):
+    """TF701-TF710: headers against the res block, storage, and segmentation values."""
+    try:
+        import nibabel as nb
+        import numpy as np
+
+        from .. import images
+    except ImportError:  # pragma: no cover
+        ctx.report('TF700', None, 'Install tfmanager[content] to check image content.')
+        return
+
+    anatomical = {
+        s for s, spec in ctx.ruleset.suffixes.items() if spec.get('group') == 'anatomical'
+    }
+    for path, f, local in nifti_files(ctx):
+        try:
+            img = nb.load(local)
+            problem = images.payload_problem(local, img)
+            if problem is None:
+                findings = images.inspect(img, f.suffix, f.suffix in anatomical)
+        except Exception as exc:  # any reading error is the file's problem
+            problem = f'{type(exc).__name__}: {exc}'
+        if problem is not None:
+            ctx.report('TF711', path, problem[:300])
+            continue
+        for finding in findings:
+            ctx.report(finding.code, path, finding.message, autofix=finding.fix)
 
         res = f.entities.get('res')
         grid = _grid(ctx, res, f.entities.get('cohort')) if res else None
-        if grid:
-            zooms = [float(z) for z in hdr.get_zooms()[:3]]
-            shape = list(img.shape[:3])
-            origin = [float(o) for o in img.affine[:3, 3]]
-            for key, value in (('zooms', zooms), ('shape', shape), ('origin', origin)):
-                if key in grid and not np.allclose(grid[key], value, atol=ATOL):
-                    ctx.report('TF701', path, f'{key} {value} (res-{res} says {grid[key]}).')
+        actual = images.grid(img)
+        for key in grid_mismatch(grid, actual):
+            ctx.report('TF701', path, f'{key} {actual[key]} (res-{res} says {grid[key]}).')
 
-        if f.suffix not in ('dseg', 'probseg'):
-            continue
-        data = np.asanyarray(img.dataobj)
         if f.suffix == 'probseg':
-            low, high = float(np.nanmin(data)), float(np.nanmax(data))
-            if low < -ATOL or high > 1 + ATOL:
-                ctx.report('TF703', path, f'Values in [{low:g}, {high:g}].')
-            if data.ndim == 4 and 'label' not in f.entities:
+            if len(img.shape) == 4 and 'label' not in f.entities:
                 table = lookup_for(ctx, f)
                 rows = len(read(ctx, table.path).rows) if table else None
-                if rows is not None and rows != data.shape[3]:
+                if rows is not None and rows != img.shape[3]:
                     ctx.report(
-                        'TF706', path, f'{data.shape[3]} volumes, {rows} rows in {table.path}.'
+                        'TF706', path, f'{img.shape[3]} volumes, {rows} rows in {table.path}.'
                     )
             continue
+        if f.suffix != 'dseg':
+            continue
 
+        data = np.asanyarray(img.dataobj)
         if not np.issubdtype(data.dtype, np.integer) and not np.all(np.mod(data, 1) == 0):
             ctx.report('TF704', path, f'Non-integer values ({data.dtype}).')
             continue

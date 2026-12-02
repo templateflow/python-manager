@@ -68,11 +68,17 @@ def check_licenses(ctx: Context):
     elif expression is not None:
         declared = licenses.header(text)
         if declared is None:
+            # Suggest the header only for a valid expression (TF502 reports the others)
+            valid = licenses.check(expression) if isinstance(expression, str) else None
             ctx.report(
                 'TF505',
                 'LICENSE',
                 'No SPDX-License-Identifier header line.',
-                suggestion=f'SPDX-License-Identifier: {expression}',
+                suggestion=(
+                    f'SPDX-License-Identifier: {valid.normalized}'
+                    if valid is not None and valid.valid
+                    else None
+                ),
             )
         elif not licenses.same(declared, expression):
             ctx.report('TF505', 'LICENSE', f'Header says {declared!r}; License is {expression!r}.')

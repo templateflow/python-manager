@@ -1,0 +1,255 @@
+"""Problems of NIfTI images (TF702-TF710) and their fixes (``tfmgr sanitize``).
+
+Each problem has a TF7xx code and, when tfmgr can correct it, a fix that is either
+*safe* (data values and world coordinates are preserved: ``--fix``) or *unsafe*
+(``--fix-unsafe``: values are rescaled or rounded, or the image moves in space).
+
+Needs nibabel and numpy (``tfmanager[content]``).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import nibabel as nb
+import numpy as np
+
+ATOL = 1e-3
+#: Rotations (radians) beyond which an image is oblique
+MAX_OBLIQUITY = 1e-2
+#: Suffixes whose values are labels (stored as unsigned integers)
+LABELS = ('dseg', 'mask')
+INT16 = np.iinfo(np.int16)
+
+
+@dataclass(frozen=True)
+class Finding:
+    code: str
+    message: str
+    fix: str | None = None
+    """``'safe'``, ``'unsafe'``, or ``None`` when tfmgr cannot correct it."""
+    action: str | None = None
+    """How the fix corrects it, when a code has several (TF709: ``int16``, ``scaled``)."""
+
+
+@dataclass
+class Fixed:
+    """An image after its fixes, and what changed."""
+
+    image: nb.Nifti1Image
+    applied: list[Finding] = field(default_factory=list)
+    moved: bool = False
+    """Whether the grid (zooms, shape or origin) changed."""
+
+
+def _defined_affine(img) -> bool:
+    return bool(img.header.get_sform(coded=True)[1] or img.header.get_qform(coded=True)[1])
+
+
+def _integer_valued(data) -> bool:
+    if np.issubdtype(data.dtype, np.integer):
+        return True
+    return bool(np.all(np.isfinite(data)) and np.all(np.mod(data, 1) == 0))
+
+
+def _label_dtype(data):
+    """The smallest unsigned integer type that holds the (integer, non-negative) labels."""
+    low, high = (float(np.min(data)), float(np.max(data))) if data.size else (0.0, 0.0)
+    if low < 0:
+        return None
+    for dtype in (np.uint8, np.uint16, np.uint32):
+        if high <= np.iinfo(dtype).max:
+            return np.dtype(dtype)
+    return None
+
+
+def payload_problem(path, img) -> str | None:
+    """Why the voxel data of the NIfTI file at ``path`` cannot be read in full, if so.
+
+    nibabel reads data lazily, so a valid header can hide a truncated or corrupt payload.
+    The file is streamed (and decompressed) in chunks, without holding it in memory.
+    """
+    import gzip
+    import zlib
+
+    hdr = img.header
+    # The proxy's offset: a loaded header resets vox_offset to 0
+    offset = getattr(img.dataobj, 'offset', None) or int(hdr.get_data_offset())
+    expected = int(offset) + int(np.prod(hdr.get_data_shape(), dtype=np.int64)) * int(
+        hdr.get_data_dtype().itemsize
+    )
+    opener = gzip.open if str(path).endswith('.gz') else open
+    size = 0
+    try:
+        with opener(path, 'rb') as stream:
+            while chunk := stream.read(1 << 22):
+                size += len(chunk)
+    except (OSError, EOFError, zlib.error) as exc:
+        return f'{type(exc).__name__}: {exc}'
+    if size < expected:
+        return f'Truncated: {size} bytes, the header needs {expected}.'
+    return None
+
+
+def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
+    """The problems of an image (``anatomical``: a T1w, T2w... image of the template)."""
+    found = []
+    hdr = img.header
+    sform, scode = hdr.get_sform(coded=True)
+    qform, qcode = hdr.get_qform(coded=True)
+    if scode == 0 and qcode == 0:
+        found.append(Finding('TF702', 'Neither sform nor qform is set.'))
+    elif scode and qcode and not np.allclose(sform, qform, atol=ATOL):
+        found.append(Finding('TF702', 'sform and qform disagree (fix: qform := sform).', 'unsafe'))
+
+    units = hdr.get_xyzt_units()[0]
+    if units == 'unknown':
+        found.append(Finding('TF710', 'Spatial units are not set (fix: mm).', 'safe'))
+    elif units != 'mm':
+        found.append(Finding('TF710', f'Spatial units are {units}, not mm.'))
+
+    if _defined_affine(img):
+        obliquity = float(np.max(nb.affines.obliquity(img.affine)))
+        if obliquity > MAX_OBLIQUITY:
+            found.append(
+                Finding('TF708', f'Oblique by {obliquity:.3f} rad (fix: deoblique).', 'unsafe')
+            )
+        axes = ''.join(nb.aff2axcodes(img.affine))
+        if axes != 'RAS':
+            found.append(Finding('TF707', f'Axes {axes}, not RAS (fix: reorient).', 'safe'))
+
+    dtype = img.get_data_dtype()
+    if suffix in LABELS or anatomical:
+        data = np.asanyarray(img.dataobj)
+        integer = _integer_valued(data)
+        if suffix in LABELS and integer:
+            target = _label_dtype(data)
+            if target is not None and (
+                not np.issubdtype(dtype, np.integer) or dtype.itemsize > target.itemsize
+            ):
+                found.append(
+                    Finding(
+                        'TF709', f'Labels stored as {dtype} (fix: {target}).', 'safe', 'labels'
+                    )
+                )
+        elif anatomical and np.issubdtype(dtype, np.integer):
+            if (
+                dtype.itemsize > 2
+                and integer
+                and data.size
+                and INT16.min <= data.min()
+                and data.max() <= INT16.max
+            ):
+                found.append(
+                    Finding('TF709', f'Values stored as {dtype} fit in int16.', 'safe', 'int16')
+                )
+        elif anatomical and np.issubdtype(dtype, np.floating):
+            if not np.all(np.isfinite(data)):
+                found.append(Finding('TF709', f'Stored as {dtype}, with non-finite values.'))
+            elif integer and data.size and INT16.min <= data.min() and data.max() <= INT16.max:
+                found.append(
+                    Finding(
+                        'TF709', f'Integer values stored as {dtype} (fix: int16).', 'safe', 'int16'
+                    )
+                )
+            else:
+                found.append(
+                    Finding(
+                        'TF709',
+                        f'Stored as {dtype} (fix: int16 with slope and intercept, '
+                        'which rounds values).',
+                        'unsafe',
+                        'scaled',
+                    )
+                )
+
+    if suffix == 'probseg':
+        data = np.asanyarray(img.dataobj)
+        low, high = float(np.nanmin(data)), float(np.nanmax(data))
+        if low < -ATOL or high > 1 + ATOL:
+            found.append(
+                Finding(
+                    'TF703',
+                    f'Values in [{low:g}, {high:g}] (fix: clip below 0, divide by the maximum).',
+                    'unsafe' if high > 0 else None,
+                )
+            )
+    return found
+
+
+def _deoblique(affine, shape):
+    """The closest cardinal affine, keeping voxel sizes and the world center of the image."""
+    rotation = affine[:3, :3]
+    zooms = np.sqrt((rotation**2).sum(axis=0))
+    ornt = nb.orientations.io_orientation(affine)
+    cardinal = np.zeros((3, 3))
+    for axis, (world, flip) in enumerate(ornt):
+        cardinal[int(world), axis] = flip * zooms[axis]
+    center = (np.asarray(shape[:3], dtype=float) - 1) / 2
+    world_center = affine[:3, :3] @ center + affine[:3, 3]
+    new = np.eye(4)
+    new[:3, :3] = cardinal
+    new[:3, 3] = world_center - cardinal @ center
+    return new
+
+
+def apply(img, findings: list[Finding], unsafe: bool = False) -> Fixed:
+    """Apply the fixes of ``findings`` (safe ones, and unsafe ones if ``unsafe``)."""
+    todo = [f for f in findings if f.fix == 'safe' or (unsafe and f.fix == 'unsafe')]
+    codes = {f.code for f in todo}
+    if not todo:
+        return Fixed(img)
+
+    hdr = img.header.copy()
+    sform, scode = hdr.get_sform(coded=True)
+    qform, qcode = hdr.get_qform(coded=True)
+    affine = img.affine.copy()
+    data = np.asanyarray(img.dataobj)
+    before = (tuple(np.round(img.header.get_zooms()[:3], 6)), img.shape[:3], affine[:3, 3])
+
+    if 'TF710' in codes:
+        hdr.set_xyzt_units(xyz='mm', t=hdr.get_xyzt_units()[1])
+    if 'TF708' in codes:
+        affine = _deoblique(affine, data.shape)
+    if 'TF707' in codes:
+        ornt = nb.orientations.io_orientation(affine)
+        transform = nb.orientations.ornt_transform(ornt, nb.orientations.axcodes2ornt('RAS'))
+        data = nb.orientations.apply_orientation(data, transform)
+        affine = affine @ nb.orientations.inv_ornt_aff(transform, img.shape)
+
+    target = hdr.get_data_dtype()
+    for finding in todo:
+        if finding.code == 'TF703':
+            data = np.clip(np.asarray(data, dtype=np.float32), 0, None)
+            high = float(data.max())
+            if high > 1:
+                data = data / high
+            target = np.dtype(np.float32)
+        elif finding.code == 'TF709':
+            if finding.action == 'scaled':
+                target = np.dtype(np.int16)  # nibabel computes slope and intercept
+            elif finding.action == 'int16':
+                data = np.asarray(data).astype(np.int16)
+                target = np.dtype(np.int16)
+            elif finding.action == 'labels':
+                target = _label_dtype(data)
+                data = np.asarray(data).astype(target)
+
+    hdr.set_data_dtype(target)
+    hdr.set_slope_inter(np.nan, np.nan)
+    new = nb.Nifti1Image(data, affine, hdr)
+    # Both forms get the (fixed) affine: qform := sform when they disagreed (TF702)
+    new.header.set_sform(affine, int(scode))
+    new.header.set_qform(affine, int(qcode))
+    after = (tuple(np.round(new.header.get_zooms()[:3], 6)), new.shape[:3], affine[:3, 3])
+    moved = before[0] != after[0] or before[1] != after[1] or not np.allclose(before[2], after[2])
+    return Fixed(new, applied=todo, moved=moved)
+
+
+def grid(img) -> dict:
+    """The grid of an image, as a ``res`` block describes it."""
+    return {
+        'zooms': [round(float(z), 6) for z in img.header.get_zooms()[:3]],
+        'shape': [int(n) for n in img.shape[:3]],
+        'origin': [round(float(o), 6) for o in img.affine[:3, 3]],
+    }

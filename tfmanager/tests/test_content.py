@@ -31,6 +31,7 @@ def _image(path, data, zooms=(1.0, 1.0, 1.0), origin=(-5.0, -6.0, -5.0)):
     img = nb.Nifti1Image(np.asarray(data), affine)
     img.header.set_sform(affine, 4)
     img.header.set_qform(affine, 4)
+    img.header.set_xyzt_units('mm')
     img.to_filename(path)
 
 
@@ -42,9 +43,9 @@ def template(tmp_path):
     seg = np.zeros((10, 12, 10), dtype='uint8')
     seg[2:4, 2:4, 2:4] = 1
     seg[5:7, 5:7, 5:7] = 2
-    _image(root / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 10), dtype='float32'))
+    _image(root / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 10), dtype='int16'))
     _image(
-        root / f'{T}_res-2_T1w.nii.gz', np.ones((5, 6, 5), dtype='float32'), zooms=(2.0, 2.0, 2.0)
+        root / f'{T}_res-2_T1w.nii.gz', np.ones((5, 6, 5), dtype='int16'), zooms=(2.0, 2.0, 2.0)
     )
     _image(root / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz', seg)
     _image(
@@ -112,3 +113,31 @@ def test_cohort_override(template):
     )
     issues = validate_template(DirectoryTree(template), mode='strict', level='content')
     assert 'TF701' not in {i.code for i in issues}
+
+
+def test_unreadable_image(template):
+    (template / f'{T}_res-1_T1w.nii.gz').write_bytes(b'not an image')
+    assert content_codes(template) == {'TF711'}
+
+
+def _truncate(path):
+    """Keep the header and half of the voxel data (a valid gzip stream)."""
+    import gzip
+
+    raw = gzip.decompress(path.read_bytes())
+    path.write_bytes(gzip.compress(raw[: 352 + (len(raw) - 352) // 2]))
+
+
+def test_truncated_payloads(template):
+    """nibabel reads lazily: images whose data are never read are streamed in full."""
+    boldref = template / f'{T}_res-1_boldref.nii.gz'
+    _image(boldref, np.ones((10, 12, 10), dtype='int16'))
+    assert 'TF711' not in content_codes(template)
+    _truncate(boldref)
+    issues = validate_template(DirectoryTree(template), mode='strict', level='content')
+    assert [i.message for i in issues if i.code == 'TF711'] == [
+        'Truncated: 1552 bytes, the header needs 2752.'
+    ]
+    # A broken gzip stream
+    boldref.write_bytes(boldref.read_bytes()[:-12])
+    assert 'TF711' in content_codes(template)

@@ -55,6 +55,8 @@ def _human(issues, shown, meta) -> str:
             current = i.template
             lines.append(f'\n{current or "Archive"}')
         line = f'  {i.severity.upper():7} {i.code} {i.slug:24} {i.path or ""}: {i.message}'
+        if i.autofix:
+            line += ' [fix]' if i.autofix == 'safe' else ' [fix-unsafe]'
         if i.suggestion:
             line += f'\n{"":44}-> {i.suggestion}'
         lines.append(line)
