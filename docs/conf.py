@@ -37,7 +37,7 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx_click.ext",
     "sphinxcontrib.apidoc",
-    "sphinxcontrib.napoleon",
+    "sphinx.ext.napoleon",
 ]
 
 autodoc_mock_imports = [
