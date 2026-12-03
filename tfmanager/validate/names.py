@@ -122,4 +122,6 @@ def check_renamed(ctx: Context):
     for row in csv.DictReader(io.StringIO(data), delimiter='\t'):
         old = (row.get('old_path') or '').removeprefix(f'{ctx.tree.name}/')
         if old in present:
-            ctx.report('TF112', old, f'Renamed to {row.get("new_path")}.')
+            new = row.get('new_path')
+            what = {'n/a': 'Recorded as removed', 'purge': 'Recorded as purged'}
+            ctx.report('TF112', old, f'{what.get(new, f"Renamed to {new}")}.')

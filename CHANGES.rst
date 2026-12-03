@@ -1,5 +1,17 @@
 Unreleased
 ==========
+TF804 follows the renames table the template action writes.
+
+* TF804 renames-table reads the two columns of ``renames.tsv`` (``old_path``,
+  ``new_path``), where ``new_path`` is the current path, ``n/a`` (removed, still served)
+  or ``purge`` (removed from S3). It no longer requires a ``date`` column, which failed
+  every row of the Archive's table. It checks the header, duplicates, paths outside the
+  template, old paths that still exist, new paths that do not, and old paths pointing at
+  other old paths.
+* TF112 says whether a listed file was renamed, removed or purged.
+
+26.0.0rc3 (December 3, 2026)
+============================
 Index values are not zero-padded.
 
 * New rule TF117 zero-padded-index: ``res``, ``cohort``, ``scale`` and ``inv`` values

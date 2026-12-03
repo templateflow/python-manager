@@ -78,8 +78,8 @@ TF111:
 TF112:
   slug: renamed-file
   severity: error
-  summary: This path was renamed; it is listed as an old name in `renames.tsv`.
-  fix: Use the new name, or remove the row from the renames table.
+  summary: This path is listed as an old name in `.renames.tsv` (renamed, removed or purged).
+  fix: Use the new name, or remove the row from `.renames.tsv`.
 TF113:
   slug: atlas-label
   severity: warning
@@ -426,4 +426,4 @@ TF804:
   slug: renames-table
   severity: error
   summary: The renames table is inconsistent (old paths still present, new paths missing, duplicates).
-  fix: Fix `renames.tsv` (old_path, new_path, date).
+  fix: "Fix the template's `.renames.tsv`: columns `old_path` and `new_path`, where `new_path` is the current path, `n/a` (removed, still served) or `purge` (removed from S3)."

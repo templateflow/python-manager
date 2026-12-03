@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import configparser
-import csv
-import io
 import json
 from pathlib import Path
 
@@ -96,33 +94,56 @@ def check_archive(root: str | Path, legacy: bool = False) -> list[Issue]:
     return issues
 
 
+#: ``new_path`` keywords: removed but still served, and removed from S3
+RENAME_KEYWORDS = ('n/a', 'purge')
+
+
 def check_renames(root: Path, legacy: bool = False) -> list[Issue]:
-    """TF804: the root renames table (old_path, new_path, date)."""
+    """TF804: the root renames table, which the template action writes.
+
+    Two columns, ``old_path`` and ``new_path``, with paths that start with the template
+    directory. ``new_path`` is the file's current path, ``n/a`` (removed from the
+    template, still served) or ``purge`` (removed from S3). Old paths point at current
+    names, never at other old paths.
+    """
     table = root / 'renames.tsv'
     if not table.exists():
         return []
     issues = []
-    seen: dict[str, str] = {}
-    rows = list(csv.DictReader(io.StringIO(table.read_text()), delimiter='\t'))
-    for n, row in enumerate(rows, start=2):
-        old, new = row.get('old_path') or '', row.get('new_path') or ''
-        if not old or not new or not row.get('date'):
-            issues.append(_issue('TF804', 'renames.tsv', f'row {n}: incomplete.', legacy))
+
+    def report(message):
+        issues.append(_issue('TF804', 'renames.tsv', message, legacy))
+
+    lines = table.read_text().splitlines()
+    if not lines or lines[0].split('\t') != ['old_path', 'new_path']:
+        report('The header must be old_path<TAB>new_path.')
+        return issues
+    rows: dict[str, str] = {}
+    for n, line in enumerate(lines[1:], start=2):
+        cells = line.split('\t')
+        if len(cells) != 2 or not all(cells):
+            report(f'row {n}: needs two non-empty cells.')
             continue
-        if old in seen and seen[old] != new:
-            issues.append(_issue('TF804', 'renames.tsv', f'row {n}: {old} renamed twice.', legacy))
-        seen[old] = new
+        old, new = cells
+        if old in rows:
+            report(f'row {n}: {old} is listed twice.')
+            continue
+        rows[old] = new
         template = old.split('/')[0]
-        if (root / template).is_dir() and any((root / template).iterdir()):
-            if (root / old).is_symlink() or (root / old).exists():
-                issues.append(
-                    _issue('TF804', 'renames.tsv', f'row {n}: {old} still exists.', legacy)
-                )
-    # Chains are resolved by the client; a cycle would never resolve
-    for old in seen:
-        hops, current = 0, old
-        while current in seen and hops <= len(seen):
-            current, hops = seen[current], hops + 1
-        if hops > len(seen):
-            issues.append(_issue('TF804', 'renames.tsv', f'{old}: renames form a cycle.', legacy))
+        if not template.startswith('tpl-') or '/' not in old:
+            report(f'row {n}: {old} does not start with a template directory.')
+            continue
+        if new not in RENAME_KEYWORDS and new.split('/')[0] != template:
+            report(f'row {n}: {new} is not a path in {template}, n/a or purge.')
+            continue
+        installed = (root / template).is_dir() and any((root / template).iterdir())
+        if not installed:
+            continue
+        if (root / old).is_symlink() or (root / old).exists():
+            report(f'row {n}: {old} still exists.')
+        if new not in RENAME_KEYWORDS and not ((root / new).is_symlink() or (root / new).exists()):
+            report(f'row {n}: {new} does not exist.')
+    for old, new in rows.items():
+        if new in rows:
+            report(f'{old}: points at {new}, which is itself an old path.')
     return issues
