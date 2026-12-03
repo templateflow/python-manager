@@ -27,6 +27,7 @@ SNAPSHOT = {
     'TF113': 14,
     'TF203': 2,  # template_sample.tsv
     'TF504': 6,
+    'TF117': 278,  # res-0N file names and res keys
 }
 
 
@@ -105,12 +106,39 @@ def test_templates_table(tmp_path):
 def test_renames(tmp_path):
     root = _archive(tmp_path)
     (root / 'tpl-A' / 'tpl-A_res-1_T1w.nii.gz').write_text('')
+    (root / 'tpl-B' / 'y').write_text('')
     (root / 'renames.tsv').write_text(
-        'old_path\tnew_path\tdate\n'
-        'tpl-A/tpl-A_res-1_T1w.nii.gz\ttpl-A/tpl-A_res-01_T1w.nii.gz\t2027-01-01\n'
-        'tpl-B/x\ttpl-B/y\t2027-01-01\n'
-        'tpl-B/y\ttpl-B/x\t2027-01-02\n'
+        'old_path\tnew_path\n'
+        'tpl-A/tpl-A_res-01_T1w.nii.gz\ttpl-A/tpl-A_res-1_T1w.nii.gz\n'
+        'tpl-A/tpl-A_desc-old_T1w.nii.gz\tn/a\n'
+        'tpl-A/tpl-A_desc-bad_T1w.nii.gz\tpurge\n'
+        'tpl-B/x\ttpl-B/y\n'
     )
+    assert [i.message for i in check_archive(root) if i.code == 'TF804'] == []
+
+
+@pytest.mark.parametrize(
+    ('rows', 'message'),
+    [
+        ('tpl-A/tpl-A_res-1_T1w.nii.gz\tn/a\n', 'still exists'),
+        ('tpl-A/x\ttpl-A/y\n', 'tpl-A/y does not exist'),
+        ('tpl-A/x\ttpl-B/y\n', 'not a path in tpl-A'),
+        ('tpl-A/x\tremoved\n', 'not a path in tpl-A'),
+        ('x\tn/a\n', 'template directory'),
+        ('tpl-A/x\tn/a\ntpl-A/x\tpurge\n', 'listed twice'),
+        ('tpl-A/x\n', 'two non-empty cells'),
+        ('tpl-B/x\ttpl-B/y\ntpl-B/y\ttpl-B/z\n', 'itself an old path'),
+    ],
+)
+def test_renames_errors(tmp_path, rows, message):
+    root = _archive(tmp_path)
+    (root / 'tpl-A' / 'tpl-A_res-1_T1w.nii.gz').write_text('')
+    (root / 'renames.tsv').write_text('old_path\tnew_path\n' + rows)
     messages = [i.message for i in check_archive(root) if i.code == 'TF804']
-    assert any('still exists' in m for m in messages)
-    assert any('cycle' in m for m in messages)
+    assert any(message in m for m in messages), messages
+
+
+def test_renames_header(tmp_path):
+    root = _archive(tmp_path)
+    (root / 'renames.tsv').write_text('old_path\tnew_path\tdate\n')
+    assert any('header' in i.message for i in check_archive(root) if i.code == 'TF804')

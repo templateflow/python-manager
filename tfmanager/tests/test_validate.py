@@ -104,14 +104,18 @@ def test_legacy_pairs_only_in_legacy_mode():
     )
 
 
-def test_renamed_file():
-    row = f'{T}/{T}_res-1_T1w.nii.gz\t{T}/x.nii.gz\t2027-01-01\n'
-    tree = make_tree(
-        **{
-            '.renames.tsv': 'old_path\tnew_path\tdate\n' + row,
-        }
-    )
-    assert 'TF112' in codes(tree)
+@pytest.mark.parametrize(
+    ('new', 'message'),
+    [
+        ('x.nii.gz', 'Renamed to x.nii.gz.'),
+        ('n/a', 'Recorded as removed.'),
+        ('purge', 'Recorded as purged.'),
+    ],
+)
+def test_renamed_file(new, message):
+    tree = make_tree(**{'.renames.tsv': f'old_path\tnew_path\n{T}_res-1_T1w.nii.gz\t{new}\n'})
+    issues = [i for i in validate_template(tree, mode='strict') if i.code == 'TF112']
+    assert [i.message for i in issues] == [message]
 
 
 LAYOUT_CASES = [
