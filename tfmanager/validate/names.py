@@ -6,6 +6,7 @@ import csv
 import io
 import re
 from collections import defaultdict
+from dataclasses import replace
 
 from ..naming import serialize
 from .core import Context, check
@@ -31,7 +32,7 @@ def check_paths(ctx: Context):
 
 @check('names')
 def check_names(ctx: Context):
-    """TF100-TF111, TF113: entities, values, suffixes and extensions."""
+    """TF100-TF111, TF113, TF117: entities, values, suffixes and extensions."""
     rs = ctx.ruleset
     rank = {key: i for i, key in enumerate(rs.order)}
     extensions = rs.extensions
@@ -72,6 +73,20 @@ def check_names(ctx: Context):
                     f'The client cannot query {entity.query}={value!r} '
                     f'(it reads {key} as {entity.client!r}).',
                 )
+        padded = {
+            k: v.lstrip('0') or '0'
+            for k, v in f.entities.items()
+            if k in rs.entities and rs.entities[k].valid(v) and rs.entities[k].padded(v)
+        }
+        if padded:
+            unpadded = replace(f, entities={**f.entities, **padded})
+            ctx.report(
+                'TF117',
+                path,
+                ', '.join(f'{k}-{f.entities[k]}' for k in padded) + '.',
+                suggestion=f'{f.dirname + "/" if f.dirname else ""}'
+                f'{serialize(unpadded, list(rs.order))}',
+            )
         atlas = f.entities.get('atlas')
         if atlas and (not atlas[:1].isupper() or VERSION_LABEL.match(atlas)):
             ctx.report('TF113', path, f'atlas-{atlas}.')

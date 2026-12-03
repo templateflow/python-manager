@@ -52,6 +52,8 @@ class Entity:
     """Regular expression the Python client reads (unanchored, applied to the value)."""
     dtype: str = 'str'
     enum: tuple[str, ...] = ()
+    format: str = ''
+    """``index`` or ``label`` (empty when the entity has its own ``pattern``)."""
 
     def valid(self, value: str) -> bool:
         if self.enum:
@@ -60,6 +62,10 @@ class Entity:
 
     def queryable(self, value: str) -> bool:
         return re.fullmatch(self.client, value) is not None
+
+    def padded(self, value: str) -> bool:
+        """Whether ``value`` is an index with leading zeros (``01``)."""
+        return self.format == 'index' and len(value) > 1 and value.startswith('0')
 
 
 @dataclass(frozen=True)
@@ -120,10 +126,8 @@ def load_ruleset() -> RuleSet:
 
     entities = {}
     for key, spec in ent_spec['entities'].items():
-        if 'pattern' in spec:
-            pattern = spec['pattern']
-        else:
-            pattern = FORMATS[spec.get('format', 'label')]
+        fmt = '' if 'pattern' in spec else spec.get('format', 'label')
+        pattern = spec['pattern'] if 'pattern' in spec else FORMATS[fmt]
         entities[key] = Entity(
             key=key,
             name=bids_names.get(key, key),
@@ -132,6 +136,7 @@ def load_ruleset() -> RuleSet:
             client=spec['client'],
             dtype=spec.get('dtype', 'str'),
             enum=tuple(spec.get('enum', ())),
+            format=fmt,
         )
     order = _entity_order(bids, set(entities), ent_spec.get('inserts', []))
     missing = set(entities) - set(order)

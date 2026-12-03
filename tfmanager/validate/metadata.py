@@ -171,6 +171,30 @@ def check_blocks(ctx: Context):
 
 
 @check('metadata')
+def check_padded_keys(ctx: Context):
+    """TF117: zero-padded keys of the res and cohort blocks."""
+    desc = ctx.description
+    if desc is None:
+        return
+    cohorts = desc.get('cohort')
+    blocks = {'res': desc.get('res'), 'cohort': cohorts}
+    if isinstance(cohorts, dict):
+        for key, cohort in cohorts.items():
+            if isinstance(cohort, dict):
+                blocks[f'cohort.{key}.res'] = cohort.get('res')
+    for name, block in blocks.items():
+        if not isinstance(block, dict):
+            continue
+        padded = sorted(k for k in block if len(k) > 1 and k.isdigit() and k.startswith('0'))
+        if padded:
+            ctx.report(
+                'TF117',
+                'template_description.json',
+                f'{name} keys {", ".join(repr(k) for k in padded)}.',
+            )
+
+
+@check('metadata')
 def check_readme(ctx: Context):
     """TF340, TF341: the methods summary."""
     text = ctx.tree.read_text('README.md')
