@@ -11,6 +11,7 @@ fallback_version = "0.0"
 
 [tool.ruff]
 line-length = 99
+target-version = "py313"  # SPEC 0; keep in step with python_requires (setup.cfg)
 extend-exclude = ["docs", "tfmanager/_version.py"]
 
 [tool.ruff.format]

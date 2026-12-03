@@ -1,5 +1,10 @@
 Unreleased
 ==========
+* Python 3.13 or newer, following `SPEC 0 <https://scientific-python.org/specs/spec-0000/>`__
+  (tested on 3.13 to 3.15).
+
+26.0.0rc4 (December 3, 2026)
+============================
 TF804 follows the renames table the template action writes.
 
 * TF804 renames-table reads the two columns of ``renames.tsv`` (``old_path``,
