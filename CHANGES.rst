@@ -1,5 +1,14 @@
 Unreleased
 ==========
+Index values are not zero-padded.
+
+* New rule TF117 zero-padded-index: ``res``, ``cohort``, ``scale`` and ``inv`` values
+  are written without leading zeros (``res-1``, not ``res-01``), in file names and in
+  the ``res`` and ``cohort`` keys of template_description.json. Issues on file names
+  suggest the new name. Templates older than 2.0 get a warning.
+
+26.0.0rc2 (December 2, 2026)
+============================
 ``tfmgr sanitize`` becomes a linter, and ``tfmgr add`` stops changing data silently.
 
 * ``tfmgr sanitize`` reports the image rules (TF701 to TF711) and fixes what it can:

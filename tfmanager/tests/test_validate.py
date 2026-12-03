@@ -60,6 +60,8 @@ NAME_CASES = [
     ({f'{T}_res-1_desc-a b_T1w.nii.gz': None}, 'TF116'),
     ({f'{T}_hemi-X_den-32k_sulc.shape.gii': None}, 'TF105'),
     ({f'{T}_label-a_b_probseg.nii.gz': None}, 'TF100'),
+    ({f'{T}_res-01_T1w.nii.gz': None}, 'TF117'),
+    ({f'{T}_atlas-Smith2020_scale-064_res-1_dseg.nii.gz': None}, 'TF117'),
 ]
 
 
@@ -72,6 +74,20 @@ def test_order_suggestion():
     tree = make_tree(**{f'{T}_res-1_atlas-Smith2020_dseg.nii.gz': None})
     (issue,) = [i for i in validate_template(tree, mode='strict') if i.code == 'TF103']
     assert issue.suggestion == f'{T}_atlas-Smith2020_res-1_dseg.nii.gz'
+
+
+def test_padding_suggestion():
+    tree = make_tree(**{f'{T}_res-02_atlas-Smith2020_dseg.nii.gz': None})
+    (issue,) = [i for i in validate_template(tree, mode='strict') if i.code == 'TF117']
+    assert issue.suggestion == f'{T}_atlas-Smith2020_res-2_dseg.nii.gz'
+    assert issue.severity == 'error'
+    legacy = validate_template(tree, mode='legacy')
+    assert {i.severity for i in legacy if i.code == 'TF117'} == {'warning'}
+
+
+def test_unpadded_values_pass():
+    tree = make_tree(**{f'{T}_res-10_T1w.nii.gz': None, f'{T}_res-0_T1w.nii.gz': None})
+    assert 'TF117' not in codes(tree)
 
 
 def test_legacy_downgrades_names():
@@ -136,6 +152,11 @@ METADATA_CASES = [
     ({'res': {**description()['res'], '3': description()['res']['1']}}, 'TF330'),
     ({'res': {'01': description()['res']['1'], '2': description()['res']['2']}}, 'TF330'),
     ({'cohort': {'1': {'age': [20, 40], 'units': 'years'}}}, 'TF332'),
+    ({'res': {'01': description()['res']['1'], '2': description()['res']['2']}}, 'TF117'),
+    (
+        {'cohort': {'01': {'age': [20, 40], 'units': 'years', 'res': {'02': {}}}}},
+        'TF117',
+    ),
     ({'License': None}, 'TF501'),
     ({'License': 'CC-BY-4'}, 'TF502'),
     ({'License': 'GPL-2.0'}, 'TF503'),
