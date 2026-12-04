@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import os
-import urllib.request
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from tfmanager.tests.conftest import pinned
 from tfmanager.validate import check_archive, validate_path
 
 #: A skeleton of the Archive (python-client, 2026-12-01), before TemplateFlow 2.0
@@ -33,14 +32,7 @@ SNAPSHOT = {
 
 @pytest.fixture(scope='module')
 def skeleton(tmp_path_factory) -> Path:
-    cache = Path(os.getenv('TFMGR_TEST_CACHE', tmp_path_factory.mktemp('skel')))
-    target = cache / f'templateflow-skel-{SKELETON_SHA[:7]}.zip'
-    if not target.exists():
-        try:
-            urllib.request.urlretrieve(SKELETON_URL, target)
-        except OSError as exc:  # pragma: no cover
-            pytest.skip(f'Cannot download the skeleton: {exc}')
-    return target
+    return pinned(tmp_path_factory, SKELETON_URL, f'templateflow-skel-{SKELETON_SHA[:7]}.zip')
 
 
 def test_legacy_snapshot(skeleton):

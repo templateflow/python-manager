@@ -250,6 +250,18 @@ class GitTree(Tree):
     def exists(self, path: str) -> bool:
         return path in self._scan()
 
+    def mode(self, path: str) -> str | None:
+        """The git mode of a file (``100644``, ``100755``, or ``120000`` for annex links)."""
+        entry = self._scan().get(path)
+        return None if entry is None else entry[0]
+
+    def link_target(self, path: str) -> str | None:
+        """Where an annexed file's symbolic link points (its annex key is the last part)."""
+        entry = self._scan().get(path)
+        if entry is None or entry[0] != '120000':
+            return None
+        return self._links.get(entry[1])
+
     def is_annexed(self, path: str) -> bool:
         entry = self._scan().get(path)
         if entry is None:
