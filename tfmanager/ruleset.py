@@ -158,6 +158,10 @@ def load_ruleset() -> RuleSet:
                 'bids': bool(spec.get('bids', False)),
                 'description': description,
             }
+    for item in suf_spec.get('more_extensions', []):
+        if item['extension'] in suffixes[item['suffix']]['extensions']:
+            raise RuntimeError(f'{item["suffix"]} already takes {item["extension"]}')
+        suffixes[item['suffix']]['extensions'].append(item['extension'])
     legacy_pairs = frozenset(
         (item['suffix'], item['extension']) for item in suf_spec.get('legacy', [])
     )

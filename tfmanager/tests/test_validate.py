@@ -62,7 +62,34 @@ NAME_CASES = [
     ({f'{T}_label-a_b_probseg.nii.gz': None}, 'TF100'),
     ({f'{T}_res-01_T1w.nii.gz': None}, 'TF117'),
     ({f'{T}_atlas-Smith2020_scale-064_res-1_dseg.nii.gz': None}, 'TF117'),
+    ({f'{T}_res-2_desc-fMRIPrep_boldref.nii.gz': None}, 'TF118'),
+    ({f'{T}_hemi-L_den-32k_desc-a_probseg.shape.gii': None}, 'TF118'),
+    ({f'{T}_hemi-L_den-32k_desc-a_dseg.shape.gii': None}, 'TF110'),
 ]
+
+
+@pytest.mark.parametrize(
+    'files',
+    [
+        # Masks keep desc; probabilistic segmentations keep label; desc-brain is kept
+        [f'{T}_res-1_desc-head_mask.nii.gz'],
+        [f'{T}_hemi-L_den-32k_label-cortex_probseg.shape.gii'],
+        [f'{T}_res-1_desc-brain_T2w.nii.gz'],
+        # Tissue maps keep desc-tissues
+        [f'{T}_res-1_desc-tissues_dseg.nii.gz', f'{T}_res-1_atlas-A_dseg.nii.gz'],
+        # desc tells files apart, across resolutions and hemispheres
+        [f'{T}_res-1_desc-a_boldref.nii.gz', f'{T}_res-2_desc-b_boldref.nii.gz'],
+        [f'{T}_res-1_desc-a_boldref.nii.gz', f'{T}_res-2_boldref.nii.gz'],
+        # Average vertex areas of the midthickness (HCP va_avg) are valid in 2.0
+        [
+            f'{T}_hemi-L_den-32k_desc-vaavg_midthickness.shape.gii',
+            f'{T}_hemi-L_den-32k_desc-x_midthickness.shape.gii',
+        ],
+    ],
+)
+def test_entities_kept(files):
+    tree = make_tree(**dict.fromkeys(files))
+    assert not {'TF110', 'TF118'} & codes(tree)
 
 
 @pytest.mark.parametrize(('changes', 'code'), NAME_CASES)
@@ -245,6 +272,8 @@ def test_lookup_inheritance():
         **{
             f'{T}_res-1_desc-tissue_probseg.nii.gz': None,
             f'{T}_desc-tissue_probseg.tsv': 'index\tname\n0\tCSF\n1\tGM\n',
+            f'{T}_res-1_desc-lobes_probseg.nii.gz': None,
+            f'{T}_desc-lobes_probseg.tsv': 'index\tname\n0\tfrontal\n',
         }
     )
     assert codes(tree) == set()

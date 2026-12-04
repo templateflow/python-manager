@@ -6,9 +6,10 @@ import csv
 import io
 import re
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import replace
 
-from ..naming import serialize
+from ..naming import FileName, serialize
 from .core import Context, check
 
 ILLEGAL = re.compile(r'[^A-Za-z0-9._+/-]')
@@ -110,6 +111,69 @@ def check_names(ctx: Context):
                 ctx.report('TF111', path, f'Missing {", ".join(missing)}.')
         if f.kind == 'xfm' and not ({'from', 'to'} & set(f.entities)):
             ctx.report('TF111', path, 'A transform needs from or to.')
+
+
+#: Entities that must tell a file apart from another (TF118)
+DESCRIPTIVE = ('desc', 'seg', 'label')
+#: Entities whose values split a set of files without describing them (TF118 ignores them)
+SAMPLING = ('tpl', 'res', 'den', 'hemi', 'cohort')
+DATA_KINDS = ('volume', 'mesh', 'meshdata')
+
+
+#: desc values that stay even when they tell a file apart from no other: brain extractions
+#: and tissue maps (``desc-tissues``, or ``desc-tissues4`` next to ``desc-tissues6``)
+KEPT_DESC = re.compile(r'brain|tissues[0-9]*')
+
+
+def keeps(f: FileName, key: str) -> bool:
+    """Whether ``key`` stays on ``f`` even if it tells it apart from no other file.
+
+    >>> from tfmanager.naming import parse
+    >>> keeps(parse('tpl-X_res-1_desc-tissues_dseg.nii.gz'), 'desc')
+    True
+    >>> keeps(parse('tpl-X_res-1_desc-aseg_dseg.nii.gz'), 'desc')
+    False
+    """
+    if key == 'desc':
+        return f.suffix == 'mask' or bool(KEPT_DESC.fullmatch(f.entities.get('desc', '')))
+    return key == 'label' and f.suffix == 'probseg'
+
+
+def redundant(f: FileName, others: Iterable[FileName]) -> list[str]:
+    """The descriptive entities of ``f`` that tell it apart from none of ``others``.
+
+    ``key`` is needed when another file of the same suffix and extension differs from
+    ``f`` in ``key`` alone (``res``, ``den``, ``hemi`` and ``cohort`` aside).
+
+    >>> from tfmanager.naming import parse
+    >>> files = [parse('tpl-X_res-1_desc-fMRIPrep_boldref.nii.gz'),
+    ...          parse('tpl-X_res-1_desc-a_dseg.nii.gz'), parse('tpl-X_res-2_desc-b_dseg.nii.gz')]
+    >>> [redundant(f, files) for f in files]
+    [['desc'], [], []]
+    """
+    out = []
+    for key in DESCRIPTIVE:
+        if key not in f.entities or keeps(f, key):
+            continue
+        rest = {k: v for k, v in f.entities.items() if k != key and k not in SAMPLING}
+        if not any(
+            g is not f
+            and (g.suffix, g.extension) == (f.suffix, f.extension)
+            and g.entities.get(key) != f.entities[key]
+            and {k: v for k, v in g.entities.items() if k != key and k not in SAMPLING} == rest
+            for g in others
+        ):
+            out.append(key)
+    return out
+
+
+@check('names')
+def check_redundant(ctx: Context):
+    """TF118: descriptive entities that tell a file apart from no other file."""
+    files = [f for f in ctx.bids_files.values() if f.suffix and f.kind in DATA_KINDS]
+    for f in files:
+        for key in redundant(f, files):
+            ctx.report('TF118', f.path, f'{key}-{f.entities[key]}.')
 
 
 @check('names')
