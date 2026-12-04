@@ -95,6 +95,66 @@ def test_malformed_cohorts(tmp_path):
         template_outputs(DirectoryTree(root))
 
 
+@pytest.mark.parametrize(
+    ('changes', 'message'),
+    [
+        ({'template_description.json': '[]'}, 'not a JSON object'),
+        ({'template_description.json': '{"Name": '}, 'not JSON'),
+        ({'template_description.json': False}, 'missing'),
+        ({'template_description.json': None}, 'annexed'),
+        ({'template_description.json': json.dumps(description(cohort=[1]))}, '"cohort" is not'),
+        ({f'{T}_atlases.tsv': None}, 'annexed'),
+        ({f'{T}_atlases.tsv': 'atlas,name\nSmith2020,Smith\n'}, 'no atlas_id column'),
+        ({f'{T}_atlases.tsv': ''}, 'no atlas_id column'),
+        (
+            {f'{T}_atlases.tsv': ATLASES_TSV.replace('atlas-Smith2020', 'atlas-x/../../y')},
+            'not an atlas label',
+        ),
+    ],
+)
+def test_unreadable_metadata(tmp_path, changes, message):
+    """Generated files are never deleted on the word of metadata that cannot be read."""
+    cohorts = {'1': {'age': [20, 40], 'units': 'years'}}
+    files = template_files(
+        **{'template_description.json': json.dumps(description(cohort=cohorts))}
+    )
+    root = _write(tmp_path / T, files)
+    _generate(root)
+    for path in changes:
+        (root / path).unlink()
+    _write(root, {p: c for p, c in changes.items() if c is not False})
+    before = sorted(p.name for p in root.iterdir())
+    assert f'{T}_cohorts.tsv' in before and 'atlas-Smith2020_description.json' in before
+    with pytest.raises(GenerateError, match=message):
+        template_outputs(DirectoryTree(root))
+    result = CliRunner().invoke(cli, ['generate', 'all', str(root)])
+    assert result.exit_code == 2
+    assert message in result.stderr
+    assert sorted(p.name for p in root.iterdir()) == before
+
+
+def test_malformed_atlas_row(tmp_path):
+    table = ATLASES_TSV.replace('["Smith J"]', '["unclosed')
+    root = _write(tmp_path / T, template_files(**{f'{T}_atlases.tsv': table}))
+    with pytest.raises(GenerateError, match='cannot generate the descriptions'):
+        template_outputs(DirectoryTree(root), ('atlases',))
+
+
+def test_empty_cohort_block(tmp_path):
+    """A readable description without cohorts (no block, null or empty) deletes the table."""
+    cohorts = {'1': {'age': [20, 40], 'units': 'years'}}
+    for n, block in enumerate(('absent', None, {})):
+        desc = json.dumps(description(cohort=cohorts))
+        files = template_files(**{'template_description.json': desc})
+        root = _write(tmp_path / str(n) / T, files)
+        _generate(root)
+        changed = description()
+        if block != 'absent':
+            changed['cohort'] = block
+        (root / 'template_description.json').write_text(json.dumps(changed))
+        assert [c.action for c in _generate(root)] == ['delete', 'delete']
+
+
 def test_annexed_output_is_replaced(tmp_path):
     root = _write(tmp_path / T, template_files(**{'atlas-Smith2020_description.json': None}))
     assert DirectoryTree(root).is_annexed('atlas-Smith2020_description.json')

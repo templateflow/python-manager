@@ -245,6 +245,59 @@ class Change:
     action: str  # 'create', 'update' or 'delete'
 
 
+def _unreadable(tree: Tree, path: str) -> str:
+    """Why a file that the generators need cannot be read."""
+    if not tree.exists(path):
+        return 'missing'
+    if tree.is_annexed(path):
+        return 'annexed (files are generated from metadata in git)'
+    return 'too large'
+
+
+def _atlas_outputs(tree: Tree) -> dict[str, str]:
+    """The atlas descriptions the atlases table generates (none without a table)."""
+    path = f'{tree.name}_atlases.tsv'
+    if not tree.exists(path):
+        return {}
+    data = tree.read_bytes(path)
+    if data is None:
+        raise GenerateError(f'{tree.name}/{path}: {_unreadable(tree, path)}.')
+    table = read_tsv(data)
+    if 'atlas_id' not in table.columns:
+        raise GenerateError(f'{tree.name}/{path}: no atlas_id column.')
+    try:
+        expected = atlas_descriptions(table)
+    except (TypeError, ValueError, AttributeError) as exc:
+        raise GenerateError(
+            f'{tree.name}/{path}: cannot generate the descriptions ({exc}).'
+        ) from exc
+    for name in expected:
+        if not DESCRIPTION.match(name):
+            raise GenerateError(f'{tree.name}/{path}: not an atlas label: {name}.')
+    return expected
+
+
+def _cohort_outputs(tree: Tree) -> tuple[str, str] | None:
+    """The cohorts table and its sidecar, or ``None`` when the template has no cohorts."""
+    where = f'{tree.name}/template_description.json'
+    data = tree.read_bytes('template_description.json')
+    if data is None:
+        raise GenerateError(f'{where}: {_unreadable(tree, "template_description.json")}.')
+    try:
+        description = json.loads(data)
+    except ValueError as exc:
+        raise GenerateError(f'{where}: not JSON ({exc}).') from exc
+    if not isinstance(description, dict):
+        raise GenerateError(f'{where}: not a JSON object.')
+    block = description.get('cohort')
+    if block is not None and not isinstance(block, dict):
+        raise GenerateError(f'{where}: "cohort" is not an object.')
+    try:
+        return cohorts_table(description)
+    except (TypeError, ValueError, AttributeError) as exc:
+        raise GenerateError(f'{where}: cannot read its cohorts ({exc}).') from exc
+
+
 def template_outputs(tree: Tree, kinds: Iterable[str] = TEMPLATE_KINDS) -> dict[str, str | None]:
     """The generated files of a template: ``{path: content}``, ``None`` to delete one.
 
@@ -252,28 +305,21 @@ def template_outputs(tree: Tree, kinds: Iterable[str] = TEMPLATE_KINDS) -> dict[
     and none without a table (descriptions no row generates are deleted). ``cohorts``:
     ``tpl-<label>_cohorts.tsv`` and its sidecar, from the ``cohort`` block of
     template_description.json (deleted when there is none).
+
+    Files are deleted only when readable metadata says they are not generated: a
+    description or atlases table that cannot be read (annexed, not JSON, not an object,
+    without an ``atlas_id`` column...) raises :class:`GenerateError`.
     """
     kinds = set(kinds)
     outputs: dict[str, str | None] = {}
     if 'atlases' in kinds:
-        data = tree.read_bytes(f'{tree.name}_atlases.tsv')
-        expected = atlas_descriptions(read_tsv(data)) if data is not None else {}
+        expected = _atlas_outputs(tree)
         for path in tree.files():
             if DESCRIPTION.match(path) and path not in expected:
                 outputs[path] = None
         outputs.update(expected)
     if 'cohorts' in kinds:
-        cohorts = None
-        data = tree.read_bytes('template_description.json')
-        if data is not None:
-            try:
-                description = json.loads(data)
-                if isinstance(description, dict) and description.get('cohort'):
-                    cohorts = cohorts_table(description)
-            except (TypeError, ValueError, AttributeError) as exc:
-                raise GenerateError(
-                    f'{tree.name}/template_description.json: cannot read its cohorts ({exc}).'
-                ) from exc
+        cohorts = _cohort_outputs(tree)
         paths = (f'{tree.name}_cohorts.tsv', f'{tree.name}_cohorts.json')
         if cohorts is None:
             outputs.update((path, None) for path in paths if tree.exists(path))
