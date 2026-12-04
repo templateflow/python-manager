@@ -49,6 +49,10 @@
           "set": {
             "type": "object",
             "minProperties": 1,
+            "properties": {
+              "suffix": {"type": "string", "minLength": 1},
+              "extension": {"type": "string", "pattern": "^(\\.[A-Za-z0-9]+)+$"}
+            },
             "additionalProperties": {"type": ["string", "null"]}
           },
           "remove": {"const": true},

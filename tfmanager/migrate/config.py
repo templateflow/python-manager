@@ -83,6 +83,7 @@ def _schema() -> dict:
 def _check(data: dict) -> list[str]:
     """Problems a schema cannot see."""
     rs = load_ruleset()
+    extensions = {e for suffix in rs.suffixes.values() for e in suffix['extensions']}
     problems = []
     seen = set()
     for item in data.get('atlas_labels', []):
@@ -104,8 +105,11 @@ def _check(data: dict) -> list[str]:
         for part in ('match', 'set'):
             for key, value in item.get(part, {}).items():
                 if key in NAME_KEYS:
-                    if key == 'suffix' and part == 'set' and value not in rs.suffixes:
+                    # A name always keeps a suffix and an extension (null: the schema says no)
+                    if part == 'set' and key == 'suffix' and value not in rs.suffixes:
                         problems.append(f'renames {item["id"]}: unknown suffix {value!r}.')
+                    if part == 'set' and key == 'extension' and value not in extensions:
+                        problems.append(f'renames {item["id"]}: unknown extension {value!r}.')
                     continue
                 entity = rs.entities.get(key)
                 if entity is None:

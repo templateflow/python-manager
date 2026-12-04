@@ -401,6 +401,9 @@ def test_config():
         (lambda d: d['renames'][0]['set'].update(desc='a_b'), 'desc-a_b is not valid'),
         (lambda d: d['renames'][0]['match'].update(foo='a'), "unknown entity 'foo'"),
         (lambda d: d['renames'][0]['set'].update(suffix='roi'), "unknown suffix 'roi'"),
+        (lambda d: d['renames'][0]['set'].update(suffix=None), "None is not of type 'string'"),
+        (lambda d: d['renames'][0]['set'].update(extension=None), "None is not of type 'string'"),
+        (lambda d: d['renames'][0]['set'].update(extension='.roi.gii'), 'unknown extension'),
         (lambda d: d['renames'].append(dict(d['renames'][0])), 'is used twice'),
         (lambda d: d['atlas_labels'][0].update(to='v5'), 'is not an atlas name'),
         (
