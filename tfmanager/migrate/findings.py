@@ -19,6 +19,9 @@ CODES = {
     'M111': (True, 'The header facts of a volume are stale (the file changed).'),
     'M112': (True, 'The content of a GIFTI file does not fit the rule that renames it.'),
     'M113': (True, 'A decision of the config also matches a new name (it would apply again).'),
+    'M201': (False, 'README.md is missing: written by hand (T10), the template cannot flip.'),
+    'M204': (True, 'A generated file cannot be computed (its metadata cannot be read).'),
+    'M205': (False, 'The result is not strict-clean: versions and CHANGES stay as they are.'),
 }
 
 

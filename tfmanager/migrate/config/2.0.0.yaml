@@ -8,6 +8,26 @@ policies:
   # A new res key is the voxel size when it is an integer, isotropic and free; otherwise the
   # smallest free index.
   res_key: zoom
+  # A renamed text file whose bytes change gets an n/a row: its old name keeps serving its
+  # last old bytes (released clients, the legacy skeleton), and the new name is a new file.
+  content_change: freeze
+  # BIDSVersion and TemplateFlowVersion change only when the result passes the validator in
+  # strict mode (no errors at the metadata level); otherwise both stay as they are.
+  flip: when-clean
+
+# T09: the .gitattributes of every template. Binary files and GIFTI (XML) go to the annex;
+# the text files of the rule set stay in git, whatever their size.
+gitattributes: |
+  * annex.backend=MD5E
+  **/.git* annex.largefiles=nothing
+  * annex.largefiles=((mimeencoding=binary)and(largerthan=0))
+  *.gii annex.largefiles=anything
+  *.json annex.largefiles=nothing
+  *.tsv annex.largefiles=nothing
+  *.md annex.largefiles=nothing
+  *.txt annex.largefiles=nothing
+  LICENSE annex.largefiles=nothing
+  CHANGES annex.largefiles=nothing
 
 # R01: atlas labels that are versions or typos become names (author and year)
 atlas_labels:
@@ -151,3 +171,16 @@ res_assign:
   tpl-Fischer344/tpl-Fischer344_hemi-R_desc-brain_mask.nii.gz:
     res: '1'
     why: As its hemi-L twin.
+
+# Edits of JSON files, after the renames (paths are new names, relative to the template):
+# fields to set or remove, with the reason
+edits:
+  - id: Diedrichsen2009-source
+    template: tpl-MNI152NLin6Asym
+    path: tpl-MNI152NLin6Asym_atlas-Diedrichsen2009_res-1_dseg.json
+    set: {Source: Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii}
+    why: >-
+      Source was a path on its author's computer (TF320). SourceRepository and SourceCommit
+      name the repository and its commit; at that commit, the file
+      Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii has the sidecar's SourceSHA256
+      (434471d8..., checked 2026-12-04).

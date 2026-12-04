@@ -49,6 +49,24 @@ class Rename:
 
 
 @dataclass(frozen=True)
+class Edit:
+    """Fields to set or remove in a JSON file of one template, after the renames (``edits``)."""
+
+    id: str
+    template: str
+    path: str
+    """The file's new name, relative to the template."""
+    why: str
+    set: dict = field(default_factory=dict)
+    remove: tuple[str, ...] = ()
+
+    def apply(self, data: dict) -> dict:
+        out = {k: v for k, v in data.items() if k not in self.remove}
+        out.update(self.set)
+        return out
+
+
+@dataclass(frozen=True)
 class Config:
     version: str
     policies: dict
@@ -56,6 +74,8 @@ class Config:
     renames: tuple[Rename, ...] = ()
     res_assign: dict = field(default_factory=dict)
     """``tpl-<label>/<path>`` -> ``{'res': key, 'why': ...}``."""
+    gitattributes: str = ''
+    edits: tuple[Edit, ...] = ()
     digest: str = ''
 
     def atlas_label(self, template: str, label: str) -> str | None:
@@ -66,6 +86,9 @@ class Config:
 
     def renames_for(self, template: str) -> list[Rename]:
         return [r for r in self.renames if r.template == template]
+
+    def edits_for(self, template: str) -> list[Edit]:
+        return [e for e in self.edits if e.template == template]
 
     def assigned(self, template: str) -> dict[str, str]:
         prefix = f'{template}/'
@@ -98,9 +121,14 @@ def _check(data: dict) -> list[str]:
     for item in data.get('atlas_labels', []):
         if (item['template'], item['to']) in froms:
             problems.append(f'atlas_labels: {item["to"]} is renamed again (a chain).')
-    ids = [r['id'] for r in data.get('renames', [])]
-    for dup in sorted({i for i in ids if ids.count(i) > 1}):
-        problems.append(f'renames: the id {dup} is used twice.')
+    for part in ('renames', 'edits'):
+        ids = [r['id'] for r in data.get(part, [])]
+        for dup in sorted({i for i in ids if ids.count(i) > 1}):
+            problems.append(f'{part}: the id {dup} is used twice.')
+    for item in data.get('edits', []):
+        both = set(item.get('set', {})) & set(item.get('remove', []))
+        if both:
+            problems.append(f'edits {item["id"]}: sets and removes {", ".join(sorted(both))}.')
     for item in data.get('renames', []):
         for part in ('match', 'set'):
             for key, value in item.get(part, {}).items():
@@ -148,6 +176,18 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
             for r in data.get('renames', [])
         ),
         res_assign=dict(data.get('res_assign', {})),
+        gitattributes=data.get('gitattributes', ''),
+        edits=tuple(
+            Edit(
+                id=e['id'],
+                template=e['template'],
+                path=e['path'],
+                why=e['why'],
+                set=e.get('set', {}),
+                remove=tuple(e.get('remove', ())),
+            )
+            for e in data.get('edits', [])
+        ),
         digest=hashlib.sha256(text.encode()).hexdigest(),
     )
 
