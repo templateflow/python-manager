@@ -17,6 +17,8 @@ import zipfile
 from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path, PurePosixPath
 
+from .io import run_git
+
 #: Largest text file the validator reads (bytes)
 MAX_TEXT_BYTES = 8 * 1024 * 1024
 
@@ -154,6 +156,103 @@ class DirectoryTree(Tree):
             target = (self.root / path).resolve()
             return target if target.is_file() else None
         return None
+
+
+class GitTree(Tree):
+    """A template as recorded in a git commit (or any tree-ish), read without a checkout.
+
+    The same rules as :class:`DirectoryTree` apply: a symbolic link counts only if it
+    points into the annex (an annexed file), other symbolic links and submodules are left
+    out, and annexed content is never read. This checks a commit before it is checked out
+    (``tfmgr migrate apply``) or one that never is (a pull request's head).
+
+    Parameters
+    ----------
+    repo
+        The template's git repository (``.../tpl-<label>``).
+    treeish
+        A commit, branch or tree of that repository.
+    name
+        The template directory name, if not that of ``repo``.
+
+    """
+
+    def __init__(self, repo: str | os.PathLike, treeish: str = 'HEAD', name: str | None = None):
+        self.repo = Path(repo)
+        self.treeish = treeish
+        self.name = name or self.repo.resolve().name
+        self._files: dict[str, tuple[str, str, int]] | None = None
+        self._blobs: dict[str, bytes] = {}
+
+    def _cat(self, shas: Iterable[str]) -> None:
+        """Read blobs into the cache, with one ``git cat-file --batch``."""
+        wanted = sorted(set(shas) - set(self._blobs))
+        if not wanted:
+            return
+        out = run_git(
+            self.repo, 'cat-file', '--batch', input=''.join(f'{s}\n' for s in wanted).encode()
+        )
+        pos = 0
+        while pos < len(out):
+            eol = out.index(b'\n', pos)
+            sha, _, size = out[pos:eol].split()
+            start = eol + 1
+            self._blobs[sha.decode()] = out[start : start + int(size)]
+            pos = start + int(size) + 1
+
+    def _scan(self) -> dict[str, tuple[str, str, int]]:
+        """``{path: (mode, blob sha, size)}`` of the files that count."""
+        if self._files is not None:
+            return self._files
+        listing = run_git(self.repo, 'ls-tree', '-r', '-z', '-l', '--full-tree', self.treeish)
+        entries = {}
+        for record in listing.split(b'\0'):
+            if not record:
+                continue
+            meta, _, path = record.partition(b'\t')
+            mode, kind, sha, size = meta.split()
+            if kind == b'blob':
+                entries[path.decode('utf-8', 'surrogateescape')] = (
+                    mode.decode(),
+                    sha.decode(),
+                    int(size),
+                )
+        self._cat(sha for mode, sha, _ in entries.values() if mode == '120000')
+
+        def counts(entry: tuple[str, str, int]) -> bool:
+            mode, sha, _ = entry
+            return mode != '120000' or _annex_target(self._blobs[sha].decode(errors='replace'))
+
+        self._files = {path: entry for path, entry in sorted(entries.items()) if counts(entry)}
+        return self._files
+
+    def files(self) -> Iterator[str]:
+        yield from self._scan()
+
+    def exists(self, path: str) -> bool:
+        return path in self._scan()
+
+    def is_annexed(self, path: str) -> bool:
+        entry = self._scan().get(path)
+        if entry is None:
+            return False
+        if entry[0] == '120000':
+            return True
+        # Unlocked annexed files (pointer files) in adjusted branches
+        return (self.read_bytes(path) or b'').startswith(b'/annex/objects/')
+
+    def read_bytes(self, path: str) -> bytes | None:
+        entry = self._scan().get(path)
+        if entry is None or entry[0] == '120000' or entry[2] > MAX_TEXT_BYTES:
+            return None
+        if entry[1] not in self._blobs:
+            # Read every small file at once: validation reads most of them
+            self._cat(
+                sha
+                for mode, sha, size in self._scan().values()
+                if mode != '120000' and size <= MAX_TEXT_BYTES
+            )
+        return self._blobs[entry[1]]
 
 
 class ZipTree(Tree):

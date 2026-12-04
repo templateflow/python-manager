@@ -142,3 +142,43 @@ def test_renames_header(tmp_path):
     root = _archive(tmp_path)
     (root / 'renames.tsv').write_text('old_path\tnew_path\tdate\n')
     assert any('header' in i.message for i in check_archive(root) if i.code == 'TF804')
+
+
+def test_collect_archive():
+    from tfmanager.generate import collect_archive
+    from tfmanager.tree import MappingTree
+
+    index = collect_archive(
+        [
+            MappingTree(
+                'tpl-A',
+                {
+                    'template_description.json': '{"Name": "A"}',
+                    'tpl-A_res-1_atlas-Z_dseg.nii.gz': None,
+                    'tpl-A_res-1_atlas-B_dseg.nii.gz': None,
+                    'tpl-A_atlas-Z_dseg.tsv': 'index\tname\n',
+                    'tpl-A_from-B+1_mode-image_xfm.h5': None,
+                    '.hidden/tpl-A_atlas-H_dseg.tsv': '',
+                },
+            ),
+            MappingTree(
+                'tpl-B', {'template_description.json': 'not JSON', 'tpl-B_atlas-Q_dseg.tsv': ''}
+            ),
+            MappingTree('tpl-C', {'tpl-C_atlas-Q_dseg.tsv': ''}),
+        ]
+    )
+    assert index.descriptions == {'A': {'Name': 'A'}}
+    assert index.atlases == {'A': ['Z', 'B']}
+    assert index.targets == [('tpl-A/tpl-A_from-B+1_mode-image_xfm.h5', 'B+1')]
+
+
+def test_renames_problems():
+    from tfmanager.validate.archive import renames_problems
+
+    text = 'old_path\tnew_path\ntpl-A/x\ttpl-A/y\n'
+    assert renames_problems(text, lambda path: path == 'tpl-A/x') == [
+        'row 2: tpl-A/x still exists.',
+        'row 2: tpl-A/y does not exist.',
+    ]
+    assert renames_problems(text, lambda path: True, installed=lambda template: False) == []
+    assert renames_problems('', lambda path: True) == ['The header must be old_path<TAB>new_path.']

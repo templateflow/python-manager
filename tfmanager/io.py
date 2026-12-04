@@ -26,3 +26,28 @@ def run_command(
         output = (proc.stderr or proc.stdout or '').strip()
         raise CommandError(f'`{" ".join(cmd[:2])}` failed: {output}')
     return proc
+
+
+def run_git(
+    repo: str | os.PathLike,
+    *args: str,
+    input: bytes | None = None,  # noqa: A002 (subprocess's name)
+    env: Mapping[str, str] | None = None,
+) -> bytes:
+    """Run ``git -C repo args`` (no shell) and return its standard output as bytes.
+
+    Output stays binary, so that file names and file contents come back unchanged (use
+    ``-z`` with listing commands). Raise :class:`CommandError` if git fails.
+    """
+    full_env = {**os.environ, **env} if env else None
+    proc = subprocess.run(  # noqa: S603
+        ['git', '-C', os.fspath(repo), *args],
+        input=input,
+        capture_output=True,
+        env=full_env,
+        check=False,
+    )
+    if proc.returncode != 0:
+        output = proc.stderr.decode(errors='replace').strip()
+        raise CommandError(f'`git {" ".join(args[:1])}` failed: {output}')
+    return proc.stdout
