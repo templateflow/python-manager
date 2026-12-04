@@ -1,0 +1,144 @@
+# Migration of the Archive to TemplateFlow 2.0: the decisions the rules need.
+#
+# Every entry says why (with evidence), and the engine checks that each one still matches
+# the files it was written for (M108). Paths are relative to the Archive (tpl-<label>/...).
+version: 2.0.0
+
+policies:
+  # A new res key is the voxel size when it is an integer, isotropic and free; otherwise the
+  # smallest free index.
+  res_key: zoom
+
+# R01: atlas labels that are versions or typos become names (author and year)
+atlas_labels:
+  - template: tpl-WHS
+    from: v3
+    to: Osen2019
+    evidence: >-
+      Version 3 of the Waxholm Space atlas of the Sprague Dawley rat brain is the release of
+      Osen, Imad, Wennberg, Papp and Leergaard (2019), "Waxholm Space atlas of the rat brain
+      auditory system: Three-dimensional delineations based on structural and diffusion
+      tensor magnetic resonance imaging", NeuroImage
+      (https://doi.org/10.1016/j.neuroimage.2019.05.016, per Crossref), cited by the
+      template's description.
+  - template: tpl-Fischer344
+    from: v4
+    to: Goerzen2020
+    evidence: >-
+      Zenodo record 10.5281/zenodo.3555555, "An MRI-Derived Neuroanatomical Atlas of the
+      Fischer 344 Rat Brain", version v4 (2020-06-18), by Goerzen, Fowler, Devenyi, Germann
+      et al., described in Scientific Reports (2020,
+      https://doi.org/10.1038/s41598-020-63965-x).
+  - template: tpl-MNI152NLin2009cSym
+    from: CerebA
+    to: CerebrA
+    evidence: >-
+      A typo in the name of the lookup table only: the image of the same atlas is
+      tpl-MNI152NLin2009cSym_res-1_atlas-CerebrA_dseg.nii.gz.
+
+# Decisions about single templates, applied before the rules (which still apply after them).
+# `match` selects files by entity (a value, a list of values, or null for an absent entity),
+# `suffix` and `extension`; `set` writes entities (null removes one), `suffix` and
+# `extension`; `remove: true` removes the files (rows `n/a`: their old names keep serving).
+renames:
+  - id: dhcpAsym-parcellation
+    template: tpl-dhcpAsym
+    match: {suffix: label, extension: .gii}
+    set: {suffix: dseg, extension: .label.gii}
+    count: 18
+    why: >-
+      17-label parcellations (int32, LABEL intent) with no suffix; the same DrawEM regions
+      as dhcpVol's desc-structures. Plain dseg: nothing else in dhcpAsym to tell apart.
+  - id: dhcpAsym-cortex
+    template: tpl-dhcpAsym
+    match: {suffix: roi, extension: .shape.gii}
+    set: {label: cortex, suffix: probseg}
+    count: 18
+    why: >-
+      An averaged cortex ROI (float32 from 0 to 1, non-zero exactly where the parcellation
+      is): a probability of cortex on the surface (probseg takes .shape.gii in 2.0).
+  - id: tissues-RESILIENT
+    template: tpl-RESILIENT
+    match: {atlas: WHS, desc: Cerebrum3TissueLabels, suffix: dseg}
+    set: {atlas: null, desc: tissues}
+    count: 4
+    why: >-
+      Tissue maps are not atlases: desc-tissues, as dhcpVol. What atlas-WHS and
+      desc-Cerebrum3TissueLabels said goes into the JSON sidecar.
+  - id: tissues-Fischer344
+    template: tpl-Fischer344
+    match: {atlas: null, desc: null, suffix: dseg}
+    set: {desc: tissues}
+    count: 1
+    why: >-
+      A tissue map with no table: for each label, at least 96% of its voxels have their
+      highest probability in one of the template's probsegs (1 GM, 2 WM, 3 CSF, 4 other).
+  - id: tissues-NMT31Sym
+    template: tpl-NMT31Sym
+    match: {desc: tissue}
+    set: {desc: tissues}
+    count: 2
+    why: The tissue maps of the Archive are desc-tissues (plural).
+  - id: tissues-NKI
+    template: tpl-NKI
+    match: {desc: '6'}
+    set: {desc: tissues}
+    count: 2
+    why: >-
+      Six tissue classes (CSF, cortical GM, subcortical GM, WM, brainstem, cerebellum),
+      per its lookup table.
+  - id: tissues4-OASIS30ANTs
+    template: tpl-OASIS30ANTs
+    match: {desc: '4'}
+    set: {desc: tissues4}
+    count: 2
+    why: Four tissue classes (CSF, cortical GM, subcortical GM, WM), per its lookup table.
+  - id: tissues6-OASIS30ANTs
+    template: tpl-OASIS30ANTs
+    match: {desc: '6'}
+    set: {desc: tissues6}
+    count: 2
+    why: Six tissue classes, per its lookup table (desc-tissues4 is the other tissue map).
+  - id: drop-desc-fMRIPrep
+    template: tpl-MNI152NLin2009cAsym
+    match: {desc: fMRIPrep}
+    set: {desc: null}
+    count: 1
+    why: The desc tells this file apart from no other; its meaning goes into the JSON sidecar.
+  - id: drop-desc-DC
+    template: tpl-MouseIn
+    match: {desc: DC}
+    set: {desc: null}
+    count: 1
+    why: The desc tells this file apart from no other; its meaning goes into the JSON sidecar.
+  - id: drop-desc-reg
+    template: tpl-dhcpAsym
+    match: {desc: reg}
+    set: {desc: null}
+    count: 2
+    why: The desc tells these files apart from no other; its meaning goes into the JSON sidecar.
+  - id: drop-desc-avgseg
+    template: tpl-UNCInfant
+    match: {desc: avgseg}
+    set: {desc: null}
+    count: 3
+    why: The desc tells these files apart from no other; its meaning goes into the JSON sidecar.
+  - id: NMT31Sym-stacks
+    template: tpl-NMT31Sym
+    match: {atlas: [CHARM, SARM], desc: null, scale: null, suffix: dseg}
+    remove: true
+    count: 6
+    why: >-
+      5D images (x, y, z, 1, 6) whose six volumes equal the six level images, and their
+      tables; the level images have their own tables.
+
+# Keys of files whose grid is known to be wrong (a data fix follows), or ambiguous (M109)
+res_assign:
+  tpl-Fischer344/tpl-Fischer344_hemi-L_desc-brain_mask.nii.gz:
+    res: '1'
+    why: >-
+      Stored with x and z swapped (data and affine); transposed back, it covers the brain
+      mask of res-1 (Dice 0.997). The transpose is a data fix of the template's 2.0 PR.
+  tpl-Fischer344/tpl-Fischer344_hemi-R_desc-brain_mask.nii.gz:
+    res: '1'
+    why: As its hemi-L twin.
