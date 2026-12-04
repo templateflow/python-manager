@@ -88,7 +88,7 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-BrainCerebellumExtra
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-BrainCerebellumRegistration_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-BrainCerebellumRegistration_mask.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-brain_T1w.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-brain_T1w.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-brain_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-brain_mask.nii.gz	R16
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-brain_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-brain_probseg.nii.gz	R16
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-brain_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_label-brain_probseg.nii.gz	R16 R21 R22
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-carpet_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-carpet_dseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-eye_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-eye_mask.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-face_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-face_mask.nii.gz	R16
@@ -122,7 +122,7 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOCPA_desc-th50_dse
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOSPA_desc-th0_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOSPA_seg-th0_res-2_dseg.nii.gz	R06 R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOSPA_desc-th25_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOSPA_seg-th25_res-2_dseg.nii.gz	R06 R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOSPA_desc-th50_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOSPA_seg-th50_res-2_dseg.nii.gz	R06 R16 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOSPA_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOSPA_res-2_probseg.nii.gz	R16 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOSPA_probseg.nii.gz	n/a	empty-HOSPA-probseg
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-1000Parcels17Networks_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-1000_res-2_dseg.nii.gz	R03 R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-1000Parcels7Networks_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-1000_res-2_dseg.nii.gz	R03 R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-Schaefer2018_desc-100Parcels17Networks_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-100_res-2_dseg.nii.gz	R03 R16 R99
@@ -1309,6 +1309,7 @@ tpl-WHS/tpl-WHS_res-1_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_
 tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.nii.gz	R01 R99
 tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-origBrain_mask.nii.gz	R01 R99
 tpl-WHS/tpl-WHS_res-2_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_dseg.nii.gz	R01 R99
+tpl-WHS/tpl-WHS_res-2_desc-brain_probseg.nii.gz	tpl-WHS/tpl-WHS_res-2_label-brain_probseg.nii.gz	R21
 tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_label.gii	tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_dseg.label.gii	dhcpAsym-parcellation
 tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_myelinmap.func.gii	tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_myelinmap.shape.gii	R18
 tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_roi.shape.gii	tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_label-cortex_probseg.shape.gii	dhcpAsym-cortex
