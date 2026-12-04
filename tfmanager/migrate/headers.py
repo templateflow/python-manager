@@ -80,7 +80,8 @@ class Header:
 def needed(snapshot: Snapshot) -> list[str]:
     """The annexed files of a template whose header facts the migration needs.
 
-    - volumes without ``res``, or with a ``res`` that is not an index (``iso4mm``);
+    - volumes (``.nii.gz`` or ``.nii``) without ``res``, or with a ``res`` that is not an
+      index (``iso4mm``);
     - every volume of a template without ``res`` blocks (they are built from headers);
     - probabilistic segmentations without ``label`` (maybe 4D: the rows of probseg.tsv);
     - GIFTI files without a suffix, or whose suffix does not allow their extension
@@ -100,7 +101,7 @@ def needed(snapshot: Snapshot) -> list[str]:
         f = parse(path)
         if not f.is_bids:
             continue
-        if f.extension == '.nii.gz':
+        if f.extension in ('.nii.gz', '.nii'):
             res = f.entities.get('res')
             if (
                 res is None

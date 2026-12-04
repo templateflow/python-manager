@@ -157,6 +157,7 @@ def test_needed():
             for name in (
                 'tpl-Test_res-1_T1w.nii.gz',
                 'tpl-Test_T1w.nii.gz',
+                'tpl-Test_T2w.nii',
                 'tpl-Test_res-iso4mm_T1w.nii.gz',
                 'tpl-Test_res-1_probseg.nii.gz',
                 'tpl-Test_res-1_label-GM_probseg.nii.gz',
@@ -173,6 +174,7 @@ def test_needed():
 
     assert needed(snapshot({'res': {'1': {}}})) == [
         'tpl-Test_T1w.nii.gz',
+        'tpl-Test_T2w.nii',
         'tpl-Test_hemi-L_den-32k_label.gii',
         'tpl-Test_hemi-L_den-32k_roi.shape.gii',
         'tpl-Test_res-1_probseg.nii.gz',
@@ -293,6 +295,25 @@ def test_read_header(tmp_path):
         'intent': 'NIFTI_INTENT_POINTSET',
         'arrays': 2,
     }
+
+
+def test_cli_headers_unlocked(tmp_path, git):
+    """An unlocked annexed file without its content is listed as missing, not read."""
+    archive = tmp_path / 'archive'
+    root = archive / T
+    root.mkdir(parents=True)
+    git(root, 'init', '-q')
+    (root / 'template_description.json').write_text(DESCRIPTION)
+    key = _key(b'absent')
+    (root / 'tpl-Test_T1w.nii.gz').write_text(f'/annex/objects/{key}\n')
+    git(root, 'add', '-A')
+    git(root, 'commit', '-q', '-m', 'Unlocked')
+    runner = CliRunner()
+    result = runner.invoke(cli, ['migrate', 'headers', str(archive), '--needs'])
+    assert (result.exit_code, result.stdout) == (0, f'{T}/tpl-Test_T1w.nii.gz\n')
+    result = runner.invoke(cli, ['migrate', 'headers', str(archive)])
+    assert result.exit_code == 1
+    assert 'have no data' in result.stderr
 
 
 def test_cli_headers(tmp_path, git):

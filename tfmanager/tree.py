@@ -155,7 +155,8 @@ class DirectoryTree(Tree):
     def local_path(self, path: str) -> Path | None:
         kind = self._scan().get(path)
         if kind == 'file':
-            return self.root / path
+            # An unlocked annexed file whose content is absent is a pointer, not data
+            return None if self.is_annexed(path) else self.root / path
         if kind == 'annex' and self.trusted:
             target = (self.root / path).resolve()
             return target if target.is_file() else None

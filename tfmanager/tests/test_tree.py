@@ -91,6 +91,17 @@ def test_git_tree(tmp_path, git):
     assert tree.read_bytes('missing') is None
 
 
+def test_local_path(tmp_path, git):
+    """Only files whose content is here have a local path (never an annex pointer)."""
+    tpl = _repo(tmp_path, git)
+    checkout = DirectoryTree(tpl, trusted=True)
+    assert checkout.local_path('template_description.json') == tpl / 'template_description.json'
+    assert checkout.local_path('tpl-X_res-2_T1w.nii.gz') is None  # unlocked, no content
+    assert checkout.local_path('tpl-X_res-1_T1w.nii.gz') is None  # locked, no content
+    (tpl / 'tpl-X_res-2_T1w.nii.gz').write_bytes(b'\x1f\x8b content')  # unlocked, content
+    assert checkout.local_path('tpl-X_res-2_T1w.nii.gz') == tpl / 'tpl-X_res-2_T1w.nii.gz'
+
+
 def test_git_tree_matches_checkout(tmp_path, git):
     tpl = _repo(tmp_path, git)
     checkout, tree = DirectoryTree(tpl), GitTree(tpl)
