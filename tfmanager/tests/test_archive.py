@@ -24,6 +24,7 @@ SNAPSHOT = {
     'TF106': 1,
     'TF108': 831,  # NMT31Sym boundary meshes
     'TF113': 14,
+    'TF118': 54,  # desc, seg and label that tell no file apart
     'TF203': 2,  # template_sample.tsv
     'TF504': 6,
     'TF117': 278,  # res-0N file names and res keys

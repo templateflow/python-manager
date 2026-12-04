@@ -6,10 +6,19 @@ from .core import Context, check
 from .tables import lookup_for, read
 
 ATOL = 1e-3
+RTOL = 1e-5
+GRID_KEYS = ('zooms', 'shape', 'origin')
 
 
-def _grid(ctx: Context, res: str, cohort: str | None) -> dict | None:
-    desc = ctx.description or {}
+def effective_grid(description: dict | None, res: str, cohort: str | None) -> dict | None:
+    """The grid of ``res-<res>``: the template's block, with the cohort's fields over it.
+
+    >>> desc = {'res': {'1': {'zooms': [1, 1, 1], 'shape': [9, 9, 9], 'origin': [0, 0, 0]}},
+    ...         'cohort': {'2': {'res': {'1': {'origin': [1, 2, 3]}}}}}
+    >>> effective_grid(desc, '1', '2')['origin'], effective_grid(desc, '1', None)['origin']
+    ([1, 2, 3], [0, 0, 0])
+    """
+    desc = description if isinstance(description, dict) else {}
     grid = dict((desc.get('res') or {}).get(res) or {})
     if cohort is not None:
         override = (((desc.get('cohort') or {}).get(cohort) or {}).get('res') or {}).get(res)
@@ -17,20 +26,29 @@ def _grid(ctx: Context, res: str, cohort: str | None) -> dict | None:
     return grid or None
 
 
-def grid_mismatch(described: dict | None, actual: dict) -> list[str]:
-    """The keys (zooms, shape, origin) where an image's grid and its ``res`` block differ."""
-    import numpy as np
+def _close(described, actual) -> bool:
+    """``numpy.allclose(described, actual, atol=ATOL)``, without numpy."""
+    try:
+        return len(described) == len(actual) and all(
+            abs(d - a) <= ATOL + RTOL * abs(a) for d, a in zip(described, actual, strict=True)
+        )
+    except TypeError:
+        return False
 
+
+def grid_mismatch(described: dict | None, actual: dict) -> list[str]:
+    """The keys (zooms, shape, origin) where an image's grid and its ``res`` block differ.
+
+    >>> grid_mismatch({'zooms': [1, 1, 1], 'origin': [0, 0, 0]},
+    ...               {'zooms': [1.0004, 1, 1], 'shape': [9, 9, 9], 'origin': [0, 0.5, 0]})
+    ['origin']
+    """
     return [
         key
-        for key in ('zooms', 'shape', 'origin')
+        for key in GRID_KEYS
         if described
         and key in described
-        and not (
-            isinstance(described[key], list)
-            and len(described[key]) == len(actual[key])
-            and np.allclose(described[key], actual[key], atol=ATOL)
-        )
+        and not (isinstance(described[key], list) and _close(described[key], actual[key]))
     ]
 
 
@@ -74,7 +92,7 @@ def check_images(ctx: Context):
             ctx.report(finding.code, path, finding.message, autofix=finding.fix)
 
         res = f.entities.get('res')
-        grid = _grid(ctx, res, f.entities.get('cohort')) if res else None
+        grid = effective_grid(ctx.description, res, f.entities.get('cohort')) if res else None
         actual = images.grid(img)
         for key in grid_mismatch(grid, actual):
             ctx.report('TF701', path, f'{key} {actual[key]} (res-{res} says {grid[key]}).')

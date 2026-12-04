@@ -80,20 +80,13 @@ class Header:
 def needed(snapshot: Snapshot) -> list[str]:
     """The annexed files of a template whose header facts the migration needs.
 
-    - volumes (``.nii.gz`` or ``.nii``) without ``res``, or with a ``res`` that is not an
-      index (``iso4mm``);
-    - every volume of a template without ``res`` blocks (they are built from headers);
-    - probabilistic segmentations without ``label`` (maybe 4D: the rows of probseg.tsv);
+    - every volume (``.nii.gz`` or ``.nii``): its grid decides its ``res`` key (an existing
+      block, a block rebuilt from its files, or a new one), and its volumes the rows of a
+      4D probabilistic segmentation's table;
     - GIFTI files without a suffix, or whose suffix does not allow their extension
       (mesh or data: the rule set decides from the header).
     """
     rs = load_ruleset()
-    entry = snapshot.entries.get('template_description.json')
-    try:
-        description = json.loads(entry.content) if entry and entry.content else {}
-    except ValueError:
-        description = {}
-    blocks = description.get('res') if isinstance(description, dict) else None
     out = []
     for path, entry in snapshot.entries.items():
         if not entry.annexed:
@@ -102,14 +95,7 @@ def needed(snapshot: Snapshot) -> list[str]:
         if not f.is_bids:
             continue
         if f.extension in ('.nii.gz', '.nii'):
-            res = f.entities.get('res')
-            if (
-                res is None
-                or not res.isdigit()
-                or not blocks
-                or (f.suffix == 'probseg' and 'label' not in f.entities)
-            ):
-                out.append(path)
+            out.append(path)
         elif f.extension.endswith(GIFTI):
             allowed = rs.suffixes.get(f.suffix, {}).get('extensions', ())
             if f.suffix is None or f.extension not in allowed:

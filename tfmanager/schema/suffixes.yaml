@@ -54,7 +54,14 @@ groups:
       participants: The participants averaged into the template
       atlases: The atlases of the template (one row per atlas)
       cohorts: The cohorts of the template (one row per cohort)
+# Extensions a suffix takes beyond those of its group (TemplateFlow additions to BIDS)
+more_extensions:
+  - suffix: probseg
+    extension: .shape.gii
+    description: Probability maps on a surface (BIDS has no surface probseg)
+  - suffix: midthickness
+    extension: .shape.gii
+    description: Area of each vertex of the midthickness surface (HCP `va_avg` files)
 # Pairs found in the Archive before TemplateFlow 2.0, accepted in legacy mode only
 legacy:
-  - {suffix: midthickness, extension: .shape.gii}
   - {suffix: myelinmap, extension: .func.gii}

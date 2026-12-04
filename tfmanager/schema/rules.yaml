@@ -101,6 +101,14 @@ TF117:
   legacy: warning
   summary: An index value (`res`, `cohort`, `scale`, `inv`) has leading zeros.
   fix: Write index values without zero padding (`res-1`, not `res-01`), in file names and in the `res` and `cohort` keys of template_description.json.
+TF118:
+  slug: redundant-entity
+  severity: warning
+  summary: A `desc`, `seg` or `label` tells this file apart from no other file of the template.
+  fix: >-
+    Leave the entity out and describe the file in its JSON sidecar. Masks keep `desc`,
+    probabilistic segmentations keep `label`, and `desc-brain` and the `desc-tissues` of tissue
+    maps are always kept.
 TF201:
   slug: unexpected-directory
   severity: error
