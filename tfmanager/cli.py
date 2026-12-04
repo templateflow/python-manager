@@ -179,6 +179,62 @@ def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
 
 
 @cli.command()
+@click.argument('kind', type=click.Choice(('atlases', 'cohorts', 'templates', 'dataset', 'all')))
+@click.argument('path', type=click.Path(exists=True, file_okay=False), default='.', required=False)
+@click.option(
+    '--check',
+    is_flag=True,
+    help='Change nothing: list the files to write, and exit with 1 if there are any.',
+)
+def generate(kind, path, check):
+    """Write the files generated from metadata.
+
+    In a template (PATH is a tpl-<label> directory): `atlases` writes an atlas
+    description for each row of tpl-<label>_atlases.tsv, `cohorts` writes the cohorts
+    table from template_description.json, and `all` does both. At the root of the
+    Archive: `templates` writes templates.tsv, `dataset` writes dataset_description.json,
+    `all` does both, and `atlases` or `cohorts` apply to every template. Files no longer
+    generated are deleted.
+
+    Exits with 1 when --check finds files to write, and with 2 on errors.
+    """
+    from . import generate as gen
+    from .tree import DirectoryTree
+    from .validate.archive import template_dirs
+
+    root = Path(path).resolve()
+    try:
+        if root.name.startswith('tpl-'):
+            if kind in gen.ARCHIVE_KINDS:
+                raise gen.GenerateError(f'{kind}: generated at the root of the Archive.')
+            kinds = gen.TEMPLATE_KINDS if kind == 'all' else (kind,)
+            jobs = [('', root, gen.template_outputs(DirectoryTree(root), kinds))]
+        elif kind in gen.TEMPLATE_KINDS:
+            jobs = [
+                (f'{t.name}/', t, gen.template_outputs(DirectoryTree(t), (kind,)))
+                for t in template_dirs(root)
+            ]
+        else:
+            kinds = gen.ARCHIVE_KINDS if kind == 'all' else (kind,)
+            jobs = [('', root, gen.archive_outputs(root, kinds))]
+        found = 0
+        for prefix, where, outputs in jobs:
+            changes = gen.pending(where, outputs)
+            found += len(changes)
+            if not check:
+                gen.write_outputs(where, outputs, changes)
+            for change in changes:
+                verb = f'would {change.action}' if check else f'{change.action}d'
+                click.echo(f'{verb} {prefix}{change.path}')
+    except (gen.GenerateError, OSError) as exc:
+        click.echo(f'tfmgr generate failed: {exc}', err=True)
+        raise SystemExit(2) from exc
+    if not found:
+        click.echo('Up to date.')
+    raise SystemExit(1 if check and found else 0)
+
+
+@cli.command()
 @click.argument(
     'template_dir', type=click.Path(exists=True, file_okay=False), default='.', required=False
 )

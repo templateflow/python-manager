@@ -2,6 +2,14 @@ Unreleased
 ==========
 * Python 3.13 or newer, following `SPEC 0 <https://scientific-python.org/specs/spec-0000/>`__
   (tested on 3.13 to 3.15).
+* New command ``tfmgr generate atlases|cohorts|templates|dataset|all [--check] [PATH]``
+  writes the files generated from metadata: the atlas descriptions and the cohorts table
+  of a template, and templates.tsv and dataset_description.json at the root of the
+  Archive. dataset_description.json follows BIDS 1.11 (``DatasetType: derivative``,
+  ``License: LicenseRef-TemplateFlow-PerTemplate``), and its ``TemplateFlowVersion``
+  becomes 2.0.0 once every template is at 2.0.0. ``--check`` changes nothing and exits
+  with 1 when there are files to write.
+* ``tfmgr add`` writes the generated files of the template before validating it.
 * New internals for ``tfmgr generate`` and ``tfmgr migrate``: ``GitTree`` reads a template
   from a git commit without checking it out, ``collect_archive`` gathers what the
   Archive's files and checks need from its templates, and ``renames_problems`` checks a

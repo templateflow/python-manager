@@ -5,7 +5,13 @@ from __future__ import annotations
 import json
 import re
 
-from ..generate import ATLAS_ARRAYS, ATLAS_COLUMNS, atlas_descriptions, atlas_label
+from ..generate import (
+    ATLAS_ARRAYS,
+    ATLAS_COLUMNS,
+    DESCRIPTION,
+    atlas_descriptions,
+    atlas_label,
+)
 from ..ruleset import load_ruleset
 from ..tables import NA, Table, read_tsv
 from .core import Context, check
@@ -27,7 +33,6 @@ ATLAS_LEVEL_FIELDS = (
     'LevelType',
     'DerivedFrom',
 )
-DESCRIPTION = re.compile(r'^atlas-([0-9a-zA-Z+]+)_description\.json$')
 
 
 def _people(value: str) -> list[str]:

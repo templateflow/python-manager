@@ -261,6 +261,15 @@ def test_add_resumes_where_it_failed(template, tmp_path, datalad, commands):
     assert datalad.calls == []
 
 
+def test_generated_files_are_written(template, tmp_path, datalad, commands):
+    (template / 'atlas-Smith2020_description.json').unlink()
+    _add(template, tmp_path / 'work').run()  # strict validation fails without it (TF607)
+    dataset = tmp_path / 'work' / f'tpl-{LABEL}'
+    assert json.loads((dataset / 'atlas-Smith2020_description.json').read_text())['Name'] == (
+        'The Smith atlas'
+    )
+
+
 def test_validation_errors_stop_before_uploading(template, tmp_path, datalad, commands):
     (template / f'tpl-{LABEL}_T1w_res-1.nii.gz').write_bytes(b'')
     with pytest.raises(AddError, match='TF100'):
