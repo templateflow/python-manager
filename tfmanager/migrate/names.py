@@ -1,4 +1,4 @@
-"""The names of a template's files in TemplateFlow 2.0: rules R01 to R20, then R99.
+"""The names of a template's files in TemplateFlow 2.0: rules R01 to R21, then R99.
 
 Each file goes through the config's decisions about its template (``renames``), then the
 rules in order; R99 writes the entities in the order of the rule set. Rules only match
@@ -7,7 +7,8 @@ names of the Archive before 2.0, so planning a migrated template renames nothing
 The result is checked: the new names must pass the naming checks of ``tfmgr validate`` in
 strict mode (M101), be unique (M103, M104), not reuse an old name of the renames table
 (M105) nor a name the legacy skeleton leaves out (M106), and stay in their directory (M107).
-A decision of the config must match old names only (M113).
+A decision of the config must match old names only (M113). A renamed file that would take
+the name of a file with the same bytes (a copy kept for an older name) merges into it (R22).
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 
-from ..naming import FileName, parse, serialize
+from ..naming import VOLUME_EXTENSIONS, FileName, parse, serialize
 from ..ruleset import load_ruleset
 from ..tree import MappingTree
 from ..validate import validate_template
@@ -240,9 +241,23 @@ def r20(n: Name, ctx: Context) -> Name:
     return n
 
 
+@rule('R21', 'A probseg of one volume names its class with label: desc-<x> becomes label-<x>.')
+def r21(n: Name, ctx: Context) -> Name:
+    if n.suffix != 'probseg' or n.extension not in VOLUME_EXTENSIONS:
+        return n
+    if n.get('desc') is None or n.get('label') is not None:
+        return n
+    entry = ctx.snapshot.entries[ctx.path]
+    header, state = ctx.headers.get(f'{ctx.snapshot.name}/{ctx.path}', entry.md5)
+    if header is None:
+        raise Conflict('M111' if state == 'stale' else 'M110', f'Header facts {state}.')
+    return n.move('desc', 'label') if header.volumes == 1 else n
+
+
 #: Rules outside ``RULES``: R15 renames a file that has no BIDS name, and R99 comes last
 OTHER_RULES = {
     'R15': 'template_sample.tsv becomes tpl-<label>_participants.tsv.',
+    'R22': 'A file renamed onto a file with the same bytes merges into it (its row stays).',
     'R99': 'Entities are written in the order of the rule set.',
 }
 
@@ -265,6 +280,8 @@ class NamePlan:
     """Old path -> new path (only files whose name changes)."""
     removed: dict[str, str] = field(default_factory=dict)
     """Old path -> the decision that removes it (rows ``n/a``)."""
+    merged: set[str] = field(default_factory=set)
+    """Renamed files that land on a file with the same bytes: they go, their row stays."""
     rules: dict[str, tuple[str, ...]] = field(default_factory=dict)
     """Old path -> the rules and decisions that changed its name."""
     res: ResPlan = field(default_factory=ResPlan)
@@ -275,8 +292,12 @@ class NamePlan:
         return any(f.blocking for f in self.findings)
 
     def new_paths(self, paths) -> dict[str, str]:
-        """Every path of the result, from the old one (removed files left out)."""
-        return {old: self.renames.get(old, old) for old in paths if old not in self.removed}
+        """Every path of the result, from the old one (removed and merged files left out)."""
+        return {
+            old: self.renames.get(old, old)
+            for old in paths
+            if old not in self.removed and old not in self.merged
+        }
 
 
 def _rename(path: str, ctx: Context, used: Counter) -> tuple[str | None, list[str]]:
@@ -330,6 +351,20 @@ def plan_names(snapshot: Snapshot, config: Config, headers: HeaderIndex) -> Name
         elif new != path:
             plan.renames[path] = new
             plan.rules[path] = tuple(fired)
+    # Files that would share a name and have the same bytes (a copy kept for an older name)
+    # merge: the one that needed fewest rules keeps the name, and the others go, their old
+    # names becoming rows of the renames table (R22)
+    groups = defaultdict(list)
+    for old, new in plan.new_paths(snapshot.entries).items():
+        groups[new].append(old)
+    for new, olds in sorted(groups.items()):
+        content = {(snapshot.entries[o].md5, snapshot.entries[o].size) for o in olds}
+        if len(olds) < 2 or len(content) > 1 or None in next(iter(content)):
+            continue
+        keep = min(olds, key=lambda o: (o != new, len(plan.rules.get(o, ())), o.encode()))
+        for old in sorted(set(olds) - {keep}):
+            plan.merged.add(old)
+            plan.rules[old] += ('R22',)
     for decision in config.renames_for(snapshot.name):
         if used[decision.id] != decision.count:
             plan.findings.append(

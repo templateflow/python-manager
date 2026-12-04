@@ -1,5 +1,6 @@
 """New names of the migration to TemplateFlow 2.0 (rules, res keys, guards, golden renames)."""
 
+import hashlib
 import json
 import os
 from collections import Counter
@@ -39,13 +40,17 @@ CONFIG = Config(
 )
 
 
+def _md5(path: str) -> str:
+    return hashlib.md5(path.encode()).hexdigest()
+
+
 def header(path: str, grid: dict | None = None, name: str = T, **kwargs) -> Header:
     if path.endswith('.gii'):
-        return Header(path=f'{name}/{path}', md5='m', format='gifti', shape=(4,), **kwargs)
+        return Header(path=f'{name}/{path}', md5=_md5(path), format='gifti', shape=(4,), **kwargs)
     grid = grid or GRID1
     return Header(
         path=f'{name}/{path}',
-        md5='m',
+        md5=_md5(path),
         format='nifti1',
         shape=tuple(grid['shape']),
         zooms=tuple(grid['zooms']),
@@ -60,7 +65,7 @@ def snapshot(files, res: dict | None = None, rows=(), name: str = T) -> Snapshot
     if res is not None:
         description['res'] = res
     text = json.dumps(description).encode()
-    entries = {path: Entry(size=1, md5='m') for path in files}
+    entries = {path: Entry(size=1, md5=_md5(path)) for path in files}
     entries['template_description.json'] = Entry(size=len(text), md5='d', content=text)
     return Snapshot(name, entries, tuple(rows))
 
@@ -248,6 +253,35 @@ def test_uncovered():
     proposal = yaml.safe_load(result.findings[0].proposal)[0]
     assert proposal['match'] == {'suffix': 'roi', 'extension': '.shape.gii'}
     assert proposal['count'] == 2
+
+
+def test_one_class_probseg():
+    """R21 reads the volumes from the header facts: a 4D probseg keeps its desc."""
+    one, four = f'{T}_res-1_desc-brain_probseg.nii.gz', f'{T}_res-1_desc-tissues_probseg.nii.gz'
+    headers = {f'{T}/{one}': header(one), f'{T}/{four}': header(four)}
+    headers[f'{T}/{four}'] = replace(headers[f'{T}/{four}'], shape=(*GRID1['shape'], 3))
+    result = plan([one, four], headers=headers)
+    assert result.renames == {one: f'{T}_res-1_label-brain_probseg.nii.gz'}
+    assert result.rules[one] == ('R21',)
+    del headers[f'{T}/{one}']
+    assert 'M110' in [f.code for f in plan([one], headers=headers).findings]
+
+
+def test_merge_copies():
+    """A rename onto a file with the same bytes merges into it (R22)."""
+    old, keep = f'{T}_res-01_desc-brain_probseg.nii.gz', f'{T}_res-01_label-brain_probseg.nii.gz'
+    snap = snapshot([old, keep], {'01': GRID1})
+    snap = replace(snap, entries={**snap.entries, old: snap.entries[keep]})
+    md5 = snap.entries[keep].md5
+    headers = HeaderIndex({f'{T}/{p}': replace(header(p), md5=md5) for p in (old, keep)})
+    result = plan_names(snap, CONFIG, headers)
+    new = f'{T}_res-1_label-brain_probseg.nii.gz'
+    assert result.renames == {old: new, keep: new}
+    assert result.merged == {old}
+    assert result.rules == {old: ('R16', 'R21', 'R22'), keep: ('R16',)}
+    assert old not in result.new_paths(snap.entries)
+    assert rows_of(result) == {old: new, keep: new}
+    assert not result.findings
 
 
 def test_guards():
@@ -474,7 +508,8 @@ def test_archive_rules(archive):
     assert fired == {
         'R01': 11, 'R02': 1, 'R03': 96, 'R04': 25, 'R05': 36, 'R06': 36, 'R07': 15,
         'R08': 3, 'R09': 6, 'R10': 2, 'R11': 1, 'R12': 161, 'R13': 831, 'R14': 1,
-        'R15': 2, 'R16': 244, 'R17': 12, 'R18': 18, 'R19': 30, 'R20': 8, 'R99': 1271,
+        'R15': 2, 'R16': 243, 'R17': 12, 'R18': 18, 'R19': 30, 'R20': 8, 'R21': 2, 'R22': 1,
+        'R99': 1270, 'empty-HOSPA-probseg': 1,
         'res_assign': 2, 'NMT31Sym-stacks': 6, 'dhcpAsym-cortex': 18,
         'dhcpAsym-parcellation': 18, 'drop-desc-DC': 1, 'drop-desc-avgseg': 3,
         'drop-desc-fMRIPrep': 1, 'drop-desc-reg': 2, 'tissues-Fischer344': 1,

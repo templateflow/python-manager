@@ -132,6 +132,15 @@ renames:
       5D images (x, y, z, 1, 6) whose six volumes equal the six level images, and their
       tables; the level images have their own tables.
 
+  - id: empty-HOSPA-probseg
+    template: tpl-MNI152NLin2009cAsym
+    match: {atlas: HOSPA, suffix: probseg}
+    remove: true
+    count: 1
+    why: >-
+      Every voxel is 0 (3D uint8, 97x115x97, added 2019-05-12 with no res-01 sibling). The
+      probabilistic Harvard-Oxford subcortical atlas is in MNI152NLin6Asym (21 volumes).
+
 # Keys of files whose grid is known to be wrong (a data fix follows), or ambiguous (M109)
 res_assign:
   tpl-Fischer344/tpl-Fischer344_hemi-L_desc-brain_mask.nii.gz:
