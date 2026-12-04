@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import urllib.request
+from pathlib import Path
 
 import pytest
 
@@ -12,6 +15,9 @@ from tfmanager.tables import dump_json
 from tfmanager.tree import MappingTree
 
 LABEL = 'Test'
+#: The v2 skeleton of the Archive (python-client, 2026-12-03), before TemplateFlow 2.0
+SKELETON_V2_SHA = '45755e57ac4cd44727de31041760c47af8dc506b'
+SKELETON_V2_MD5 = 'cfb9f247ea8a56a4693e6662d05a3e24'
 README = (
     '# The Test template\n\n'
     'An unbiased average of the T1-weighted images of 20 healthy adults (10 female, aged '
@@ -110,3 +116,30 @@ def git(monkeypatch):
         return run_git(repo, *args).decode()
 
     return run
+
+
+def pinned(tmp_path_factory, url: str, name: str, md5: str | None = None) -> Path:
+    """A file downloaded once (into ``$TFMGR_TEST_CACHE`` if set); skip when offline."""
+    cache = Path(os.getenv('TFMGR_TEST_CACHE', tmp_path_factory.mktemp('pinned')))
+    target = cache / name
+    if not target.exists():
+        try:
+            urllib.request.urlretrieve(url, target)
+        except OSError as exc:  # pragma: no cover
+            pytest.skip(f'Cannot download {url}: {exc}')
+    if md5 is not None and hashlib.md5(target.read_bytes()).hexdigest() != md5:
+        target.unlink()
+        pytest.fail(f'{name}: unexpected md5 (removed from the cache; run again)')
+    return target
+
+
+@pytest.fixture(scope='session')
+def skeleton_v2(tmp_path_factory) -> Path:
+    """The v2 skeleton zip of the Archive before TemplateFlow 2.0 (manifest and renames)."""
+    return pinned(
+        tmp_path_factory,
+        f'https://raw.githubusercontent.com/templateflow/python-client/{SKELETON_V2_SHA}'
+        '/templateflow/conf/templateflow-skel-v2.zip',
+        f'templateflow-skel-v2-{SKELETON_V2_SHA[:7]}.zip',
+        SKELETON_V2_MD5,
+    )

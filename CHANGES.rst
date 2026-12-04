@@ -10,6 +10,13 @@ Unreleased
   becomes 2.0.0 once every template is at 2.0.0. ``--check`` changes nothing and exits
   with 1 when there are files to write.
 * ``tfmgr add`` writes the generated files of the template before validating it.
+* New command ``tfmgr migrate headers ARCHIVE [--needs] [-o TSV]`` reads, with nibabel, the
+  facts of image headers that the migration to TemplateFlow 2.0 needs (grids of volumes
+  without ``res``, volumes of 4D probabilistic segmentations, GIFTI intents), from an
+  Archive checkout whose image data are present (``--needs`` lists the files to fetch).
+  The table is keyed by md5, so migration plans need no image data; the facts of the
+  Archive are shipped with tfmanager (``migrate/data/headers-2.0.0.tsv``). Snapshots of
+  templates, from the v2 skeleton zip or from a checkout, have the same fingerprint.
 * New internals for ``tfmgr generate`` and ``tfmgr migrate``: ``GitTree`` reads a template
   from a git commit without checking it out, ``collect_archive`` gathers what the
   Archive's files and checks need from its templates, and ``renames_problems`` checks a

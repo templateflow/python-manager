@@ -1,0 +1,1148 @@
+path	md5	format	shape	zooms	origin	dtype	intent	arrays
+tpl-Fischer344/tpl-Fischer344_T2w.nii.gz	b0d610a483a3ff29bbcc5d975c3d16a8	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	int16	none	n/a
+tpl-Fischer344/tpl-Fischer344_atlas-v4_dseg.nii.gz	68cfd25ae853171637eb2413e6e13b34	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	uint8	none	n/a
+tpl-Fischer344/tpl-Fischer344_desc-BrainCerebellumExtraction_mask.nii.gz	64f7f795f9f5a29d57b6adc0a2d7ef66	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	uint8	none	n/a
+tpl-Fischer344/tpl-Fischer344_desc-brain_mask.nii.gz	651f2d567039373689089e10c281cff4	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	uint8	none	n/a
+tpl-Fischer344/tpl-Fischer344_dseg.nii.gz	87c838be1f8656b0713610b2933a814b	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	uint8	none	n/a
+tpl-Fischer344/tpl-Fischer344_hemi-L_desc-brain_mask.nii.gz	981563f3b7cca23016875379925a22c5	nifti1	[211, 477, 287]	[0.06, 0.06, 0.06]	[-0.845504, -16.190514, -9.140401]	uint8	none	n/a
+tpl-Fischer344/tpl-Fischer344_hemi-R_desc-brain_mask.nii.gz	4671e96e583831d0748351078f7994ed	nifti1	[211, 477, 287]	[0.06, 0.06, 0.06]	[-0.845504, -16.190514, -9.140401]	uint8	none	n/a
+tpl-Fischer344/tpl-Fischer344_label-CSF_probseg.nii.gz	ce1350c8d6135d6cd870ca858d5e0446	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	float32	none	n/a
+tpl-Fischer344/tpl-Fischer344_label-GM_probseg.nii.gz	0dd10dc2d15a28da1e5017f3a7674932	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	float32	none	n/a
+tpl-Fischer344/tpl-Fischer344_label-WM_probseg.nii.gz	41c8e6ad24bd17ca5770db163a247d58	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	float32	none	n/a
+tpl-Fischer344/tpl-Fischer344_label-other_probseg.nii.gz	0420720b0641e4d241819bcec8c3479e	nifti1	[287, 477, 211]	[0.06, 0.06, 0.06]	[-9.140401, -16.190514, -0.845504]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_atlas-MIAL67ThalamicNuclei_probseg.nii.gz	c3aae1a4f3b14940e8666f02babc8a63	nifti1	[193, 229, 193, 14]	[1.0, 1.0, 1.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-brain_probseg.nii.gz	4e45306d37914e8cd24a9de931db6f22	nifti1	[193, 229, 193]	[1.0, 1.0, 1.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_seg-aseg_probseg.nii.gz	89fdc9f1320efd30b5ab3a3d3cce11a8	nifti1	[193, 229, 193, 44]	[1.0, 1.0, 1.0]	[-96.0, -132.0, -78.0]	float64	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	099a7be0740a9362e8e33a882f66d32f	nifti1	[104, 123, 104, 1024]	[2.0, 2.0, 2.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	18adff3747a4d032a9666139f4e3bfd2	nifti1	[104, 123, 104, 128]	[2.0, 2.0, 2.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	7ac81a8be0a75b9b497a32edca4ff397	nifti1	[104, 123, 104, 256]	[2.0, 2.0, 2.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	8dce2e0875bd6779e1399b5969283366	nifti1	[104, 123, 104, 512]	[2.0, 2.0, 2.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	fc55f0cc33cc34be6cc91b1159e1c97d	nifti1	[104, 123, 104, 64]	[2.0, 2.0, 2.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOSPA_probseg.nii.gz	3733f382afbabb1475e750bda31f7a74	nifti1	[97, 115, 97]	[2.0, 2.0, 2.0]	[-96.5, -132.5, -78.5]	uint8	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_seg-aseg_probseg.nii.gz	2d4a6d3fab446fc6f9d1539b52d2c5d7	nifti1	[97, 115, 97, 44]	[2.0, 2.0, 2.0]	[-96.5, -132.5, -78.5]	float64	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	10a5658877a5d9d9cecf507d44750414	nifti1	[104, 123, 104, 1024]	[3.0, 3.0, 3.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	c537cc4ccd57c5df8a0dd7c86d49f5b0	nifti1	[104, 123, 104, 128]	[3.0, 3.0, 3.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	4e9868ff2ad8177bf85099108b74afaa	nifti1	[104, 123, 104, 256]	[3.0, 3.0, 3.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	7516e74647b0c7af92084cbc59539706	nifti1	[104, 123, 104, 512]	[3.0, 3.0, 3.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	45eadbe035619edbf0541cff7ac67c29	nifti1	[104, 123, 104, 64]	[3.0, 3.0, 3.0]	[-96.0, -132.0, -78.0]	float32	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_seg-aseg_probseg.nii.gz	0691f116d15c7b053492c1ede705efd3	nifti1	[65, 77, 65, 44]	[3.0, 3.0, 3.0]	[-97.0, -133.0, -79.0]	float64	none	n/a
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-04_seg-aseg_probseg.nii.gz	34a46e93c97bba456b83f09b65ea29e6	nifti1	[49, 58, 49, 44]	[4.0, 4.0, 4.0]	[-97.5, -133.5, -79.5]	float64	none	n/a
+tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-iso4mm_desc-face_mask.nii.gz	54a498f8a10f1c5ec906c5c7633cd063	nifti1	[46, 32, 59]	[4.0, 4.0, 4.0]	[-93.199997, 14.925897, -167.08815]	uint8	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-HOCPAL_probseg.nii.gz	060f6ef88a6ff87ca564132297d4132b	nifti1	[182, 218, 182, 96]	[1.0, 1.0, 1.0]	[-91.0, -126.0, -72.0]	uint8	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-HOCPA_probseg.nii.gz	c68d6b0c5cf1242d5a80bce512342c52	nifti1	[182, 218, 182, 48]	[1.0, 1.0, 1.0]	[-91.0, -126.0, -72.0]	uint8	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-HOSPA_probseg.nii.gz	cdd95c16099adfa8185f2eaf4edf8d9a	nifti1	[182, 218, 182, 21]	[1.0, 1.0, 1.0]	[-91.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	d678509b6b0b20817bfbb01f3c25b20a	nifti1	[91, 109, 91, 1024]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	2667054bae3f4453f61ac7b1319057e3	nifti1	[91, 109, 91, 128]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	b49569bd015d173c3fd2a6dd1b06687d	nifti1	[91, 109, 91, 256]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	e0ead177f17122f49c17c5b0b6170138	nifti1	[91, 109, 91, 512]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	26fe870bb069c62d6153da89d09afd99	nifti1	[91, 109, 91, 64]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HOCPAL_probseg.nii.gz	fc25a9d64212854a6956c431b8bcc67c	nifti1	[91, 109, 91, 96]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	uint8	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HOCPA_probseg.nii.gz	e203e83a03faed71607a3e4d486340e4	nifti1	[91, 109, 91, 48]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	uint8	none	n/a
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HOSPA_probseg.nii.gz	ded395f23b5cfb11129c2f16e29b3e44	nifti1	[91, 109, 91, 21]	[2.0, 2.0, 2.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNI305/tpl-MNI305_T1w.nii.gz	f590a905bdefb1bf18617d65907b2492	nifti1	[172, 220, 156]	[1.0, 1.0, 1.0]	[-86.095001, -126.510002, -68.25]	int16	none	n/a
+tpl-MNI305/tpl-MNI305_desc-brain_mask.nii.gz	e7acb7aa8494e252ea7fab3ac20dadf1	nifti1	[172, 220, 156]	[1.0, 1.0, 1.0]	[-86.095001, -126.510002, -68.25]	uint8	none	n/a
+tpl-MNI305/tpl-MNI305_desc-head_mask.nii.gz	ae0f51cf07349ae0c01664febc388120	nifti1	[86, 111, 79]	[2.0, 2.0, 2.0]	[-86.095001, -126.510002, -68.25]	uint8	none	n/a
+tpl-MNIColin27/tpl-MNIColin27_T1w.nii.gz	48da1321b2b1a0c867ae4d7956261198	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-90.0, -126.0, -72.0]	float32	none	n/a
+tpl-MNIColin27/tpl-MNIColin27_desc-brain_mask.nii.gz	86b3d48f385f7ba4fa78f513aa6bb434	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-90.0, -126.0, -72.0]	uint8	none	n/a
+tpl-MNIColin27/tpl-MNIColin27_desc-head_mask.nii.gz	1232d9ff50dc6536ba9aadec28bb9d0e	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-90.0, -126.0, -72.0]	uint8	none	n/a
+tpl-MouseIn/tpl-MouseIn_res-1_desc-CSF_probseg.nii.gz	c9b1111df12eff342dd72a92cf2df744	nifti1	[108, 108, 64]	[0.15, 0.15, 0.15]	[-8.619088, -8.233894, -3.30921]	float32	none	n/a
+tpl-MouseIn/tpl-MouseIn_res-1_desc-GM_probseg.nii.gz	3adea51b656dfbfc1aed43f2ab0243c6	nifti1	[108, 108, 64]	[0.15, 0.15, 0.15]	[-8.619088, -8.233894, -3.30921]	float32	none	n/a
+tpl-MouseIn/tpl-MouseIn_res-1_desc-WM_probseg.nii.gz	30ce5dbb73cea7f49772384a56a9a6c2	nifti1	[108, 108, 64]	[0.15, 0.15, 0.15]	[-8.619088, -8.233894, -3.30921]	float32	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-ACC_scale-3_desc-k3.label.gii	34c12fb553995591b2dd4cddc1bb622a	gifti	[26108, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-ACgG_scale-2_desc-k2.label.gii	24859ad426a63ca32b46a58505a39ab1	gifti	[39376, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AIP_scale-5_desc-k114.label.gii	18deaf07f1fb88147c9f2f7bdd880ebf	gifti	[4836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AIP_scale-6_desc-k114.label.gii	0c930392d730b0a6e0a4c0c7b16d5462	gifti	[4836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AI_scale-5_desc-k223.label.gii	72863bf34beae3e606cb46bbf652c9a3	gifti	[8212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AI_scale-6_desc-k223.label.gii	c8803601ffa1b17d35c3edab35ef742c	gifti	[8212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AL+RTL_scale-5_desc-k210.label.gii	4a50bb31536da65e48a39d91d2f0afc1	gifti	[11176, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AL_scale-6_desc-k211.label.gii	25a40580816b7227f6986bf3a9a57fdc	gifti	[8548, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-AON+TTv_scale-6_desc-k45.label.gii	10bb3b2a658905fcba652da87c88d26f	gifti	[3216, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-CL+ML_scale-5_desc-k207.label.gii	5d906a092b99db97f7fa38bfacdfd215	gifti	[6984, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-CL_scale-6_desc-k208.label.gii	e278f269f638cd7237fdbd4aa54fc064	gifti	[3728, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-CM_scale-5_desc-k214.label.gii	3aafe3cdb8a17a28fd54f1772ec0c685	gifti	[7732, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-CM_scale-6_desc-k214.label.gii	c23505e9ec1f8139360b95633f104c65	gifti	[7732, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-CPB_scale-6_desc-k202.label.gii	da1047ee94ab8b970b272addf0fede54	gifti	[7316, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-ECL_scale-6_desc-k157.label.gii	1134ac50469151feadafb156a6204b12	gifti	[1624, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-EC_scale-6_desc-k156.label.gii	8bc52d4585d6b2ae813edd7cb7e26565	gifti	[4852, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-ERh_scale-4_desc-k154.label.gii	eb761bc31ed52ed37de360d1a66c9abe	gifti	[11904, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-F4_scale-6_desc-k85.label.gii	fa6a4b4182a476c4976d5542ffb0d962	gifti	[15264, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-F5_scale-6_desc-k86.label.gii	b60b522912a6e07b5eebf1f4abb30da4	gifti	[25300, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-FST_scale-5_desc-k192.label.gii	f7c0183ce562a7be69af44922e179d09	gifti	[8384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-FST_scale-6_desc-k192.label.gii	27e58216832f65ca6ce94939c08c8721	gifti	[8384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-G_scale-5_desc-k48.label.gii	346ab27781bd0896361b25b6f6e8b340	gifti	[4360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-G_scale-6_desc-k48.label.gii	fd3609c5647ff8ddaec1e0cf5155ef2a	gifti	[4360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-IPL_scale-2_desc-k112.label.gii	3cb586cae7e9399723c97f323c67d9dc	gifti	[68900, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-IPa_scale-6_desc-k190.label.gii	2eaddfca92c60b7420416db1d76f135f	gifti	[16764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-ITC_scale-2_desc-k175.label.gii	428ea249567c97d6cbb1aff1172a075c	gifti	[99204, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ia+Id_scale-6_desc-k228.label.gii	20ca62af6aee328f4255162724f6f0dd	gifti	[11152, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Iai_scale-6_desc-k41.label.gii	1510466df41f3cd89c663194fdc29b8d	gifti	[6480, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ial_scale-6_desc-k42.label.gii	49dab7829feafcdb780c272b1d1c7ce5	gifti	[4912, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Iam+Iapm_scale-5_desc-k39.label.gii	bf1be60f7e931c401e775ff521d048b8	gifti	[3180, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Iam+Iapm_scale-6_desc-k39.label.gii	632ebefa78f83db80fd57e64dc5b00be	gifti	[3180, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Iapl_scale-6_desc-k43.label.gii	0fcd4423bc85cc309e19f93d416ca6ab	gifti	[2152, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ig_scale-6_desc-k229.label.gii	575fc4bbdc6d87e9c29519c3fe1db32a	gifti	[8508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ins+Pi_scale-4_desc-k225.label.gii	635b352a4124417f8028a814c8423ce0	gifti	[20580, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ins_scale-5_desc-k227.label.gii	7e2e3b3963bb4f275ee9d8c7f3751a75	gifti	[18320, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-LIP_scale-5_desc-k115.label.gii	b6aafc5361fcf57111bf267c66b30b6f	gifti	[21592, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-LIPd_scale-6_desc-k116.label.gii	d069fb710da08cdccb19f6d86068816c	gifti	[14564, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-LIPv_scale-6_desc-k117.label.gii	bcb8534c2c58e2fb4da729828c0500c9	gifti	[10828, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-LOP_scale-5_desc-k118.label.gii	d807b8b472256eb9d8c7e06dde3cfdc5	gifti	[2688, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-LOP_scale-6_desc-k118.label.gii	152f599336d67feed4bcaaa006b050d9	gifti	[2688, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-M1+PM_scale-3_desc-k78.label.gii	edca835552c7f0130de0a401f3d46ad3	gifti	[98788, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-M1_scale-4_desc-k79.label.gii	5f1fc962da426ca8b46712dbc9ebbd27	gifti	[40360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-M1_scale-5_desc-k79.label.gii	d88a17eb730cc99b844f2f103bf5e9a0	gifti	[40360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-M1_scale-6_desc-k79.label.gii	a76ea10f320609ab1be124accfc671b4	gifti	[40360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MCC_scale-3_desc-k11.label.gii	cf064456023ddc72f4969d13509a918e	gifti	[14556, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MCC_scale-4_desc-k11.label.gii	8f6eb562620bda7b0a93c9f577f3daf9	gifti	[14556, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MIP_scale-5_desc-k108.label.gii	e92602a3c6fe03357c85bc1f0aea2e56	gifti	[12124, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MIP_scale-6_desc-k108.label.gii	cbcdad4fa77e2abcdab95117cb7c8975	gifti	[12124, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-ML_scale-6_desc-k209.label.gii	4b2d7e8db8f28242847ed723d0b4a90c	gifti	[3884, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MST_scale-3_desc-k119.label.gii	4531edcb79d7057887cb824e7c2ba57b	gifti	[12540, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MST_scale-4_desc-k119.label.gii	23d40178f1263fad59b3b69ddb969594	gifti	[12540, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MST_scale-5_desc-k119.label.gii	89757c8ee4305d075be1debb56e7418a	gifti	[12540, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MST_scale-6_desc-k119.label.gii	405555add74c315f12bc527e7931dc45	gifti	[12540, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MTL_scale-2_desc-k139.label.gii	b0b69c7096b85f5a2822b8aa52d905b2	gifti	[29116, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MT_scale-2_desc-k232.label.gii	fc7ff0f26721205f1785f035477a6c58	gifti	[8080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MT_scale-3_desc-k232.label.gii	99274106a5b9894475be3e6865b1df71	gifti	[8080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MT_scale-4_desc-k232.label.gii	ef265f4e4e16f5f8689c0547881d02e8	gifti	[8080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MT_scale-5_desc-k232.label.gii	f661f5b43efe6a703561965bac1d8ced	gifti	[8080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-MT_scale-6_desc-k232.label.gii	b15057a66bd19a9da280e14553d165e3	gifti	[8080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-OFC_scale-2_desc-k16.label.gii	40d8184a4de01f63c9010ecfe2c8c98a	gifti	[75364, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-OFa+p_scale-4_desc-k38.label.gii	0ad7c220a890273881d603f355340895	gifti	[12644, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-OLF_scale-4_desc-k44.label.gii	ebe04bd6a4a3540f46b2863092567ecc	gifti	[5744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-OLF_scale-5_desc-k44.label.gii	587b7b2d95005e43ccf2e9a89c2f2f3e	gifti	[5744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-OT+Pir_scale-6_desc-k46.label.gii	cc39308c609ce95542581d566ca22a26	gifti	[2856, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PCC_scale-4_desc-k128.label.gii	3e4c0b0cfa9cf9b14fbd01c82da58cdd	gifti	[29920, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PCgG_scale-3_desc-k127.label.gii	a8f7c35da30a2f64b2b6f3b9f25d1836	gifti	[33420, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PE_scale-6_desc-k105.label.gii	1b06a57263acb1b303ee6980755dd4bd	gifti	[9040, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PEa_scale-5_desc-k106.label.gii	c2fa446d6d96d8b9996621f4b721fa1b	gifti	[17520, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PEa_scale-6_desc-k106.label.gii	60487fdff5ba215bf3373f32e6567000	gifti	[17520, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PEc+PEci_scale-6_desc-k104.label.gii	732370048a32edef8cf18a9f8f116365	gifti	[11420, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PGa_scale-6_desc-k191.label.gii	cec581eea5049ad8f816d1811edce8f1	gifti	[13748, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PIP_scale-6_desc-k111.label.gii	aa76569f48448d2ab4e73eab9c745c48	gifti	[3704, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PMC_scale-2_desc-k125.label.gii	afeb44be5065dc48f93874fa3d515d62	gifti	[41080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PM_scale-4_desc-k80.label.gii	47554f57f599cbb7d407f60eb35ffd75	gifti	[67624, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PMd_scale-5_desc-k81.label.gii	beab44955ff7b106f300c1c5e2243bea	gifti	[36976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PMdc_scale-6_desc-k82.label.gii	6d1b31f831496f7916f513004d461b16	gifti	[33508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PMdr_scale-6_desc-k83.label.gii	59649722e24dc5c017d013f668cdcb4c	gifti	[6452, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PMv_scale-5_desc-k84.label.gii	9ddc204e4ca162988946f1f01b626867	gifti	[34760, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PRh_scale-4_desc-k160.label.gii	36899f73e0ec259b860ccd72b7077c9a	gifti	[11224, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Pi_scale-5_desc-k226.label.gii	d8d494e38c12bef0df6b0e8d5ad8ef80	gifti	[3572, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Pi_scale-6_desc-k226.label.gii	ad993d6a1bdd33c4dc73366f2772299c	gifti	[3572, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PrCO_scale-5_desc-k49.label.gii	dc206d4ddf317f7db05bfd8bc86decc4	gifti	[6840, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-PrCO_scale-6_desc-k49.label.gii	7b6c4070e4556c4a95763d0228b47ff3	gifti	[6840, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-R+RT_scale-5_desc-k220.label.gii	5ab208e94d15f067dd1299d24f1a9b10	gifti	[8288, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RM+RTM_scale-5_desc-k215.label.gii	e852d3fd6306887a2ec7e577aa44ba94	gifti	[7388, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RM_scale-6_desc-k216.label.gii	6a9ac75f8d534eaa38a7d65c2e0f1b3a	gifti	[5436, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RPB_scale-6_desc-k203.label.gii	b4023040a8933f51deda6c10fb803606	gifti	[5760, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RSC_scale-4_desc-k135.label.gii	a43726e60513aa357b64dde7f4f799c5	gifti	[6904, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RTL_scale-6_desc-k212.label.gii	93e4327920ed9bd65eceec112c74257d	gifti	[3616, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RTM_scale-6_desc-k217.label.gii	315e2aac818b7587d8619dd1fa6c81ca	gifti	[2468, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RT_scale-6_desc-k222.label.gii	814ed2475be76e57b5704b3e42ceb387	gifti	[2432, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RTp_scale-3_desc-k218.label.gii	563c840d16bc1193eb439a00fa61191e	gifti	[3268, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RTp_scale-4_desc-k218.label.gii	c2dc40312035c6a937d646b6d5e9044f	gifti	[3268, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RTp_scale-5_desc-k218.label.gii	be02c47d83b59db898ac1eb1a7debd09	gifti	[3268, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-RTp_scale-6_desc-k218.label.gii	c73a052c37315431fba1697fc8fc8af6	gifti	[3268, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-R_scale-6_desc-k221.label.gii	807eefdee7623fdb688d234e5966d0fc	gifti	[6292, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Rh_scale-3_desc-k153.label.gii	c64effe70b2015066802b21fe1008415	gifti	[19124, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ri_scale-4_desc-k230.label.gii	c2b8d55e3eb604513d8cffb4dd88fcb8	gifti	[1996, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ri_scale-5_desc-k230.label.gii	9198c9d24cdf78cdfe5d0d391cf7ef10	gifti	[1996, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Ri_scale-6_desc-k230.label.gii	53fb589ffb422fe2302282c2a9acc54f	gifti	[1996, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SI+SII_scale-2_desc-k91.label.gii	5efa148cd7466d37fee66dd12b27379f	gifti	[79092, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SII_scale-3_desc-k95.label.gii	83e391cae82b605ba2ae38433f441514	gifti	[19112, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SII_scale-4_desc-k95.label.gii	2b02db6fbe6ab9df54fe2078a61f2d26	gifti	[19112, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SII_scale-5_desc-k95.label.gii	ba9149ba121eaa4e2e3cd5af8fb8b4cc	gifti	[19112, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SII_scale-6_desc-k95.label.gii	b59ebf61741919f601c510d829e1d055	gifti	[19112, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SI_scale-3_desc-k92.label.gii	7a243b2cea1239335faaeaec5b8743e2	gifti	[61980, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SI_scale-4_desc-k92.label.gii	34bb4a53bb3bdda1fdeb18756f68d2ba	gifti	[61980, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SMA+preSMA_scale-3_desc-k87.label.gii	4ef0b5c56d9307d07dc0f17e02c9c166	gifti	[17568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SMA+preSMA_scale-4_desc-k87.label.gii	9c4ed7245946bf2fcc451f51ae1f4720	gifti	[17568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SMA_scale-5_desc-k89.label.gii	d3da949e080900246b0ddffb860e2a06	gifti	[11628, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SMA_scale-6_desc-k89.label.gii	8fe950222a71de818f87f914c714d79a	gifti	[11628, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-SPL_scale-2_desc-k96.label.gii	9f556c5d99d7f3a16e15f1148be1082a	gifti	[58848, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STG+STSd_scale-2_desc-k193.label.gii	5af121489c58dd0e08d17f190d4f91ed	gifti	[48636, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STGc_scale-3_desc-k199.label.gii	b679aff37e040b78d37d958c52bd4c8b	gifti	[20208, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STGc_scale-4_desc-k199.label.gii	37bef8c9f9d6d8fc67df580e48c12516	gifti	[20208, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STGr+STSd_scale-3_desc-k194.label.gii	6d93b74f8d7af0f1ce6664653c829bae	gifti	[35692, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STGr_scale-4_desc-k198.label.gii	dba646386a140c85fbcd2b7d05b87b1c	gifti	[9600, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STGr_scale-5_desc-k198.label.gii	3509833f9350b3c16e74d6c224f396de	gifti	[9600, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STGr_scale-6_desc-k198.label.gii	d2761cb555c5b6f7d4406b7d9a6e2e54	gifti	[9600, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STSd_scale-4_desc-k195.label.gii	b211da2450ce81f75aaccaea79e0be10	gifti	[30368, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STSf_scale-3_desc-k188.label.gii	8c25bb8b037a055f045624ad2d73dd89	gifti	[32192, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-STSf_scale-4_desc-k188.label.gii	60f260ceb52b4d3df733635b15eb9318	gifti	[32192, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TAa_scale-5_desc-k197.label.gii	de0b594fa65e19d8892e236574f0e0ca	gifti	[16684, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TAa_scale-6_desc-k197.label.gii	ed347aed03a3d589730961f78edb1257	gifti	[16684, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEO_scale-3_desc-k176.label.gii	cfeb4db2a3e6e5d1d0e6bd01dd7e90f5	gifti	[18508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEO_scale-4_desc-k176.label.gii	555f67278db540073884faa9a6bc4867	gifti	[18508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEO_scale-5_desc-k176.label.gii	d9d1b4ae31b166cd2abe7b07bcb39936	gifti	[18508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEO_scale-6_desc-k176.label.gii	7dcc03ececee824f90a5097f5f435ea9	gifti	[18508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TE_scale-3_desc-k177.label.gii	da55d01898119d082d252fe2c5132c10	gifti	[60136, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEa_scale-6_desc-k187.label.gii	b3030a57b25ef8254ee53efab50316b2	gifti	[8544, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEad_scale-6_desc-k184.label.gii	79838686d3ed6ae150646ecede4b8c04	gifti	[11800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEav_scale-6_desc-k183.label.gii	b2417b18f48855219391451171adec0f	gifti	[16960, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEinSTSv_scale-4_desc-k185.label.gii	06a8d87cf096591143a430f04a0ef2be	gifti	[20780, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEinSTSv_scale-5_desc-k185.label.gii	c8d76fba7b5b413f1c39e3facd244651	gifti	[20780, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEm_scale-6_desc-k186.label.gii	3b4b4aa74cdfb08615801b08d24e2393	gifti	[16924, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEpd_scale-6_desc-k181.label.gii	2039140243808d2363008b973a8d7d6e	gifti	[15088, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TEpv_scale-6_desc-k180.label.gii	127a6509c1cc9a9e37e01d1b71d6b720	gifti	[13840, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TF+TFO_scale-5_desc-k149.label.gii	ddabefafa21722b8f2f1b0ce31479ded	gifti	[11448, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TFO_scale-6_desc-k150.label.gii	31a7255048c9a14e6fd9463b3eb278db	gifti	[6284, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TF_scale-6_desc-k151.label.gii	21d699f44858a76cfaef843151d416c8	gifti	[6748, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TG_scale-2_desc-k165.label.gii	ee8a61833e00eed7969c443188479011	gifti	[19212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TG_scale-3_desc-k165.label.gii	6a098cefe076c21ec90e4a5088a48307	gifti	[19212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGa_scale-4_desc-k166.label.gii	551a8501c61e1f28886be016bab6d2e1	gifti	[5992, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGa_scale-5_desc-k166.label.gii	e2c8210ba8e3084dcfddc2c39c8ccf1b	gifti	[5992, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGa_scale-6_desc-k166.label.gii	f96c55e4c8990dadce085d1a6395e4dc	gifti	[5992, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGd_scale-5_desc-k168.label.gii	3c2c500a76120e6c2f072f7ecf2642ab	gifti	[8912, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGdd_scale-6_desc-k169.label.gii	0a57b383dd5fd9cbf0032e5021544ec5	gifti	[6336, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGdg_scale-6_desc-k172.label.gii	54723322f795ea3fac4f7ff6a23d6ff1	gifti	[4840, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGg+TGd_scale-4_desc-k167.label.gii	74b41e3f166d2e61d4ad8898cd1702dd	gifti	[17124, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGg_scale-5_desc-k171.label.gii	f6f90d1ffc2b6be30f46bbfc1b1c8947	gifti	[12004, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGsts_scale-6_desc-k174.label.gii	91b9b14d5fdec69de3203bacc1a2204c	gifti	[6772, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGvd_scale-6_desc-k170.label.gii	e06886ad1d08524014afc5c1cd549f4e	gifti	[2576, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TGvg_scale-6_desc-k173.label.gii	39177d071fb3bfe65c97c31b25acae22	gifti	[2420, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TH_scale-5_desc-k152.label.gii	d7f6f544fffddd190493f1ccf1e6251c	gifti	[1048, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TH_scale-6_desc-k152.label.gii	73feb6fd3c1709d0fd97df35a62031b5	gifti	[1048, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TPO_scale-5_desc-k196.label.gii	8bef0f434d201d726fd90e54b9e4754b	gifti	[20616, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-TPO_scale-6_desc-k196.label.gii	ec95e769eeaede714d21e1c3e38bf59e	gifti	[20616, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Tpt_scale-5_desc-k200.label.gii	e9af1c09c646559f1d34e795035b2bbe	gifti	[8744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-Tpt_scale-6_desc-k200.label.gii	eef1dbf000074d18ecb37902d0fe826f	gifti	[8744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V1_scale-2_desc-k246.label.gii	8b13a76cf003af14558c2003b0b74fa0	gifti	[134716, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V1_scale-3_desc-k246.label.gii	3d35d254499072b104cd1ec64d5fa859	gifti	[134716, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V1_scale-4_desc-k246.label.gii	957b052c56e3b387c0b390d08adc91b3	gifti	[134716, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V1_scale-5_desc-k246.label.gii	77e99890dcfaf662edb10a57f17bc2ec	gifti	[134716, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V1_scale-6_desc-k246.label.gii	9cad08c0c46af71ab5d0963a45e30a68	gifti	[134716, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V2+V3_scale-3_desc-k237.label.gii	3e94845842cf13ba350f08a76ed1b06d	gifti	[178752, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V2+V4_scale-2_desc-k233.label.gii	9e3ffd170a3fa7552f8b4834845dae50	gifti	[221192, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V2_scale-4_desc-k243.label.gii	2be02fee601837d4cdbcb6e2e8897444	gifti	[142656, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V2_scale-5_desc-k243.label.gii	dcd2f0db822cd7b0a19f88f0f3134398	gifti	[142656, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V3A_scale-6_desc-k240.label.gii	9d98c713f942217c1cfd3dd5a82c16fa	gifti	[13880, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V3_scale-4_desc-k238.label.gii	b70aee7f8fe9388b7aec70fd2abae32a	gifti	[48548, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V3d+V3A_scale-5_desc-k239.label.gii	26afde56fa7e0196c2b78268de8d1c4e	gifti	[25632, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V3d_scale-6_desc-k241.label.gii	01ab70cebe1afff211ee34e15ec3349d	gifti	[15336, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V3v_scale-5_desc-k242.label.gii	83570a042393127acd3303d545ec1e1f	gifti	[22916, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V3v_scale-6_desc-k242.label.gii	1b5a7e865d68f0811e19278e8d588913	gifti	[22916, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V4_scale-3_desc-k234.label.gii	b2282d21d10c75b5efda60f0231b6b3b	gifti	[53512, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V4_scale-4_desc-k234.label.gii	bb42d329c4eceaff021bfef8a26e3285	gifti	[53512, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V4d_scale-5_desc-k235.label.gii	d2d2834688888a0c41c51daf99f1e00f	gifti	[32792, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V4d_scale-6_desc-k235.label.gii	9bf9124a55a259efefb96bde06ac2c5c	gifti	[32792, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V4v_scale-5_desc-k236.label.gii	dc1511d7d0cf895cfed06dbd7084832d	gifti	[21480, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V4v_scale-6_desc-k236.label.gii	04108871ebf0a58267149e6e91de173b	gifti	[21480, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6+V6A_scale-3_desc-k97.label.gii	123f4a1008d3cc48dad085ef8f3ade20	gifti	[7628, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6A_scale-4_desc-k99.label.gii	83137bb9a0cf578ed3ea8c6c3c5a178b	gifti	[4772, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6A_scale-5_desc-k99.label.gii	8aa37b52504aa3a8e97fefdb93227438	gifti	[4772, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6Ad_scale-6_desc-k101.label.gii	149c8b909b5d153a76896d39428f9906	gifti	[2432, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6Av_scale-6_desc-k100.label.gii	3682d80cf2b799e1469bc1ec683af31e	gifti	[3296, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6_scale-4_desc-k98.label.gii	15b23b84c11bf57d6b3702d8e8f636c9	gifti	[3800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6_scale-5_desc-k98.label.gii	77d484dc0ebf752ba747dded52815832	gifti	[3800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-V6_scale-6_desc-k98.label.gii	0b75749dc8c1e613d7958285a747a119	gifti	[3800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-VIP_scale-6_desc-k110.label.gii	76eabf19d277a8ff8145bfdfb6a06174	gifti	[12404, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-antSTSf_scale-5_desc-k189.label.gii	74162a84813c50c39640adc87808592d	gifti	[25916, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-antTE_scale-5_desc-k182.label.gii	cda169c0ba6a96c65891ed5b63e6ff53	gifti	[25060, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area10_scale-4_desc-k18.label.gii	86affe5a2c68d5e5d5d1611424da97aa	gifti	[16212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area10_scale-5_desc-k18.label.gii	4b04ba4218cdc3f6a84568c245eec8c9	gifti	[16212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area10mc_scale-6_desc-k20.label.gii	dee738754831dcb965fdbddf735bfb4d	gifti	[6324, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area10mr_scale-6_desc-k19.label.gii	df953ad0e70eafefcf4cf3721f06200f	gifti	[7628, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area10o_scale-6_desc-k21.label.gii	9e33345962a3a3200dab353f78e9f2e4	gifti	[4384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area11_scale-5_desc-k27.label.gii	69339656a8550af4fb4bce509da1d2e7	gifti	[11176, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area11l_scale-6_desc-k29.label.gii	a21c37dbf47658abd4ceece45ceef5aa	gifti	[6360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area11m_scale-6_desc-k28.label.gii	e7b640cfa001853fbe07dd01880b7b4a	gifti	[6560, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12l_scale-6_desc-k70.label.gii	5e6f6e7f9c5faa62aff4c2590bf88ec9	gifti	[5560, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12m+o_scale-4_desc-k34.label.gii	2e9ddcc2fc8df9a92f39ca64a5c98e0c	gifti	[11700, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12m+o_scale-5_desc-k34.label.gii	ef536f2115847f4eb14dc384089c6dcd	gifti	[11700, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12m_scale-6_desc-k35.label.gii	35c80a9f4ab4b136c234950681833003	gifti	[6416, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12o_scale-6_desc-k36.label.gii	06b90be21db603fe10e263f19f8edc48	gifti	[6064, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12r+l_scale-5_desc-k69.label.gii	a14fe1804107aa1e82e690e4b35df4b6	gifti	[13088, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area12r_scale-6_desc-k71.label.gii	8e5d3a938c8134a277ccd62caf8fec0c	gifti	[8160, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area13_scale-5_desc-k30.label.gii	120343873829d2eded28bb14fc7c6024	gifti	[26108, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area13a+b_scale-6_desc-k31.label.gii	0a76f97b87cce0dc2226aa82588bfc4d	gifti	[10616, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area13l_scale-6_desc-k33.label.gii	3a72cf434701634c0d1edbd38840798b	gifti	[8432, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area13m_scale-6_desc-k32.label.gii	e77023699346adb38fde921328ffbc60	gifti	[12340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area14_scale-4_desc-k22.label.gii	5544db9ea9e647a419368340ac669e39	gifti	[7012, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area14_scale-5_desc-k22.label.gii	0066164c83989bdfb6c4002f148685d1	gifti	[7012, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area14c_scale-6_desc-k24.label.gii	1d92add41446d68d36b0d41a9bc7cac0	gifti	[3836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area14r_scale-6_desc-k23.label.gii	dff688e3a9b153c5ab67b02fe9950243	gifti	[3528, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area23_scale-5_desc-k130.label.gii	b664c8f2781170db63f5329bcfa954dd	gifti	[21232, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area23a_scale-6_desc-k131.label.gii	f6d2d4f97558ef490ed62d464c93895c	gifti	[4512, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area23b_scale-6_desc-k132.label.gii	55cb7b9747b1c4098c90e1b2dadf799a	gifti	[8384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area23c_scale-6_desc-k133.label.gii	6fc5a87ec7754b04dfaf2e95b4723c51	gifti	[13844, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24_scale-4_desc-k6.label.gii	cb512ad81702145f37056e884eaf6fa3	gifti	[20068, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24a+b_scale-5_desc-k7.label.gii	34f7184113fa76e08a997af04a83b875	gifti	[9972, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24a+bprime_scale-5_desc-k12.label.gii	990ccd2eaea8f833d15077e3d43014c4	gifti	[7400, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24a_scale-6_desc-k8.label.gii	febaa5e4b91e9d5f82bb31295ccff36f	gifti	[3812, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24aprime_scale-6_desc-k13.label.gii	ba7a9645766b4c69f6d47001411e3182	gifti	[3324, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24b_scale-6_desc-k9.label.gii	b9da769f8970ce5b094d501c8ca86dd6	gifti	[7328, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24bprime_scale-6_desc-k14.label.gii	dda6927fee77a0085e1dcefcc354e8f6	gifti	[5188, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24c_scale-5_desc-k10.label.gii	105201df671b48271c92ca576e46b9e0	gifti	[15436, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24c_scale-6_desc-k10.label.gii	c280fb2eb3894175ea9231a31f6adec6	gifti	[15436, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24cprime_scale-5_desc-k15.label.gii	cd0dacd12080e4f1dc9aa540dd94e42b	gifti	[9876, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area24cprime_scale-6_desc-k15.label.gii	dff104d881ff5cf5d2a4b6cac58c9ebb	gifti	[9876, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area25_scale-4_desc-k5.label.gii	00985d892db274dfda1e6a8514c329b6	gifti	[2976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area25_scale-5_desc-k5.label.gii	5cd12fd870ea69d9e7725b8be3c95da0	gifti	[2976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area25_scale-6_desc-k5.label.gii	200035752b2d2c8fc7dbf0aa3b810b53	gifti	[2976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area29_scale-5_desc-k136.label.gii	b34b02e117476566a49bf6d8dfbbd4a4	gifti	[3448, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area29_scale-6_desc-k136.label.gii	be380a51efbfb7ef624563732574abef	gifti	[3448, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area30_scale-5_desc-k137.label.gii	6e13735695a4c9b4591e38aa0cafd0c9	gifti	[4928, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area30_scale-6_desc-k137.label.gii	a956396976a1df69a6284a02fefa936e	gifti	[4928, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area31_scale-5_desc-k129.label.gii	0709bf840da2afed64448ae5d8fc134b	gifti	[5520, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area31_scale-6_desc-k129.label.gii	d97cbb6402e8ae332e84b138a783c8cf	gifti	[5520, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area32_scale-4_desc-k4.label.gii	aad81f4c78074213bf0cf05e65779f6e	gifti	[7084, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area32_scale-5_desc-k4.label.gii	6a110e8623c8cce1a974199f6a977d29	gifti	[7084, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area32_scale-6_desc-k4.label.gii	efcf04498c9766cfa1e904c11f286faa	gifti	[7084, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area35_scale-5_desc-k161.label.gii	4361c838687a3ac5b5143883653c2825	gifti	[5084, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area35_scale-6_desc-k161.label.gii	e8f1787fd3be0499b819a183fbb289a9	gifti	[5084, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area36_scale-5_desc-k162.label.gii	7b009361a5c534652fb2b134bbebe2cd	gifti	[9876, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area36c_scale-6_desc-k163.label.gii	dc33157ecd7dfbc3f48dee6649ae6d41	gifti	[5440, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area36r+p_scale-6_desc-k164.label.gii	64fef6a5d5b6035f149177745ae70ccf	gifti	[5644, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area3a+b_scale-5_desc-k93.label.gii	ad5d21a91e7cedd0929726f1100e1cbe	gifti	[24568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area3a+b_scale-6_desc-k93.label.gii	d2b9cee030cbd4763940c16d06a7636c	gifti	[24568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area44_scale-5_desc-k76.label.gii	cb4e51ce380be14b82250bb996693003	gifti	[5460, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area44_scale-6_desc-k76.label.gii	b29c9136fd82dd6513c90b73130b29df	gifti	[5460, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area45_scale-5_desc-k73.label.gii	c1f5d621f72ede9639f275cf9525988a	gifti	[11928, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area45a_scale-6_desc-k74.label.gii	d47d871c1f4b8963a099f39aaef6722e	gifti	[6772, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area45b_scale-6_desc-k75.label.gii	604877245e4c0aef9ef1d9e51770e658	gifti	[6588, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area46d_scale-5_desc-k63.label.gii	602c0d7c505dc98c32436450bfc8f6b4	gifti	[19984, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area46d_scale-6_desc-k63.label.gii	0638e7f24e4d202a661409f0d10f05f8	gifti	[19984, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area46f_scale-6_desc-k67.label.gii	38043fae61cbf6041ae831eaf0b463cd	gifti	[8760, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area46v+f_scale-5_desc-k66.label.gii	07ab908e613c617ba4e30416e011790b	gifti	[23404, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area46v_scale-6_desc-k68.label.gii	5c4c67b24b5b051b90df0e366eb4d26b	gifti	[17980, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area5_scale-3_desc-k102.label.gii	20b844a61ccdca96e60becb0f297f55d	gifti	[32636, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area5_scale-4_desc-k102.label.gii	a57d77847dcbe70593771197c3f3591d	gifti	[32636, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area5d_scale-5_desc-k103.label.gii	a86956043c29267abc35823108ea711e	gifti	[19284, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7a+b_scale-5_desc-k121.label.gii	94f170fbceb23af52d6c18a09052a629	gifti	[25196, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7a_scale-6_desc-k122.label.gii	2e206bcd2962a541649e102f1703e4bf	gifti	[19072, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7b_scale-6_desc-k123.label.gii	1c0c20553b780981b49171473d8dc305	gifti	[7360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7inIPL_scale-3_desc-k120.label.gii	cc9e6302e6abb210bbabd2a3a4c75acc	gifti	[36788, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7inIPL_scale-4_desc-k120.label.gii	cbb371536326281ac6f23d35e84a1452	gifti	[36788, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7m_scale-3_desc-k126.label.gii	fc255032bac87f25ae8b0aa9f59b0abd	gifti	[11764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7m_scale-4_desc-k126.label.gii	bc5bd1ebbc54b8e3e9ce481e0e7974a6	gifti	[11764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7m_scale-5_desc-k126.label.gii	629b581086dbc763c6c5465e393a897a	gifti	[11764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7m_scale-6_desc-k126.label.gii	1bdb0e80774f913bd6d4d6ccae804b6f	gifti	[11764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7op_scale-5_desc-k124.label.gii	46b511986fdf8e26a124abf1bdfcbead	gifti	[14376, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area7op_scale-6_desc-k124.label.gii	60f6eb7674dc3f685614ec208bb65a38	gifti	[14376, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8A_scale-3_desc-k51.label.gii	26cb4d66e61f052f939d932160ae4170	gifti	[9080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8A_scale-4_desc-k51.label.gii	357b26d5c298dbc11e89c94ba95b2741	gifti	[9080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8A_scale-5_desc-k51.label.gii	18dbd4abb4d42b8b9530004dc360880d	gifti	[9080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8Ad_scale-6_desc-k52.label.gii	0f1074a0fba70bb267d7336ac7d3b278	gifti	[6428, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8Av_scale-6_desc-k53.label.gii	932a5ed81e07cab525d2d06e5a3c1254	gifti	[3068, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8B_scale-4_desc-k55.label.gii	195262c007e866b807fc5a9eb562aea9	gifti	[20488, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8B_scale-5_desc-k55.label.gii	d0646502d7b20079978e00f0bbcf1bb3	gifti	[20488, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8Bd_scale-6_desc-k56.label.gii	055f03b68a24a1277a630e7ac0e61601	gifti	[7828, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8Bm_scale-6_desc-k57.label.gii	6ac19fb84ed0b212e691c3e3ea567a1f	gifti	[5420, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area8Bs_scale-6_desc-k58.label.gii	6c6c843293c45900ff2cb3374349621a	gifti	[9020, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area9_scale-5_desc-k60.label.gii	e30f8f7f2c522624b9104a071d771453	gifti	[18568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area9d_scale-6_desc-k61.label.gii	2afb19156c6ce6bca5edb0779ee661fa	gifti	[15368, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-area9m_scale-6_desc-k62.label.gii	e623d449e6d7dbd9bd3e3417b8a064c3	gifti	[5496, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-areas1+2_scale-5_desc-k94.label.gii	df2639e47e9f92674ff08ed05ee369b3	gifti	[45388, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-areas1+2_scale-6_desc-k94.label.gii	32d68a724130714d54f8b5ff6c95a51c	gifti	[45388, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-areas11+13_scale-4_desc-k26.label.gii	b00accca6e39db454e166b3c50d550cd	gifti	[33836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-areav23_scale-5_desc-k134.label.gii	4765be7c575915681e7ad60d71d0e9ee	gifti	[8104, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-areav23_scale-6_desc-k134.label.gii	9293d2f198f8172b4634d87cd5f7eb78	gifti	[8104, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-belt_scale-3_desc-k205.label.gii	a11c80a424fd6c8c65e4fec3c1a5b70c	gifti	[31976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-caudalERh_scale-5_desc-k155.label.gii	d3c3e15bcf20a2127de9cf51ab0d2f49	gifti	[5916, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-caudalOFC_scale-3_desc-k37.label.gii	831562f7f428122fece4602c8d8251b8	gifti	[25272, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-caudalvlPFC_scale-4_desc-k72.label.gii	dd50ad65ef18e7a6f36d2591490457d9	gifti	[15892, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-clOFC_scale-4_desc-k47.label.gii	bc14a72aa7eaa97d87bd307484c6dbb3	gifti	[10528, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-clearlyV2_scale-6_desc-k245.label.gii	15b9acc5ae9b2147fd65353ab5c430a8	gifti	[139924, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-core+belt_scale-2_desc-k204.label.gii	16520e469aafe1cb41dfc9ef181cad8f	gifti	[37740, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-core_scale-3_desc-k219.label.gii	3551fefb9073097bfb7956329ada4a18	gifti	[15764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-core_scale-4_desc-k219.label.gii	b923f2c380f8fed7f6863d542273630b	gifti	[15764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-dlPFC_scale-3_desc-k54.label.gii	33e67e0738a0e09a2a133c101f75bc16	gifti	[47928, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-floorofls_scale-2_desc-k224.label.gii	d9e31dbbdb3ae1bef347a20015e610a9	gifti	[22308, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-floorofls_scale-3_desc-k224.label.gii	b96d65aedaf27d34705f0f8576a9bfd6	gifti	[22308, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-frontal_scale-1.label.gii	049e09fd26d1ae128b8daf8ae037e792	gifti	[273032, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-fundusIPS_scale-5_desc-k109.label.gii	7f2b89b0d043e5bf09cd1cb8ed08c8db	gifti	[15604, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-gyralTE_scale-4_desc-k178.label.gii	b9efc195888c5d6d5c85ba988495ee5c	gifti	[46824, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-latIPS_scale-3_desc-k113.label.gii	e8b906376df801036fde513d9ba5baea	gifti	[26764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-latIPS_scale-4_desc-k113.label.gii	d27125a7c6aa2b925cebf2c597231b10	gifti	[26764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-latIa_scale-5_desc-k40.label.gii	6b0e232204383a5d2582b8dc0feba5b3	gifti	[10784, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-latOFC_scale-3_desc-k25.label.gii	bdf37de28ebb6bc95f59780972018fa4	gifti	[41264, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-latPFC_scale-2_desc-k50.label.gii	dce877bbdb6edbf70600b82f66551505	gifti	[87416, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-latbelt_scale-4_desc-k206.label.gii	698471cb62fd1d0d78909dc164bde08f	gifti	[17268, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-medOFC_scale-3_desc-k17.label.gii	6b56f4436e64ee9e6a8fdea9b1cd0d62	gifti	[21596, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-medbelt_scale-4_desc-k213.label.gii	7643cce17227b16fb57d987c8171446c	gifti	[14744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-midERh_scale-5_desc-k158.label.gii	62f791cf628c4abe549b4a84aa3995e1	gifti	[3604, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-midERh_scale-6_desc-k158.label.gii	b9dae2c8e7fd0355d8fc240ac1dc4e25	gifti	[3604, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-motor_scale-2_desc-k77.label.gii	37f3fa73001ffda2eabf7256a0eb0380	gifti	[108148, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-occipital_scale-1.label.gii	d660e08c67eb2aedc2e2d192b73fa913	gifti	[334932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-paraHipp_scale-3_desc-k148.label.gii	d45e65f04f5775fa0d197f31e3aa54d6	gifti	[11700, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-paraHipp_scale-4_desc-k148.label.gii	a4fba1db7d3724235fd481f51099dec9	gifti	[11700, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-parabelt_scale-5_desc-k201.label.gii	e18ecb83f5db833bd8d56564a7f2bef7	gifti	[12008, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-parietal_scale-1.label.gii	3c54819765c63bde7e177fc0c829c5e1	gifti	[224280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-possiblyV2_scale-6_desc-k244.label.gii	fe4d44ba1d25828909f705866295d76c	gifti	[3956, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-postTE_scale-5_desc-k179.label.gii	83a87a0144d5c4025dcea0cc4830e99f	gifti	[26612, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-preSMA_scale-5_desc-k88.label.gii	2a8142eae659a2d9a651c2b4a642ee43	gifti	[7796, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-preSMA_scale-6_desc-k88.label.gii	16482f525c5c83707eef741cd7d0f598	gifti	[7796, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-rostralERh_scale-5_desc-k159.label.gii	1b1ed3aeb09f03a13375c2f1da280d73	gifti	[4940, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-rostralERh_scale-6_desc-k159.label.gii	58a37649376ecf59297b535965a5e1ae	gifti	[4940, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-rostraldlPFC_scale-4_desc-k59.label.gii	35054e82835fe6bc263982fad8b7bfe5	gifti	[33912, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-rostralvlPFC_scale-4_desc-k65.label.gii	9358bb1610fbb28c0823ab53880d06e2	gifti	[32864, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-temporal_scale-1.label.gii	be18cf5424c297565c9144da87d59d62	gifti	[220232, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-vlPFC_scale-3_desc-k64.label.gii	3ba91a2a89501d680fd6cc375d3450eb	gifti	[43120, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-vmIPS_scale-3_desc-k107.label.gii	c97abe16bb02ed2b3f078a89e830664c	gifti	[25788, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-CHARM_label-vmIPS_scale-4_desc-k107.label.gii	e8c2285659a096566367ed7d20e8ab32	gifti	[25788, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-A+_scale-4_desc-k108.label.gii	9039946b88362151e60ff6091bbef620	gifti	[2472, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AA_scale-5_desc-k37.label.gii	e3640f119b9ac3ab1bee4cd8d462b1d1	gifti	[2696, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AA_scale-6_desc-k37.label.gii	a0ae3ebac7b974f2b9f4e093662c56ce	gifti	[2696, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AH_scale-5_desc-k85.label.gii	eb9778f87e9a4b3dd714d369000f24bb	gifti	[1000, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AH_scale-6_desc-k85.label.gii	2028e9386eb8c7be88126733c977ca44	gifti	[1000, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AHi_scale-5_desc-k21.label.gii	86dea4eec8b526ec418a25281aed2f47	gifti	[1992, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AHi_scale-6_desc-k21.label.gii	99ba29504def1444c267eaa21c25299b	gifti	[1992, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-APir_scale-5_desc-k26.label.gii	bb8a958f9558ee377397ce400422326b	gifti	[3024, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-APir_scale-6_desc-k26.label.gii	c41032ff42da16e0855add880c1825b5	gifti	[3024, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-APit_scale-5_desc-k101.label.gii	92a39aabe92d1c145534fb2cd9d8c526	gifti	[2144, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-APit_scale-6_desc-k101.label.gii	5170303e57c954a745a6f6f6364b0693	gifti	[2144, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-APul_scale-5_desc-k145.label.gii	99a6ad8582d6e3dadbd9937aeb673ae0	gifti	[4096, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-APul_scale-6_desc-k145.label.gii	cbff367f6818f0444bba52a30f394730	gifti	[4096, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AR_scale-5_desc-k109.label.gii	75ab403f95ea83e26c5bf9ae436383a5	gifti	[2472, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ASt_scale-5_desc-k49.label.gii	39c7f300bbbb3bfb6c918b67a8fb040c	gifti	[3564, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ASt_scale-6_desc-k49.label.gii	9b6bd7151e0e301902a01482dcddf497	gifti	[3564, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ATg_scale-5_desc-k181.label.gii	dce9199b4ef766ad451ccea6b59782ac	gifti	[304, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ATg_scale-6_desc-k181.label.gii	74c8f60b967907b5ae7dd170c3ed729b	gifti	[304, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-AVCbCx_scale-5_desc-k256.label.gii	34a2e3fefb35533dbf68d0a080549538	gifti	[13838, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-A_scale-6_desc-k110.label.gii	731681927824d19c35cb3f589e7d7980	gifti	[2228, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Acb_scale-5_desc-k52.label.gii	461fc46b3edcdee7e96f5824fec76e91	gifti	[6020, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Acb_scale-6_desc-k52.label.gii	24105c85a963ac88fc32e58b51d00cbf	gifti	[6020, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Amy_scale-2_desc-k16.label.gii	0e3b0116c6235a328b1587842c1017cb	gifti	[17444, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Arc_scale-5_desc-k82.label.gii	60ac4b598c6b5f713334df08db55ec56	gifti	[1336, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Arc_scale-6_desc-k82.label.gii	853a361df5e42e4e9b426087a07a01aa	gifti	[1336, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BG_scale-2_desc-k42.label.gii	ec9c39b6285ab9ec39bd8ed2960215f8	gifti	[63846, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BLD_scale-6_desc-k28.label.gii	0ca9ef54bd2e9d8c022e8be981f61681	gifti	[1836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BLI_scale-6_desc-k29.label.gii	862334e250deb9235d61eb7d238ac1cb	gifti	[1820, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BLV_scale-6_desc-k30.label.gii	91800ca26dee48a5aed696ad6dfd9ad4	gifti	[2852, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BL_scale-5_desc-k27.label.gii	05a3410d79d173a5c1e09d903c1de7d5	gifti	[5056, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BM_scale-5_desc-k19.label.gii	91d077bc2826d8e131eda96995733270	gifti	[3644, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BM_scale-6_desc-k19.label.gii	17123b7a8aeccb9bc7b7f743e900b469	gifti	[3644, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BR_scale-4_desc-k62.label.gii	8233fabf29e0d35e810e4f32632dfe48	gifti	[4664, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-BR_scale-5_desc-k62.label.gii	1736e3394b259b3298c24d6676992a14	gifti	[4664, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-B_scale-6_desc-k64.label.gii	b335f32bb7ef4ecab4444144f08c1631	gifti	[3568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-C5_scale-4_desc-k287.label.gii	58904325c991f877b84fdf367ad3f66e	gifti	[7272, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CG_scale-5_desc-k215.label.gii	770874dc67ed2290b23682fbe1fc07a8	gifti	[764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CG_scale-6_desc-k215.label.gii	4add70c20eb6c5fffd63cac641c9ec06	gifti	[764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CL+PC_scale-5_desc-k113.label.gii	27ef20fd67d16c066f9fe4005a0e497f	gifti	[5240, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CL+PC_scale-6_desc-k113.label.gii	f588430301905aa60d09dac5dc98d349	gifti	[5240, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CM_scale-5_desc-k126.label.gii	33431dca881c99d5bd5c36b1a8be52bb	gifti	[1312, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CM_scale-6_desc-k126.label.gii	356c4f55067b6477ed2ff3267ccf312c	gifti	[1312, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CMn+PF_scale-5_desc-k114.label.gii	4261557fa5c4d68344facfd499300578	gifti	[4038, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CMn+PF_scale-6_desc-k114.label.gii	c5c8abc4a9f82be80517531303b83bed	gifti	[4038, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb10V_scale-6_desc-k267.label.gii	c244da0f7f1b024abc29132eb8792d83	gifti	[4450, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb1V_scale-6_desc-k257.label.gii	a919b6b1f96c5dff7dd14a0045320e6b	gifti	[1358, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb2V_scale-6_desc-k258.label.gii	3d2f718436811cf8e2392220c15c9e6d	gifti	[1848, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb3I_scale-6_desc-k269.label.gii	cd2ee03b5de5bb8bff93b7199669e10c	gifti	[2784, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb3V_scale-6_desc-k259.label.gii	7241f7c45ddea9a9115eaabd2e4c59ad	gifti	[2688, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb4I_scale-6_desc-k270.label.gii	7b32c145a16ed327c5da29515dc68555	gifti	[5072, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb4V_scale-6_desc-k260.label.gii	b06627ba8bbff8b380015b70037289de	gifti	[5364, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb5I_scale-6_desc-k271.label.gii	6072f543f5e3530fea2b751e7bbc4405	gifti	[11356, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb5V_scale-6_desc-k261.label.gii	36bd061e7271fb1e2bc3133bd645f705	gifti	[8500, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb6I_scale-6_desc-k272.label.gii	0baf9f9ce2f1e69efabd8904bbdb9df6	gifti	[9712, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb6V_scale-6_desc-k263.label.gii	cd60fa54547876b7329fb0c90a702ce0	gifti	[7766, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb7V_scale-6_desc-k264.label.gii	33e63b20c8806df8dee8ff63b86f0f80	gifti	[4320, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb8V_scale-6_desc-k265.label.gii	81921088cfecfecd4f2e9c53254e2b92	gifti	[2366, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb9V_scale-6_desc-k266.label.gii	84615473578fd5c2f9945360402e9a09	gifti	[3860, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CbCx_scale-3_desc-k251.label.gii	2d3295804ab05fdf34dae839c38bb23a	gifti	[84904, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CbThal_scale-4_desc-k132.label.gii	36e2254e7f037a7d28e5c2801fc57256	gifti	[6436, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cb_scale-2_desc-k241.label.gii	6a48a7e31baffc50c16e7e7f2bc93ee5	gifti	[97072, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CdH_scale-6_desc-k46.label.gii	aed9165fa13e0b7f94c804f78b2f958c	gifti	[20420, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CdT_scale-6_desc-k47.label.gii	631e124df438bf92df3f90e16db8cc63	gifti	[10324, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cd_scale-5_desc-k45.label.gii	3efd4e9d30c7cc1b5560fbc1aad844b7	gifti	[30352, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Ce_scale-5_desc-k34.label.gii	388777779df5fe00205827ed1c06c991	gifti	[1584, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Ce_scale-6_desc-k34.label.gii	85b37965b60380b071be5acdf2a244c6	gifti	[1584, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cl_scale-4_desc-k4.label.gii	8c2157661642b8e1c4699c94980b5787	gifti	[26348, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cl_scale-5_desc-k4.label.gii	c12d1cf05251c11c33eae4388a320da2	gifti	[26348, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cl_scale-6_desc-k4.label.gii	91e14f7f333e7a74c53e08547c55324a	gifti	[26348, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CnF_scale-5_desc-k178.label.gii	7afb124b909d1126bf9fe41ed5e1f6e5	gifti	[1228, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CnF_scale-6_desc-k178.label.gii	c94430cc0f63ab5e6d1b32b8dcd642ad	gifti	[1228, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Co_scale-4_desc-k165.label.gii	34c9f80fc781cebaf11ec0d0911aa6ec	gifti	[8040, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Cop_scale-6_desc-k273.label.gii	fe44d860ad98bef88363fef792366d9a	gifti	[6952, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Crus1_scale-6_desc-k277.label.gii	6378cf4d0a96da859746dccee029b10c	gifti	[16300, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Crus2_scale-6_desc-k278.label.gii	2622dcf25dd75f247f4b64dbf2e92691	gifti	[14232, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CuGr_scale-5_desc-k295.label.gii	8fca3bc78aeaee210a9fe04d9ce54bb1	gifti	[5292, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-CuGr_scale-6_desc-k295.label.gii	09c11720246e0cbc37599bfe6a0ebbcb	gifti	[5292, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DAMid_scale-4_desc-k197.label.gii	3f326ad20ffaad09a5589d8f5c78c59a	gifti	[11468, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DCb_scale-3_desc-k245.label.gii	4754623667c6defc752783d950d09d3a	gifti	[7496, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DCb_scale-4_desc-k245.label.gii	1c205177acedf216693298b99ae6bf6d	gifti	[7496, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DEn_scale-5_desc-k7.label.gii	47607ad853ef68ac7ad43c87da985b48	gifti	[1924, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DEn_scale-6_desc-k7.label.gii	9b71e170f4ac39daf68f5ec275ebb9f2	gifti	[1924, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DLG_scale-4_desc-k151.label.gii	ec424829b215dfe8be003585ac80f211	gifti	[5652, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DLG_scale-5_desc-k151.label.gii	64219b817f1668d294e5385f3ec4e6e8	gifti	[5652, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DLG_scale-6_desc-k151.label.gii	75f165c1bce1d70693264820a97422b7	gifti	[5652, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DLL_scale-5_desc-k222.label.gii	8c4374c9dbb3e8c5cdbf240775536e93	gifti	[300, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DLL_scale-6_desc-k222.label.gii	ee5d3bae13982a5f8d3e94cd7edf2272	gifti	[300, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DM_scale-5_desc-k86.label.gii	0b8125fa3d7a8a11355923e725e9d483	gifti	[640, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DM_scale-6_desc-k86.label.gii	e9bd8cc52c5520767fa62825e3e17bb1	gifti	[640, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DMed_scale-3_desc-k281.label.gii	60f89a196a0954ea4748399387896f08	gifti	[18430, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DMid_scale-3_desc-k164.label.gii	a2a10e9c8823de8178c3fdeb9957f21e	gifti	[9770, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DPGi_scale-5_desc-k305.label.gii	b11bb8dd3f9777b5d25d76373b93ba69	gifti	[996, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DPGi_scale-6_desc-k305.label.gii	f994f1fd8e2ac39f9cdab2adc407c324	gifti	[996, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DPHy_scale-4_desc-k93.label.gii	e95be0db0a77047eb725fc5b8fe3db5d	gifti	[2128, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DPons_scale-3_desc-k206.label.gii	a0b03a9eca8bb3771cf3f48e3d4936df	gifti	[6282, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DR_scale-5_desc-k191.label.gii	b190218f418357fc3de79f32f12c769c	gifti	[1116, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DR_scale-6_desc-k191.label.gii	286c7a4f9e60c56868040f6dcdc85def	gifti	[1116, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DSP_scale-2_desc-k61.label.gii	88c82fa1b68a67713e0db94560f62f70	gifti	[14886, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DSP_scale-3_desc-k61.label.gii	c4682c071c1bb42118b01e75fe68af58	gifti	[14886, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DStr_scale-4_desc-k44.label.gii	08e91dabfde4abb4ab11a8ea2a333791	gifti	[60752, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DTHy_scale-4_desc-k83.label.gii	0f431c0f602a5055cd6d03d1e03ab2aa	gifti	[8752, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DVC_scale-5_desc-k284.label.gii	0d114ed4e7dfbcb40e947142ca850166	gifti	[1688, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-DVC_scale-6_desc-k284.label.gii	39ad19a803621dd3462484d1c430d9a4	gifti	[1688, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-EA_scale-5_desc-k39.label.gii	6d49482fba7ecd21aed948e143400b87	gifti	[1496, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-EA_scale-6_desc-k39.label.gii	96ef211d75c9e18e692601e08acd784e	gifti	[1496, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-EGP_scale-6_desc-k56.label.gii	7c3521a6de48d4af20a13d8628e68889	gifti	[9436, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-En_scale-4_desc-k6.label.gii	bf0614b994b045b9353c2a01e7bbd8cc	gifti	[2744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-EpiThal_scale-2_desc-k153.label.gii	f65c5041843ab3236347b099e0aa27cf	gifti	[1930, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-EpiThal_scale-3_desc-k153.label.gii	4ffdc545364688a3fb827a011cb4f024	gifti	[1930, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Fas_scale-5_desc-k250.label.gii	70aef5f6987e428b634cb5dff1ec7079	gifti	[2028, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Fas_scale-6_desc-k250.label.gii	a17c6f219e630e4b259b97c3c6e95115	gifti	[2028, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Fl+PFl_scale-4_desc-k252.label.gii	f6f2780a016b57b498a42dd4536a5cad	gifti	[19292, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Fl+PFl_scale-5_desc-k252.label.gii	405a640705999285aea35f6422276952	gifti	[19292, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Fl_scale-6_desc-k253.label.gii	4a7efd04d390ed123f7022f6be3c5ef2	gifti	[7884, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-GP_scale-5_desc-k55.label.gii	6ff3dce2e79859273e109a9e9a91f1d2	gifti	[11404, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-GThal_scale-3_desc-k150.label.gii	8c1935fb447be3bb8aed1f380af6272d	gifti	[7564, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Gi_scale-5_desc-k306.label.gii	ec94451c177e610c764ff25df467fcc8	gifti	[4908, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Gi_scale-6_desc-k306.label.gii	5de195dd11902679438e9f76d56594c6	gifti	[4908, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-HF_scale-3_desc-k11.label.gii	557d7783f9fa2eaed564df37a10a6a28	gifti	[26288, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-HF_scale-4_desc-k11.label.gii	93c452e033d1b87a777ad39b3acfd9c4	gifti	[26288, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Hb_scale-4_desc-k155.label.gii	3ab44f23d97e7e59acd9e20623dbb174	gifti	[1280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Hb_scale-5_desc-k155.label.gii	200a4766b7650dd30bcd8d2eb19c6545	gifti	[1280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Hb_scale-6_desc-k155.label.gii	b860bfb041d685559111e75cdbb6d9f3	gifti	[1280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Hi_scale-5_desc-k12.label.gii	62318723400d121d42c23417929ed0c7	gifti	[21552, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Hi_scale-6_desc-k12.label.gii	79a250f3db7fb41d75e8babb9a38ccff	gifti	[21552, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Hy_scale-2_desc-k75.label.gii	384b5c56061dfbc9da421e395cfd5907	gifti	[13526, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IAM_scale-5_desc-k125.label.gii	e752dd2ffcf4519bc1a984dca6ec6941	gifti	[542, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IAM_scale-6_desc-k125.label.gii	65b68be6aad79eb0b3e4e06769271e18	gifti	[542, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ICbCx_scale-4_desc-k268.label.gii	db06bcf7647255ba46b0da5c8d86aec3	gifti	[46760, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ICbCx_scale-5_desc-k268.label.gii	d67fdf97afdf952849fd82a784484e1e	gifti	[46760, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ICoC_scale-5_desc-k167.label.gii	46682c701924a194436b323ada252c8b	gifti	[4614, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ICo_scale-6_desc-k168.label.gii	969fbe0cf1581a91a91a5c12339e151b	gifti	[4482, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IGP_scale-6_desc-k57.label.gii	34a3402f3f091d77fd777bf2ecbd5a2e	gifti	[5288, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ILL+VLL_scale-5_desc-k223.label.gii	77b40fee3fc526bf8c090e15fff061b4	gifti	[560, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ILL+VLL_scale-6_desc-k223.label.gii	9bb95fc114210281d257d38b67cf3e7b	gifti	[560, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ILThal_scale-4_desc-k112.label.gii	68f91c6d8f66ecad944ffbe94e218a36	gifti	[10270, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IMD_scale-5_desc-k121.label.gii	99382517224221e29e33f52b1928452d	gifti	[1170, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IMD_scale-6_desc-k121.label.gii	0105d8419936bae960619d527348c7b8	gifti	[1170, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IMed_scale-3_desc-k299.label.gii	01117d23b6a520bd2ab9b6084f701140	gifti	[11948, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IO_scale-5_desc-k313.label.gii	7076dce42ba7d42edfd854ecca33aaf8	gifti	[5088, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IO_scale-6_desc-k313.label.gii	dc3ab611433bbc611ba02d91a2dcd6ee	gifti	[5088, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IPAC_scale-5_desc-k40.label.gii	d457606ee447a10d86de6ea5c0646942	gifti	[1272, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IPAC_scale-6_desc-k40.label.gii	baae47ccb104214ecae9221edea43a98	gifti	[1272, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IP_scale-5_desc-k201.label.gii	2db34f5687fdb5f9698635eb6c3db243	gifti	[602, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IP_scale-6_desc-k201.label.gii	c906eabf54aaaa973093e294e75fdb9d	gifti	[602, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IPul_scale-5_desc-k148.label.gii	818bacacc0236ed4378a9439bf2cba20	gifti	[3456, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IPul_scale-6_desc-k148.label.gii	2b945f55fdd417cd21cfe05a6cfc4f5c	gifti	[3456, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IntA_scale-6_desc-k248.label.gii	b08045e09d1b13295235230093fd468a	gifti	[1724, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-IntP_scale-6_desc-k249.label.gii	6333887ef9b2f32092ec6355ae4a1f5b	gifti	[4088, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Int_scale-5_desc-k247.label.gii	368aed1fc05aac36261d685bf06f2dcf	gifti	[4428, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-JPLH_scale-6_desc-k89.label.gii	3603b2ceb1797f7bb191bf73b1385d1e	gifti	[556, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-KF_scale-6_desc-k211.label.gii	c8e2560d2479ba1e949d5a00a3253bef	gifti	[396, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LC+Me5_scale-5_desc-k213.label.gii	d9b1855b278b70e19bcb0203cab04053	gifti	[796, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LC+Me5_scale-6_desc-k213.label.gii	b8d7f39f396c6a9d262c855ffa7f9d7a	gifti	[796, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LCbCx_scale-4_desc-k276.label.gii	744749e79ad69812f49e80c28f69bc24	gifti	[24112, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LCbCx_scale-5_desc-k276.label.gii	e18f1c700d653fb49a0445c923d7e358	gifti	[24112, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LDTg_scale-5_desc-k217.label.gii	e72561864a9056b8c5858e14b52d3194	gifti	[1156, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LDTg_scale-6_desc-k217.label.gii	f2dc7076754d6e5f3a91af1be640870a	gifti	[1156, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LD_scale-4_desc-k143.label.gii	cb6df32a1e2d3b21a8dd52ef0aa06e00	gifti	[932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LD_scale-5_desc-k143.label.gii	e8823e3f943c1017110f2be6c60ef619	gifti	[932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LD_scale-6_desc-k143.label.gii	91dd3ac7caa9434a771ff01297478e06	gifti	[932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LGR_scale-4_desc-k212.label.gii	79b05215117b42030b1181ef14e851b7	gifti	[1580, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LH_scale-6_desc-k88.label.gii	e561baa712974e4b1291aeb5b9e95818	gifti	[1776, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LHy_scale-5_desc-k87.label.gii	c6fc1dac9d9c3d6e6248f215dd9917cc	gifti	[6932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LMid_scale-3_desc-k173.label.gii	57c029ef3a1adee11f8e791de6eeddaa	gifti	[8940, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LPB_scale-6_desc-k208.label.gii	10f3a967e8cd308e70744a4a33a4bd81	gifti	[1960, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LP_scale-4_desc-k142.label.gii	963914140961f90f4efb5dddde10cbaf	gifti	[2056, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LP_scale-5_desc-k142.label.gii	6742df231b750002272acc6283d39d00	gifti	[2056, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LP_scale-6_desc-k142.label.gii	c361a8460673d811367cdd9d635ae77e	gifti	[2056, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LPal_scale-3_desc-k3.label.gii	ee71e262f65b43bda1ab7816fe55cd7b	gifti	[26348, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LPons_scale-3_desc-k219.label.gii	026b6753917782b52c580a3203ff56a1	gifti	[3040, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LPul_scale-5_desc-k147.label.gii	586c814d4b91a318c66dea82c9a3e865	gifti	[3032, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LPul_scale-6_desc-k147.label.gii	b2c0491d0defc64914904cfaffd9e56f	gifti	[3032, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LRt_scale-5_desc-k314.label.gii	884e29fd00d1e8f4ca1514c9d53fd663	gifti	[1764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LRt_scale-6_desc-k314.label.gii	e5a74c25c855c6f08846223b17ffb51a	gifti	[1764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LTer+VOLT_scale-5_desc-k73.label.gii	57ebde93ec457c3acea088d7c74f6786	gifti	[228, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LTer+VOLT_scale-6_desc-k73.label.gii	7ab10ab756b895334122ce0a8e53a948	gifti	[228, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LVPal_scale-2_desc-k2.label.gii	c192f6bcced0733c6ac4f9eb368016c5	gifti	[29724, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LaD_scale-6_desc-k24.label.gii	b6cc4e66125b36656c5d1f528007fe1b	gifti	[2136, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LaV_scale-6_desc-k25.label.gii	19a29819cdf302b6b9ef41446a7acc18	gifti	[1816, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-La_scale-5_desc-k23.label.gii	7a7c7a3bfa1988f387315ae7a0655d73	gifti	[3396, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Lat_scale-5_desc-k246.label.gii	2c576236a4a7ed71a03a5b5f6797a4bf	gifti	[4332, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Lat_scale-6_desc-k246.label.gii	30936df20e30059534e5a67bdc4a85de	gifti	[4332, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LiR_scale-5_desc-k192.label.gii	d0c693d5bb980d14822cdb138da15ed1	gifti	[1732, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-LiR_scale-6_desc-k192.label.gii	a28670e18eea009e68b5682cdb608f1b	gifti	[1732, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Lim_scale-5_desc-k118.label.gii	c9707126b9679f0e1fd3f2720253dc8f	gifti	[1824, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Lim_scale-6_desc-k118.label.gii	457bdbe91eba508d32441ed46e6a6c85	gifti	[1824, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MDTg_scale-5_desc-k218.label.gii	742584ff735bb59676fbe48c76e63a32	gifti	[1198, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MDTg_scale-6_desc-k218.label.gii	d735ccfb27a77ff297aad75f52ed1bab	gifti	[1198, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MD_scale-4_desc-k119.label.gii	4f564038b61015632b6a0daf6678f12e	gifti	[4852, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MD_scale-5_desc-k119.label.gii	94c53b5ce6b476461233272403c2dbf1	gifti	[4852, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MD_scale-6_desc-k119.label.gii	8b1e552467da1653725ba78ca2470365	gifti	[4852, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MEm_scale-5_desc-k81.label.gii	53864e2a2df4d25631afa576e5ab39cc	gifti	[504, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MEm_scale-6_desc-k81.label.gii	05d15fc1168386489a41d83522f2f840	gifti	[504, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MG_scale-4_desc-k152.label.gii	c0dc03416911d77d2ca94a5feaf9e764	gifti	[2384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MG_scale-5_desc-k152.label.gii	9cae7bba58366580404c15e8332ebd95	gifti	[2384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MG_scale-6_desc-k152.label.gii	5076d0a51208780f632d1a550bbd57d7	gifti	[2384, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MLThal_scale-3_desc-k120.label.gii	97486558a136a7a8d440e837a31b838a	gifti	[6064, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MLThal_scale-4_desc-k120.label.gii	2cd67e0bd4dd17f4638fb3a950b0618f	gifti	[6064, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MM+RM_scale-5_desc-k97.label.gii	1a0bc91d4a15740feca314d43e9cf73d	gifti	[1378, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MM_scale-6_desc-k99.label.gii	cea355fae5c1da16792a493b4d52830d	gifti	[1062, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MMid_scale-3_desc-k185.label.gii	7ad03e1c4090f3514afaf6d7eeb4f749	gifti	[6514, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MPB_scale-6_desc-k209.label.gii	6da670a0625fa1fd741bf755e35f3502	gifti	[1448, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MPal_scale-2_desc-k10.label.gii	776fac6b37fadb1bf5d772cfcc0b18ef	gifti	[32322, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MPul_scale-5_desc-k146.label.gii	ff84f2b031c605617a95f3617febf721	gifti	[3636, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MPul_scale-6_desc-k146.label.gii	b750a71056612b8e326f66607dab810b	gifti	[3636, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MR_scale-5_desc-k190.label.gii	8ab3cd34eac6cda6eee0347f10f6f388	gifti	[1224, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MR_scale-6_desc-k190.label.gii	627cbdd89300f7575bff730e9a9b3aaf	gifti	[1224, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MTHy_scale-4_desc-k77.label.gii	68c4c45097bd6afa71a1c3df99260329	gifti	[1542, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MThal_scale-3_desc-k107.label.gii	a02f8b806c4c7e3119e8914e817f9a20	gifti	[12454, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MdRt_scale-5_desc-k307.label.gii	f7dc421359f3a65d16426ffbca8507f6	gifti	[4052, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MdRt_scale-6_desc-k307.label.gii	01db8110bd4ea9ebc1d1883ac3a0913d	gifti	[4052, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Me_scale-5_desc-k36.label.gii	7fb6ecfd9209e77faeb84470ccb8826f	gifti	[2104, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Me_scale-6_desc-k36.label.gii	fc0712d6aa4151b91aa25035dd4a83b0	gifti	[2104, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MedMC_scale-4_desc-k300.label.gii	19610e6c3dc6015f6e7a91bcd6e8b58e	gifti	[1468, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MedRaphe_scale-4_desc-k308.label.gii	d2d7702c5f5d1bdd578e2a5e779bfbec	gifti	[592, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MedRet_scale-4_desc-k303.label.gii	9627f11b4830151f08ee4b94d5de15c8	gifti	[11032, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Med_scale-2_desc-k280.label.gii	90ea985d27db3ca97579925936b6f97a	gifti	[25190, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MiTg_scale-5_desc-k176.label.gii	6b4b5e832132cc3da3121a868c02cd74	gifti	[836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-MiTg_scale-6_desc-k176.label.gii	7cad41e6b8652259a98e42d58a999713	gifti	[836, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Mid_scale-2_desc-k163.label.gii	25eb64826e48908dee00f3f76277a3a3	gifti	[25724, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu10+12_scale-5_desc-k298.label.gii	79c42ed69a2b705d6fd70d5748a56e1d	gifti	[1396, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu10+12_scale-6_desc-k298.label.gii	3d2e00b969e7421bae6405e47c08a7c1	gifti	[1396, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu5_scale-5_desc-k288.label.gii	099b793aeef0f5b244c61b409154ee48	gifti	[968, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu5_scale-6_desc-k288.label.gii	179e12e1dcda535c08b871921c00dac7	gifti	[968, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu6_scale-5_desc-k301.label.gii	df076a0df5a675f3f9600acae3d67461	gifti	[776, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu6_scale-6_desc-k301.label.gii	71ce1fd9b3ab08fe386a8ba54b80224b	gifti	[776, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu7_scale-5_desc-k302.label.gii	5456bea5037e17298673d9b6519f412f	gifti	[692, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Nu7_scale-6_desc-k302.label.gii	b0f588d5658fe8fd99ea3faea7e478c2	gifti	[692, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-OC+_scale-4_desc-k186.label.gii	c5c7e7bb3a44e9e122764c9fdcb733f5	gifti	[4458, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-OM_scale-5_desc-k187.label.gii	1c88727434e6ef30ecce363b2ac87bff	gifti	[1534, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-OM_scale-6_desc-k187.label.gii	91482f94eec2c0269fa3c863916be06f	gifti	[1534, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PAGR_scale-4_desc-k170.label.gii	ad2cd91b1a3880eb77bccff1b7dce1c8	gifti	[4374, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PAG_scale-5_desc-k172.label.gii	f75a3309e4a4732db47318061c7625be	gifti	[4150, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PAG_scale-6_desc-k172.label.gii	fa42fcb2c21d5482dfa3b1a55bcdad1f	gifti	[4150, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PBC_scale-4_desc-k207.label.gii	7265784d1f0dddb4b735d0308b1e183f	gifti	[4404, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PBC_scale-5_desc-k207.label.gii	8e0e958e9628e98ba1d56480d42bb2a6	gifti	[4404, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PBG_scale-5_desc-k175.label.gii	1f708f24d1641a247452222253e7e740	gifti	[540, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PBG_scale-6_desc-k175.label.gii	2a8cd07f7ce19f58b3a928765b236cf2	gifti	[540, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PCIRt_scale-5_desc-k304.label.gii	54fac6b708493d9e3626c107644c13e9	gifti	[4080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PCIRt_scale-6_desc-k304.label.gii	4131c7e1a69da090cc2d64474e3d1fb3	gifti	[4080, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PCR_scale-5_desc-k157.label.gii	cc4339438be850646dc204696f25bb84	gifti	[1404, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PComMCPC_scale-6_desc-k160.label.gii	172f68f17923d5049c3a1df5b42cee01	gifti	[900, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PFl_scale-6_desc-k254.label.gii	561187bbf72ead5ab0a1375c9a1e3194	gifti	[15524, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PH_scale-5_desc-k94.label.gii	9bc52d8bfd329148dac28bcf15a7cec5	gifti	[2128, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PH_scale-6_desc-k94.label.gii	7651d141306ae2abffd64f62c410c247	gifti	[2128, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PHy_scale-3_desc-k92.label.gii	33b080c8c5519a4d1e15126868fbc32e	gifti	[3042, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PLH_scale-6_desc-k90.label.gii	d0178e02a8a9b4ef8dc68ccc8dc02911	gifti	[5352, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PM_scale-6_desc-k275.label.gii	4b01c57a98cfa65fa3192d232ac96ce6	gifti	[16812, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PNThal_scale-4_desc-k129.label.gii	f0fd70374d846ab8d242b855e4978e99	gifti	[6092, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-POC_scale-2_desc-k69.label.gii	be80b776c14e701d6ff346a11c3a8956	gifti	[10820, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-POC_scale-3_desc-k69.label.gii	21065c1b229d6929ead3484973195f71	gifti	[10820, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-POR_scale-4_desc-k71.label.gii	31c958411b497f46dcb059b77f9628b1	gifti	[2014, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PO_scale-5_desc-k72.label.gii	6d10e253e442cca0e6aa65313976f936	gifti	[1886, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PO_scale-6_desc-k72.label.gii	d41f32f4aa3d388eea6f0e1ed08feccc	gifti	[1886, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PPit_scale-5_desc-k102.label.gii	ee26caffaa0718a06eec1e66a2c29358	gifti	[1308, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PPit_scale-6_desc-k102.label.gii	93d6bc90da55fd490f4818247d2b65f9	gifti	[1308, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PR+RI_scale-6_desc-k196.label.gii	ccd526aa27cc0bf560e789680ccc575e	gifti	[536, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PT+PV+sm_scale-5_desc-k122.label.gii	059ed2d75278cc90254abee721d4e80b	gifti	[2922, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PT+PV+sm_scale-6_desc-k122.label.gii	34b789eaefa7903c45e24286122a4707	gifti	[2922, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PTg_scale-5_desc-k180.label.gii	73eab76f940e2a669fe41ecb365f0827	gifti	[2316, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PTg_scale-6_desc-k180.label.gii	204bd51f3739fc831414e7c14a9c4575	gifti	[2316, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PThal_scale-3_desc-k141.label.gii	35e3cac62b13f28f00833fdb6b403854	gifti	[11484, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PVA_scale-5_desc-k124.label.gii	a74a6f4a3b642777abbd4a4f35121adb	gifti	[472, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PVA_scale-6_desc-k124.label.gii	32de908a73948efa014adf52257cee89	gifti	[472, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PVCbCx_scale-5_desc-k262.label.gii	83a384975559fc659ce064cdb4c9648a	gifti	[15710, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PVP_scale-5_desc-k123.label.gii	28263459c399379483e9d0e900523813	gifti	[368, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PVP_scale-6_desc-k123.label.gii	99d0016d8dc05bd7e9ac8e195c9af6c0	gifti	[368, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PaL_scale-5_desc-k31.label.gii	01f21f96e14fb283f33989431a95cb7a	gifti	[3076, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PaL_scale-6_desc-k31.label.gii	f335c76952329b9b104d4948a716e3f6	gifti	[3076, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pa_scale-5_desc-k78.label.gii	5a066f86bcbeecaae1033bbb3aca1bd1	gifti	[1542, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pa_scale-6_desc-k78.label.gii	f1510e92ba5f1e7dafc067648f2518e2	gifti	[1542, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pd_scale-3_desc-k54.label.gii	50ee0a6407acdf25f3c1e5c5c1d6e8d9	gifti	[16682, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pd_scale-4_desc-k54.label.gii	edb5ae8a402eb2cca6c7122c5842b1ee	gifti	[16682, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PeB_scale-6_desc-k63.label.gii	5a8bbefcf870c9d2064a9658a719b04c	gifti	[2000, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PeF_scale-5_desc-k96.label.gii	ca3ee1e65b778810053d70193ba7293b	gifti	[296, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PeF_scale-6_desc-k96.label.gii	d7a7cb9c5e3a1851f694d7b72eedeb86	gifti	[296, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pi_scale-4_desc-k154.label.gii	816ae01be717316c4146de61c78f8e34	gifti	[674, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pi_scale-5_desc-k154.label.gii	68d26e036d2b7d376356ff95ef1ef3a4	gifti	[674, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pi_scale-6_desc-k154.label.gii	b76ad45353559d91ae1039babccc5c8b	gifti	[674, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pir_scale-4_desc-k9.label.gii	0b596303d89cacbfc793a928c00c898c	gifti	[3216, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pir_scale-5_desc-k9.label.gii	62875b72d79b6dabdda94642a6cb42ae	gifti	[3216, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pir_scale-6_desc-k9.label.gii	1355d960ee96ad1eff7c2241c5907d5f	gifti	[3216, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pit_scale-3_desc-k100.label.gii	7a9b9988b01fa3d82409281bde4b4cd9	gifti	[2460, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pit_scale-4_desc-k100.label.gii	1724ed55f83fdb231e827d871728de9d	gifti	[2460, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pn+_scale-4_desc-k235.label.gii	50516228466bedbe916a510cd07db397	gifti	[20136, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PnC_scale-5_desc-k230.label.gii	f13cf3927cb87c2e5957c09753876a7e	gifti	[3270, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PnC_scale-6_desc-k230.label.gii	e9ed1ed02cf1a44492d330c09f23dd1b	gifti	[3270, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PnO_scale-5_desc-k229.label.gii	50e915b1d01e586c952fe125e231b990	gifti	[4100, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PnO_scale-6_desc-k229.label.gii	22fca787efe88228531254cabf1b687e	gifti	[4100, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pn_scale-5_desc-k236.label.gii	df1c9f5d619cd870d9b06a69cd376b5d	gifti	[10274, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pn_scale-6_desc-k236.label.gii	357c81dba7e347667810a8f261ac19f9	gifti	[10274, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pons_scale-2_desc-k205.label.gii	dd5393c58ae4ed054c0f71fe70679aa4	gifti	[30994, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pr5_scale-5_desc-k289.label.gii	d8666417896015d314f6899b7c0deb49	gifti	[1348, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pr5_scale-6_desc-k289.label.gii	7d961c47e478cc0b9bbf9c51d48213ac	gifti	[1348, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PrC_scale-6_desc-k159.label.gii	0c895b1dd480ef6d5fc1219e333c3efc	gifti	[352, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PrCnF_scale-5_desc-k177.label.gii	5126995a61014dbc89aa5a3feccc2276	gifti	[360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PrCnF_scale-6_desc-k177.label.gii	6aff347c8b0ac5b5dbf55d8cf1aa96e3	gifti	[360, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PrT_scale-2_desc-k156.label.gii	8574d54c647afe34a912f88dc3f60111	gifti	[2884, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PrT_scale-3_desc-k156.label.gii	6616246d216304dabed30fbb3db555d9	gifti	[2884, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PrT_scale-4_desc-k156.label.gii	8b1211ba82c55edfa16b5eee3cd95f41	gifti	[2884, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pr_scale-5_desc-k286.label.gii	e98fb75934e6ae11b6c5445a50c463c9	gifti	[1004, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pr_scale-6_desc-k286.label.gii	efb0974fe462e98a073834e43337ba3b	gifti	[1004, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PreCbMed_scale-4_desc-k312.label.gii	96adf7d11a467bbe93db57108363c39a	gifti	[5668, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-PreThal_scale-2_desc-k103.label.gii	189b2e894908320a074eb77e29639a65	gifti	[3764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pu_scale-5_desc-k48.label.gii	abcc43adee25ec70ea5882ee3522963f	gifti	[30160, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pu_scale-6_desc-k48.label.gii	fce1d448417c0d9f28066fce8d78648e	gifti	[30160, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Pul_scale-4_desc-k144.label.gii	b1bde22fdca74158bcdbc71860d391c2	gifti	[9824, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-R+_scale-4_desc-k194.label.gii	fd53a1656f41b43194f34667f8d44981	gifti	[3096, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-R+_scale-5_desc-k194.label.gii	f9409c42168671352b6566a12f5e2fd4	gifti	[3096, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RF_scale-5_desc-k198.label.gii	d793a1857edaab6fb69f34929266bcbc	gifti	[812, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RF_scale-6_desc-k198.label.gii	4f7618a74c67874cd9e14de72d9a336b	gifti	[812, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RIs_scale-5_desc-k184.label.gii	2b83d52a0cd347c0e1a675a3fa6426f0	gifti	[508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RIs_scale-6_desc-k184.label.gii	f77382cd4b2b8ccf50d4bca2928bf051	gifti	[508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RM_scale-6_desc-k98.label.gii	1baafadee74ae4a0b26f3f12c368dde8	gifti	[524, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RMg_scale-5_desc-k309.label.gii	28dfb90d7f9c1bfa0728959cd2eb710a	gifti	[270, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RMg_scale-6_desc-k309.label.gii	49f8b5712ad08e9f80f2a3b253ca3038	gifti	[270, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ROb_scale-5_desc-k310.label.gii	60cb5732adc5da95eea13c4ac7c48cf2	gifti	[322, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ROb_scale-6_desc-k310.label.gii	10e012ccdc78055e847808c92849052f	gifti	[322, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-R_scale-6_desc-k195.label.gii	d6c418c7f77fe4a6af1be7ee8b945a2f	gifti	[2880, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Re+Rh+Xi_scale-5_desc-k127.label.gii	7c18675d861efdbb4f7ce1f827e14cdf	gifti	[1510, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Re+Rh+Xi_scale-6_desc-k127.label.gii	4ca091e178d17f7bc0b5cbd226cb4abf	gifti	[1510, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RtMid_scale-4_desc-k182.label.gii	a77c42375a3d1d2959539c3050551f1e	gifti	[6016, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RtTg_scale-5_desc-k227.label.gii	5e112cb664445a9daf8d417eb9accf2b	gifti	[2062, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-RtTg_scale-6_desc-k227.label.gii	5cb8131af892086d1d3692cf2f1a58c4	gifti	[2062, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Rt_scale-3_desc-k106.label.gii	9e73864fbed765519b636be113b4f6a9	gifti	[11576, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Rt_scale-4_desc-k106.label.gii	1d4125c582e71d9edc3aeea4de78bf9c	gifti	[11576, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Rt_scale-5_desc-k106.label.gii	28ff903646bc759fb0cbeefd67e58c92	gifti	[11576, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Rt_scale-6_desc-k106.label.gii	0c69b2947df6e84f95422bbde2b9b98c	gifti	[11576, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SC_scale-5_desc-k166.label.gii	27339b62872fc56eedbe9e9cd2f08468	gifti	[4830, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SC_scale-6_desc-k166.label.gii	4e4993f34699a3ced26678ea4c5b73fa	gifti	[4830, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SDBR_scale-4_desc-k66.label.gii	0ea474389f6c204fce7cf011492f2c03	gifti	[7316, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SDB_scale-5_desc-k68.label.gii	a0af17efd2f158765b09a02ab7a3b5e4	gifti	[6380, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SDB_scale-6_desc-k68.label.gii	ede0ea1949d82e7adddf8510ec73b549	gifti	[6380, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SFi_scale-5_desc-k67.label.gii	24522c6ff7767a1e24af0e3211f682bd	gifti	[1280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SFi_scale-6_desc-k67.label.gii	3852c5ae4c23429c125cf207a5216d29	gifti	[1280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SG_scale-5_desc-k117.label.gii	be65de702aec940f1c6b6bc1ca3ef932	gifti	[364, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SG_scale-6_desc-k117.label.gii	19ee27cebd50aee441e426ac0474eebd	gifti	[364, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SN_scale-5_desc-k199.label.gii	317a9a72b16934c49a506bd9c9363f00	gifti	[6888, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SN_scale-6_desc-k199.label.gii	6a8dd88cb9390511eddaa8dd93a5dff1	gifti	[6888, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SO+ml_scale-4_desc-k231.label.gii	9ddcd8e290ea616431f9d8dea7495fd5	gifti	[7396, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SO_scale-5_desc-k232.label.gii	3cb2dc385e858575893a3ddda48cf5d3	gifti	[1344, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SO_scale-6_desc-k232.label.gii	9724e210255a0e7ee9f148206bc9b887	gifti	[1344, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SOpt_scale-5_desc-k84.label.gii	26e68c28f634ac7eec87e5046fc4229a	gifti	[332, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SOpt_scale-6_desc-k84.label.gii	537e1ff8b5b1e917cae32b9e83263671	gifti	[332, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SPFC_scale-5_desc-k115.label.gii	073fd0de20fc1166911b8f958f1d448d	gifti	[1340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SPFPC_scale-6_desc-k116.label.gii	ebf830b8bc14891929c158134eafe3c9	gifti	[1340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-STIA_scale-5_desc-k41.label.gii	2cf69f821abd813beedeea1088b18da4	gifti	[2276, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-STIA_scale-6_desc-k41.label.gii	8371942bea1bc363d633a0f5cc23992f	gifti	[2276, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ST_scale-4_desc-k65.label.gii	8ecf581fb3b2fb6ad33ce83ac8f9b399	gifti	[4854, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ST_scale-5_desc-k65.label.gii	1a1fa08449186217a7bce6840a44e15e	gifti	[4854, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ST_scale-6_desc-k65.label.gii	2d211a8e8e20b6bd0009488ab29ab7c1	gifti	[4854, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-STh_scale-5_desc-k91.label.gii	818936fa40207c8718e314907f9b1b54	gifti	[2136, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-STh_scale-6_desc-k91.label.gii	8d39b17691a670cad1be6066bcfa9859	gifti	[2136, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SVC_scale-4_desc-k294.label.gii	2dd3c8c426dfcbe1f9de9436b46157c7	gifti	[7402, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-S_scale-5_desc-k13.label.gii	6ffb397d6d6b40c530d38da1d0fa019b	gifti	[12980, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-S_scale-6_desc-k13.label.gii	7b88174eec81ee92a24db343a75d6790	gifti	[12980, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sag+RL_scale-6_desc-k169.label.gii	528827be02e9d8874e22eaf2511695c3	gifti	[180, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sim_scale-6_desc-k274.label.gii	07fb43a804fb9124e7d94de54e717af0	gifti	[14676, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sol_scale-5_desc-k297.label.gii	2b603b7b091e0169438c7fa6b0d7f896	gifti	[2806, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sol_scale-6_desc-k297.label.gii	3019d5b187283657f3e924fb7622ba2f	gifti	[2806, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sp5C_scale-6_desc-k293.label.gii	b2c3ffa77fd6de6638edb0030cf72cbb	gifti	[2684, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sp5I_scale-6_desc-k292.label.gii	28a90987d422cbb59c0476edba38fbeb	gifti	[2456, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sp5O_scale-6_desc-k291.label.gii	5d9cc1d4b31acef59bfdbf89bfddeeb5	gifti	[744, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Sp5_scale-5_desc-k290.label.gii	bc328037eb0f4d01a606d4ba783185ef	gifti	[5584, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SpThal_scale-4_desc-k136.label.gii	d0380059abe16f42d531074475cc68fc	gifti	[7392, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Str_scale-3_desc-k43.label.gii	80662215067f19bf9cc28a4537f4ed65	gifti	[64032, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SubC_scale-5_desc-k226.label.gii	7afdc45f0c7694d2b960f66336c43992	gifti	[1848, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-SubC_scale-6_desc-k226.label.gii	6aab9c4c200ffcc5caff1362b54d0f33	gifti	[1848, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-THy_scale-3_desc-k76.label.gii	811392c598ab840a0900c9112c90410d	gifti	[10880, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-TgMid_scale-4_desc-k174.label.gii	fd2ec7ab03cefb6d079b46aff5b09d08	gifti	[4416, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Thal_scale-2_desc-k105.label.gii	4ffc1373db176af21bea089103f5eee5	gifti	[30814, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Tu_scale-5_desc-k53.label.gii	547993cf59f92f7d007e5d04696194e7	gifti	[2628, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Tu_scale-6_desc-k53.label.gii	96e7b6e67e3a600634dd2b74909f5673	gifti	[2628, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VA_scale-5_desc-k130.label.gii	d83a68b1e7b4ff3e4290e3c72545da30	gifti	[4008, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VA_scale-6_desc-k130.label.gii	84fdb6d4148cf79b35eb7c63377342ea	gifti	[4008, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VCC_scale-4_desc-k282.label.gii	64eb7e0eebab53ab1ffbf8ae5d326a38	gifti	[8016, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VCbCx_scale-4_desc-k255.label.gii	0c141337117433abbcab376561edf58f	gifti	[26280, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VCo_scale-5_desc-k20.label.gii	0bf5d085962e3d98539e68d59b0a3720	gifti	[2596, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VCo_scale-6_desc-k20.label.gii	9f7e2fd1b376bfb39d8c16b268f3cf7e	gifti	[2596, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VEn_scale-5_desc-k8.label.gii	7f6f7e27501138261c7880d26f4eda8b	gifti	[1204, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VEn_scale-6_desc-k8.label.gii	50dbac0b8db32122894b7f6b3fa38882	gifti	[1204, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLA_scale-5_desc-k131.label.gii	f826bc5a88142dff045ffcc810b237b8	gifti	[4072, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLA_scale-6_desc-k131.label.gii	62a383a3cc8c1c7edb9641a32a877edf	gifti	[4072, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLPD_scale-5_desc-k135.label.gii	912dd8c92a467592466db76d3ab14d30	gifti	[2508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLPD_scale-6_desc-k135.label.gii	a794b22a3f6f9d2faed392b2827a283e	gifti	[2508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLPV_scale-5_desc-k134.label.gii	ac66ca8f1859526e6de89038bb281be6	gifti	[4428, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLPV_scale-6_desc-k134.label.gii	8c0e6e312d488192c3373524124e3a47	gifti	[4428, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLTg_scale-5_desc-k179.label.gii	725925054a90c1dee3eacbcd5218fb80	gifti	[312, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLTg_scale-6_desc-k179.label.gii	b828230bdd7994c211849d9352c21c2e	gifti	[312, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLX_scale-5_desc-k133.label.gii	fe824d7c2645eae7b6c2d0452eb886d8	gifti	[1488, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VLX_scale-6_desc-k133.label.gii	d0e851b5d0076f4c111318ae22e550d9	gifti	[1488, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VMH_scale-5_desc-k80.label.gii	2dfc2fef73715077b5925b8cd0b2ddf5	gifti	[1514, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VMH_scale-6_desc-k80.label.gii	ef61a453b179b3e8200c022f79e2b97f	gifti	[1514, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VMPo+VMB_scale-5_desc-k138.label.gii	a96fda2552f417cf9c4fc6b952f78f89	gifti	[1548, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VMPo+VMB_scale-6_desc-k138.label.gii	a70182d72ef192bd098aaa7d9a702018	gifti	[1548, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VM_scale-5_desc-k140.label.gii	c7bc21679535f3236607db8f33e5b0e3	gifti	[2308, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VM_scale-6_desc-k140.label.gii	121bae577611e7f7bbe61a8f7e52c67b	gifti	[2308, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VMed_scale-3_desc-k311.label.gii	ab0f8b92f795544daa417a99c4c1df59	gifti	[12568, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VMid_scale-3_desc-k193.label.gii	3ccde0d8fa2a99d26e4dea79a7c8f6bf	gifti	[12832, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPHy_scale-4_desc-k95.label.gii	778c1d8b99f7847f49abab01d2a47ab8	gifti	[1574, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPI_scale-5_desc-k139.label.gii	03c6636f07637039dd395f7f42b523a5	gifti	[1416, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPI_scale-6_desc-k139.label.gii	7b73cd55d57e8a2590a8872626245d0e	gifti	[1416, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPM+VPL_scale-5_desc-k137.label.gii	ba48c672289bceb44db5aaff18da1772	gifti	[3532, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPM+VPL_scale-6_desc-k137.label.gii	c4cfdf710b83a166ffba76955e915c22	gifti	[3532, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VP_scale-5_desc-k60.label.gii	e3147b997e10936e03b955b6cc5fcf73	gifti	[2888, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VP_scale-6_desc-k60.label.gii	cdb95d10f8af0db1c399a4a5f3d253b7	gifti	[2888, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPal_scale-3_desc-k5.label.gii	234e835db49b6c991e6682e9bd173480	gifti	[5756, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VPons_scale-3_desc-k224.label.gii	8e6cc99df989616611cbd38223e4fba8	gifti	[27608, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VStr_scale-4_desc-k51.label.gii	ac7b9db22110d480a14ae8bd065a29ab	gifti	[7100, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VTA_scale-5_desc-k200.label.gii	6de7b28aa9f307b9daa79f92041caabb	gifti	[2742, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VTA_scale-6_desc-k200.label.gii	440396edd3e4e91502c6aa94e990d21b	gifti	[2742, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VTHy_scale-4_desc-k79.label.gii	38c4268a5c12b7483640144a5dc2ffe1	gifti	[2318, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-VThal_scale-3_desc-k128.label.gii	86867a5f8b7f9baef0511faf358c69f8	gifti	[13692, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Ve_scale-5_desc-k283.label.gii	09c3d2b0788cb83d472e5b69bd890271	gifti	[4812, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-Ve_scale-6_desc-k283.label.gii	7b8ec8c7fce2a847f50977fae8a8046c	gifti	[4812, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ZI+H_scale-3_desc-k104.label.gii	7836ad490a117ec1a4c0fad75f2965b3	gifti	[3764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ZI+H_scale-4_desc-k104.label.gii	cf31038cb8ecaaf1f9990bd249d9f711	gifti	[3764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ZI+H_scale-5_desc-k104.label.gii	28711294656693356964d4713291db69	gifti	[3764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ZI+H_scale-6_desc-k104.label.gii	339c04f407e3e3bf3cba398cbf95f89a	gifti	[3764, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ac_scale-5_desc-k59.label.gii	3cd490329667248e619d127e29c22b6e	gifti	[6318, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ac_scale-6_desc-k59.label.gii	46fd97ec40847b11c1b4915c7aca536d	gifti	[6318, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-al_scale-6_desc-k58.label.gii	32be4737c222fad765b2091bf9c6a5e2	gifti	[1136, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-bsc_scale-5_desc-k149.label.gii	4fa5e0ec268280aac731996208d4035e	gifti	[1800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-bsc_scale-6_desc-k149.label.gii	405dfae999bb4a4e49eb33682849100f	gifti	[1800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-cap_scale-6_desc-k111.label.gii	7734baf7c56f491f0e803aeb849f4805	gifti	[1104, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-cp_scale-5_desc-k203.label.gii	20c705e1071c3e091530c6a470f71f0e	gifti	[6712, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-cp_scale-6_desc-k203.label.gii	df588af145689708ecd128dc315373c7	gifti	[6712, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-cst_scale-5_desc-k318.label.gii	c5668220daa5985140f729e50cf4caf0	gifti	[2128, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-cst_scale-6_desc-k318.label.gii	74d542e24463423da5cd1e360cb95e81	gifti	[2128, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-di_scale-1_desc-k74.label.gii	40f1fdd44bf20fa4cc38a12758e4e0b2	gifti	[42846, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-f_scale-3_desc-k15.label.gii	ccc72cabe1760cfc5e268e743a6e7c9f	gifti	[6074, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-f_scale-4_desc-k15.label.gii	d6bf4bfa89b44ad396d71ff1282476bc	gifti	[6074, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-f_scale-5_desc-k15.label.gii	0529cbc0bcc75f09653f1ef400572904	gifti	[6074, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-f_scale-6_desc-k15.label.gii	2847935ea5aea0054bb6ad587ab4c28b	gifti	[6074, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-fi_scale-5_desc-k14.label.gii	dd9e98c6472fb4597fb3457790892bc9	gifti	[2012, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-fi_scale-6_desc-k14.label.gii	db4db736f91e4571f96bdd10a3e84623	gifti	[2012, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ic_scale-5_desc-k50.label.gii	ae92e24c0d67add48d12a37fbf9409d8	gifti	[15800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ic_scale-6_desc-k50.label.gii	e7cc1b150ea75bfd7220c12ca4ad61f3	gifti	[15800, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-icp_scale-5_desc-k243.label.gii	5b07913aded48434bb4aece3bec62216	gifti	[4544, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-icp_scale-6_desc-k243.label.gii	de6ae9c6405787f8fa2a09c8572632a5	gifti	[4544, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ll+_scale-4_desc-k220.label.gii	3c5d0a42977cd784309e5d279a677a7a	gifti	[3040, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ll_scale-5_desc-k221.label.gii	555f2df4d439028b9d3e9e79514dfec1	gifti	[3196, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ll_scale-6_desc-k221.label.gii	5451f6e9248ec28253db6748c9486979	gifti	[3196, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-lpAmy_scale-4_desc-k22.label.gii	2d7c9e1d308b49df25bb86bfcc7da5f0	gifti	[9604, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mAmy_scale-4_desc-k35.label.gii	c17dab64299e2ed5c1587230185310d7	gifti	[4084, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mRt_scale-5_desc-k183.label.gii	fab17441d45f5d858d85245493d4fee7	gifti	[5724, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mRt_scale-6_desc-k183.label.gii	c678b4c3c07b49a9dcd29833c342ae96	gifti	[5724, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mcp_scale-6_desc-k240.label.gii	b01050631e42a49c058267acc9c4d126	gifti	[19462, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-me5_scale-5_desc-k214.label.gii	06652931b6f161365898ec576f177eaf	gifti	[108, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-me5_scale-6_desc-k214.label.gii	5acc9351a92ea36ab71b42e7bf949333	gifti	[108, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mes_scale-1_desc-k162.label.gii	7138536b963caf97ff1345aed4a277c6	gifti	[25724, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-met_scale-1_desc-k204.label.gii	cde8c0f46a8b5284b2d5fa2cef834a14	gifti	[120478, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ml_scale-5_desc-k233.label.gii	38827d7cdaef03f8c74752b93066e393	gifti	[4932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-ml_scale-6_desc-k233.label.gii	ff94e5873b44c5fa7dd5bca9ca4432ce	gifti	[4932, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mlf_scale-5_desc-k188.label.gii	5009655c4a306807fbe5c5bc87f55ae8	gifti	[3340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-mlf_scale-6_desc-k188.label.gii	a9accffe2cade4afa6e60eca75d05e36	gifti	[3340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-myel_scale-1_desc-k279.label.gii	3debab0e5d2122f714f245e68b67ca68	gifti	[25190, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-n3_scale-5_desc-k202.label.gii	7bbb20cd7fb70ec0d9d739a3020a1a2a	gifti	[1340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-n3_scale-6_desc-k202.label.gii	5fb04d70563f1162b840bde9dbf4549c	gifti	[1340, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-n4_scale-5_desc-k171.label.gii	bddb68134b55892f89b70a3f18cb61cb	gifti	[364, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-n4_scale-6_desc-k171.label.gii	bf74731cdc80d9133d2ca5aabf1f71cc	gifti	[364, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-n8_scale-5_desc-k285.label.gii	31ff485758217e380b5b28113eb7219d	gifti	[1976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-n8_scale-6_desc-k285.label.gii	f2b674c83335a539031fd3684090384b	gifti	[1976, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-obex_scale-5_desc-k296.label.gii	dfb70a17185cd3b8fad5814c45bfa205	gifti	[36, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-obex_scale-6_desc-k296.label.gii	c9a5189150204c48298d13b8d7f8e0ea	gifti	[36, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-oc_scale-5_desc-k244.label.gii	6f4c254d68818aac5afa579f07311044	gifti	[4012, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-oc_scale-6_desc-k244.label.gii	93a2b4ea2d263c46520ca57e49ee80bf	gifti	[4012, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-opt_scale-4_desc-k70.label.gii	d3bc54b3ccf5e93b63f8da8e17ce83c4	gifti	[9258, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-opt_scale-5_desc-k70.label.gii	ea9afbaac1c0605d4258fdad57424dc0	gifti	[9258, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-opt_scale-6_desc-k70.label.gii	fc0dcf440c063f0d6b6f476f3ddbb3ce	gifti	[9258, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-p1Rt_scale-5_desc-k161.label.gii	e7597bc9e65db175c3387a48fcfac7c7	gifti	[2132, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-p1Rt_scale-6_desc-k161.label.gii	1e095f1bddc25815732064cca7e7f2fb	gifti	[2132, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-pAmy_scale-3_desc-k17.label.gii	229a8708160890001092777cf97c4c01	gifti	[10488, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-pc_scale-6_desc-k158.label.gii	37755c2397a695bd0418080e3bb8e52f	gifti	[396, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-pdAmy_scale-4_desc-k38.label.gii	f7d7266363eeca5689c4d4644aad86d6	gifti	[5044, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-py_scale-5_desc-k316.label.gii	266f119e7679b9f9a3583178f3612616	gifti	[6768, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-py_scale-6_desc-k316.label.gii	9ada94cd9e8596fd373a5ac86688219f	gifti	[6768, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-pyx_scale-5_desc-k317.label.gii	c6c534c2f619a0518b6c1b4664561b56	gifti	[1456, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-pyx_scale-6_desc-k317.label.gii	dba7414ccfdd8b1494ef4a25dfcc476b	gifti	[1456, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-rapheMid_scale-4_desc-k189.label.gii	5d192d1eefdbbd2eb3736a0e2448b2a8	gifti	[3980, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-retPons_scale-4_desc-k225.label.gii	ab7b9a6a994e7df137c9f1ea1350ea5a	gifti	[9212, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-s5_scale-6_desc-k238.label.gii	96877d17aed42ee29708da56d3a03040	gifti	[1900, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-scp_scale-6_desc-k210.label.gii	3671852c216c0d9f82015de026fe9ff9	gifti	[3120, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-spAmy_scale-3_desc-k32.label.gii	2236960c09ab35c8fe1e06a4510333c5	gifti	[9424, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-spf_scale-5_desc-k237.label.gii	7bd6d8f4a97256ed30b08dfb9bbbfbd4	gifti	[20318, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-stAmy_scale-4_desc-k33.label.gii	ec878ff981e38170a17ed372638c1321	gifti	[1584, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-tel_scale-1_desc-k1.label.gii	4670ec712c6dfd51fd11b91f6651319a	gifti	[113958, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-tfp_scale-6_desc-k239.label.gii	396a3279778b698a17ade06e35ba58d5	gifti	[1252, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-tgPons_scale-4_desc-k216.label.gii	8e2d9bc72279f159558b1b0431c8d621	gifti	[2034, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-tz_scale-5_desc-k234.label.gii	724f38c584a8adf99a2d437b7381518b	gifti	[1508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-tz_scale-6_desc-k234.label.gii	08ab8299052c6477ceb3f30269df1b6c	gifti	[1508, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-vmt_scale-4_desc-k315.label.gii	27f71a226b8c01805ff9f8840d55ffd1	gifti	[9604, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-vpAmy_scale-4_desc-k18.label.gii	9c8abe35ccfad15c9b58269e05550589	gifti	[5604, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-wmCB_scale-3_desc-k242.label.gii	05dae3243abef4e4a49b5554fe958182	gifti	[7240, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-wmCB_scale-4_desc-k242.label.gii	1b26670d8a2cbe21ce80b8a97f6cb5f9	gifti	[7240, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-xscp_scale-5_desc-k228.label.gii	67a1b29b67f89615c88efa7ed854a2a4	gifti	[1484, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_atlas-SARM_label-xscp_scale-6_desc-k228.label.gii	19522ee46ccf8ec22d4149baa06165ab	gifti	[1484, 3]	n/a	n/a	float32	NIFTI_INTENT_POINTSET	2
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_T1w.nii.gz	da02fc99884ed9fa91b342fde32cafbf	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_desc-level1_dseg.nii.gz	51105d7dff64dcf5817487a9ddaf724b	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_desc-level2_dseg.nii.gz	2bd44299c4ec29a0530f396ebd7f5075	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_desc-level3_dseg.nii.gz	57469e50181ccebd933419257967caa0	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_desc-level4_dseg.nii.gz	13b6847c14bae800ff912ceb7a24f9b7	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_desc-level5_dseg.nii.gz	7561ff7cadb170041573f647c9e9644d	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_desc-level6_dseg.nii.gz	b58d7bef9373e1954dbdd66e8461591c	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-CHARM_dseg.nii.gz	2adf02a73450c3a02aa458a5671faf3b	nifti1	[400, 400, 300, 1, 6]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-D99_dseg.nii.gz	e82e50fadde100196a98c3fd40948502	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_desc-level1_dseg.nii.gz	1abdb7f04345985187ea2b7f9f4e467e	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_desc-level2_dseg.nii.gz	8c8b7fa8b664c81a4346994ffc583ec3	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_desc-level3_dseg.nii.gz	91ad5cabdae03bd59b6462b1d594579b	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_desc-level4_dseg.nii.gz	0b9d22442e513ffc46a36e2a2ea1ca9b	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_desc-level5_dseg.nii.gz	12f632d743744ce1791080ba190b9fe4	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_desc-level6_dseg.nii.gz	4b20f3bf5fc6a9486bf4bd1739be37f8	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_atlas-SARM_dseg.nii.gz	08870f56bccd41a968f7711eef410ea7	nifti1	[400, 400, 300, 1, 6]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-GM_mask.nii.gz	1eb7c2e5de2e07a6dc2313dc21f9417d	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-brain_T1w.nii.gz	911e206e56e198c9506748dc400b1f10	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-brain_mask.nii.gz	633ee28fd8778a2d4903be7c14ffabdf	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-cerebellum_mask.nii.gz	9fefc0fb6133b3ecf882d704165c0c88	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-hemi_mask.nii.gz	8eb37301ae30218aa4e25f5700dbeb5c	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-tissue_dseg.nii.gz	bcc4f4896791414deb0ff7e3585190bd	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-1_desc-ventricles_mask.nii.gz	ef7bf6f7bf972d6958f49cd98ff0118d	nifti1	[400, 400, 300]	[0.25, 0.25, 0.25]	[-49.875, -38.75, -20.5]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_T1w.nii.gz	4c41cd6a25e9ba0c5e58842fe575b3f7	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_desc-level1_dseg.nii.gz	383c0271758ba40b6734f6d5b3cd2a43	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_desc-level2_dseg.nii.gz	297d784657b88bf87e1c1c2eb131f957	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_desc-level3_dseg.nii.gz	78afb52611cb7f0dcdb2d3b0e98fe339	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_desc-level4_dseg.nii.gz	0842eb88f9a99e284393cd76627dbe78	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_desc-level5_dseg.nii.gz	edf8069fd38d85c51bfee355d84798f4	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_desc-level6_dseg.nii.gz	e7020fbaefc98d61a213576211913415	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-CHARM_dseg.nii.gz	aee8b008b1a12f4f167e48208ef3b752	nifti1	[128, 156, 100, 1, 6]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-D99_dseg.nii.gz	64450317c92eb4021fdc638b306b3352	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_desc-level1_dseg.nii.gz	ba42dd01237c0e1aae464af0a85a27af	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_desc-level2_dseg.nii.gz	5ab0a9fc3672bbd371c020f607bf636a	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_desc-level3_dseg.nii.gz	f91c02e049b2cae3b9002ae0172f19aa	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_desc-level4_dseg.nii.gz	76e2d6f11f04cab54b8493ee14a71b21	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_desc-level5_dseg.nii.gz	5be12c1768bb201db2565c48d84b86aa	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_desc-level6_dseg.nii.gz	81136d4449f2beb55f44fb2e00b0968c	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_atlas-SARM_dseg.nii.gz	c88a0cd8194d6e35ede24bd3e71acf62	nifti1	[128, 156, 100, 1, 6]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-GM_mask.nii.gz	2d41e69cc616b978a38cde8ada2b002e	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-brain_T1w.nii.gz	3659ef424ce05a0dbefed4cb3cd52ff3	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	int16	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-brain_mask.nii.gz	ebff2e5a0f51dfd6b06209ef7403c9c7	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-cerebellum_mask.nii.gz	2af5c5749f3813456ccdc9b5aa37fc78	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-hemi_mask.nii.gz	d65590080f2ccd2a11d6989e180a502d	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-tissue_dseg.nii.gz	bda3d741123188b1c70e3e56fcdcf9e1	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-NMT31Sym/tpl-NMT31Sym_res-2_desc-ventricles_mask.nii.gz	e5bd48ea8b61b789fb688e60f22c8799	nifti1	[128, 156, 100]	[0.5, 0.5, 0.5]	[-31.75, -27.625, -7.875]	uint8	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_T1w.nii.gz	d58c4b31640b60ef0911fd173c0cb52d	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	int16	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_atlas-WHS_desc-Cerebrum3TissueLabels_dseg.nii.gz	c081c0e987922860aa5e2290c0b3fa5f	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	uint8	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_desc-CSF_probseg.nii.gz	d2fd32445c9ce102003225da2fc5224a	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	float32	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_desc-GM_probseg.nii.gz	a3e2b0caeff4acac5a24404ccbc975e3	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	float32	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_desc-WM_probseg.nii.gz	f1b18a699b9520d473203e98067bc9e7	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	float32	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_desc-brain_T1w.nii.gz	15079dd57f52ca6cffde0f92eb02e82f	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	int16	none	n/a
+tpl-RESILIENT/cohort-1/tpl-RESILIENT_cohort-1_desc-brain_mask.nii.gz	44b893ea2c5214e77c45c6b9b8d1c912	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.582073, -12.032958, -12.457709]	uint8	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_T1w.nii.gz	5670fe947ef733108da89930a0c86e6c	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	int16	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_atlas-WHS_desc-Cerebrum3TissueLabels_dseg.nii.gz	971472b949a15d4931e0984ab35ece5e	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	uint8	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_desc-CSF_probseg.nii.gz	7b0a6de89cbf4d45e680d35e6b231bd8	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	float32	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_desc-GM_probseg.nii.gz	c009d036b37c2f258c1654d0df89ee2d	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	float32	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_desc-WM_probseg.nii.gz	2295a1b15f19b958558ec592b8bb7aae	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	float32	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_desc-brain_T1w.nii.gz	30a87c3e964bc8a30e9dfe33e2f5ea3f	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	int16	none	n/a
+tpl-RESILIENT/cohort-2/tpl-RESILIENT_cohort-2_desc-brain_mask.nii.gz	395525b49791dc90a4e2ef8cfac495bb	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.155288, -12.259093]	uint8	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_T1w.nii.gz	9fc7c93c40f21aa8a7a724a45619d85e	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	int16	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_atlas-WHS_desc-Cerebrum3TissueLabels_dseg.nii.gz	c9da8392be7afe31e046ca3331239959	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	uint8	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_desc-CSF_probseg.nii.gz	1cad228ab1dd67acf047ef96b7f4a5e4	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	float32	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_desc-GM_probseg.nii.gz	e5e6ad27cac843fe6787ed4c6d001598	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	float32	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_desc-WM_probseg.nii.gz	874810a8bd25b0080eed7a9c03628a0d	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	float32	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_desc-brain_T1w.nii.gz	e46272e6b74307fb7d1d94aabc67a468	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	int16	none	n/a
+tpl-RESILIENT/cohort-3/tpl-RESILIENT_cohort-3_desc-brain_mask.nii.gz	8ef82cc3c58bf64529923235bfb60fbd	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-14.865378, -12.006577, -13.035784]	uint8	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_T1w.nii.gz	b2cfb8c8f54751f5b44e862a10c90e3e	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	int16	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_atlas-WHS_desc-Cerebrum3TissueLabels_dseg.nii.gz	8926e964c74ad90d7ed9f10d53f4ddbb	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	uint8	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-CSF_probseg.nii.gz	20ee04f8d4f79cb07124113bb7e6b704	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	float32	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-GM_probseg.nii.gz	34769b855a61c12b62f7a78ffa533d78	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	float32	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-WM_probseg.nii.gz	03581b09de763790df3385b4a1f94d04	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	float32	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-brain_T1w.nii.gz	7bffd3073e2c3deec48966f90f4cec83	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	int16	none	n/a
+tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-brain_mask.nii.gz	28f55b0edf6f6740d2f828ae1f0e5364	nifti1	[160, 160, 128]	[0.19, 0.19, 0.19]	[-15.112904, -12.629748, -14.358921]	uint8	none	n/a
+tpl-SUIT/tpl-SUIT_T1w.nii.gz	b5d02f6ea8533953ee7d8eeafcb3e795	nifti1	[141, 95, 87]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	int16	none	n/a
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_dseg.nii.gz	fc5e16f814b18f7ad2e2dc4ecc9daa8b	nifti1	[141, 95, 87]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	uint8	label	n/a
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_stat-confidence_dseg.nii.gz	4cc0e679ccc52d0e2f424ec93cec2a33	nifti1	[141, 95, 87]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	float32	none	n/a
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_dseg.nii.gz	40adf4992556482a7bc58f6e6e74a910	nifti1	[141, 95, 87]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	uint8	label	n/a
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_stat-confidence_dseg.nii.gz	ad2830453c204df20d4bed6568ed3ef1	nifti1	[141, 95, 87]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	float32	none	n/a
+tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_dseg.nii.gz	262bae4eac672d9b0d15c99446b0343c	nifti1	[141, 95, 87]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	uint8	label	n/a
+tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_probseg.nii.gz	ee5ae374e732649a375ae285749a953a	nifti1	[141, 95, 87, 34]	[1.0, 1.0, 1.0]	[-70.0, -100.0, -75.0]	float32	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_T1w.nii.gz	22263c20aa2cc40aeec4b98cc3395438	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_atlas-AAL_dseg.nii.gz	2ba8bb37adc09c6454d469b115bd7d31	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-brain_T1w.nii.gz	e54ee5dcb8ca5a60f1391ea2561d986f	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-cerebrum_T1w.nii.gz	a3800ca249cabb59c49bbd716e688e0a	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-cerebrum_dseg.nii.gz	bfcf41e4088d3cc496ce73cbee4063e9	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-BrainCerebellumExtraction_mask.nii.gz	79d7bc45d8eb25b218f7a66933c93208	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-CSF_probseg.nii.gz	cf6903aab4e2d10557d25a88d177f2ee	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-GM_probseg.nii.gz	24a1e3ba58c924d5e4c428ded5931541	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-WM_probseg.nii.gz	686f047bb8dab0d0d8bc143a881ea9b2	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-all_desc-avgseg_probseg.nii.gz	610ebe8106847172afb6a0bd7e1a0d7b	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-brain_mask.nii.gz	a8fb6441fccc381ea73527f991c1a846	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-brain_probseg.nii.gz	c8f822d00589535e7157f51e1bddf93f	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-cerebrum_probseg.nii.gz	d8ce85346c0f3a49b3935543a0c5a8aa	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_T1w.nii.gz	fa43db5a57843234a494f395cdd02afa	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_atlas-AAL_dseg.nii.gz	7880be6aa51e807e2d2d2bd21fd4a1d0	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_desc-brain_T1w.nii.gz	8db3ca2baa9dce2c8373d461225bc6fc	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_desc-cerebrum_T1w.nii.gz	dc991c5149473a3d48073c0f13ff1fbb	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_desc-cerebrum_dseg.nii.gz	8a4f27116320a919e2fe76655e9b6845	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-BrainCerebellumExtraction_mask.nii.gz	a22c4320956a86ce855748e04ca07717	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-CSF_probseg.nii.gz	ee2b39186a8c232a498708e06d62baaa	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-GM_probseg.nii.gz	7968f4db5b349d5b0d6e4d27d4ec5cfe	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-WM_probseg.nii.gz	1010ffc1eec3493dc8769cd8735588c9	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-all_desc-avgseg_probseg.nii.gz	81d4be87959fd8ed34a6e5854235beb6	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-brain_mask.nii.gz	309fbb1211981199c66a3d7943e82276	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-brain_probseg.nii.gz	c1f062f4c41a36adae721dcb022f4332	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-2/tpl-UNCInfant_cohort-2_label-cerebrum_probseg.nii.gz	42e286ed9022a024b49436e366b467ff	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_T1w.nii.gz	bd4f0cb972fd8c5927294ddf490ea5da	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_atlas-AAL_dseg.nii.gz	af7c176ee378788eeec2c4ad1036d2a8	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_desc-brain_T1w.nii.gz	5f79667b5933fab718c274e929ba0b3b	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_desc-cerebrum_T1w.nii.gz	679a34e42ca8feb1cfb22756a0557d1a	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	int16	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_desc-cerebrum_dseg.nii.gz	593ae3090db336204d847ad53d6e136d	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-BrainCerebellumExtraction_mask.nii.gz	caa5f4f751d4bf46cb3cfdb9b8d30fa4	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-CSF_probseg.nii.gz	1b00d6f75d6a3278ae562214b14cf3b9	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-GM_probseg.nii.gz	f60c64feb5a35e294f8cadb523e169a2	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-WM_probseg.nii.gz	895f3c7cbd3dfd10bce2a85846241401	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-all_desc-avgseg_probseg.nii.gz	30ad30434ae4f98627802d6063e20233	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-brain_mask.nii.gz	6e736f3a8c9e60626b9d6e38ef52b2ba	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	uint8	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-brain_probseg.nii.gz	bf3462d0d1e93970ce9126e4544dc83a	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-UNCInfant/cohort-3/tpl-UNCInfant_cohort-3_label-cerebrum_probseg.nii.gz	e6765ea1346f5159ceb7f2bcb4f45924	nifti1	[181, 217, 181]	[1.0, 1.0, 1.0]	[-89.0, -125.0, -71.0]	float32	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_atlas-VALiDATe_dseg.nii.gz	3f3287fc23b2d81a087a89ef527e085f	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	uint8	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_FA.nii.gz	4fab93345169de32dab72e87e59e3f22	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_MD.nii.gz	e9568a72debb1b41c1fe820880e96f55	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_PD.nii.gz	ef7f13e31094614dea39893701685bb7	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T1w.nii.gz	4705e545170253b627a6a007f3320801	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T2w.nii.gz	f4b6a5ec71cdc793cb1f6be05077ff32	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_mask.nii.gz	6be00a1a649f51997fa3c6990107fcd7	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	uint8	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_FA.nii.gz	d27e3cc6032a8206ccd665dad59065e7	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_T1w.nii.gz	b94054a389918e4f1c41a905464b4dda	nifti1	[212, 212, 212]	[0.3, 0.3, 0.3]	[-31.5, -31.5, -31.5]	int16	none	n/a
+tpl-WHS/tpl-WHS_res-2_desc-brain_probseg.nii.gz	5d60eaaf791afc81d0891587703d7f88	nifti1	[200, 400, 200]	[0.1, 0.1, 0.1]	[-9.53125, -24.335938, -9.6875]	float32	none	n/a
+tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_label.gii	e3dce493fa61dd53553738ed6de25a2b	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_myelinmap.func.gii	b1a41ff4a43caa0d5a8f76d890570dbe	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_roi.shape.gii	ab6e5085d10129975d4820620ea53152	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-R_den-32k_label.gii	f18af37454714006b24f08d92d5fb039	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-R_den-32k_myelinmap.func.gii	e64b60c0f2639c398facbfbfa3a4b362	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-R_den-32k_roi.shape.gii	2fd47df67a764661f725b1455760a8da	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-37/tpl-dhcpAsym_cohort-37_hemi-L_den-32k_label.gii	d431ff00d35fb4c7fdec9abd47a61b2f	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-37/tpl-dhcpAsym_cohort-37_hemi-L_den-32k_myelinmap.func.gii	c66eddd54ae533bf4758ed67a5c8aab6	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-37/tpl-dhcpAsym_cohort-37_hemi-L_den-32k_roi.shape.gii	90a290276452284f2cecc782db6ff135	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-37/tpl-dhcpAsym_cohort-37_hemi-R_den-32k_label.gii	1ba8bd911793179c844650de635172b5	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-37/tpl-dhcpAsym_cohort-37_hemi-R_den-32k_myelinmap.func.gii	2159508d918852c29c9dacf7be56c170	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-37/tpl-dhcpAsym_cohort-37_hemi-R_den-32k_roi.shape.gii	c66fd7bd38b6ddc32251a15f19800056	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-38/tpl-dhcpAsym_cohort-38_hemi-L_den-32k_label.gii	d94fb17b569272b707e046d94f7dcfd6	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-38/tpl-dhcpAsym_cohort-38_hemi-L_den-32k_myelinmap.func.gii	6d8dd11d96f2ee364e1a3312c9e40fc4	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-38/tpl-dhcpAsym_cohort-38_hemi-L_den-32k_roi.shape.gii	1a3d20edb032463d94eb462a55a5a564	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-38/tpl-dhcpAsym_cohort-38_hemi-R_den-32k_label.gii	b4d7e01403f6f047e8fec3b31cb26e14	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-38/tpl-dhcpAsym_cohort-38_hemi-R_den-32k_myelinmap.func.gii	45a7fe1e22954550dd89c05a55198874	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-38/tpl-dhcpAsym_cohort-38_hemi-R_den-32k_roi.shape.gii	fd7b4af3176eb797cd80a4e8c4c9e54a	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-39/tpl-dhcpAsym_cohort-39_hemi-L_den-32k_label.gii	30a392f473b75ede2ac52845853292e0	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-39/tpl-dhcpAsym_cohort-39_hemi-L_den-32k_myelinmap.func.gii	55be74508f245d72bfa3087b9789f49e	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-39/tpl-dhcpAsym_cohort-39_hemi-L_den-32k_roi.shape.gii	41e49dcf2468e99060c44a4197160756	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-39/tpl-dhcpAsym_cohort-39_hemi-R_den-32k_label.gii	af32b1462603246134aeba77fc0171a6	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-39/tpl-dhcpAsym_cohort-39_hemi-R_den-32k_myelinmap.func.gii	e127460243154f9b02f9a1bfdd232f76	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-39/tpl-dhcpAsym_cohort-39_hemi-R_den-32k_roi.shape.gii	8e10ea29c8e39d5ddd7de7d01add5cc3	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-40/tpl-dhcpAsym_cohort-40_hemi-L_den-32k_label.gii	91055d84bb383a8ae2909d4dd65b5364	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-40/tpl-dhcpAsym_cohort-40_hemi-L_den-32k_myelinmap.func.gii	367bd88edfd045362280b5c4f3da7568	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-40/tpl-dhcpAsym_cohort-40_hemi-L_den-32k_roi.shape.gii	94a04ca52e5a50886ef5deca7a2afef7	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-40/tpl-dhcpAsym_cohort-40_hemi-R_den-32k_label.gii	63d47786dbc5f0effe27377d9fc0e5b9	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-40/tpl-dhcpAsym_cohort-40_hemi-R_den-32k_myelinmap.func.gii	e8e6e856e8e6a799176eefa1670d2ea4	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-40/tpl-dhcpAsym_cohort-40_hemi-R_den-32k_roi.shape.gii	35fb0aa448bfbe5f88a530941e1648cf	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-41/tpl-dhcpAsym_cohort-41_hemi-L_den-32k_label.gii	4fc643e10420a7eb09aa48bf2b2c477e	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-41/tpl-dhcpAsym_cohort-41_hemi-L_den-32k_myelinmap.func.gii	e84da68d6b159232ad8fc8cdad8b5562	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-41/tpl-dhcpAsym_cohort-41_hemi-L_den-32k_roi.shape.gii	f594959c9c687331d3decaec57f5564a	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-41/tpl-dhcpAsym_cohort-41_hemi-R_den-32k_label.gii	111fd4da9ad7170e4283606e50c4c4df	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-41/tpl-dhcpAsym_cohort-41_hemi-R_den-32k_myelinmap.func.gii	851d056af098ceac22d006a329e36b1f	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-41/tpl-dhcpAsym_cohort-41_hemi-R_den-32k_roi.shape.gii	f93b799e3dd4d86513d82153f36da6dd	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-42/tpl-dhcpAsym_cohort-42_hemi-L_den-32k_label.gii	7dd0725915d01dc92469ff8f6d602886	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-42/tpl-dhcpAsym_cohort-42_hemi-L_den-32k_myelinmap.func.gii	a6de00112f8c70611955095c597fa2ed	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-42/tpl-dhcpAsym_cohort-42_hemi-L_den-32k_roi.shape.gii	597daaef425691c1782838bf660d6fda	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-42/tpl-dhcpAsym_cohort-42_hemi-R_den-32k_label.gii	7a5623c207f0daaa6dcb00eff6efa0fe	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-42/tpl-dhcpAsym_cohort-42_hemi-R_den-32k_myelinmap.func.gii	2bda2fca40899d823ae59b19619ef04a	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-42/tpl-dhcpAsym_cohort-42_hemi-R_den-32k_roi.shape.gii	ba1cdd00c050c4ae1b56dc410b3ca695	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-43/tpl-dhcpAsym_cohort-43_hemi-L_den-32k_label.gii	88737a0c9a6c5a451b3b141f1b59eab9	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-43/tpl-dhcpAsym_cohort-43_hemi-L_den-32k_myelinmap.func.gii	5533618ea0abda11b5545c5fae31ad1b	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-43/tpl-dhcpAsym_cohort-43_hemi-L_den-32k_roi.shape.gii	eaabef0225dd248fe61f696333b0911e	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-43/tpl-dhcpAsym_cohort-43_hemi-R_den-32k_label.gii	342479f76766e56a302b6c363bde0c77	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-43/tpl-dhcpAsym_cohort-43_hemi-R_den-32k_myelinmap.func.gii	208e3a7c693440b117ae1214a0b5f19b	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-43/tpl-dhcpAsym_cohort-43_hemi-R_den-32k_roi.shape.gii	713a0a7a0339b80c931e9ece2c118f31	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-44/tpl-dhcpAsym_cohort-44_hemi-L_den-32k_label.gii	d51bb9cdeb97b9b48757cad68642573c	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-44/tpl-dhcpAsym_cohort-44_hemi-L_den-32k_myelinmap.func.gii	fbd85df56e4c5c93553e236a6f424c35	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-44/tpl-dhcpAsym_cohort-44_hemi-L_den-32k_roi.shape.gii	ff67098b5a2eedcce8b7c7dc6cbd6899	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpAsym/cohort-44/tpl-dhcpAsym_cohort-44_hemi-R_den-32k_label.gii	c6407c896c4148d8242d7cd18f46ddb8	gifti	[32492]	n/a	n/a	int32	NIFTI_INTENT_LABEL	1
+tpl-dhcpAsym/cohort-44/tpl-dhcpAsym_cohort-44_hemi-R_den-32k_myelinmap.func.gii	23a187c7e5c416eaad03e67b84d418ba	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-dhcpAsym/cohort-44/tpl-dhcpAsym_cohort-44_hemi-R_den-32k_roi.shape.gii	7af8630f67684e534b89c41a048d3f09	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_T1w.nii.gz	747a159e877131cdcadcfab625bf77d9	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_T2w.nii.gz	e90e6672a169f0b5b0c9234d933c7b17	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_desc-brain_mask.nii.gz	2af4d31542ce7137bc5b3e74817d7d7c	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_desc-structures_dseg.nii.gz	e1ca2e434175116943b1120b9fe5249a	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_desc-structures_probseg.nii.gz	d925022227dc59ae015fda4de2d68ab3	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_desc-tissues_dseg.nii.gz	5a07fd78b51180b5b43ba9405a290361	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-36/tpl-dhcpVol_cohort-36_desc-tissues_probseg.nii.gz	2ae650085ce863a912596c558e9ba619	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_T1w.nii.gz	5bd84ba08de36a8a9a5c8e8d532f1ab6	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_T2w.nii.gz	5fb8501f5f58c4a52737112c684a4383	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_desc-brain_mask.nii.gz	f5716452e9145722123f5f1c23e747da	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_desc-structures_dseg.nii.gz	e4a19cc9fd424257a9fbe1ed9dc081e8	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_desc-structures_probseg.nii.gz	9f7611e77333c0ec678ca1fd91b2a482	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_desc-tissues_dseg.nii.gz	37cd16327652844ca75084e2275c6cab	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-37/tpl-dhcpVol_cohort-37_desc-tissues_probseg.nii.gz	3e55c16fcf641d3d452a91f347384759	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_T1w.nii.gz	d0911c4549b362868b2c7f3f00b17eb4	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_T2w.nii.gz	0f84e1ce0af26d9ce42e2c31f9dbc7fc	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_desc-brain_mask.nii.gz	66850ce3c88129bc73dd9f8270077626	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_desc-structures_dseg.nii.gz	dc934473ac58cb88e3377ac9ee937073	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_desc-structures_probseg.nii.gz	d601b650802c86d1392d95d45f49494a	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_desc-tissues_dseg.nii.gz	95118619d7ea965ce8e28a057aa6daf1	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-38/tpl-dhcpVol_cohort-38_desc-tissues_probseg.nii.gz	e9e353882324529ce73a9f6aed2b089d	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_T1w.nii.gz	8e1802e3fe1be326b6c3a15bbd329071	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_T2w.nii.gz	02d1261dbbd81e25a9699f0a9dc8c597	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_desc-brain_mask.nii.gz	636b46f33eb61a28b355fb8d5d066bb3	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_desc-structures_dseg.nii.gz	462c855d54cef6495594bd938317c7bb	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_desc-structures_probseg.nii.gz	513df872331abb35bf0c78c02699f7d9	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_desc-tissues_dseg.nii.gz	9bbbb543fdc1831f57118ad1b8f6e31a	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-39/tpl-dhcpVol_cohort-39_desc-tissues_probseg.nii.gz	98f4a76fe6c8ec063c1ca16ec6ac549b	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_T1w.nii.gz	ca4f6971d4d9449129975bcc2c88b32d	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_T2w.nii.gz	e6a36aaac7e725e09fd879675731ea92	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_desc-brain_mask.nii.gz	b175f83d9b3261f9c7bda06a3c2d9db1	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_desc-structures_dseg.nii.gz	637e70696f65d6637a07db3d8d76b85b	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_desc-structures_probseg.nii.gz	320c1713371461aa943d9f6d3bb93563	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_desc-tissues_dseg.nii.gz	1b44205b35a2bf48686f576c89cf837d	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-40/tpl-dhcpVol_cohort-40_desc-tissues_probseg.nii.gz	fb5d1d88a981d8fa502aa166effe5eb1	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_T1w.nii.gz	ac0c2d5b57e86fdb9ca6e5d20d346f0d	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_T2w.nii.gz	a77efbc3ac0cb1e67b3a4290f0d8d8c9	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_desc-brain_mask.nii.gz	2a954f220f2dcb06eb3e6b86c10550e3	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_desc-structures_dseg.nii.gz	16daca04b48431f98568f104cd3bfe50	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_desc-structures_probseg.nii.gz	be3748f986a4a9eddc527b3af733e410	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_desc-tissues_dseg.nii.gz	a2627c6c336686476fb5062dc5c5b739	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-41/tpl-dhcpVol_cohort-41_desc-tissues_probseg.nii.gz	0df93c3f2341218ca5e0f99246ea9d29	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_T1w.nii.gz	6f8062bd2a23406ddd1c6602295cf8ff	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_T2w.nii.gz	4fe79969825129d9f57907afc4a6c2a0	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_desc-brain_mask.nii.gz	0daf3abd4d6c119ec5e11d1e2cda4b69	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_desc-structures_dseg.nii.gz	b3280a34282360f899aeb0ed1fc305c4	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_desc-structures_probseg.nii.gz	a819c34e88f82fe35d5e7c1244c2340b	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_desc-tissues_dseg.nii.gz	191b27f19fd8220266700e39ad872957	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-42/tpl-dhcpVol_cohort-42_desc-tissues_probseg.nii.gz	69bd1c61fc12cb7197745255c9f4373f	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_T1w.nii.gz	c2970c0e0b6768e27baf834303e79526	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_T2w.nii.gz	76e97ce401a595016377863f820adfd4	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_desc-brain_mask.nii.gz	bc93d13c4125cce32c53b03d392804ad	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_desc-structures_dseg.nii.gz	2fac916bc1d3cb6859ada86ef6046119	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_desc-structures_probseg.nii.gz	d8472ab09cc9a8a6cac72e89f111b22c	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_desc-tissues_dseg.nii.gz	19c913d1f208476c287bce3f88b4da6b	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-43/tpl-dhcpVol_cohort-43_desc-tissues_probseg.nii.gz	26adcc572ce3d30458c0da59a7e7cb7d	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_T1w.nii.gz	fdf0de260eaa033e78abd5905e1ba5ed	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_T2w.nii.gz	17c81093400dddf29b2b1d7420ecef77	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	int16	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_desc-brain_mask.nii.gz	538b73bfa8dd37fab29dae84ee1046d1	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_desc-structures_dseg.nii.gz	00c76247a3fed8c3ca3aca4bbf506555	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_desc-structures_probseg.nii.gz	8806da7cf17b82dfcfc4891ea5e629cf	nifti1	[202, 274, 217, 87]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_desc-tissues_dseg.nii.gz	b0f3d7ee697aeb9544c98275e4e475fd	nifti1	[202, 274, 217]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	uint8	none	n/a
+tpl-dhcpVol/cohort-44/tpl-dhcpVol_cohort-44_desc-tissues_probseg.nii.gz	15fbac7d67e2258c08a6cb06e8aca2d8	nifti1	[202, 274, 217, 9]	[0.5, 0.5, 0.5]	[-48.53125, -84.531258, -39.007816]	float32	none	n/a
+tpl-fsLR/tpl-fsLR_hemi-L_den-164k_desc-nomedialwall_dparc.label.gii	035f23b881ef74aa00cb9cb79145b72c	gifti	[163842]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-fsLR/tpl-fsLR_hemi-L_den-164k_desc-vaavg_midthickness.shape.gii	e9ebeba7801fa23a060b4641ad6e8c9e	gifti	[163842]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-L_den-32k_desc-nomedialwall_dparc.label.gii	ea5700a41b739775c31f8ba708b61fac	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-fsLR/tpl-fsLR_hemi-L_den-32k_desc-vaavg_midthickness.shape.gii	ed613f59b67660a89b27db4277c7e575	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-L_den-59k_desc-nomedialwall_dparc.label.gii	c6ba1af26a8eb7a03ce1393ff00bb111	gifti	[59292]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-L_den-59k_desc-vaavg_midthickness.shape.gii	e0e7b7809d39aa3731316b347df8aa60	gifti	[59292]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-R_den-164k_desc-nomedialwall_dparc.label.gii	1976d9fc83e290fdbf67904c1870d192	gifti	[163842]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-fsLR/tpl-fsLR_hemi-R_den-164k_desc-vaavg_midthickness.shape.gii	cad818bd47eb0cfe3a1795a72129e596	gifti	[163842]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-R_den-32k_desc-nomedialwall_dparc.label.gii	09f84b7e336ddc818cab7999bd096d3d	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NONE	1
+tpl-fsLR/tpl-fsLR_hemi-R_den-32k_desc-vaavg_midthickness.shape.gii	eb850cfb04cca4a2569f0e4f5f63144a	gifti	[32492]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-R_den-59k_desc-nomedialwall_dparc.label.gii	a80f7477b15167ccf448d0f3eceeac48	gifti	[59292]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsLR/tpl-fsLR_hemi-R_den-59k_desc-vaavg_midthickness.shape.gii	8ecc12e3de867ff944697fca30a17c12	gifti	[59292]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsaverage/tpl-fsaverage_hemi-L_den-164k_desc-vaavg_midthickness.shape.gii	388d7fe004901eae01b33ac6a3de2011	gifti	[163842]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-fsaverage/tpl-fsaverage_hemi-R_den-164k_desc-vaavg_midthickness.shape.gii	35fb0eb0c30b5d42a8c0c1cfb01c474b	gifti	[163842]	n/a	n/a	float32	NIFTI_INTENT_NORMAL	1
+tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_dparc.label.gii	a9fe461e14f5e10e92ffb7c9ad9f6ced	gifti	[10242]	n/a	n/a	uint8	NIFTI_INTENT_LABEL	1
+tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_dparc.label.gii	13a5c1120ce6415381d64091b34ff431	gifti	[163842]	n/a	n/a	uint8	NIFTI_INTENT_LABEL	1
+tpl-onavg/tpl-onavg_hemi-L_den-41k_desc-cortex_dparc.label.gii	b45dc3d62a5de4ba21e269243ba25d9d	gifti	[40962]	n/a	n/a	uint8	NIFTI_INTENT_LABEL	1
+tpl-onavg/tpl-onavg_hemi-R_den-10k_desc-cortex_dparc.label.gii	c344a5efd1ece6ac6fb1150093174e69	gifti	[10242]	n/a	n/a	uint8	NIFTI_INTENT_LABEL	1
+tpl-onavg/tpl-onavg_hemi-R_den-164k_desc-cortex_dparc.label.gii	eb90715c7bbcc5634cbd077dba3fb605	gifti	[163842]	n/a	n/a	uint8	NIFTI_INTENT_LABEL	1
+tpl-onavg/tpl-onavg_hemi-R_den-41k_desc-cortex_dparc.label.gii	70cbcde15e40eafdba5546b8dd0f5105	gifti	[40962]	n/a	n/a	uint8	NIFTI_INTENT_LABEL	1

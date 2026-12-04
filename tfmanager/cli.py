@@ -234,6 +234,79 @@ def generate(kind, path, check):
     raise SystemExit(1 if check and found else 0)
 
 
+@cli.group()
+def migrate():
+    """Move the Archive's templates to TemplateFlow 2.0 (names and metadata)."""
+
+
+@migrate.command()
+@click.argument('archive', type=click.Path(exists=True, file_okay=False), default='.')
+@click.option(
+    '-t', '--template', 'templates', multiple=True, help='Only this template (tpl-<label>).'
+)
+@click.option(
+    '--needs',
+    is_flag=True,
+    help='List the files whose facts are needed but whose data are absent, and stop.',
+)
+@click.option(
+    '-o',
+    '--output',
+    type=click.Path(dir_okay=False, writable=True),
+    help='Write the table to this file (default: the standard output).',
+)
+def headers(archive, templates, needs, output):
+    """Read the facts of image headers that the migration needs, from an Archive checkout.
+
+    The files are those whose names the migration cannot settle without their header:
+    volumes without res (or in templates without res blocks), probabilistic segmentations
+    without label, and GIFTI files without a suffix the rule set allows. Their data must be
+    present (git-annex): fetch the files --needs lists, e.g. with `datalad get`.
+
+    Exits with 1 when data are missing, and with 2 on errors (tfmanager[content] is needed
+    to read headers).
+    """
+    from .migrate.headers import Header, dump, needed, read_header
+    from .migrate.snapshot import load_checkout
+    from .tree import DirectoryTree
+
+    root = Path(archive)
+    names = templates or sorted(
+        p.name for p in root.iterdir() if p.name.startswith('tpl-') and (p / '.git').exists()
+    )
+    wanted, absent = [], []
+    for name in names:
+        snapshot = load_checkout(root / name)
+        tree = DirectoryTree(root / name, trusted=True)
+        for path in needed(snapshot):
+            wanted.append((f'{name}/{path}', snapshot.entries[path].md5))
+            if tree.local_path(path) is None:
+                absent.append(f'{name}/{path}')
+    if needs:
+        for path in absent:
+            click.echo(path)
+        click.echo(f'{len(wanted)} files needed, {len(absent)} without data.', err=True)
+        return
+    if absent:
+        click.echo(f'{len(absent)} files have no data, e.g. {absent[0]}.', err=True)
+        click.echo('List them with --needs and fetch them (datalad get).', err=True)
+        raise SystemExit(1)
+    found = []
+    try:
+        for path, md5 in wanted:
+            # The link's name, not the annex object's, tells nibabel the format
+            found.append(Header(path=path, md5=md5, **read_header(root / path)))
+    except (ImportError, ValueError, OSError) as exc:
+        click.echo(f'tfmgr migrate headers failed: {exc}', err=True)
+        raise SystemExit(2) from exc
+    text = dump(found)
+    if output:
+        Path(output).write_text(text)
+        click.echo(f'{len(found)} files read.', err=True)
+    else:
+        click.echo(text, nl=False)
+
+
 @cli.command()
 @click.argument(
     'template_dir', type=click.Path(exists=True, file_okay=False), default='.', required=False
