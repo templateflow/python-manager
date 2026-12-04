@@ -112,6 +112,55 @@ def test_git_tree_reads_commits(tmp_path, git, monkeypatch):
     assert GitTree(tpl).read_bytes('template_description.json') is None
 
 
+def test_git_tree_memory(tmp_path, git, monkeypatch):
+    """Small files are read ahead up to MAX_CACHE_BYTES; others are read and not kept."""
+    tpl = tmp_path / 'tpl-X'
+    tpl.mkdir()
+    git(tpl, 'init', '-q')
+    sizes = {'a.json': 10, 'b.json': 20, 'c.json': 30, 'big.tsv': 80, 'bigger.tsv': 90}
+    (tpl / 'huge.txt').write_text('h' * 95)  # over MAX_TEXT_BYTES (90 below): never read
+    for name, size in sizes.items():
+        (tpl / name).write_text(name[0] * size)
+    (tpl / 'pointer.nii.gz').write_text('/annex/objects/' + 'x' * 5000)  # too long
+    git(tpl, 'add', '-A')
+    # A link whose target is too long to be an annex link
+    target = run_git(
+        tpl, 'hash-object', '-w', '--stdin', input=b'.git/annex/objects/' + b'x' * 5000
+    )
+    git(tpl, 'update-index', '--add', '--cacheinfo', f'120000,{target.decode().strip()},long')
+    git(tpl, 'commit', '-q', '-m', 'files')
+
+    calls = []
+
+    def counted(repo, *args, **kwargs):
+        calls.append(args[0])
+        return run_git(repo, *args, **kwargs)
+
+    monkeypatch.setattr(tree_module, 'run_git', counted)
+    monkeypatch.setattr(tree_module, 'MAX_TEXT_BYTES', 90)
+    tree = GitTree(tpl)
+    assert not tree.exists('long')
+    assert not tree.is_annexed('pointer.nii.gz')
+
+    # Everything fits: one read of git for every file
+    calls.clear()
+    assert {name: len(tree.read_bytes(name)) for name in sizes} == sizes
+    assert calls == ['cat-file']
+    assert tree.read_bytes('huge.txt') is None
+    assert sum(map(len, tree._blobs.values())) == sum(sizes.values())
+
+    monkeypatch.setattr(tree_module, 'MAX_CACHE_BYTES', 100)
+    tree = GitTree(tpl)
+    assert tree.read_text('bigger.tsv') == 'b' * 90  # kept, with a.json: 100 bytes
+    assert sum(map(len, tree._blobs.values())) == 100
+    calls.clear()
+    assert tree.read_text('a.json') == 'a' * 10
+    assert calls == []
+    for name, size in sizes.items():
+        assert tree.read_text(name) == name[0] * size
+    assert sum(map(len, tree._blobs.values())) == 100
+
+
 def test_run_git(tmp_path, git):
     tpl = _repo(tmp_path, git)
     assert (

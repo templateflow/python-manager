@@ -21,6 +21,10 @@ from .io import run_git
 
 #: Largest text file the validator reads (bytes)
 MAX_TEXT_BYTES = 8 * 1024 * 1024
+#: Most bytes of file content a GitTree keeps (it reads small files ahead of use)
+MAX_CACHE_BYTES = 32 * 1024 * 1024
+#: Largest symbolic link target, or git-annex pointer file, read from git (bytes)
+MAX_LINK_BYTES = 4096
 
 
 class Tree:
@@ -166,6 +170,10 @@ class GitTree(Tree):
     out, and annexed content is never read. This checks a commit before it is checked out
     (``tfmgr migrate apply``) or one that never is (a pull request's head).
 
+    Memory is bounded: the smallest files are read ahead, together, up to
+    ``MAX_CACHE_BYTES`` (validation reads most of them), and any other file is read when
+    asked and not kept.
+
     Parameters
     ----------
     repo
@@ -182,23 +190,27 @@ class GitTree(Tree):
         self.treeish = treeish
         self.name = name or self.repo.resolve().name
         self._files: dict[str, tuple[str, str, int]] | None = None
+        self._links: dict[str, str] = {}
         self._blobs: dict[str, bytes] = {}
+        self._cached = 0
 
-    def _cat(self, shas: Iterable[str]) -> None:
-        """Read blobs into the cache, with one ``git cat-file --batch``."""
-        wanted = sorted(set(shas) - set(self._blobs))
+    def _cat(self, shas: Iterable[str]) -> dict[str, bytes]:
+        """Read blobs with one ``git cat-file --batch``."""
+        wanted = sorted(set(shas))
         if not wanted:
-            return
+            return {}
         out = run_git(
             self.repo, 'cat-file', '--batch', input=''.join(f'{s}\n' for s in wanted).encode()
         )
+        blobs = {}
         pos = 0
         while pos < len(out):
             eol = out.index(b'\n', pos)
             sha, _, size = out[pos:eol].split()
             start = eol + 1
-            self._blobs[sha.decode()] = out[start : start + int(size)]
+            blobs[sha.decode()] = out[start : start + int(size)]
             pos = start + int(size) + 1
+        return blobs
 
     def _scan(self) -> dict[str, tuple[str, str, int]]:
         """``{path: (mode, blob sha, size)}`` of the files that count."""
@@ -217,11 +229,17 @@ class GitTree(Tree):
                     sha.decode(),
                     int(size),
                 )
-        self._cat(sha for mode, sha, _ in entries.values() if mode == '120000')
+        # Annex links are ~140 bytes: longer link targets are not annexed files
+        links = self._cat(
+            sha
+            for mode, sha, size in entries.values()
+            if mode == '120000' and size <= MAX_LINK_BYTES
+        )
+        self._links = {sha: data.decode(errors='replace') for sha, data in links.items()}
 
         def counts(entry: tuple[str, str, int]) -> bool:
             mode, sha, _ = entry
-            return mode != '120000' or _annex_target(self._blobs[sha].decode(errors='replace'))
+            return mode != '120000' or _annex_target(self._links.get(sha, ''))
 
         self._files = {path: entry for path, entry in sorted(entries.items()) if counts(entry)}
         return self._files
@@ -239,20 +257,45 @@ class GitTree(Tree):
         if entry[0] == '120000':
             return True
         # Unlocked annexed files (pointer files) in adjusted branches
-        return (self.read_bytes(path) or b'').startswith(b'/annex/objects/')
+        return entry[2] <= MAX_LINK_BYTES and (self.read_bytes(path) or b'').startswith(
+            b'/annex/objects/'
+        )
 
     def read_bytes(self, path: str) -> bytes | None:
         entry = self._scan().get(path)
         if entry is None or entry[0] == '120000' or entry[2] > MAX_TEXT_BYTES:
             return None
-        if entry[1] not in self._blobs:
-            # Read every small file at once: validation reads most of them
-            self._cat(
-                sha
-                for mode, sha, size in self._scan().values()
-                if mode != '120000' and size <= MAX_TEXT_BYTES
-            )
-        return self._blobs[entry[1]]
+        _, sha, size = entry
+        if sha not in self._blobs:
+            self._read_ahead(sha, size)
+        if sha in self._blobs:
+            return self._blobs[sha]
+        return self._cat([sha])[sha]  # Over the budget: read, and not kept
+
+    def _read_ahead(self, sha: str, size: int) -> None:
+        """Keep a blob and, in the same ``git`` call, the smallest blobs not read yet, as
+        long as all fit in what is left of ``MAX_CACHE_BYTES``."""
+        budget = MAX_CACHE_BYTES - self._cached
+        if size > budget:
+            return
+        others = sorted(
+            {
+                (n, other)
+                for mode, other, n in self._scan().values()
+                if mode != '120000'
+                and n <= MAX_TEXT_BYTES
+                and other != sha
+                and other not in self._blobs
+            }
+        )
+        batch, total = [sha], size
+        for n, other in others:
+            if total + n > budget:
+                break
+            batch.append(other)
+            total += n
+        self._blobs.update(self._cat(batch))
+        self._cached += total
 
 
 class ZipTree(Tree):
