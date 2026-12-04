@@ -8,17 +8,32 @@ are up to date (rules TF410, TF607 and TF801).
 - ``tpl-<label>_cohorts.tsv`` is generated from the ``cohort`` block of
   template_description.json.
 - ``templates.tsv`` (root of the Archive) is generated from every template_description.json.
+- ``dataset_description.json`` (root of the Archive) describes the Archive; its
+  ``TemplateFlowVersion`` becomes 2.0.0 once every template is at 2.0.0.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+import os
+import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .naming import parse
-from .tables import NA, Table, dump_json, json_cell, write_tsv
-from .tree import Tree, visible
+from .ruleset import TEMPLATEFLOW_VERSION
+from .tables import NA, Table, dump_json, json_cell, read_tsv, write_tsv
+from .tree import DirectoryTree, Tree, visible
+
+#: A generated atlas description, at the root of a template
+DESCRIPTION = re.compile(r'^atlas-([0-9a-zA-Z+]+)_description\.json$')
+#: What ``tfmgr generate`` writes in a template, and at the root of the Archive
+TEMPLATE_KINDS = ('atlases', 'cohorts')
+ARCHIVE_KINDS = ('templates', 'dataset')
+#: Root files of the Archive
+TEMPLATES_TSV = 'templates.tsv'
+DATASET_DESCRIPTION = 'dataset_description.json'
 
 #: atlases.tsv column -> atlas-<label>_description.json field (BIDS 1.11)
 ATLAS_FIELDS = {
@@ -216,3 +231,199 @@ def collect_archive(trees: Iterable[Tree]) -> ArchiveIndex:
                     if key in f.entities:
                         index.targets.append((f'{tree.name}/{path}', f.entities[key]))
     return index
+
+
+class GenerateError(ValueError):
+    """The files cannot be generated (malformed metadata, uninstalled templates)."""
+
+
+@dataclass(frozen=True)
+class Change:
+    """A generated file to create, update or delete."""
+
+    path: str
+    action: str  # 'create', 'update' or 'delete'
+
+
+def _unreadable(tree: Tree, path: str) -> str:
+    """Why a file that the generators need cannot be read."""
+    if not tree.exists(path):
+        return 'missing'
+    if tree.is_annexed(path):
+        return 'annexed (files are generated from metadata in git)'
+    return 'too large'
+
+
+def _atlas_outputs(tree: Tree) -> dict[str, str]:
+    """The atlas descriptions the atlases table generates (none without a table)."""
+    path = f'{tree.name}_atlases.tsv'
+    if not tree.exists(path):
+        return {}
+    data = tree.read_bytes(path)
+    if data is None:
+        raise GenerateError(f'{tree.name}/{path}: {_unreadable(tree, path)}.')
+    table = read_tsv(data)
+    if 'atlas_id' not in table.columns:
+        raise GenerateError(f'{tree.name}/{path}: no atlas_id column.')
+    try:
+        expected = atlas_descriptions(table)
+    except (TypeError, ValueError, AttributeError) as exc:
+        raise GenerateError(
+            f'{tree.name}/{path}: cannot generate the descriptions ({exc}).'
+        ) from exc
+    for name in expected:
+        if not DESCRIPTION.match(name):
+            raise GenerateError(f'{tree.name}/{path}: not an atlas label: {name}.')
+    return expected
+
+
+def _cohort_outputs(tree: Tree) -> tuple[str, str] | None:
+    """The cohorts table and its sidecar, or ``None`` when the template has no cohorts."""
+    where = f'{tree.name}/template_description.json'
+    data = tree.read_bytes('template_description.json')
+    if data is None:
+        raise GenerateError(f'{where}: {_unreadable(tree, "template_description.json")}.')
+    try:
+        description = json.loads(data)
+    except ValueError as exc:
+        raise GenerateError(f'{where}: not JSON ({exc}).') from exc
+    if not isinstance(description, dict):
+        raise GenerateError(f'{where}: not a JSON object.')
+    block = description.get('cohort')
+    if block is not None and not isinstance(block, dict):
+        raise GenerateError(f'{where}: "cohort" is not an object.')
+    try:
+        return cohorts_table(description)
+    except (TypeError, ValueError, AttributeError) as exc:
+        raise GenerateError(f'{where}: cannot read its cohorts ({exc}).') from exc
+
+
+def template_outputs(tree: Tree, kinds: Iterable[str] = TEMPLATE_KINDS) -> dict[str, str | None]:
+    """The generated files of a template: ``{path: content}``, ``None`` to delete one.
+
+    ``atlases``: an ``atlas-<label>_description.json`` for each row of the atlases table,
+    and none without a table (descriptions no row generates are deleted). ``cohorts``:
+    ``tpl-<label>_cohorts.tsv`` and its sidecar, from the ``cohort`` block of
+    template_description.json (deleted when there is none).
+
+    Files are deleted only when readable metadata says they are not generated: a
+    description or atlases table that cannot be read (annexed, not JSON, not an object,
+    without an ``atlas_id`` column...) raises :class:`GenerateError`.
+    """
+    kinds = set(kinds)
+    outputs: dict[str, str | None] = {}
+    if 'atlases' in kinds:
+        expected = _atlas_outputs(tree)
+        for path in tree.files():
+            if DESCRIPTION.match(path) and path not in expected:
+                outputs[path] = None
+        outputs.update(expected)
+    if 'cohorts' in kinds:
+        cohorts = _cohort_outputs(tree)
+        paths = (f'{tree.name}_cohorts.tsv', f'{tree.name}_cohorts.json')
+        if cohorts is None:
+            outputs.update((path, None) for path in paths if tree.exists(path))
+        else:
+            outputs.update(zip(paths, cohorts, strict=True))
+    return outputs
+
+
+def dataset_description(at_version: bool, current: Mapping | None = None) -> str:
+    """The Archive's dataset_description.json.
+
+    ``TemplateFlowVersion`` is the rule set's version when ``at_version`` (every template
+    of the Archive is at that version), and otherwise stays as it is: the Archive's checks
+    become strict when it changes. No tfmanager version is recorded, so that the file does
+    not change when tfmanager does.
+    """
+    from .ruleset import load_ruleset
+
+    current = current or {}
+    version = TEMPLATEFLOW_VERSION if at_version else current.get('TemplateFlowVersion', '1.0.0')
+    return dump_json(
+        {
+            'Name': 'TemplateFlow',
+            'BIDSVersion': load_ruleset().bids_version,
+            'DatasetType': 'derivative',
+            'TemplateFlowVersion': version,
+            'License': 'LicenseRef-TemplateFlow-PerTemplate',
+            'GeneratedBy': [
+                {'Name': 'tfmanager', 'CodeURL': 'https://github.com/templateflow/python-manager'}
+            ],
+            'ReferencesAndLinks': ['https://doi.org/10.1038/s41592-022-01681-2'],
+        }
+    )
+
+
+def archive_outputs(
+    root: str | os.PathLike, kinds: Iterable[str] = ARCHIVE_KINDS
+) -> dict[str, str]:
+    """The generated files at the root of an Archive checkout.
+
+    Every template registered in ``.gitmodules`` must be installed: the table would
+    otherwise leave it out.
+    """
+    from .validate.archive import submodules, template_dirs
+    from .validate.core import is_legacy
+
+    root = Path(root)
+    kinds = set(kinds)
+    names = {p.name for p in template_dirs(root)} | submodules(root)
+    absent = sorted(n for n in names if not (root / n).is_dir() or not any((root / n).iterdir()))
+    if absent:
+        raise GenerateError(f'Templates not installed: {", ".join(absent)}.')
+    index = collect_archive(DirectoryTree(root / name) for name in sorted(names))
+    outputs = {}
+    if 'templates' in kinds:
+        outputs[TEMPLATES_TSV] = templates_table(index.descriptions, index.atlases)
+    if 'dataset' in kinds:
+        current = None
+        if (root / DATASET_DESCRIPTION).is_file():
+            try:
+                current = json.loads((root / DATASET_DESCRIPTION).read_text())
+            except ValueError as exc:
+                raise GenerateError(f'{DATASET_DESCRIPTION}: {exc}') from exc
+        at_version = len(index.descriptions) == len(names) and not any(
+            is_legacy(d) for d in index.descriptions.values()
+        )
+        outputs[DATASET_DESCRIPTION] = dataset_description(at_version, current)
+    return outputs
+
+
+def _current(path: Path) -> bytes | None:
+    """Content of a regular file (never through a symlink), else ``None``."""
+    if path.is_symlink() or not path.is_file():
+        return None
+    return path.read_bytes()
+
+
+def pending(root: str | os.PathLike, outputs: Mapping[str, str | None]) -> list[Change]:
+    """What writing ``outputs`` under ``root`` would change."""
+    root = Path(root)
+    changes = []
+    for path, content in sorted(outputs.items()):
+        target = root / path
+        present = target.is_symlink() or target.exists()
+        if content is None:
+            if present:
+                changes.append(Change(path, 'delete'))
+        elif not present:
+            changes.append(Change(path, 'create'))
+        elif _current(target) != content.encode():
+            changes.append(Change(path, 'update'))
+    return changes
+
+
+def write_outputs(
+    root: str | os.PathLike, outputs: Mapping[str, str | None], changes: Iterable[Change]
+) -> None:
+    """Apply ``changes``: each file is replaced atomically (an annex link included)."""
+    root = Path(root)
+    for change in changes:
+        target = root / change.path
+        if change.action == 'delete':
+            target.unlink()
+            continue
+        tmp = target.parent / f'.tfmgr-{target.name}'
+        tmp.write_bytes(outputs[change.path].encode())
+        os.replace(tmp, target)

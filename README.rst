@@ -19,6 +19,23 @@ and values are only checked with ``--level content``, which needs ``tfmanager[co
 and the images' data. The command exits with 1 when there are errors, and 2 when it
 could not run.
 
+Generating files
+----------------
+Some files are generated from the metadata, and ``tfmgr validate`` reports them when they
+are missing or out of date. ``tfmgr generate`` writes them::
+
+    tfmgr generate all tpl-MyTemplate               # atlas descriptions and cohorts table
+    tfmgr generate all path/to/templateflow         # templates.tsv and dataset_description.json
+    tfmgr generate all tpl-MyTemplate --check       # list what would change; change nothing
+
+In a template, ``atlases`` writes an ``atlas-<label>_description.json`` for each row of
+``tpl-<label>_atlases.tsv``, and ``cohorts`` writes ``tpl-<label>_cohorts.tsv`` (and its
+sidecar) from the ``cohort`` block of template_description.json. At the root of the
+Archive, ``templates`` writes templates.tsv and ``dataset`` writes dataset_description.json,
+whose ``TemplateFlowVersion`` becomes 2.0.0 once every template is at 2.0.0. Files no
+longer generated are deleted. With ``--check``, the command exits with 1 when there are
+files to write.
+
 Checking and fixing images
 --------------------------
 ``tfmgr sanitize`` works like a linter on the images of a template (rules TF701 to
@@ -46,8 +63,8 @@ Adding a template needs DataLad, the GitHub CLI (``gh``) and the TemplateFlow cl
 
 ``tfmgr add`` asks for the metadata that template_description.json misses (with an SPDX
 license identifier), copies the template into a DataLad dataset without changing it
-(``--fix`` and ``--fix-unsafe`` apply ``tfmgr sanitize`` fixes to the copies), and checks
-it with ``tfmgr validate --mode strict --level content``: errors stop it before anything
+(``--fix`` and ``--fix-unsafe`` apply ``tfmgr sanitize`` fixes to the copies), writes the
+generated files (as ``tfmgr generate all``), and checks it with ``tfmgr validate --mode strict --level content``: errors stop it before anything
 is uploaded. The data then go to GIN, the dataset to GitHub, and a pull request proposes
 the template to the Archive. Each step is recorded in a work directory (by default in
 the user's cache directory; ``--workdir`` sets another one), so a run that fails resumes

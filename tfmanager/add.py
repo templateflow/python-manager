@@ -5,7 +5,8 @@ step is recorded in its ``state.json``, so that a run that fails resumes where i
 
 1. ``copy``: the source folder is copied, byte for byte, into a DataLad dataset, with the
    template's metadata and LICENSE (``--fix``/``--fix-unsafe`` then apply
-   ``tfmgr sanitize`` to the copies);
+   ``tfmgr sanitize`` to the copies), and the generated files are written (atlas
+   descriptions and the cohorts table, as ``tfmgr generate all`` does);
 2. ``validate``: the TemplateFlow rules, strict and with image content: errors stop the
    run here, before anything is uploaded;
 3. ``save``: ``datalad save``;
@@ -421,6 +422,21 @@ class Add:
                 self.echo(f'  fixed {path}: {", ".join(codes)}')
             for line in updated:
                 self.echo(f'  updated {line}')
+        self.generate(dataset)
+
+    def generate(self, dataset: Path) -> None:
+        """Write the atlas descriptions and the cohorts table (``tfmgr generate all``)."""
+        from .generate import GenerateError, pending, template_outputs, write_outputs
+        from .tree import DirectoryTree
+
+        try:
+            outputs = template_outputs(DirectoryTree(dataset))
+        except GenerateError as exc:
+            raise AddError(str(exc)) from exc
+        changes = pending(dataset, outputs)
+        write_outputs(dataset, outputs, changes)
+        for change in changes:
+            self.echo(f'  {change.action}d {change.path}')
 
     def step_validate(self, state: State) -> None:
         from .tree import DirectoryTree
