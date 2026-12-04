@@ -2,6 +2,10 @@ Unreleased
 ==========
 * Python 3.13 or newer, following `SPEC 0 <https://scientific-python.org/specs/spec-0000/>`__
   (tested on 3.13 to 3.15).
+* New internals for ``tfmgr generate`` and ``tfmgr migrate``: ``GitTree`` reads a template
+  from a git commit without checking it out, ``collect_archive`` gathers what the
+  Archive's files and checks need from its templates, and ``renames_problems`` checks a
+  root renames table from its text. The checks report the same issues as before.
 
 26.0.0rc4 (December 3, 2026)
 ============================

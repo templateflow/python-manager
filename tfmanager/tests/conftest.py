@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
 
 import pytest
 
+from tfmanager.io import run_git
 from tfmanager.tables import dump_json
 from tfmanager.tree import MappingTree
 
@@ -93,3 +95,18 @@ def tree() -> MappingTree:
 
 def with_description(**changes) -> MappingTree:
     return make_tree(**{'template_description.json': json.dumps(description(**changes))})
+
+
+@pytest.fixture
+def git(monkeypatch):
+    """Run git in a repository, isolated from the user's and the system's configuration."""
+    monkeypatch.setenv('GIT_CONFIG_GLOBAL', os.devnull)
+    monkeypatch.setenv('GIT_CONFIG_NOSYSTEM', '1')
+    for role in ('AUTHOR', 'COMMITTER'):
+        monkeypatch.setenv(f'GIT_{role}_NAME', 'TemplateFlow tests')
+        monkeypatch.setenv(f'GIT_{role}_EMAIL', 'tests@templateflow.invalid')
+
+    def run(repo, *args: str) -> str:
+        return run_git(repo, *args).decode()
+
+    return run

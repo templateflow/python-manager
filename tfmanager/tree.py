@@ -17,8 +17,14 @@ import zipfile
 from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path, PurePosixPath
 
+from .io import run_git
+
 #: Largest text file the validator reads (bytes)
 MAX_TEXT_BYTES = 8 * 1024 * 1024
+#: Most bytes of file content a GitTree keeps (it reads small files ahead of use)
+MAX_CACHE_BYTES = 32 * 1024 * 1024
+#: Largest symbolic link target, or git-annex pointer file, read from git (bytes)
+MAX_LINK_BYTES = 4096
 
 
 class Tree:
@@ -154,6 +160,142 @@ class DirectoryTree(Tree):
             target = (self.root / path).resolve()
             return target if target.is_file() else None
         return None
+
+
+class GitTree(Tree):
+    """A template as recorded in a git commit (or any tree-ish), read without a checkout.
+
+    The same rules as :class:`DirectoryTree` apply: a symbolic link counts only if it
+    points into the annex (an annexed file), other symbolic links and submodules are left
+    out, and annexed content is never read. This checks a commit before it is checked out
+    (``tfmgr migrate apply``) or one that never is (a pull request's head).
+
+    Memory is bounded: the smallest files are read ahead, together, up to
+    ``MAX_CACHE_BYTES`` (validation reads most of them), and any other file is read when
+    asked and not kept.
+
+    Parameters
+    ----------
+    repo
+        The template's git repository (``.../tpl-<label>``).
+    treeish
+        A commit, branch or tree of that repository.
+    name
+        The template directory name, if not that of ``repo``.
+
+    """
+
+    def __init__(self, repo: str | os.PathLike, treeish: str = 'HEAD', name: str | None = None):
+        self.repo = Path(repo)
+        self.treeish = treeish
+        self.name = name or self.repo.resolve().name
+        self._files: dict[str, tuple[str, str, int]] | None = None
+        self._links: dict[str, str] = {}
+        self._blobs: dict[str, bytes] = {}
+        self._cached = 0
+
+    def _cat(self, shas: Iterable[str]) -> dict[str, bytes]:
+        """Read blobs with one ``git cat-file --batch``."""
+        wanted = sorted(set(shas))
+        if not wanted:
+            return {}
+        out = run_git(
+            self.repo, 'cat-file', '--batch', input=''.join(f'{s}\n' for s in wanted).encode()
+        )
+        blobs = {}
+        pos = 0
+        while pos < len(out):
+            eol = out.index(b'\n', pos)
+            sha, _, size = out[pos:eol].split()
+            start = eol + 1
+            blobs[sha.decode()] = out[start : start + int(size)]
+            pos = start + int(size) + 1
+        return blobs
+
+    def _scan(self) -> dict[str, tuple[str, str, int]]:
+        """``{path: (mode, blob sha, size)}`` of the files that count."""
+        if self._files is not None:
+            return self._files
+        listing = run_git(self.repo, 'ls-tree', '-r', '-z', '-l', '--full-tree', self.treeish)
+        entries = {}
+        for record in listing.split(b'\0'):
+            if not record:
+                continue
+            meta, _, path = record.partition(b'\t')
+            mode, kind, sha, size = meta.split()
+            if kind == b'blob':
+                entries[path.decode('utf-8', 'surrogateescape')] = (
+                    mode.decode(),
+                    sha.decode(),
+                    int(size),
+                )
+        # Annex links are ~140 bytes: longer link targets are not annexed files
+        links = self._cat(
+            sha
+            for mode, sha, size in entries.values()
+            if mode == '120000' and size <= MAX_LINK_BYTES
+        )
+        self._links = {sha: data.decode(errors='replace') for sha, data in links.items()}
+
+        def counts(entry: tuple[str, str, int]) -> bool:
+            mode, sha, _ = entry
+            return mode != '120000' or _annex_target(self._links.get(sha, ''))
+
+        self._files = {path: entry for path, entry in sorted(entries.items()) if counts(entry)}
+        return self._files
+
+    def files(self) -> Iterator[str]:
+        yield from self._scan()
+
+    def exists(self, path: str) -> bool:
+        return path in self._scan()
+
+    def is_annexed(self, path: str) -> bool:
+        entry = self._scan().get(path)
+        if entry is None:
+            return False
+        if entry[0] == '120000':
+            return True
+        # Unlocked annexed files (pointer files) in adjusted branches
+        return entry[2] <= MAX_LINK_BYTES and (self.read_bytes(path) or b'').startswith(
+            b'/annex/objects/'
+        )
+
+    def read_bytes(self, path: str) -> bytes | None:
+        entry = self._scan().get(path)
+        if entry is None or entry[0] == '120000' or entry[2] > MAX_TEXT_BYTES:
+            return None
+        _, sha, size = entry
+        if sha not in self._blobs:
+            self._read_ahead(sha, size)
+        if sha in self._blobs:
+            return self._blobs[sha]
+        return self._cat([sha])[sha]  # Over the budget: read, and not kept
+
+    def _read_ahead(self, sha: str, size: int) -> None:
+        """Keep a blob and, in the same ``git`` call, the smallest blobs not read yet, as
+        long as all fit in what is left of ``MAX_CACHE_BYTES``."""
+        budget = MAX_CACHE_BYTES - self._cached
+        if size > budget:
+            return
+        others = sorted(
+            {
+                (n, other)
+                for mode, other, n in self._scan().values()
+                if mode != '120000'
+                and n <= MAX_TEXT_BYTES
+                and other != sha
+                and other not in self._blobs
+            }
+        )
+        batch, total = [sha], size
+        for n, other in others:
+            if total + n > budget:
+                break
+            batch.append(other)
+            total += n
+        self._blobs.update(self._cat(batch))
+        self._cached += total
 
 
 class ZipTree(Tree):

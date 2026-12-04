@@ -12,7 +12,13 @@ are up to date (rules TF410, TF607 and TF801).
 
 from __future__ import annotations
 
+import json
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+
+from .naming import parse
 from .tables import NA, Table, dump_json, json_cell, write_tsv
+from .tree import Tree, visible
 
 #: atlases.tsv column -> atlas-<label>_description.json field (BIDS 1.11)
 ATLAS_FIELDS = {
@@ -171,3 +177,42 @@ def templates_table(
             }
         )
     return write_tsv(TEMPLATE_COLUMNS, rows)
+
+
+@dataclass
+class ArchiveIndex:
+    """What the Archive-level files and checks need from the templates."""
+
+    descriptions: dict[str, dict] = field(default_factory=dict)
+    """template_description.json of each template, by label."""
+    atlases: dict[str, list[str]] = field(default_factory=dict)
+    """Atlas labels in each template's file names, in order of first appearance."""
+    targets: list[tuple[str, str]] = field(default_factory=list)
+    """``(tpl-<label>/path, value)`` of every ``from`` and ``to`` entity of a transform."""
+
+
+def collect_archive(trees: Iterable[Tree]) -> ArchiveIndex:
+    """Read the templates of the Archive (templates.tsv, TF801 and TF803).
+
+    A template whose template_description.json is missing or not JSON is left out.
+    """
+    index = ArchiveIndex()
+    for tree in trees:
+        data = tree.read_bytes('template_description.json')
+        if data is None:
+            continue
+        try:
+            index.descriptions[tree.label] = json.loads(data)
+        except ValueError:
+            continue
+        for path in visible(tree.files()):
+            f = parse(path)
+            if 'atlas' in f.entities:
+                found = index.atlases.setdefault(tree.label, [])
+                if f.entities['atlas'] not in found:
+                    found.append(f.entities['atlas'])
+            if f.suffix == 'xfm':
+                for key in ('from', 'to'):
+                    if key in f.entities:
+                        index.targets.append((f'{tree.name}/{path}', f.entities[key]))
+    return index
