@@ -14,7 +14,8 @@ Unreleased
   facts of image headers that the migration to TemplateFlow 2.0 needs (grids of volumes
   without ``res``, volumes of 4D probabilistic segmentations, GIFTI intents), from an
   Archive checkout whose image data are present (``--needs`` lists the files to fetch).
-  The table is keyed by md5, so migration plans need no image data. Snapshots of
+  The table is keyed by md5, so migration plans need no image data; the facts of the
+  Archive are shipped with tfmanager (``migrate/data/headers-2.0.0.tsv``). Snapshots of
   templates, from the v2 skeleton zip or from a checkout, have the same fingerprint.
 * New internals for ``tfmgr generate`` and ``tfmgr migrate``: ``GitTree`` reads a template
   from a git commit without checking it out, ``collect_archive`` gathers what the

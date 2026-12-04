@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -219,6 +220,18 @@ def test_index():
     assert index.get(header.path, 'a' * 32) == (header, 'ok')
     assert index.get(header.path, 'c' * 32) == (None, 'stale')
     assert index.get(f'{T}/other.nii.gz', 'a' * 32) == (None, 'missing')
+
+
+def test_bundled_headers(skeleton_v2):
+    """The facts shipped with tfmanager cover the files the Archive's migration needs."""
+    wanted = {}
+    for name, snapshot in load_v2_zip(skeleton_v2).items():
+        for path in needed(snapshot):
+            wanted[f'{name}/{path}'] = snapshot.entries[path].md5
+    assert len(wanted) == 1147
+    index = HeaderIndex.bundled()
+    assert Counter(index.get(path, md5)[1] for path, md5 in wanted.items()) == {'ok': 1147}
+    assert sorted(index.headers) == sorted(wanted)
 
 
 nb = pytest.importorskip('nibabel')
