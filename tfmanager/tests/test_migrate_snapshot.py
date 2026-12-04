@@ -164,6 +164,7 @@ def test_needed():
                 'tpl-Test_hemi-L_den-32k_roi.shape.gii',
                 'tpl-Test_hemi-L_den-32k_sulc.shape.gii',
                 'tpl-Test_hemi-L_den-32k_label.gii',
+                'tpl-Test_hemi-L_den-32k_desc-vaavg_midthickness.shape.gii',
                 'scripts/make_template.py',
             )
         }
@@ -172,18 +173,18 @@ def test_needed():
             entries['template_description.json'] = Entry(len(data), 'b' * 32, data)
         return Snapshot(T, entries)
 
+    # Every volume (its grid decides its res key), and GIFTI files the rule set cannot place
     assert needed(snapshot({'res': {'1': {}}})) == [
         'tpl-Test_T1w.nii.gz',
         'tpl-Test_T2w.nii',
         'tpl-Test_hemi-L_den-32k_label.gii',
         'tpl-Test_hemi-L_den-32k_roi.shape.gii',
+        'tpl-Test_res-1_T1w.nii.gz',
+        'tpl-Test_res-1_label-GM_probseg.nii.gz',
         'tpl-Test_res-1_probseg.nii.gz',
         'tpl-Test_res-iso4mm_T1w.nii.gz',
     ]
-    # Without res blocks, every volume is needed (the blocks are built from headers)
-    assert needed(snapshot({})) == needed(snapshot(None))
-    assert 'tpl-Test_res-1_T1w.nii.gz' in needed(snapshot({}))
-    assert 'tpl-Test_hemi-L_den-32k_sulc.shape.gii' not in needed(snapshot({}))
+    assert needed(snapshot({})) == needed(snapshot(None)) == needed(snapshot({'res': {'1': {}}}))
 
 
 def test_index():
@@ -230,9 +231,9 @@ def test_bundled_headers(skeleton_v2):
     for name, snapshot in load_v2_zip(skeleton_v2).items():
         for path in needed(snapshot):
             wanted[f'{name}/{path}'] = snapshot.entries[path].md5
-    assert len(wanted) == 1147
+    assert len(wanted) == 1599
     index = HeaderIndex.bundled()
-    assert Counter(index.get(path, md5)[1] for path, md5 in wanted.items()) == {'ok': 1147}
+    assert Counter(index.get(path, md5)[1] for path, md5 in wanted.items()) == {'ok': 1599}
     assert sorted(index.headers) == sorted(wanted)
 
 
@@ -325,7 +326,7 @@ def test_cli_headers(tmp_path, git):
     volume = _nifti(tmp_path / 'data' / 'v.nii.gz', (4, 5, 6), (1.0, 1.0, 1.0)).read_bytes()
     mesh = _gifti(tmp_path / 'data' / 'm.surf.gii').read_bytes()
     _annex(root, 'tpl-Test_T1w.nii.gz', volume, present=True)
-    _annex(root, 'tpl-Test_res-1_T1w.nii.gz', b'not needed')
+    _annex(root, 'tpl-Test_hemi-L_den-32k_sulc.shape.gii', b'not needed')
     key = _annex(root, 'tpl-Test_hemi-L_label.gii', mesh)
     git(root, 'add', '-A')
     git(root, 'commit', '-q', '-m', 'Template')
