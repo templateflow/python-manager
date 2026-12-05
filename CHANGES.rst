@@ -54,6 +54,15 @@ Unreleased
   -o DIR`` reads the label values of every segmentation, and the label tables of GIFTI
   files, into two tables keyed by md5, shipped with tfmanager
   (``migrate/data/labels-2.0.0.tsv``, ``labeltables-2.0.0.tsv``).
+* The 54 segmentations of the Archive without a lookup table get one, and the
+  MNI152NLin6Asym Harvard-Oxford tables are rebuilt: 24 tables under
+  ``migrate/config/tables/``, each written from a cited upstream file (FSL, FreeSurfer,
+  HCP Pipelines, Mindboggle, the authors of MouseIn, the UNC infant atlases and the
+  Waxholm Space atlas, with their sha256) or, for the order of 4D probabilistic
+  segmentations and for tissue maps, from the data and the papers. A table a source
+  replaces is no longer converted first, and planning a migrated template writes it no
+  more. WHS's ``res-2`` ``atlas-v3`` image, a tissue map, becomes ``desc-tissues``.
+  Closes templateflow/templateflow#203.
 * New warning TF118 redundant-entity: a ``desc``, ``seg`` or ``label`` that tells its file
   apart from no other file of the template (``res``, ``den``, ``hemi`` and ``cohort``
   aside). Masks keep ``desc``, probabilistic segmentations keep ``label``, and

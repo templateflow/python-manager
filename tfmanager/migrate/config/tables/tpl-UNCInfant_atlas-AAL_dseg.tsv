@@ -1,0 +1,91 @@
+index	name	abbreviation
+1	Precentral gyrus left	PreCG-L
+2	Precentral gyrus right	PreCG-R
+3	Superior frontal gyrus (dorsal) left	SFGdor-L
+4	Superior frontal gyrus (dorsal) right	SFGdor-R
+5	Orbitofrontal cortex (superior) left	ORBsup-L
+6	Orbitofrontal cortex (superior) right	ORBsup-R
+7	Middle frontal gyrus left	MFG-L
+8	Middle frontal gyrus right	MFG-R
+9	Orbitofrontal cortex (middle) left	ORBmid-L
+10	Orbitofrontal cortex (middle) right	ORBmid-R
+11	Inferior frontal gyrus (opercular) left	IFGoperc-L
+12	Inferior frontal gyrus (opercular) right	IFGoperc-R
+13	Inferior frontal gyrus (triangular) left	IFGtriang-L
+14	Inferior frontal gyrus (triangular) right	IFGtriang-R
+15	Orbitofrontal cortex (inferior) left	ORBinf-L
+16	Orbitofrontal cortex (inferior) right	ORBinf-R
+17	Rolandic operculum left	ROL-L
+18	Rolandic operculum right	ROL-R
+19	Supplementary motor area left	SMA-L
+20	Supplementary motor area right	SMA-R
+21	Olfactory left	OLF-L
+22	Olfactory right	OLF-R
+23	Superior frontal gyrus (medial) left	SFGmed-L
+24	Superior frontal gyrus (medial) right	SFGmed-R
+25	Orbitofrontal cortex (medial) left	ORBmed-L
+26	Orbitofrontal cortex (medial) right	ORBmed-R
+27	Rectus gyrus left	REC-L
+28	Rectus gyrus right	REC-R
+29	Insula left	INS-L
+30	Insula right	INS-R
+31	Anterior cingulate gyrus left	ACG-L
+32	Anterior cingulate gyrus right	ACG-R
+33	Middle cingulate gyrus left	MCG-L
+34	Middle cingulate gyrus right	MCG-R
+35	Posterior cingulate gyrus left	PCG-L
+36	Posterior cingulate gyrus right	PCG-R
+37	Hippocampus left	HIP-L
+38	Hippocampus right	HIP-R
+39	ParaHippocampal gyrus left	PHG-L
+40	ParaHippocampal gyrus right	PHG-R
+41	Amygdala left	AMYG-L
+42	Amygdala right	AMYG-R
+43	Calcarine cortex left	CAL-L
+44	Calcarine cortex right	CAL-R
+45	Cuneus left	CUN-L
+46	Cuneus right	CUN-R
+47	Lingual gyrus left	LING-L
+48	Lingual gyrus right	LING-R
+49	Superior occipital gyrus left	SOG-L
+50	Superior occipital gyrus right	SOG-R
+51	Middle occipital gyrus left	MOG-L
+52	Middle occipital gyrus right	MOG-R
+53	Inferior occipital gyrus left	IOG-L
+54	Inferior occipital gyrus right	IOG-R
+55	Fusiform gyrus left	FFG-L
+56	Fusiform gyrus right	FFG-R
+57	Postcentral gyrus left	PoCG-L
+58	Postcentral gyrus right	PoCG-R
+59	Superior parietal gyrus left	SPG-L
+60	Superior parietal gyrus right	SPG-R
+61	Inferior parietal lobule left	IPL-L
+62	Inferior parietal lobule right	IPL-R
+63	Supramarginal gyrus left	SMG-L
+64	Supramarginal gyrus right	SMG-R
+65	Angular gyrus left	ANG-L
+66	Angular gyrus right	ANG-R
+67	Precuneus left	PCUN-L
+68	Precuneus right	PCUN-R
+69	Paracentral lobule left	PCL-L
+70	Paracentral lobule right	PCL-R
+71	Caudate left	CAU-L
+72	Caudate right	CAU-R
+73	Putamen left	PUT-L
+74	Putamen right	PUT-R
+75	Pallidum left	PAL-L
+76	Pallidum right	PAL-R
+77	Thalamus left	THA-L
+78	Thalamus right	THA-R
+79	Heschl gyrus left	HES-L
+80	Heschl gyrus right	HES-R
+81	Superior temporal gyrus left	STG-L
+82	Superior temporal gyrus right	STG-R
+83	Temporal pole (superior) left	TPOsup-L
+84	Temporal pole (superior) right	TPOsup-R
+85	Middle temporal gyrus left	MTG-L
+86	Middle temporal gyrus right	MTG-R
+87	Temporal pole (middle) left	TPOmid-L
+88	Temporal pole (middle) right	TPOmid-R
+89	Inferior temporal gyrus left	ITG-L
+90	Inferior temporal gyrus right	ITG-R

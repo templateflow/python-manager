@@ -1,6 +1,7 @@
 """Lookup and participants tables of the migration (T01 to T03) and their check (M206-M210)."""
 
 import json
+import shutil
 from dataclasses import replace
 
 import pytest
@@ -315,6 +316,30 @@ def test_sources(tmp_path):
     assert codes(p) == []
     p = plan(snap, config(replace=True), values={'tpl-Test_atlas-A_res-1_dseg.nii.gz': {0, 1}})
     assert codes(p)[0] == ('M108', 'tables.sources/A-source')
+    # A table the source replaces is not converted: no layout needed for its header
+    values = {'tpl-Test_atlas-A_res-1_dseg.nii.gz': {0, 1}}
+    old = template({**dict.fromkeys(values), 'tpl-Test_atlas-A_dseg.tsv': 'Label\tIndex\nB\t0\n'})
+    p = plan(old, config(replace=True), values=values)
+    assert p.content.files['tpl-Test_atlas-A_dseg.tsv'] == good.encode()
+    assert p.content.transforms['tpl-Test_atlas-A_dseg.tsv'] == ('T02',)
+    assert codes(p) == []
+    p = plan(old, config(), values=values)
+    assert ('M209', 'tpl-Test_atlas-A_dseg.tsv') in codes(p)
+    # Planning the result again writes nothing, whatever replace says
+    side = plan(snap, config(), values=values).content.files['tpl-Test_atlas-A_dseg.json']
+    done = template(
+        {
+            **dict.fromkeys(values),
+            'tpl-Test_atlas-A_dseg.tsv': good,
+            'tpl-Test_atlas-A_dseg.json': side.decode(),
+        }
+    )
+    for replaces in (False, True):
+        p = plan(done, config(replace=replaces), values=values)
+        assert not {'tpl-Test_atlas-A_dseg.tsv', 'tpl-Test_atlas-A_dseg.json'} & set(
+            p.content.transforms
+        )
+        assert codes(p) == []
     for change, message in [
         ({'file': 'b.tsv'}, 'no file tables/b.tsv'),
         ({'file': 'x/../a.tsv'}, 'leaves tables/'),
@@ -510,6 +535,7 @@ PARTICIPANTS = {
 )
 def test_config_participants(tmp_path, change, message):
     head = (CONFIG_DIR / '2.0.0.yaml').read_text().split('\nparticipants:')[0]
+    shutil.copytree(CONFIG_DIR / 'tables', tmp_path / 'tables')  # of tables.sources
     path = tmp_path / 'c.yaml'
     path.write_text(head + '\nparticipants:\n  - ' + json.dumps(PARTICIPANTS) + '\n')
     assert load_config(path).participants[0].id == 'P'
@@ -520,3 +546,11 @@ def test_config_participants(tmp_path, change, message):
     path.write_text(head + '\nparticipants: ' + json.dumps(twice) + '\n')
     with pytest.raises(ConfigError, match='listed twice'):
         load_config(path)
+
+
+def test_bundled_sources():
+    """Each file of tables/ is the table of one source, and each source has its own file."""
+    sources = load_config().sources
+    files = sorted(p.name for p in (CONFIG_DIR / 'tables').iterdir())
+    assert files == sorted(s.file for s in sources)
+    assert all(s.file == s.path for s in sources)

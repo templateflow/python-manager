@@ -1,0 +1,120 @@
+index	name	color
+1	descending corticofugal pathways	#ff3427
+2	substantia nigra	#ffba00
+3	subthalamic nucleus	#0000ff
+4	molecular layer of the cerebellum	#ffff00
+5	granule cell level of the cerebellum	#00ffff
+6	alveus of the hippocampus	#ff00ff
+7	inferior cerebellar peduncle	#34ff0d
+10	cingulate cortex, area 2	#1d68eb
+30	striatum	#814fff
+31	globus pallidus	#ff91ba
+32	entopeduncular nucleus	#1ae7ff
+33	ventricular system	#022cff
+34	medial lemniscus	#d4ff00
+35	facial nerve	#ff19f0
+36	anterior commissure, anterior part	#7cfc00
+37	anterior commissure, posterior part	#ffba00
+38	ventral hippocampal commissure	#ae00e8
+39	thalamus	#006400
+40	septal region	#ff0800
+41	optic nerve	#30da00
+42	optic tract and optic chiasm	#267eff
+43	pineal gland	#daaa3e
+44	inner ear	#00a515
+45	spinal cord	#86ff5a
+46	commissure of the superior colliculus	#21e6ff
+47	brainstem	#9953ff
+48	hypothalamic region	#e278a1
+50	superficial gray layer of the superior colliculus	#5600dd
+51	periaqueductal gray	#07ff59
+52	fornix	#15c0ff
+53	mammillothalamic tract	#eeba00
+54	commissural stria terminalis	#adff2f
+55	deeper layers of the superior colliculus	#e1970f
+56	periventricular gray	#eb57ff
+57	genu of the facial nerve	#faf4f7
+58	pontine nuclei	#00d70b
+59	fimbria of the hippocampus	#00ff1d
+60	fasciculus retroflexus	#f44345
+61	stria medullaris of the thalamus	#00ff00
+62	stria terminalis	#ee7533
+63	posterior commissure	#ff00da
+64	glomerular layer of the accessory olfactory bulb	#0f6de6
+65	glomerular layer of the olfactory bulb	#ffe300
+66	olfactory bulb	#ff8700
+67	corpus callosum and associated subcortical white matter	#ff6e00
+68	brachium of the superior colliculus	#bc20ad
+69	inferior colliculus, commissure	#ff2a27
+70	central canal	#27f4fd
+71	interpeduncular nucleus	#3fc0ff
+72	ascending fibers of the facial nerve	#b31c35
+73	anterior commissure	#ff4fce
+74	inferior olive	#00f60e
+75	spinal trigeminal nucleus	#5bf1ff
+76	spinal trigeminal tract	#fa8072
+77	frontal association cortex	#ced307
+78	middle cerebellar peduncle	#86cc4c
+79	transverse fibers of the pons	#80aaff
+80	habenular commissure	#45ebca
+81	nucleus of the stria medullaris	#de07ed
+82	basal forebrain region	#e1f00d
+83	supraoptic decussation	#faaa40
+84	medial lemniscus decussation	#4196ff
+85	pyramidal decussation	#7209d4
+92	neocortex	#03c12d
+93	bed nucleus of the stria terminalis	#0008b6
+94	pretectal region	#ff571e
+95	cornu ammonis 3	#a5836b
+96	dentate gyrus	#5b2d0a
+97	cornu ammonis 2	#ffff00
+98	cornu ammonis 1	#d9680d
+99	fasciola cinereum	#ff0000
+100	subiculum	#ffc000
+108	postrhinal cortex	#287082
+109	presubiculum	#507baf
+110	parasubiculum	#173660
+112	perirhinal area 35	#cd33ff
+113	perirhinal area 36	#7030a0
+114	entorhinal cortex	#7abb33
+115	lateral entorhinal cortex	#5a6f2f
+119	vestibular apparatus	#009037
+120	cochlea	#00ff1d
+121	cochlear nerve	#fd9400
+122	vestibular nerve	#fd3200
+123	ventral cochlear nucleus, granule cell layer	#000cff
+125	4th ventricle	#341d90
+126	dorsal cochlear nucleus, molecular layer	#5c9cd3
+127	dorsal cochlear nucleus, fusiform and granule layer	#00509c
+128	dorsal cochlear nucleus, deep core	#c5eeff
+129	acoustic striae	#ffd900
+130	trapezoid body	#d5ff00
+131	nucleus of the trapezoid body	#00ff51
+132	superior paraolivary nucleus	#00eeff
+133	medial superior olive	#dbef3d
+134	lateral superior olive	#234cbe
+135	superior periolivary region	#019915
+136	ventral periolivary nuclei	#00aeff
+137	lateral lemniscus, ventral nucleus	#ff0073
+138	lateral lemniscus, intermediate nucleus	#ab105b
+139	lateral lemniscus, dorsal nucleus	#6c125b
+140	lateral lemniscus, commissure	#ff1d00
+141	lateral lemniscus	#ffa600
+142	inferior colliculus, dorsal cortex	#ceff8e
+143	inferior colliculus, central nucleus	#00eeff
+145	inferior colliculus, external cortex	#3088cb
+146	inferior colliculus, brachium	#b03a48
+147	medial geniculate body, medial division	#0af4d9
+148	medial geniculate body, dorsal division	#efa300
+149	medial geniculate body, ventral division	#833a1f
+150	medial geniculate body, marginal zone	#ff2ff2
+151	primary auditory cortex	#ffd700
+152	secondary auditory cortex, dorsal area	#f0ffff
+153	secondary auditory cortex, ventral area	#d8bfd8
+157	auditory radiation	#f49cff
+158	ventral cochlear nucleus, anterior part	#2298ff
+159	ventral cochlear nucleus, posterior part	#00e6cf
+160	ventral cochlear nucleus, cap area	#00ff6a
+162	spiral ganglion	#b9ffe9
+163	nucleus sagulum	#63cd00
+164	reticular thalamic nucleus, auditory segment	#6e00ff
