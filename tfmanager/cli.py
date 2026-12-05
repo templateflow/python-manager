@@ -307,6 +307,79 @@ def headers(archive, templates, needs, output):
         click.echo(text, nl=False)
 
 
+@migrate.command()
+@click.argument('archive', type=click.Path(exists=True, file_okay=False), default='.')
+@click.option(
+    '-t', '--template', 'templates', multiple=True, help='Only this template (tpl-<label>).'
+)
+@click.option(
+    '--needs',
+    is_flag=True,
+    help='List the files whose facts are needed but whose data are absent, and stop.',
+)
+@click.option(
+    '-o',
+    '--output',
+    type=click.Path(file_okay=False, writable=True),
+    help='Write labels-2.0.0.tsv and labeltables-2.0.0.tsv into this directory.',
+)
+def labels(archive, templates, needs, output):
+    """Read the label values of segmentations, from an Archive checkout.
+
+    The files are the volumes and .label.gii files named dseg: the migration checks the
+    lookup tables that apply to them against their values, and rebuilds the tables of
+    surface atlases from the label tables of their GIFTI files. Their data must be present
+    (git-annex): fetch the files --needs lists, e.g. with `datalad get`.
+
+    Exits with 1 when data are missing, and with 2 on errors (tfmanager[content] is needed
+    to read the data).
+    """
+    from .migrate.labels import BUNDLED, Labels, dump, needed, read_labels, table_id
+    from .migrate.snapshot import load_checkout
+    from .tree import DirectoryTree
+
+    if not needs and not output:
+        raise click.UsageError('Give -o DIR (or --needs).')
+    root = Path(archive)
+    names = templates or sorted(
+        p.name for p in root.iterdir() if p.name.startswith('tpl-') and (p / '.git').exists()
+    )
+    wanted, absent = [], []
+    for name in names:
+        snapshot = load_checkout(root / name)
+        tree = DirectoryTree(root / name, trusted=True)
+        for path in needed(snapshot):
+            wanted.append((f'{name}/{path}', snapshot.entries[path].md5))
+            if tree.local_path(path) is None:
+                absent.append(f'{name}/{path}')
+    if needs:
+        for path in absent:
+            click.echo(path)
+        click.echo(f'{len(wanted)} files needed, {len(absent)} without data.', err=True)
+        return
+    if absent:
+        click.echo(f'{len(absent)} files have no data, e.g. {absent[0]}.', err=True)
+        click.echo('List them with --needs and fetch them (datalad get).', err=True)
+        raise SystemExit(1)
+    found, tables = [], {}
+    try:
+        for path, md5 in wanted:
+            facts, table = read_labels(root / path)
+            tid = None
+            if table is not None:
+                tid = table_id(table)
+                tables[tid] = table
+            found.append(Labels(path=path, md5=md5, table=tid, **facts))
+    except (ImportError, ValueError, OSError) as exc:
+        click.echo(f'tfmgr migrate labels failed: {exc}', err=True)
+        raise SystemExit(2) from exc
+    out = Path(output)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in zip(BUNDLED, dump(found, tables), strict=True):
+        (out / name).write_text(text)
+    click.echo(f'{len(found)} files read, {len(tables)} GIFTI label tables.', err=True)
+
+
 @cli.command()
 @click.argument(
     'template_dir', type=click.Path(exists=True, file_okay=False), default='.', required=False

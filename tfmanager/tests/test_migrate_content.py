@@ -14,6 +14,7 @@ from tfmanager.migrate.content import TRANSFORMS, changes_entry, description, pl
 from tfmanager.migrate.engine import plan_template, res_table
 from tfmanager.migrate.findings import CODES
 from tfmanager.migrate.headers import Header, HeaderIndex
+from tfmanager.migrate.labels import LabelIndex
 from tfmanager.migrate.names import plan_names
 from tfmanager.migrate.renames import check_fragment, dump_fragment
 from tfmanager.migrate.res import ResPlan
@@ -316,7 +317,7 @@ def test_config_edits(tmp_path, problem, items):
 
 
 def test_documented_codes():
-    assert set(TRANSFORMS) == {'T05', 'T06', 'T08', 'T09', 'T10', 'T11'}
+    assert set(TRANSFORMS) == {'T01', 'T02', 'T03', 'T05', 'T06', 'T08', 'T09', 'T10', 'T11'}
     assert {'M201', 'M204', 'M205'} <= set(CODES)
     assert not CODES['M201'][0] and not CODES['M205'][0] and CODES['M204'][0]
 
@@ -338,26 +339,42 @@ def test_golden_res(archive):
 
 
 def test_archive(archive):
-    """No plan is blocked; what the transforms write; the errors that remain (PR 5b, 5c)."""
+    """What the transforms write; the errors that remain (PR 5b2, 5c, WP5).
+
+    MNI152NLin6Asym is blocked by its HOCPAL table (labels without rows), rebuilt in PR 5b2.
+    """
     snapshots, plans = archive
-    assert not [name for name, p in plans.items() if p.blocked]
+    assert [name for name, p in plans.items() if p.blocked] == ['tpl-MNI152NLin6Asym']
     assert {name for name, p in plans.items() if p.content.flip} == set()
     done = Counter(
         c for p in plans.values() for codes in p.content.transforms.values() for c in codes
     )
-    assert done == {'T05': 7, 'T06': 28, 'T08': 14, 'Diedrichsen2009-source': 1}
+    assert done == {
+        'T01': 140,
+        'T03': 4,
+        'T05': 7,
+        'T06': 28,
+        'T08': 14,
+        'Diedrichsen2009-source': 1,
+    }
     errors = Counter(
         i.code for p in plans.values() for i in p.content.after if i.severity == 'error'
     )
     # fmt: off
     assert errors == {
-        'TF301': 9, 'TF310': 50, 'TF314': 30, 'TF340': 24, 'TF401': 42, 'TF402': 26,
-        'TF403': 42, 'TF404': 42, 'TF406': 4, 'TF407': 12, 'TF502': 41, 'TF504': 6,
-        'TF505': 24, 'TF601': 11, 'TF608': 11,
+        'TF301': 9, 'TF310': 50, 'TF314': 30, 'TF340': 24, 'TF401': 42, 'TF407': 12,
+        'TF502': 41, 'TF504': 6, 'TF505': 24, 'TF601': 11, 'TF608': 11,
+    }
+    findings = Counter(f.code for p in plans.values() for f in p.findings)
+    assert findings == {
+        'M201': 24, 'M202': 54, 'M205': 30, 'M206': 6, 'M207': 6, 'M208': 6, 'M210': 2,
     }
     # fmt: on
     frozen = sorted(f'{n}/{o}' for n, p in plans.items() for o, v in p.rows.items() if v == NA)
-    assert len(frozen) == 8
+    # 8 from the names and T05; 30 renamed tables T01 or T03 rewrite; 31 fsaverage tables split
+    # by hemisphere; 2 dhcpVol sidecars left empty
+    assert len(frozen) == 71
+    assert sum('tpl-fsaverage/' in f for f in frozen) == 31
     assert (
         'tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.json' in frozen
     )
@@ -370,25 +387,33 @@ def test_archive_idempotent(archive):
     """Planning the migrated Archive writes nothing (decisions no longer match: M108)."""
     snapshots, plans = archive
     config, bundled = load_config(), HeaderIndex.bundled()
+    facts = LabelIndex.bundled()
     for name, p in plans.items():
         snap = snapshots[name]
         result = p.names.new_paths(snap.entries)
-        headers = {}
+        headers, labels = {}, {}
         for old, new in result.items():
             h, _ = bundled.get(f'{name}/{old}', snap.entries[old].md5)
             if h is not None:
                 headers[f'{name}/{new}'] = replace(h, path=f'{name}/{new}')
+            lab, _ = facts.get(f'{name}/{old}', snap.entries[old].md5)
+            if lab is not None:
+                labels[f'{name}/{new}'] = replace(lab, path=f'{name}/{new}')
         assigned = {
             f'{name}/{result[path]}': {'res': key, 'why': 'Follows its file.'}
             for path, key in config.assigned(name).items()
         }
         migrated = Snapshot(name, p.entries(snap), tuple(p.fragment))
         moved = replace(config, res_assign=assigned)
-        again = plan_template(migrated, moved, HeaderIndex(headers), date=DATE)
+        index = LabelIndex(labels, facts.tables)
+        again = plan_template(migrated, moved, HeaderIndex(headers), date=DATE, labels=index)
         assert (again.names.renames, again.names.removed) == ({}, {}), name
         assert again.content.writes == {}, name
         assert again.result == p.result, name
-        assert {f.code for f in again.findings} <= {'M108', 'M201', 'M205'}, name
+        # The notes of the label check recur; M210 is about a rebuild, done once
+        same = Counter(f.code for f in p.findings if f.code[:2] == 'M2' and f.code != 'M210')
+        assert Counter(f.code for f in again.findings if f.code[:2] == 'M2') == same, name
+        assert {f.code for f in again.findings if f.code[:2] == 'M1'} <= {'M108'}, name
 
 
 def test_plan_names_unchanged(archive):

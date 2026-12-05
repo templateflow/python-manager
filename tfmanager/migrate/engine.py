@@ -19,6 +19,7 @@ from .config import Config
 from .content import DESCRIPTION, ContentPlan, plan_content
 from .findings import Finding
 from .headers import HeaderIndex
+from .labels import LabelIndex
 from .names import NamePlan, plan_names, rows_of
 from .renames import merge_fragment
 from .snapshot import NA, Entry, Snapshot
@@ -82,10 +83,16 @@ def plan_template(
     *,
     date: str,
     authored: Mapping[str, bytes] | None = None,
+    labels: LabelIndex | None = None,
 ) -> Plan:
-    """Plan the migration of one template to TemplateFlow 2.0."""
+    """Plan the migration of one template to TemplateFlow 2.0.
+
+    ``labels`` are the facts about segmentations (by default, those shipped with tfmanager).
+    """
     names = plan_names(snapshot, config, headers)
-    content = plan_content(snapshot, names, config, date=date, authored=authored)
+    content = plan_content(
+        snapshot, names, config, date=date, authored=authored, headers=headers, labels=labels
+    )
     plan = Plan(template=snapshot.name, names=names, content=content)
     plan.rows = rows(snapshot, names, content)
     plan.fragment = merge_fragment(snapshot.rows, plan.rows)

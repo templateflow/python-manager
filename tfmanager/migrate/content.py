@@ -1,4 +1,4 @@
-"""The content of a template's files in TemplateFlow 2.0: transforms T05 to T11.
+"""The content of a template's files in TemplateFlow 2.0: transforms T01 to T11.
 
 The transforms read the files after the renames (annexed files have no content) and write
 text files only, in this order:
@@ -6,6 +6,8 @@ text files only, in this order:
 * T05: references to files follow the renames (``bids::`` URIs and file names in JSON
   strings, ``Resolution`` keys), and paths into a TemplateFlow cache become ``bids::`` URIs;
   then the config's ``edits`` set or remove fields of JSON files;
+* T01 to T03: lookup tables and participants (:mod:`.lookups`), then the check of every
+  lookup table against the label values of its images;
 * T06: template_description.json takes the ``res`` blocks of the res plan, ``RRID:``
   prefixes, ``Funding`` as a list, cohort ages as ``[min, max]`` with their units, and DOIs
   as URLs;
@@ -38,12 +40,18 @@ from ..validate.core import Issue
 from ..validate.metadata import LOCAL_PATH
 from .config import Config
 from .findings import Finding
+from .headers import HeaderIndex
+from .labels import LabelIndex
+from .lookups import check_labels, plan_tables
 from .names import NamePlan
 from .res import ResPlan
 from .snapshot import Snapshot
 
-#: Every transform, by code (T01 to T04 and T07 come with the lookup tables and licenses)
+#: Every transform, by code (T04 and T07 come with the licenses)
 TRANSFORMS = {
+    'T01': 'Lookup tables in BIDS columns and format; extra columns described in sidecars.',
+    'T02': 'Lookup tables written from their upstream source.',
+    'T03': 'The participants table: participant_id, source_id, and a JSON sidecar.',
     'T05': 'References to files follow the renames, in JSON files.',
     'T06': 'template_description.json in the form of TemplateFlow 2.0.',
     'T08': 'Generated files: atlas descriptions and the cohorts table.',
@@ -99,11 +107,20 @@ class _Files:
         self.base = dict(files)
         self.files = dict(files)
         self.done: dict[str, list[str]] = defaultdict(list)
+        self.deleted: set[str] = set()
 
     def write(self, path: str, data: bytes, code: str) -> None:
         if self.files.get(path) != data:
             self.files[path] = data
             self.done[path].append(code)
+            self.deleted.discard(path)
+
+    def delete(self, path: str) -> None:
+        if path in self.files:
+            del self.files[path]
+            self.done.pop(path, None)
+            if path in self.base:
+                self.deleted.add(path)
 
     def json(self, path: str):
         data = self.files.get(path)
@@ -364,11 +381,14 @@ def plan_content(
     date: str,
     authored: Mapping[str, bytes] | None = None,
     ruleset: RuleSet | None = None,
+    headers: HeaderIndex | None = None,
+    labels: LabelIndex | None = None,
 ) -> ContentPlan:
     """Plan the content of every file of ``snapshot`` after the renames of ``names``.
 
     ``date`` (``YYYY-MM-DD``) dates the entry of CHANGES; ``authored`` holds files written
-    by hand (path relative to the template -> content).
+    by hand (path relative to the template -> content). The facts about headers and labels
+    are those shipped with tfmanager unless given.
     """
     if not DATE.match(date):
         raise ValueError(f'{date!r} is not a date (YYYY-MM-DD).')
@@ -396,6 +416,29 @@ def plan_content(
             work.write(edit.path, dump_json(new).encode(), edit.id)
             edited[edit.path] = [*edit.set, *edit.remove]
 
+    # T01 to T03, then the check of the lookup tables against their images
+    old_of = {new: old for old, new in result.items()}
+    md5s = {old: entry.md5 for old, entry in snapshot.entries.items()}
+    labels = labels or LabelIndex.bundled()
+    plan.findings += plan_tables(
+        snapshot.name,
+        work.files,
+        work.write,
+        work.delete,
+        config,
+        old_of=old_of,
+        md5s=md5s,
+        labels=labels,
+    )
+    plan.findings += check_labels(
+        snapshot.name,
+        work.files,
+        old_of=old_of,
+        md5s=md5s,
+        labels=labels,
+        headers=headers or HeaderIndex.bundled(),
+    )
+
     # T06, but the versions
     desc = work.json(DESCRIPTION)
     before = dict(desc) if isinstance(desc, dict) else None
@@ -416,9 +459,7 @@ def plan_content(
         outputs = {}
     for path, text in sorted(outputs.items()):
         if text is None:
-            if path in work.files:
-                del work.files[path]
-                plan.deleted.add(path)
+            work.delete(path)
         else:
             work.write(path, text.encode(), 'T08')
 
@@ -448,7 +489,7 @@ def plan_content(
     text = changes.decode('utf-8', 'replace')
     if plan.flip and not text.lstrip().startswith(f'{rs.version} '):
         fields = changed_fields(before or {}, work.json(DESCRIPTION) or {})
-        removed = len(names.removed) + len(names.merged) + len(plan.deleted)
+        removed = len(names.removed) + len(names.merged) + len(work.deleted)
         entry = changes_entry(
             rs.version,
             date,
@@ -464,6 +505,7 @@ def plan_content(
         work.write('CHANGES', (entry + ('\n' + old if old else '')).encode(), 'T11')
 
     plan.files = work.files
+    plan.deleted = work.deleted
     plan.writes = {p: d for p, d in work.files.items() if p in work.done and d != work.base.get(p)}
     plan.transforms = {
         p: tuple(dict.fromkeys(c)) for p, c in work.done.items() if p in plan.writes
