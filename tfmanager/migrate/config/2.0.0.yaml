@@ -85,6 +85,14 @@ renames:
     why: >-
       Tissue maps are not atlases: desc-tissues, as dhcpVol. What atlas-WHS and
       desc-Cerebrum3TissueLabels said goes into the JSON sidecar.
+  - id: tissues-WHS
+    template: tpl-WHS
+    match: {atlas: v3, res: '2', desc: null, suffix: dseg}
+    set: {atlas: null, desc: tissues}
+    count: 1
+    why: >-
+      Not the v3 atlas but RESILIENT's tissue image made from it (1 GM, 2 WM, 3 CSF):
+      tissue maps are desc-tissues (yours, 2026-12-05).
   - id: tissues-Fischer344
     template: tpl-Fischer344
     match: {atlas: null, desc: null, suffix: dseg}
@@ -296,21 +304,6 @@ tables:
         tpl-MNI152NLin2009cAsym_res-2_desc-carpet_dseg.nii.gz (checked 2026-12-04, e.g.
         label 1 at 35.4, 57.7, 48.0 for 35, 58, 48).
       why: The table of the carpet-plot segmentation; xyz kept, described (yours, 2026-12-04).
-    - id: FSL-Harvard-Oxford-xyz
-      count: {tpl-MNI152NLin6Asym: 2}
-      header: [index, name, xyz]
-      columns: {index: index, name: name, xyz: xyz}
-      describe:
-        xyz:
-          Description: >-
-            Centre of gravity of the label, in voxel coordinates of the 2 mm images, from
-            FSL's description of the Harvard-Oxford atlas (attributes x, y and z).
-      evidence: >-
-        FSL, "FSL XML atlas description file format" (fsl.fmrib.ox.ac.uk/fsl/docs/other/
-        atlas_xml.html): x, y and z are "the coordinates of a pre-calculated
-        centre-of-gravity for this region", "specified as voxel coordinates, relative to
-        the first image" (the 2 mm probabilistic image).
-      why: The HOSPA and HOCPAL tables of FSL's Harvard-Oxford atlas; xyz kept, described.
     - id: fsaverage-GIFTI
       count: {tpl-fsaverage: 39}
       header: [index, hemi, name, color]
@@ -419,6 +412,290 @@ tables:
         comment:
           Description: Remarks of the atlas authors about the label.
       why: The label table of the VALiDATe29 atlas (label is the index).
+
+  # Lookup tables written from their upstream source (T02): `file` is under tables/ next to
+  # this config; `replace` says the template has a table there already, which is not
+  # converted. Each evidence names the upstream file, its sha256 and how the table was
+  # written from it; the label check validates every table against its images.
+  sources:
+    - id: 6Asym-HOCPAL
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HOCPAL_dseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HOCPAL_dseg.tsv
+      replace: true
+      describe: &ho-xyz
+        xyz:
+          Description: >-
+            Centre of gravity of the label, in voxel coordinates of the 2 mm images of
+            MNI152NLin6Asym, from FSL's description of the Harvard-Oxford atlas (attributes
+            x, y and z).
+      evidence: &hocpal >-
+        HarvardOxford-Cortical-Lateralized.xml (sha256
+        c4dcb7830b9006dc2f1f62ddb29f890122b0638a7418e0f6fb736f85f678f61b) of FSL 5's atlases
+        as nilearn fetches them (www.nitrc.org/frs/download.php/9902/HarvardOxford.tgz,
+        sha256 43f3cf29ea8b019d15247428c9a26569045f0637d5c40d144da821a6c324cfcf; FSL's
+        data_atlases repository has no lateralized atlas). index is FSL's index + 1, the
+        value of FSL's maxprob images, to which the 2 mm HOCPAL dseg images of
+        MNI152NLin6Asym are voxel-identical (checked 2026-12-05); x, y and z are "the
+        coordinates of a pre-calculated centre-of-gravity for this region", "specified as
+        voxel coordinates" (fsl.fmrib.ox.ac.uk/fsl/docs/other/atlas_xml.html).
+      why: >-
+        The table had FSL's 0-based index and 52 of the 96 labels: each image had 43 to 45
+        values without a row (M206).
+    - id: 6Asym-HOCPA
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HOCPA_dseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HOCPA_dseg.tsv
+      replace: true
+      describe: *ho-xyz
+      evidence: &hocpa >-
+        HarvardOxford-Cortical.xml of FSL's data_atlases repository, tag 2103.0
+        (git.fmrib.ox.ac.uk/fsl/data_atlases, commit b3ad6133f7, sha256
+        b8eb5ba5e787a4d3b442f75041f533f31b278a83e467bd2ab22438c1cff36581). index is FSL's
+        index + 1, the value of FSL's maxprob images, to which the 2 mm HOCPA dseg images of
+        MNI152NLin6Asym are voxel-identical (checked 2026-12-05).
+      why: The same rows, with FSL's centres of gravity like the other HO tables of the template.
+    - id: 6Asym-HOSPA
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HOSPA_dseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HOSPA_dseg.tsv
+      replace: true
+      describe: *ho-xyz
+      evidence: &hospa >-
+        HarvardOxford-Subcortical.xml of FSL's data_atlases repository, tag 2103.0 (commit
+        b3ad6133f7, sha256 4aa369944d514843a07b5e6febac0c844e76fc1980ab203a0021b083de699650).
+        index is FSL's index + 1, the value of FSL's maxprob images, to which the 2 mm HOSPA
+        dseg images of MNI152NLin6Asym are voxel-identical (checked 2026-12-05).
+      why: >-
+        FSL's current names (Brain-Stem; Left Lateral Ventricle, which FSL 5 spelt
+        Ventrical; no trailing spaces), and no Background row, like the other HO tables.
+    - id: 6Asym-HOCPAL-probseg
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HOCPAL_probseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HOCPAL_probseg.tsv
+      describe: *ho-xyz
+      evidence: *hocpal
+      why: &ho-empty >-
+        Volume k of FSL's 4D probability image is the label of FSL index k - 1. The
+        template's two probseg images of this atlas are all zeros (added 2019-05-08); the
+        WP5 PR of MNI152NLin6Asym replaces them with FSL's images (yours, 2026-12-05).
+    - id: 6Asym-HOCPA-probseg
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HOCPA_probseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HOCPA_probseg.tsv
+      describe: *ho-xyz
+      evidence: *hocpa
+      why: *ho-empty
+    - id: 6Asym-HOSPA-probseg
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HOSPA_probseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HOSPA_probseg.tsv
+      describe: *ho-xyz
+      evidence: *hospa
+      why: >-
+        Volume k of FSL's 4D probability image is the label of FSL index k - 1; each volume
+        of the template's HOSPA probseg correlates 1.0 with FSL's (checked 2026-12-05).
+    - id: 2009cAsym-HOCPAL
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_atlas-HOCPAL_dseg.tsv
+      file: tpl-MNI152NLin2009cAsym_atlas-HOCPAL_dseg.tsv
+      evidence: *hocpal
+      why: &ho2009 >-
+        FSL's atlas resampled to MNI152NLin2009cAsym (added 2019-05-12 with no table): the
+        same values, each label's centroid within 2.7 mm of the same label in
+        MNI152NLin6Asym (checked 2026-12-05). FSL's centres of gravity are voxels of
+        MNI152NLin6Asym: no xyz here (yours, 2026-12-05).
+    - id: 2009cAsym-HOCPA
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_atlas-HOCPA_dseg.tsv
+      file: tpl-MNI152NLin2009cAsym_atlas-HOCPA_dseg.tsv
+      evidence: *hocpa
+      why: *ho2009
+    - id: 2009cAsym-HOSPA
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_atlas-HOSPA_dseg.tsv
+      file: tpl-MNI152NLin2009cAsym_atlas-HOSPA_dseg.tsv
+      evidence: *hospa
+      why: *ho2009
+    - id: 2009cAsym-aseg
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_seg-aseg_dseg.tsv
+      file: tpl-MNI152NLin2009cAsym_seg-aseg_dseg.tsv
+      evidence: >-
+        FreeSurferColorLUT.txt of FreeSurfer 7.4.1 (github.com/freesurfer/freesurfer, tag
+        v7.4.1, distribution/FreeSurferColorLUT.txt, sha256
+        a9c498ee1071b5f7f83e9b4a53e814d71aed767e2d97576e611572e5d1083815): names and colors
+        of the 44 values of the res-1 image, 0 included like the other FreeSurfer tables of
+        the template.
+      why: FreeSurfer's aseg of the template (added 2025-05-02 with no table).
+    - id: 2009cAsym-aseg-probseg
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_seg-aseg_probseg.tsv
+      file: tpl-MNI152NLin2009cAsym_seg-aseg_probseg.tsv
+      describe:
+        freesurfer_label:
+          Description: >-
+            The FreeSurfer label of the volume: its value in the seg-aseg dseg images and in
+            FreeSurferColorLUT.txt.
+      evidence: >-
+        From the data (checked 2026-12-05): volume k is the k-th of the 44 values of the
+        res-1 aseg dseg, in ascending order. 41 volumes put most of their probability mass
+        inside that label; for the other three (labels 30, 62 and 77, of 18, 9 and 253
+        voxels), the label's highest mean probability is in that volume. Names and colors
+        from FreeSurfer 7.4.1's FreeSurferColorLUT.txt (sha256
+        a9c498ee1071b5f7f83e9b4a53e814d71aed767e2d97576e611572e5d1083815).
+      why: >-
+        No upstream states the order of the 44 volumes: inferred from the data, with the
+        FreeSurfer label of each volume in a described column (yours, 2026-12-05).
+    - id: 2009cAsym-DKT31
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_atlas-DKT31_dseg.tsv
+      file: tpl-MNI152NLin2009cAsym_atlas-DKT31_dseg.tsv
+      evidence: >-
+        The 96 values of the image are Mindboggle's DKT31 cortical labels and its non-cortical
+        labels (Klein and Tourville 2012, doi 10.3389/fnins.2012.00171; Klein et al. 2017,
+        doi 10.1371/journal.pcbi.1005350). Names and colors from FreeSurfer 7.4.1's
+        FreeSurferColorLUT.txt (sha256
+        a9c498ee1071b5f7f83e9b4a53e814d71aed767e2d97576e611572e5d1083815); 91, 92 and 630
+        to 632, which that table does not have, named as Mindboggle's labels.py comments
+        them (github.com/nipy/mindboggle, commit bc10812979, mindboggle/mio/labels.py,
+        sha256 c1c354cf854af7a79582ca5b5c5daea7c7b8400691375c3c3aa4be81def218b9), with no
+        color.
+      why: The DKT31 atlas of the template (added 2019-01-16 as desc-DKT31, with no table).
+    - id: 6Asym-HCP
+      template: tpl-MNI152NLin6Asym
+      path: tpl-MNI152NLin6Asym_atlas-HCP_dseg.tsv
+      file: tpl-MNI152NLin6Asym_atlas-HCP_dseg.tsv
+      evidence: >-
+        HCP Pipelines v6.0.0 (github.com/Washington-University/HCPpipelines, commit
+        d6e7b9e9e2), global/config/FreeSurferSubcorticalLabelTableLut.txt (sha256
+        9a3032695f9257246048353a202eb7b0c7f60c04972e2d5e5b42a0247cce757e): the 19
+        subcortical structures of the greyordinates with their FreeSurfer values and colors,
+        exactly the values of the images.
+      why: The HCP subcortical segmentation (added 2019-11-22 with no table).
+    - id: 2009cAsym-MIAL67-probseg
+      template: tpl-MNI152NLin2009cAsym
+      path: tpl-MNI152NLin2009cAsym_atlas-MIAL67ThalamicNuclei_probseg.tsv
+      file: tpl-MNI152NLin2009cAsym_atlas-MIAL67ThalamicNuclei_probseg.tsv
+      evidence: >-
+        The template's MIAL67ThalamicNuclei dseg table, whose order the probseg follows:
+        each of the 14 volumes puts most of its probability mass in the dseg label of the
+        same number, and each label has its highest mean probability in that volume
+        (checked 2026-12-05).
+      why: The 4D probabilistic atlas of the thalamic nuclei (14 volumes) had no table.
+    - id: SUIT-Diedrichsen2009-probseg
+      template: tpl-SUIT
+      path: tpl-SUIT_atlas-Diedrichsen2009_probseg.tsv
+      file: tpl-SUIT_atlas-Diedrichsen2009_probseg.tsv
+      evidence: >-
+        The template's Diedrichsen2009 dseg table (34 lobules and nuclei): each label has its
+        highest mean probability in the volume of the same number (checked 2026-12-05); 33
+        volumes also put most of their mass in that label, and volume 9 (vermis Crus I, 27
+        voxels in the dseg) is spread over its neighbours.
+      why: The 4D probabilistic atlas of the cerebellum (34 volumes) had no table.
+    - id: MouseIn-CCFv3
+      template: tpl-MouseIn
+      path: tpl-MouseIn_atlas-CCFv3_dseg.tsv
+      file: tpl-MouseIn_atlas-CCFv3_dseg.tsv
+      evidence: >-
+        The authors' table, tpl-MouseIn_atlas-CCFv3_desc-DC_dseg.tsv in the template's OSF
+        project (osf.io/szyqe, osf.io/download/u49fz, sha256
+        7c5c3ac9e0061c9d71b9ea944f5f5becb6c263761a29d109e0210d56114c6279): 71 labels,
+        exactly the values of the image.
+      why: The table was left out when the image was added (2022-04-14).
+    - id: UNCInfant-AAL
+      template: tpl-UNCInfant
+      path: tpl-UNCInfant_atlas-AAL_dseg.tsv
+      file: tpl-UNCInfant_atlas-AAL_dseg.tsv
+      evidence: >-
+        The release document of the UNC 0-1-2 infant atlases
+        (www.nitrc.org/frs/download.php/6367, sha256
+        c890c70dc287b6df3e64b52d5a568c311ed309394a928ca06a155ab8b3c1de33), Table 2, "Regions
+        of interest (ROI) defined in the infant-AAL template": index, region and abbreviation
+        of the 90 regions, the values of the three images.
+      why: The AAL images of the three cohorts had no table.
+    - id: UNCInfant-cerebrum
+      template: tpl-UNCInfant
+      path: tpl-UNCInfant_desc-cerebrum_dseg.tsv
+      file: tpl-UNCInfant_desc-cerebrum_dseg.tsv
+      evidence: >-
+        The release document (www.nitrc.org/frs/download.php/6367) lists the segmentation
+        with the GM, WM and CSF probability maps but not its values. From the data (checked
+        2026-12-05): 150 has its highest mean probability in GM (0.75 to 0.83) and 250 in WM
+        (0.70 to 0.76) in every cohort; 10 in CSF in cohorts 2 and 3 (0.46 and 0.36), and
+        in GM in the neonates (0.56, CSF 0.30), as the class that is neither.
+      why: The tissue maps of the three cohorts had no table.
+    - id: WHS-Osen2019
+      template: tpl-WHS
+      path: tpl-WHS_atlas-Osen2019_dseg.tsv
+      file: tpl-WHS_atlas-Osen2019_dseg.tsv
+      evidence: >-
+        WHS_SD_rat_atlas_v3.label (www.nitrc.org/frs/download.php/11404, sha256
+        566395d9e7655ec9a8dbccc009b18bc0f94f3382f2ffdcb04c09cc256e88f6ed), the ITK-SNAP
+        label file of the v3 atlas, whose image (download.php/11403) the res-1 atlas of the
+        template is voxel for voxel (checked 2026-12-05). The image also has 165 voxels of
+        44, which v3's file does not list; WHS_SD_rat_atlas_v2.label (download.php/9439,
+        sha256 8c41d9f834e83dc859a92abef77d3c69112576841ab320e58ef1cf3b8b362bb3) names it
+        "inner ear".
+      why: The v3 atlas (Osen et al. 2019) had no table; 44 takes v2's name (yours, 2026-12-05).
+    - id: WHS-cerebrum
+      template: tpl-WHS
+      path: tpl-WHS_atlas-Osen2019_desc-cerebrum_dseg.tsv
+      file: tpl-WHS_atlas-Osen2019_desc-cerebrum_dseg.tsv
+      evidence: >-
+        From the data (checked 2026-12-05), against the v3 atlas: no v3 structure is split
+        between values. 46 structures are wholly 1 (neocortex, hippocampal formation,
+        striatum, thalamus, olfactory bulb, colliculi and other gray matter), 23 wholly 2
+        (corpus callosum, commissures, fornix, fimbria and other white matter, and the
+        ventricular system), and the others wholly 0.
+      why: >-
+        The two classes of the cerebrum, made from the v3 atlas (added 2020-03-03 with no
+        table) (yours, 2026-12-05).
+    - id: WHS-tissues
+      template: tpl-WHS
+      path: tpl-WHS_desc-tissues_dseg.tsv
+      file: tpl-WHS_desc-tissues_dseg.tsv
+      evidence: &resilient >-
+        MacNicol et al. 2021 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm
+        atlas third edition (Osen et al., 2019) were categorized as GM (1), WM (2), or
+        cerebrospinal fluid (CSF; 3)". Abbreviations and mapping from the common
+        image-derived labels of BIDS 1.11.0.
+      why: >-
+        The res-2 image named atlas-v3 is this tissue image, not the atlas: renamed
+        desc-tissues (yours, 2026-12-05). Its label 1 lies on gray structures (neocortex,
+        brainstem, cerebellar cortex), 2 on white matter (55% corpus callosum) and 3 on the
+        ventricles (checked 2026-12-05).
+    - id: RESILIENT-tissues
+      template: tpl-RESILIENT
+      path: tpl-RESILIENT_desc-tissues_dseg.tsv
+      file: tpl-RESILIENT_desc-tissues_dseg.tsv
+      evidence: *resilient
+      why: >-
+        The tissue maps of the four cohorts had no table. In each cohort, each label has its
+        highest mean probability in the matching probseg (checked 2026-12-05).
+    - id: Fischer344-tissues
+      template: tpl-Fischer344
+      path: tpl-Fischer344_desc-tissues_dseg.tsv
+      file: tpl-Fischer344_desc-tissues_dseg.tsv
+      evidence: >-
+        Goerzen et al. 2020 (doi 10.1038/s41598-020-63965-x): priors "for each tissue type
+        (GM, WM, CSF, and other)", in that order, for the Atropos classification
+        (Fischer344_tissueClassification.nii.gz in Zenodo record 3900544, v4). Each label of
+        the image has a mean probability of 0.89 to 0.99 in the matching probseg (checked
+        2026-12-05). Abbreviations and mapping from BIDS 1.11.0 (no common label for other).
+      why: The tissue map (renamed desc-tissues in PR 4) had no table.
+    - id: NMT31Sym-tissues
+      template: tpl-NMT31Sym
+      path: tpl-NMT31Sym_desc-tissues_dseg.tsv
+      file: tpl-NMT31Sym_desc-tissues_dseg.tsv
+      evidence: >-
+        Jung et al. 2021 (doi 10.1016/j.neuroimage.2021.117997), Table 2: five classes, CSF,
+        cortical GM, subcortical GM (scGM), WM and blood vasculature (BV), with their volumes
+        and intensities. Labels 1 to 5 of the image match them in that order (checked
+        2026-12-05): 13,987, 38,252, 16,649, 22,581 and 336 mm3 at res-1 (Table 2: 12,476,
+        38,225, 15,732, 23,405 and 158), and mean intensities of labels 1 to 4 in the
+        table's order. Abbreviations and mapping from BIDS 1.11.0 (no common label for BV).
+      why: The five-class tissue segmentation of NMT v2 had no table.
 
 # Participants tables (T03): participant_id is sub- and the letters and digits of the
 # original identifier, which source_id keeps.

@@ -1,0 +1,5 @@
+index	name	abbreviation	mapping
+0	Background	BG	0
+10	Cerebrospinal Fluid	CSF	3
+150	Gray Matter	GM	1
+250	White Matter	WM	2

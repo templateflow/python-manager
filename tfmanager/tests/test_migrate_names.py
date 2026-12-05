@@ -506,14 +506,14 @@ def test_archive_rules(archive):
     fired = Counter(r for p in plans.values() for rules in p.rules.values() for r in rules)
     # fmt: off
     assert fired == {
-        'R01': 11, 'R02': 1, 'R03': 96, 'R04': 25, 'R05': 36, 'R06': 36, 'R07': 15,
+        'R01': 10, 'R02': 1, 'R03': 96, 'R04': 25, 'R05': 36, 'R06': 36, 'R07': 15,
         'R08': 3, 'R09': 6, 'R10': 2, 'R11': 1, 'R12': 161, 'R13': 831, 'R14': 1,
         'R15': 2, 'R16': 243, 'R17': 12, 'R18': 18, 'R19': 30, 'R20': 8, 'R21': 2, 'R22': 1,
-        'R99': 1270, 'empty-HOSPA-probseg': 1,
+        'R99': 1269, 'empty-HOSPA-probseg': 1,
         'res_assign': 2, 'NMT31Sym-stacks': 6, 'dhcpAsym-cortex': 18,
         'dhcpAsym-parcellation': 18, 'drop-desc-DC': 1, 'drop-desc-avgseg': 3,
         'drop-desc-fMRIPrep': 1, 'drop-desc-reg': 2, 'tissues-Fischer344': 1,
-        'tissues-NKI': 2, 'tissues-NMT31Sym': 2, 'tissues-RESILIENT': 4,
+        'tissues-NKI': 2, 'tissues-NMT31Sym': 2, 'tissues-RESILIENT': 4, 'tissues-WHS': 1,
         'tissues4-OASIS30ANTs': 2, 'tissues6-OASIS30ANTs': 2,
     }
     # fmt: on

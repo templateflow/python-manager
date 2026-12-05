@@ -339,18 +339,16 @@ def test_golden_res(archive):
 
 
 def test_archive(archive):
-    """What the transforms write; the errors that remain (PR 5b2, 5c, WP5).
-
-    MNI152NLin6Asym is blocked by its HOCPAL table (labels without rows), rebuilt in PR 5b2.
-    """
+    """What the transforms write; the errors that remain (PR 5c, WP5)."""
     snapshots, plans = archive
-    assert [name for name, p in plans.items() if p.blocked] == ['tpl-MNI152NLin6Asym']
+    assert [name for name, p in plans.items() if p.blocked] == []
     assert {name for name, p in plans.items() if p.content.flip} == set()
     done = Counter(
         c for p in plans.values() for codes in p.content.transforms.values() for c in codes
     )
     assert done == {
-        'T01': 140,
+        'T01': 137,
+        'T02': 31,
         'T03': 4,
         'T05': 7,
         'T06': 28,
@@ -362,12 +360,12 @@ def test_archive(archive):
     )
     # fmt: off
     assert errors == {
-        'TF301': 9, 'TF310': 50, 'TF314': 30, 'TF340': 24, 'TF401': 42, 'TF407': 12,
+        'TF301': 9, 'TF310': 50, 'TF314': 30, 'TF340': 24,
         'TF502': 41, 'TF504': 6, 'TF505': 24, 'TF601': 11, 'TF608': 11,
     }
     findings = Counter(f.code for p in plans.values() for f in p.findings)
     assert findings == {
-        'M201': 24, 'M202': 54, 'M205': 30, 'M206': 6, 'M207': 6, 'M208': 6, 'M210': 2,
+        'M201': 24, 'M205': 30, 'M207': 6, 'M208': 6, 'M210': 2,
     }
     # fmt: on
     frozen = sorted(f'{n}/{o}' for n, p in plans.items() for o, v in p.rows.items() if v == NA)

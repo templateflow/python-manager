@@ -256,14 +256,16 @@ def plan_tables(
     findings: list[Finding] = []
     layouts = config.layouts_for(template)
     used: dict[str, int] = defaultdict(int)
-    converted: set[str] = set()
+    sources = config.sources_for(template)
+    replaced = {s.path for s in sources if s.replace}  # T02 rewrites them: not converted
+    converted: set[str] = {s.path for s in sources}
     ctx = Context(tree=MappingTree(template, dict(files)), mode='strict')
     for path in sorted(files, key=str.encode):
         f = parse(path)
         data = files[path]
         if not (f.is_bids and f.suffix in SEGMENTATIONS and f.extension == '.tsv'):
             continue
-        if data is None:
+        if data is None or path in replaced:
             continue
         lines = _lines(data)
         header = tuple(c.strip() for c in lines[0].split('\t')) if lines else ()
@@ -370,6 +372,8 @@ def _sources(template: str, files: dict, write: Write, config: Config) -> list[F
     """T02: lookup tables written from their upstream source."""
     findings = []
     for source in config.sources_for(template):
+        if files.get(source.path) == source.data:
+            continue  # written already (planning a migrated template)
         there = source.path in files
         if there != source.replace:
             what = 'already has' if there else 'has no'
