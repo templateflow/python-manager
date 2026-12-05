@@ -18,11 +18,13 @@ from tfmanager.migrate.content import TRANSFORMS
 from tfmanager.migrate.engine import plan_template
 from tfmanager.migrate.findings import CODES
 from tfmanager.migrate.labels import LabelIndex, Labels, table_id
+from tfmanager.tests.test_migrate_content import CONFIG as BASE
 from tfmanager.tests.test_migrate_content import DATE, GRID2, T, annexed, facts, template
 
 CONFIG = Config(
     version='2.0.0',
     policies={'res_key': 'zoom', 'content_change': 'freeze', 'flip': 'when-clean'},
+    licenses=BASE.licenses,
 )
 
 
@@ -301,10 +303,27 @@ def test_sources(tmp_path):
     }
     head = (CONFIG_DIR / '2.0.0.yaml').read_text().split('\natlas_labels:')[0]
 
+    license = {
+        'id': 'Test',
+        'template': T,
+        'license': 'CC0-1.0',
+        'basis': 'upstream',
+        'url': 'https://example.org/test',
+        'quote': 'No rights reserved.',
+        'retrieved': '2027-01-01',
+        'why': 'The license of the test template.',
+        'license_file': 'keep',
+    }
+
     def config(**changes):
         path = tmp_path / 'c.yaml'
         path.write_text(
-            head + '\ntables:\n  sources:\n    - ' + json.dumps({**entry, **changes}) + '\n'
+            head
+            + '\ntables:\n  sources:\n    - '
+            + json.dumps({**entry, **changes})
+            + '\nlicenses:\n  table:\n    - '
+            + json.dumps(license)
+            + '\n'
         )
         return load_config(path)
 

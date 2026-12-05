@@ -741,3 +741,954 @@ participants:
       OASIS-1 subjects (OAS1_xxxx; Marcus et al. 2007, doi 10.1162/jocn.2007.19.9.1498:
       "416 subjects aged 18 to 96 years"); M/F is the sex. 35 rows for 30 subjects: five
       were imaged twice; one row each, with the number of images (yours, 2026-12-05).
+
+# Licenses (T07). The table cites, for each template, each atlas and each subset of files with
+# another license, the statement of the upstream distribution: its url, a verbatim quote and the
+# evidence files (raw pages and downloads saved on 2026-12-05, paths relative to the evidence
+# folder, kept outside the repository). basis: upstream (the distributor states it), derived
+# (the distributor's license; the data it derives from state other terms, noted in why) or
+# templateflow (no upstream statement: TemplateFlow's existing assertion). Texts that tfmanager
+# does not bundle are under licenses/ next to this file, each with the sha256 of that file.
+licenses:
+  texts:
+    - license: CC-BY-SA-4.0
+      file: CC-BY-SA-4.0.txt
+      sha256: 28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5
+      url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt
+      why: Verbatim plain-text legal code, as for the bundled CC-BY-4.0 text.
+    - license: GPL-2.0-or-later
+      file: GPL-2.0-or-later.txt
+      sha256: aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3
+      url: >-
+        https://github.com/spdx/license-list-data/blob/b8d6af45ad2fcfed61bb85a8ad068aa4a77eadf9/text/GPL-2.0-or-later.txt
+      why: Verbatim SPDX text (www.gnu.org refused the connection on 2026-12-05).
+    - license: MIT
+      file: MIT-CBIG.txt
+      sha256: 0e38f0e8b304f13de2ce2911320faaa08ced178e031d3bbebc3e4769762e5f50
+      url: >-
+        https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/LICENSE.md
+      why: >-
+        Verbatim LICENSE.md of CBIG, with its copyright line (the only MIT text the Archive
+        needs: the Schaefer2018 atlases).
+    - license: LicenseRef-HCPpipelines
+      file: LicenseRef-HCPpipelines.txt
+      sha256: 2c686e38603c7e1525e2a98a6de9d15ae6766e4ff850a2e759fbb2de7c6c6445
+      url: >-
+        https://github.com/Washington-University/HCPpipelines/blob/ec7295569797d08deae36df1821bb07e40c65cea/LICENSE.md
+      why: >-
+        Verbatim. BSD-3-Clause in substance, but not an SPDX match (two extra commas; clause 3
+        names Washington University in St. Louis and others).
+    - license: LicenseRef-FreeSurfer
+      file: LicenseRef-FreeSurfer.txt
+      sha256: 6f5bf1de9972b5830f68c1c367d337e99aa410f1164ce25f4085eddafb51e3c7
+      url: >-
+        https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt
+      why: >-
+        The preface Part B (1)(b) requires ("All or portions of this licensed product..."),
+        then LICENSE.txt verbatim (sha256
+        632d404ea17b9101d9ac87cf8f09e651d18eb20d2cc0ba8dbee77e85b8516307). Not SPDX-listed:
+        3D-Slicer-1.0 has the same words with other names.
+    - license: LicenseRef-FMRIB-FSL
+      file: LicenseRef-FMRIB-FSL.txt
+      sha256: 137735ac0d0f075d58e85642972692b92073711752b273e7de7ed38c6147a8eb
+      url: https://git.fmrib.ox.ac.uk/fsl/base/-/blob/master/LICENCE.FSL
+      why: >-
+        Verbatim LICENCE.FSL of fsl/base (last changed in commit
+        e0a2ea6089435c20b9ab7c250eb90c64c63b1f22, 2022-10-25). Named after FMRIB, because
+        SPDX's FSL-1.1 ids are the unrelated Functional Source License.
+    - license: LicenseRef-D99
+      file: LicenseRef-D99.txt
+      sha256: a3fcde91ed78b67f51a10de6d6eed0fcc03bfe91686cba842cc8928569648e77
+      url: https://afni.nimh.nih.gov/pub/dist/atlases/macaque/D99_Saleem/archive/macaqueatlas_1.2a/README.txt
+      why: >-
+        The first paragraphs of the D99 v1.2a README verbatim, up to the authors' contact
+        (README sha256 f1e2f2d37303a92aae05f1c0d4b7b3ce8f7e6ee0479dd4594ac42d4cd01c84e3).
+    - license: LicenseRef-Brainnetome
+      file: LicenseRef-Brainnetome.txt
+      sha256: af6a7e9d18beae65678bf05068fd8aedc4a60a9e6b0e856e8f401d9aa5d91bcc
+      url: https://atlas.brainnetome.org/download.html
+      why: >-
+        The legal agreement of the download page as text (heading and paragraph, tags removed;
+        page sha256 ddf11f4d4add6811530b58ea3e9cc3e0691d15667618f99cbeadacd642641768).
+  table:
+    # Templates
+    - id: Fischer344
+      template: tpl-Fischer344
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.5281/zenodo.3900544
+      quote: '"license": {"id": "cc-by-4.0"}'
+      evidence: [animal/zenodo-3900544.json, animal/zenodo-3555555-versions.json]
+      why: >-
+        Zenodo record of the template and its atlas (v4 of 10.5281/zenodo.3555555; every
+        version CC BY 4.0). The Archive said 'CC-by-nc-sa-4.0 International', a string shared
+        with MouseIn and WHS, and had no LICENSE.
+      license_file: write
+    - id: MNI152Lin
+      template: tpl-MNI152Lin
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152lin/
+      quote: >-
+        Permission to use, copy, modify, and distribute this software and its documentation
+        for any purpose and without fee is hereby granted, provided that the above copyright
+        notice appear in all copies.
+      evidence: [mni/nist_p798.html, mni/unz_icbm152_lin/COPYING]
+      why: >-
+        The MNI notice: SPDX HPND-UC plus a sentence on data loss and injury, so no exact
+        SPDX match. The SPM12 files have their own entry.
+      license_file: keep
+      replace:
+        - old: Copyright (C) 1991,1994-2020 The FIL Methods Group, Wellcome Centre for Human Neuroimaging.
+          new: Copyright (C) 1991,1994-2020 Wellcome Centre for Human Neuroimaging.
+        - old: |-
+            distribution within the SPM12 software, which is distributed under a GPL-2 license.
+            Please refer to the GPL-2 license text for further information on how you may use these materials.
+          new: |-
+            distribution within the SPM12 software, which is distributed under the GNU General Public License,
+            version 2 or (at your option) any later version (GPL-2.0-or-later).
+            Their JSON sidecars declare this license, and its text is in docs/licenses/GPL-2.0-or-later.txt.
+    - id: MNI152Lin-SPM12
+      template: tpl-MNI152Lin
+      files: {desc: SPM12}
+      count: 6
+      license: GPL-2.0-or-later
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://github.com/spm/spm12/blob/03ac9473ca/LICENCE.txt
+      quote: either version 2 of the Licence, or (at your option) any later version
+      evidence: [mni/spm12_LICENCE.txt, mni/spm12_Contents.m, mni/gh_spm12_OldNorm_tree.html]
+      why: >-
+        SPM12 r7771's toolbox/OldNorm templates (T1, T2, PD, EPI, PET, SPECT). GPL on data
+        is a TF508 error: MNI152Lin does not flip until the FIL is asked (2026-12-02).
+    - id: MNI152NLin2009aAsym
+      template: tpl-MNI152NLin2009aAsym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+      quote: &mni-quote >-
+        Permission to use, copy, modify, and distribute this software and its documentation
+        for any purpose and without fee is hereby granted, provided that the above copyright
+        notice appear in all copies.
+      evidence: [mni/nist_p904.html, mni/unz_icbm152_09a_asym/COPYING]
+      why: &mni-why >-
+        The MNI notice: SPDX HPND-UC plus a sentence on data loss and injury, so no exact
+        SPDX match.
+      license_file: keep
+    - id: MNI152NLin2009aSym
+      template: tpl-MNI152NLin2009aSym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+      quote: *mni-quote
+      evidence: [mni/nist_p904.html, mni/unz_icbm152_09a_sym/COPYING]
+      why: *mni-why
+      license_file: keep
+    - id: MNI152NLin2009bAsym
+      template: tpl-MNI152NLin2009bAsym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+      quote: *mni-quote
+      evidence: [mni/nist_p904.html, mni/unz_icbm152_09b_asym/COPYING]
+      why: *mni-why
+      license_file: keep
+    - id: MNI152NLin2009bSym
+      template: tpl-MNI152NLin2009bSym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+      quote: *mni-quote
+      evidence: [mni/nist_p904.html, mni/unz_icbm152_09b_sym/COPYING]
+      why: *mni-why
+      license_file: keep
+    - id: MNI152NLin2009cAsym
+      template: tpl-MNI152NLin2009cAsym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+      quote: *mni-quote
+      evidence: [mni/nist_p904.html, mni/unz_icbm152_09c_asym/COPYING]
+      why: *mni-why
+      license_file: keep
+    - id: MNI152NLin2009cSym
+      template: tpl-MNI152NLin2009cSym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+      quote: *mni-quote
+      evidence: [mni/nist_p904.html, mni/unz_icbm152_09c_sym/COPYING]
+      why: *mni-why
+      license_file: keep
+    - id: MNI152NLin6Asym
+      template: tpl-MNI152NLin6Asym
+      license: LicenseRef-FMRIB-FSL
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/other/datasets.html
+      quote: >-
+        For licence information about the following atlases please refer to the main License
+        page.
+      evidence:
+        - mni/fsl_docs_datasets.html
+        - mni/fsl_docs_license.md
+        - mni/fsl_data_standard_tree_all.json
+      why: >-
+        FSL distributes the template (fsl/data_standard 2208.0, no LICENSE) and points to its
+        licence page, whose terms are for non-commercial use and which names no license for
+        MNI152. FSL's licence is the conservative reading (2026-12-05); the MNI publishes no
+        asymmetric 6th-generation model. The Archive said 'See LICENSE file' and had none.
+      license_file: write
+    - id: MNI152NLin6Sym
+      template: tpl-MNI152NLin6Sym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://nist.mni.mcgill.ca/mni-icbm152-non-linear-6th-generation-symmetric-average-brain-stereotaxic-registration-model/
+      quote: *mni-quote
+      evidence: [mni/nist_p858.html, mni/unz_icbm152_nl_VI/COPYING]
+      why: >-
+        The MNI notice (HPND-UC plus a sentence, no exact SPDX match). The page says
+        1993-2009 and the zip's COPYING 1993-2004; the LICENSE keeps the page's years.
+      license_file: keep
+    - id: MNI305
+      template: tpl-MNI305
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/mni-average-brain-305-mri/
+      quote: *mni-quote
+      evidence: [mni/nist_p957.html, mni/unz_mni305/COPYING]
+      why: *mni-why
+      license_file: keep
+    - id: MNIColin27
+      template: tpl-MNIColin27
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/colin-27-average-brain/
+      quote: *mni-quote
+      evidence: [mni/nist_p935.html, mni/bic_colin27.html]
+      why: *mni-why
+      license_file: keep
+    - id: MNIInfant
+      template: tpl-MNIInfant
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/infant-atlases-0-4-5-years/
+      quote: *mni-quote
+      evidence: [mni/nist_p1005.html]
+      why: *mni-why
+      license_file: keep
+    - id: MNIPediatricAsym
+      template: tpl-MNIPediatricAsym
+      license: LicenseRef-HPND-MNI
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://nist.mni.mcgill.ca/pediatric-atlases-4-5-18-5y/
+      quote: Copyright (C) 1993–2004 Vladimir S. Fonov, Louis Collins
+      evidence: [mni/nist_p974.html]
+      why: >-
+        The MNI notice (HPND-UC plus a sentence, no exact SPDX match), not 'MIT-derived' as
+        the Archive said. Upstream's years are 1993-2004; no upstream copy says 2019.
+      license_file: keep
+      replace:
+        - old: Copyright (C) 1993-2019 Vladimir S. Fonov
+          new: Copyright (C) 1993-2004 Vladimir S. Fonov
+    - id: MouseIn
+      template: tpl-MouseIn
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://osf.io/szyqe/
+      quote: Please see the file named license.txt in the OSF Storage of this project.
+      evidence:
+        - animal/osf-license-563c1cf88c5e4a3877f9e96e.json
+        - animal/osf-szyqe-tpl-MouseIn-LICENSE.txt
+        - animal/osf-szyqe-tpl-MouseIn-template_description.json
+      why: >-
+        The project's license setting points to its license file; the only one is LICENSE,
+        CC BY-SA 4.0 (identical to the Archive's). The project's template_description.json
+        says 'CC-by-nc-sa-4.0 International', boilerplate shared with Fischer344 and WHS.
+      license_file: keep
+    - id: NKI
+      template: tpl-NKI
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.6084/m9.figshare.915436.v2
+      quote: <dc:rights>CC BY 4.0</dc:rights>
+      evidence: [human/figshare-oai-915436-oai_dc.xml, human/datacite-915436-v2.json]
+      why: >-
+        figshare's OAI-PMH and DataCite records (its REST API gives no license). The Archive
+        had no LICENSE.
+      license_file: write
+    - id: NMT31Sym
+      template: tpl-NMT31Sym
+      license: CC0-1.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: https://afni.nimh.nih.gov/pub/dist/atlases/macaque/nmt/
+      evidence:
+        - animal/afni-template_nmtv2.html
+        - atlas-other/nmt-v2.0-sym-tgz/NMT_v2.0_sym/readme.md
+        - atlas-other/afni-gh-LICENSE.txt
+      why: >-
+        No statement in the AFNI pages, the NMT v2 READMEs and tarballs, jms290/NMT or the
+        paper (AFNI's public domain notice covers its software). TemplateFlow's CC0 stays,
+        flagged (2026-12-05).
+      license_file: keep
+    - id: OASIS30ANTs
+      template: tpl-OASIS30ANTs
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.6084/m9.figshare.915436.v2
+      quote: <dc:rights>CC BY 4.0</dc:rights>
+      evidence: [human/figshare-oai-915436-oai_dc.xml, human/figshare-915436-v2.json]
+      why: >-
+        The record's license. Its description (v2) adds that the MICCAI 2012 data the
+        template derives from are 'released under the Creative Commons
+        Attribution-NonCommercial license (CC BY-NC)', no version: noted (2026-12-05). The
+        Archive had no LICENSE.
+      license_file: write
+    - id: PNC
+      template: tpl-PNC
+      license: CC-BY-4.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: https://github.com/templateflow/tpl-PNC
+      evidence: [human/gh-templateflow-tpl-PNC.html, human/pmc-PMC4591095.html]
+      why: >-
+        TemplateFlow is the only distribution: the curator (PennBBL) uploaded the files on
+        2018-12-15 and a maintainer added CC BY 4.0 on 2018-12-20. The source images are
+        dbGaP controlled-access. Kept, flagged (2026-12-05).
+      license_file: keep
+    - id: RESILIENT
+      template: tpl-RESILIENT
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://osf.io/u4gtw/
+      quote: '"name":"CC-By Attribution 4.0 International"'
+      evidence: [animal/osf-license-563c1cf88c5e4a3877f9e96a.json, animal/europepmc-PMC8777032.xml]
+      why: >-
+        The OSF node license; the paper says the same. Its tissue labels derive from WHS v3,
+        now CC BY 4.0.
+      license_file: keep
+    - id: SUIT
+      template: tpl-SUIT
+      license: CC-BY-NC-3.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/DiedrichsenLab/cerebellar_atlases/blob/6857dfa732de6dd60c94da2f84d0b15ccf316618/tpl-SUIT/LICENSE
+      quote: >-
+        The SUIT template, associated files and atlases are distributed under a Creative
+        Commons Attribution-NonCommercial 3.0 Unported License
+      evidence:
+        - animal/github-DiedrichsenLab_cerebellar_atlases-6857dfa732de6dd60c94da2f84d0b15ccf316618-tpl-SUIT_LICENSE
+        - animal/diedrichsenlab-suit_download.htm
+      why: >-
+        The LICENSE (identical to the Archive's) and the lab's download page agree. The
+        LICENSE also has an MNI-style permission paragraph about 'this software', and the
+        repository README says the atlases are 'CC BY': both noted (2026-12-05).
+      license_file: keep
+    - id: UNCInfant
+      template: tpl-UNCInfant
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://www.nitrc.org/frs/download.php/14897/UNCInfant012Atlases-2022-10-21.zip
+      quote: >-
+        The atlases are distributed under the Creative Commons Attribution license. See
+        LICENSE.
+      evidence: [human/unc-v2.6-ziptail/UNCInfant012Atlases.txt, human/unc-v2.6-ziptail/LICENSE]
+      why: >-
+        Release V2.6 (license added in V2.4, 2020-08-28); its LICENSE is identical to the
+        Archive's. The superseded 2014 release was for academic research only.
+      license_file: keep
+    - id: VALiDATe29
+      template: tpl-VALiDATe29
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://www.nitrc.org/projects/validate29/
+      quote: 'CC-BY: Attribution 4.0 International'
+      evidence: [animal/nitrc-validate29-download-12413-agreement.html, animal/nitrc-validate29-frs.html]
+      why: The download agreement of release 1.2 (file 12413); the Archive's field had no version.
+      license_file: keep
+    - id: WHS
+      template: tpl-WHS
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://www.nitrc.org/projects/whs-sd-atlas
+      quote: The atlas is shared under the CC BY 4.0 licence
+      evidence:
+        - animal/nitrc-whs-sd-atlas.html
+        - atlas-other/ebrains-kg-whs-v3-e80f9946.json
+        - animal/wayback-20190324152056-nitrc-whs-sd-atlas.html
+      why: >-
+        The current statement (2026-12-05): NC-SA in 2019-2020, when the Archive copied it,
+        BY-SA in 2022, CC BY 4.0 on NITRC and EBRAINS since 2024. The LICENSE was the
+        NC-SA text.
+      license_file: write
+    - id: dhcpAsym
+      template: tpl-dhcpAsym
+      license: CC-BY-4.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: >-
+        https://brain-development.org/brain-atlases/atlases-from-the-dhcp-project/cortical-surface-atlas-bozek/
+      evidence:
+        - human/brain-development-cortical-surface-atlas-bozek.html
+        - human/dhcpAsym-surface-template-ziptail/listing.txt
+        - human/gh-templateflow-issue-150-comments.json
+      why: >-
+        The page and its zip state no license; TemplateFlow added CC BY 4.0 on 2024-02-12.
+        Kept, flagged (2026-12-05).
+      license_file: keep
+    - id: dhcpSym
+      template: tpl-dhcpSym
+      license: CC-BY-4.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: >-
+        https://brain-development.org/brain-atlases/atlases-from-the-dhcp-project/cortical-surface-template/
+      evidence:
+        - human/brain-development-cortical-surface-template.html
+        - human/dhcpSym-template-ziptail/listing.txt
+      why: >-
+        The page and its zip state no license; TemplateFlow added CC BY 4.0 on 2024-02-09.
+        Kept, flagged (2026-12-05).
+      license_file: keep
+    - id: dhcpVol
+      template: tpl-dhcpVol
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.12751/g-node.d2b353
+      quote: >-
+        This brain atlas is distributed under the terms of the [Creative Commons Attribution
+        4.0 International][license] license.
+      evidence: [human/gin-dhcp-volumetric-atlas-groupwise-README.md, human/gin-doi-d2b353.html]
+      why: The GIN repository's README, LICENSE.md and DataCite record agree.
+      license_file: keep
+    - id: fsLR
+      template: tpl-fsLR
+      license: LicenseRef-HCPpipelines
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/Washington-University/HCPpipelines/blob/ec7295569797d08deae36df1821bb07e40c65cea/LICENSE.md
+      quote: >-
+        Redistribution and use in source and binary forms, with or without modification,
+        is permitted provided that the following conditions are met:
+      evidence:
+        - human/gh-hcppipelines-LICENSE.md-ec7295569797d08deae36df1821bb07e40c65cea.txt
+        - human/gh-hcppipelines-tree-ec7295569797d08deae36df1821bb07e40c65cea.json
+      why: >-
+        HCPpipelines' global/templates/standard_mesh_atlases, including the space-fsaverage
+        spheres of resample_fsaverage (derived from FreeSurfer's fsaverage). The six 32k
+        Conte69 surfaces (no license found) take the template's (2026-12-05). The Archive
+        said 'See LICENSE file' and had none.
+      license_file: write
+    - id: fsaverage
+      template: tpl-fsaverage
+      license: LicenseRef-FreeSurfer
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt
+      quote: >-
+        Part B of this Agreement applies to downloads of software and/or data from
+        FreeSurfer.
+      evidence:
+        - human/gh-freesurfer-LICENSE.txt-fe590b4f10da6e92901cadab013e745e8d065796.txt
+        - human/fswiki-FreeSurferSoftwareLicense.html
+      why: >-
+        fsaverage ships with FreeSurfer, whose agreement covers its data and must come with
+        every copy, prefaced. The Archive said 'See LICENSE file' and had none.
+      license_file: write
+    - id: fsaverage-hcp
+      template: tpl-fsaverage
+      files: {desc: std}
+      count: 2
+      license: LicenseRef-HCPpipelines
+      basis: derived
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/Washington-University/HCPpipelines/blob/ec7295569797d08deae36df1821bb07e40c65cea/LICENSE.md
+      quote: >-
+        Redistribution and use in source and binary forms, with or without modification,
+        is permitted provided that the following conditions are met:
+      evidence:
+        - human/gh-hcppipelines-LICENSE.md-ec7295569797d08deae36df1821bb07e40c65cea.txt
+        - human/gh-hcppipelines-tree-ec7295569797d08deae36df1821bb07e40c65cea.json
+      why: >-
+        HCPpipelines' resample_fsaverage spheres (fsaverage.*_LR.spherical_std), derived from
+        FreeSurfer's (tpl-fsaverage/CHANGES).
+    - id: fsaverage-vaavg
+      template: tpl-fsaverage
+      files: {desc: vaavg}
+      count: 2
+      license: LicenseRef-HCPpipelines
+      basis: derived
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/Washington-University/HCPpipelines/blob/ec7295569797d08deae36df1821bb07e40c65cea/LICENSE.md
+      quote: >-
+        Redistribution and use in source and binary forms, with or without modification,
+        is permitted provided that the following conditions are met:
+      evidence:
+        - human/gh-hcppipelines-LICENSE.md-ec7295569797d08deae36df1821bb07e40c65cea.txt
+        - human/gh-hcppipelines-tree-ec7295569797d08deae36df1821bb07e40c65cea.json
+      why: >-
+        HCPpipelines' resample_fsaverage vertex areas (fsaverage.*.midthickness_va_avg),
+        derived from FreeSurfer's fsaverage (tpl-fsaverage/CHANGES).
+    - id: onavg
+      template: tpl-onavg
+      license: CC0-1.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://github.com/feilong/tpl-onavg/blob/653b7b5349b21e045e1973b2f494f8bd9a91393e/LICENSE
+      quote: Files of the onavg template are released under the CC0 license.
+      evidence:
+        - human/gh-feilong-tpl-onavg-LICENSE-653b7b5349b21e045e1973b2f494f8bd9a91393e.txt
+        - human/nature-s41592-024-02346-y.html
+      why: The upstream LICENSE is identical to the Archive's; the paper says the same.
+      license_file: keep
+    # Atlases
+    - id: Fischer344-Goerzen2020
+      template: tpl-Fischer344
+      atlas: Goerzen2020
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.5281/zenodo.3900544
+      quote: '"license": {"id": "cc-by-4.0"}'
+      evidence: [atlas-other/zenodo-3900544.json]
+      why: Same Zenodo record as the template.
+    - id: 2009cAsym-DKT31
+      template: tpl-MNI152NLin2009cAsym
+      atlas: DKT31
+      license: CC-BY-4.0
+      basis: derived
+      retrieved: '2026-12-05'
+      url: https://osf.io/kgdey/
+      quote: '"name":"CC-By Attribution 4.0 International"'
+      evidence:
+        - atlas-mni/osf-node-kgdey.json
+        - atlas-mni/mindboggle-info-data.html
+        - atlas-mni/gh-nipreps-fmriprep-pr-1159.diff
+      why: >-
+        Mindboggle's DKT31 labels (CC BY 4.0), warped into the template by the fMRIPrep team
+        and posted on OSF (fvuh8), which states no license.
+    - id: 2009cAsym-DiFuMo
+      template: tpl-MNI152NLin2009cAsym
+      atlas: DiFuMo
+      license: CC-BY-4.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: https://osf.io/k8w5s/
+      evidence:
+        - atlas-mni/osf-node-k8w5s.json
+        - atlas-mni/gh-parietal-inria-difumo-repo.json
+        - atlas-mni/nilearn-0.7.1-difumo.rst
+      why: >-
+        No statement on OSF, the project site, GitHub or in the zips; nilearn's
+        'non-commercial research' line is not the authors'. CC BY 4.0 as TemplateFlow's
+        assertion, in both templates; ask the authors in WP5 (2026-12-05).
+    - id: 2009cAsym-HOCPA
+      template: tpl-MNI152NLin2009cAsym
+      atlas: HOCPA
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: &ho-quote >-
+        The Cerebellum and Harvard-Oxford atlases, whilst not being the property of Oxford,
+        are released under the CC BY-SA 4.0 licence
+      evidence: &ho-evidence [atlas-mni/fsl-docs-license.html, atlas-mni/fsl-docs-commit-95b47776-diff.json]
+      why: &ho-why >-
+        FSL's current statement (since 2025-08-05; before, FSL's non-commercial licence).
+        ShareAlike applies to TemplateFlow's resampling.
+    - id: 2009cAsym-HOCPAL
+      template: tpl-MNI152NLin2009cAsym
+      atlas: HOCPAL
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: *ho-quote
+      evidence: [atlas-mni/fsl-docs-license.html, atlas-mni/nitrc-HarvardOxford-9902-listing.txt]
+      why: >-
+        FSL's current statement for the Harvard-Oxford atlases; the lateralized images exist
+        only in FSL 5's data, which states no license of its own.
+    - id: 2009cAsym-HOSPA
+      template: tpl-MNI152NLin2009cAsym
+      atlas: HOSPA
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: *ho-quote
+      evidence: *ho-evidence
+      why: *ho-why
+    - id: 2009cAsym-MASSP20
+      template: tpl-MNI152NLin2009cAsym
+      atlas: MASSP20
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.21942/uva.27291579.v2
+      quote: '"license": {"value": 1, "name": "CC BY 4.0"'
+      evidence: [atlas-mni/figshare-27291579.json, atlas-mni/figshare-27291579-massp_2p0-label-list.txt]
+      why: >-
+        MASSP 2.0 on the UvA figshare (all five records CC BY 4.0); its label list matches
+        the template's table.
+    - id: 2009cAsym-MIAL67ThalamicNuclei
+      template: tpl-MNI152NLin2009cAsym
+      atlas: MIAL67ThalamicNuclei
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.5281/zenodo.1405484
+      quote: '"license": {"id": "cc-by-sa-4.0"}'
+      evidence: [atlas-mni/zenodo-1241074-redirected-to-1405484.json, atlas-mni/zenodo-1405484.html]
+      why: >-
+        The Zenodo record's license. The Archive's 'CC-BY-4' is the paper's; the record's
+        README says 'All rights reserved'. ShareAlike applies to the 2009cAsym version.
+    - id: 2009cAsym-Schaefer2018
+      template: tpl-MNI152NLin2009cAsym
+      atlas: Schaefer2018
+      license: MIT
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/README.md
+      quote: &cbig-quote file for license rights and limitations (MIT).
+      evidence: &cbig-evidence
+        - atlas-mni/cbig-634f676630929a71297852d01dd92a287103e861-README.md
+        - atlas-mni/cbig-634f676630929a71297852d01dd92a287103e861-LICENSE.md
+      why: &cbig-why >-
+        CBIG's repository-wide MIT license (written for software; no statement on the data);
+        its copyright notice ships in docs/licenses.
+    - id: 2009cSym-CerebrA
+      template: tpl-MNI152NLin2009cSym
+      atlas: CerebrA
+      license: CC0-1.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.12751/g-node.be5e62
+      quote: 'name: "Creative Commons CC0 1.0 Universal"'
+      evidence: [atlas-mni/gin-doi-CerebrA-datacite.yml, atlas-mni/gin-doi-CerebrA-LICENSE]
+      why: The GIN record; CerebrA derives from Mindboggle-101 labels (CC BY 4.0).
+    - id: 6Asym-Buckner2011
+      template: tpl-MNI152NLin6Asym
+      atlas: Buckner2011
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/DiedrichsenLab/cerebellar_atlases/blob/6857dfa732de6dd60c94da2f84d0b15ccf316618/README.md
+      quote: &diedrichsen-quote >-
+        If not otherwise noted in the contributing paper, the atlases are distributed under
+        a Creative Commons CC BY (Attribution) license
+      evidence: &diedrichsen-evidence
+        - atlas-mni/diedrichsen-6857dfa732de6dd60c94da2f84d0b15ccf316618-README.md
+        - atlas-mni/diedrichsen-1b62fdc0954d34ed768ec36e81ce6a007dbe9e3c-README.md
+        - atlas-mni/gh-diedrichsenlab-commit-6857dfa.json
+      why: &diedrichsen-why >-
+        The current README (v1.2, 2026-09-12; CC BY-ND before, same data). It names no
+        version: CC BY 4.0, noted (2026-12-05).
+    - id: 6Asym-DiFuMo
+      template: tpl-MNI152NLin6Asym
+      atlas: DiFuMo
+      license: CC-BY-4.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: https://osf.io/k8w5s/
+      evidence: [atlas-mni/osf-node-k8w5s.json, atlas-mni/gh-parietal-inria-difumo-repo.json]
+      why: >-
+        TemplateFlow's resampling of the 2009cAsym DiFuMo; no upstream statement. CC BY 4.0
+        as TemplateFlow's assertion, as in 2009cAsym (2026-12-05).
+    - id: 6Asym-Diedrichsen2009
+      template: tpl-MNI152NLin6Asym
+      atlas: Diedrichsen2009
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/DiedrichsenLab/cerebellar_atlases/blob/6857dfa732de6dd60c94da2f84d0b15ccf316618/README.md
+      quote: *diedrichsen-quote
+      evidence: *diedrichsen-evidence
+      why: *diedrichsen-why
+    - id: 6Asym-HCP
+      template: tpl-MNI152NLin6Asym
+      atlas: HCP
+      license: LicenseRef-HCPpipelines
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/Washington-University/HCPpipelines/blob/ec7295569797d08deae36df1821bb07e40c65cea/LICENSE.md
+      quote: >-
+        Redistribution and use in source and binary forms, with or without modification,
+        is permitted provided that the following conditions are met:
+      evidence: [atlas-mni/hcppipelines-ec7295569797d08deae36df1821bb07e40c65cea-LICENSE.md]
+      why: HCPpipelines' global/templates (Atlas_ROIs), re-encoded by TemplateFlow.
+    - id: 6Asym-HOCPA
+      template: tpl-MNI152NLin6Asym
+      atlas: HOCPA
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: *ho-quote
+      evidence: *ho-evidence
+      why: *ho-why
+    - id: 6Asym-HOCPAL
+      template: tpl-MNI152NLin6Asym
+      atlas: HOCPAL
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: *ho-quote
+      evidence: [atlas-mni/fsl-docs-license.html, atlas-mni/nitrc-HarvardOxford-9902-listing.txt]
+      why: >-
+        FSL's current statement for the Harvard-Oxford atlases; the lateralized images exist
+        only in FSL 5's data, which states no license of its own.
+    - id: 6Asym-HOSPA
+      template: tpl-MNI152NLin6Asym
+      atlas: HOSPA
+      license: CC-BY-SA-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: *ho-quote
+      evidence: *ho-evidence
+      why: *ho-why
+    - id: 6Asym-Schaefer2018
+      template: tpl-MNI152NLin6Asym
+      atlas: Schaefer2018
+      license: MIT
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/README.md
+      quote: *cbig-quote
+      evidence: *cbig-evidence
+      why: *cbig-why
+    - id: MouseIn-CCFv3
+      template: tpl-MouseIn
+      atlas: CCFv3
+      license: CC-BY-SA-4.0
+      basis: derived
+      retrieved: '2026-12-05'
+      url: https://osf.io/szyqe/
+      quote: Please see the file named license.txt in the OSF Storage of this project.
+      evidence:
+        - animal/osf-license-563c1cf88c5e4a3877f9e96e.json
+        - animal/osf-szyqe-tpl-MouseIn-LICENSE.txt
+        - atlas-other/allen-terms-of-use.html
+      why: >-
+        The template's license (same OSF project). The labels derive from the Allen CCFv3,
+        whose terms allow research or noncommercial use only: noted (2026-12-05).
+    - id: NMT31Sym-CHARM
+      template: tpl-NMT31Sym
+      atlas: CHARM
+      license: CC0-1.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/atlas_charm.html
+      evidence: [atlas-other/afni-charm.html, atlas-other/nmt-v2.0-sym-tgz/NMT_v2.0_sym/readme.md]
+      why: No upstream statement; TemplateFlow's CC0, as for the template (2026-12-05).
+    - id: NMT31Sym-D99
+      template: tpl-NMT31Sym
+      atlas: D99
+      license: LicenseRef-D99
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://afni.nimh.nih.gov/pub/dist/atlases/macaque/D99_Saleem/archive/macaqueatlas_1.2a/README.txt
+      quote: >-
+        Note the atlas dataset may not be modified or redistributed without prior consent
+        from the authors.
+      evidence: [atlas-other/afni-d99-macaqueatlas_1.2a-README.txt, atlas-other/d99-v2.0-dist-tgz]
+      why: >-
+        The only statement found (D99 v1.2a); the D99 v2 and NMT v2 packages TemplateFlow
+        took it from state nothing. Recorded as is (2026-12-05).
+    - id: NMT31Sym-SARM
+      template: tpl-NMT31Sym
+      atlas: SARM
+      license: CC0-1.0
+      basis: templateflow
+      retrieved: '2026-12-05'
+      url: https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/atlas_sarm.html
+      evidence: [atlas-other/afni-sarm.html, animal/afni-atlases-macaque-SARM-README.md]
+      why: No upstream statement; TemplateFlow's CC0, as for the template (2026-12-05).
+    - id: SUIT-Buckner2011
+      template: tpl-SUIT
+      atlas: Buckner2011
+      license: CC-BY-NC-3.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/DiedrichsenLab/cerebellar_atlases/blob/6857dfa732de6dd60c94da2f84d0b15ccf316618/tpl-SUIT/LICENSE
+      quote: &suit-quote >-
+        The SUIT template, associated files and atlases are distributed under a Creative
+        Commons Attribution-NonCommercial 3.0 Unported License
+      evidence: &suit-evidence
+        - atlas-other/cerebellar_atlases-6857dfa-tpl-SUIT-LICENSE
+        - atlas-other/diedrichsenlab-suit-download.html
+      why: &suit-why >-
+        tpl-SUIT/LICENSE names the atlases and the download page agrees; the README's 'CC
+        BY' is noted (2026-12-05).
+    - id: SUIT-Diedrichsen2009
+      template: tpl-SUIT
+      atlas: Diedrichsen2009
+      license: CC-BY-NC-3.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: >-
+        https://github.com/DiedrichsenLab/cerebellar_atlases/blob/6857dfa732de6dd60c94da2f84d0b15ccf316618/tpl-SUIT/LICENSE
+      quote: *suit-quote
+      evidence: *suit-evidence
+      why: *suit-why
+    - id: UNCInfant-AAL
+      template: tpl-UNCInfant
+      atlas: AAL
+      license: CC-BY-4.0
+      basis: derived
+      retrieved: '2026-12-05'
+      url: https://www.nitrc.org/frs/download.php/14897/UNCInfant012Atlases-2022-10-21.zip
+      quote: >-
+        The atlases are distributed under the Creative Commons Attribution license. See
+        LICENSE.
+      evidence:
+        - atlas-other/UNCInfant012Atlases-2022-10-21-zip/UNCInfant012Atlases-2022-10-21/UNCInfant012Atlases.pdf.txt
+        - atlas-other/UNCInfant012Atlases-2022-10-21-zip/UNCInfant012Atlases-2022-10-21/LICENSE
+        - atlas-other/aal_for_SPM8-zip/aal_for_SPM8/readme_aal8.txt
+      why: >-
+        UNC's release, which includes the infant AAL maps. The original AAL is under the
+        GPL, no version: noted (2026-12-05).
+    - id: VALiDATe29-VALiDATe
+      template: tpl-VALiDATe29
+      atlas: VALiDATe
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://www.nitrc.org/projects/validate29/
+      quote: 'CC-BY: Attribution 4.0 International'
+      evidence: [atlas-other/nitrc-validate29-download-12413.html]
+      why: Same release as the template.
+    - id: WHS-Osen2019
+      template: tpl-WHS
+      atlas: Osen2019
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://www.nitrc.org/projects/whs-sd-atlas
+      quote: The atlas is shared under the CC BY 4.0 licence
+      evidence: [atlas-other/nitrc-whs-sd-atlas.html, atlas-other/ebrains-kg-whs-v3-e80f9946.json]
+      why: >-
+        The current statement on NITRC and EBRAINS (DataCite still says CC BY-SA 4.0 for
+        v3), 2026-12-05.
+    - id: fsaverage-Desikan2006
+      template: tpl-fsaverage
+      atlas: Desikan2006
+      license: LicenseRef-FreeSurfer
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: &fs-url >-
+        https://github.com/freesurfer/freesurfer/blob/fe590b4f10da6e92901cadab013e745e8d065796/LICENSE.txt
+      quote: &fs-quote >-
+        Part B of this Agreement applies to downloads of software and/or data from
+        FreeSurfer.
+      evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-CorticalParcellation.html]
+      why: >-
+        From FreeSurfer 7's fsaverage. The desc-curated version is marked as modified in its
+        sidecar, as the agreement's Part B (1)(d) asks.
+    - id: fsaverage-Destrieux2005
+      template: tpl-fsaverage
+      atlas: Destrieux2005
+      license: LicenseRef-FreeSurfer
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: *fs-url
+      quote: *fs-quote
+      evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-DestrieuxAtlasChanges.html]
+      why: &fs-why From FreeSurfer 7's fsaverage.
+    - id: fsaverage-Destrieux2009
+      template: tpl-fsaverage
+      atlas: Destrieux2009
+      license: LicenseRef-FreeSurfer
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: *fs-url
+      quote: *fs-quote
+      evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-DestrieuxAtlasChanges.html]
+      why: *fs-why
+    - id: fsaverage-Lausanne2018
+      template: tpl-fsaverage
+      atlas: Lausanne2018
+      license: CC-BY-4.0
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://doi.org/10.5281/zenodo.4593058
+      quote: This dataset is licensed under CC BY 4.0.
+      evidence: [atlas-other/CMTKLIB-data-v1.1-README.md, atlas-other/CMTKLIB-data-v1.1-LICENSE]
+      why: CMTKLIB-data v1.1 (connectomicslab); the Archive's 'CC-BY-4' is not an SPDX id.
+    - id: fsaverage-Sabuncu2011
+      template: tpl-fsaverage
+      atlas: Sabuncu2011
+      license: LicenseRef-FreeSurfer
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: *fs-url
+      quote: *fs-quote
+      evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-Chubs.html]
+      why: *fs-why
+    - id: fsaverage-Schaefer2018
+      template: tpl-fsaverage
+      atlas: Schaefer2018
+      license: MIT
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://github.com/ThomasYeoLab/CBIG/blob/634f676630929a71297852d01dd92a287103e861/README.md
+      quote: *cbig-quote
+      evidence: [atlas-other/CBIG-634f676-README.md, atlas-other/CBIG-634f676-LICENSE.md]
+      why: *cbig-why
+    - id: fsaverage-Yeo2011
+      template: tpl-fsaverage
+      atlas: Yeo2011
+      license: LicenseRef-FreeSurfer
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: *fs-url
+      quote: *fs-quote
+      evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-CorticalParcellation_Yeo2011.html]
+      why: From FreeSurfer 7's fsaverage (the sidecar says 'distributed by FreeSurfer 7').
+    - id: fsaverage-brainnetome
+      template: tpl-fsaverage
+      atlas: brainnetome
+      license: LicenseRef-Brainnetome
+      basis: upstream
+      retrieved: '2026-12-05'
+      url: https://atlas.brainnetome.org/download.html
+      quote: >-
+        subject to proper attribution and an agreement to share alike, for use for
+        non-commercial purposes
+      evidence: [atlas-other/brainnetome-download.html, atlas-other/nitrc-bn_atlas.html]
+      why: >-
+        The download page's agreement, verbatim (the sidecar paraphrased it); it also limits
+        use to colleges, universities and non-profits.

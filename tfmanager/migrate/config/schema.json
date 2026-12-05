@@ -234,9 +234,72 @@
         },
         "dependentRequired": {"set": ["evidence"]}
       }
+    },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["license", "file", "sha256", "url", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "license": {"type": "string", "minLength": 1},
+              "file": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]*\\.txt$"},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "url": {"$ref": "#/$defs/url"},
+              "why": {"type": "string", "minLength": 10}
+            }
+          }
+        },
+        "table": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "template", "license", "basis", "url", "retrieved", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+              "template": {"$ref": "#/$defs/template"},
+              "atlas": {"type": "string", "pattern": "^[A-Za-z0-9]+$"},
+              "files": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {"type": "string", "pattern": "^[A-Za-z0-9+]+$"}
+              },
+              "count": {"type": "integer", "minimum": 1},
+              "license": {"type": "string", "minLength": 1},
+              "basis": {"enum": ["upstream", "derived", "templateflow"]},
+              "url": {"$ref": "#/$defs/url"},
+              "quote": {"type": "string", "minLength": 10},
+              "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "retrieved": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+              "why": {"type": "string", "minLength": 10},
+              "license_file": {"enum": ["keep", "write"]},
+              "replace": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["old", "new"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "old": {"type": "string", "minLength": 1},
+                    "new": {"type": "string", "minLength": 1}
+                  }
+                }
+              }
+            },
+            "not": {"required": ["atlas", "files"]}
+          }
+        }
+      }
     }
   },
   "$defs": {
+    "url": {"type": "string", "pattern": "^https://"},
     "template": {"type": "string", "pattern": "^tpl-[A-Za-z0-9]+$"},
     "column": {"type": "string", "minLength": 1},
     "snake": {"pattern": "^[a-z][a-z0-9_]*$"},
