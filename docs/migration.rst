@@ -7,8 +7,8 @@ TemplateFlow 2.0 names the files of the Archive as BIDS 1.11 does, and describes
 template with SPDX licenses, a table of its atlases, BIDS lookup tables and a README.
 ``tfmgr migrate`` moves each template there. It *plans* the migration of a template from
 its files, the facts of their headers and the decisions of its config, without image data,
-and it *applies* the plan to a checkout of the template as two git commits, which become
-the template's pull request. ``tfmgr`` never pushes.
+and it *applies* the plan to a checkout of the template as git commits, which become the
+template's pull request. ``tfmgr`` never pushes.
 
 This page says what changes for the users of the Archive, how a template is migrated, and
 what each code of a plan means: rename rules (R), content transforms (T) and findings (M).
@@ -100,11 +100,12 @@ The steps for a template ``tpl-X``, checked out at ``path/to/tpl-X``:
    ``adjusted/`` branch of git-annex and unlocked annexed files. It builds two commits
    without touching HEAD or the worktree: the file names (renamed files keep their blobs,
    so annexed files keep their keys), then the metadata (the files written,
-   ``.gitattributes`` and the final ``.renames.tsv``). It checks both (fingerprints, annex
-   keys, only planned paths changed, the validation the plan predicted), and only then
-   creates the branch ``migrate/2.0.0`` and checks it out. On any failure, it switches back
-   and deletes the branch. ``--dry-run`` builds and checks the commits in a temporary
-   object store, and keeps nothing.
+   ``.gitattributes`` and the final ``.renames.tsv``). A commit that would change nothing
+   is left out, and a plan that changes nothing is refused. It checks the commits
+   (fingerprints, annex keys, only planned paths changed, the validation the plan
+   predicted), and only then creates the branch ``migrate/2.0.0`` and checks it out. On
+   any failure, it switches back and deletes the branch. ``--dry-run`` builds and checks
+   the commits in a temporary object store, and keeps nothing.
 
 5. **Pull request.** Push the branch (``git push origin migrate/2.0.0``), open the pull
    request with ``pr.md`` as its body, and replay its rows through the compatibility tests
@@ -133,7 +134,8 @@ when the result of its plan passes ``tfmgr validate`` in strict mode at the meta
 reports M205, and the versions and CHANGES stay as they are: the template still takes its
 new names and metadata, and a later plan, once the missing files are written (most often
 README.md), moves it to 2.0. Planning a migrated template again renames nothing, because
-the rules only match names from before 2.0.
+the rules only match names from before 2.0, so that plan makes the metadata commit only
+(use ``--branch`` if ``migrate/2.0.0`` still exists).
 
 The ``dataset_description.json`` of the Archive moves to 2.0.0 (``tfmgr generate
 dataset``) once every template has.
