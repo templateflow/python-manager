@@ -13,7 +13,9 @@ import jsonschema
 import yaml
 
 from ..ruleset import load_ruleset
+from ..tables import read_tsv
 from ..validate.names import VERSION_LABEL
+from ..validate.tables import LOOKUP_COLUMNS
 
 CONFIG_DIR = files('tfmanager.migrate') / 'config'
 NAME_KEYS = ('suffix', 'extension')
@@ -67,6 +69,73 @@ class Edit:
 
 
 @dataclass(frozen=True)
+class Layout:
+    """How to convert lookup tables of one layout to BIDS columns (``tables.layouts``)."""
+
+    id: str
+    count: dict
+    """``{template: number of tables}`` this layout converts."""
+    header: tuple[str, ...] | None
+    """The columns as the tables have them (``None``: no header line)."""
+    why: str
+    columns: dict = field(default_factory=dict)
+    """New column -> old column, ``{rgb: [r, g, b]}`` or ``{from: old, values: {old: new}}``."""
+    paths: tuple[str, ...] = ()
+    """Only these tables (new names, relative to the template)."""
+    fields: tuple[str, ...] = ()
+    """Names of the fields of headerless tables (split at white space)."""
+    split_hemi: dict = field(default_factory=dict)
+    """``{L: old column, R: old column}``: one row per label, with ``hemi``."""
+    rebuild: str | None = None
+    """``gifti``: rows from the label tables of the GIFTI files the table applies to."""
+    prefer: dict = field(default_factory=dict)
+    """Entities of the GIFTI files whose label table wins when they disagree."""
+    describe: dict = field(default_factory=dict)
+    evidence: str = ''
+
+    def matches(self, template: str, path: str, header: tuple[str, ...] | None) -> bool:
+        if template not in self.count or (self.paths and path not in self.paths):
+            return False
+        return self.header is None if header is None else self.header == header
+
+
+@dataclass(frozen=True)
+class Source:
+    """A lookup table written from its upstream source (``tables.sources``)."""
+
+    id: str
+    template: str
+    path: str
+    """The table's name in the template."""
+    file: str
+    """Its content, under ``tables/`` next to the config."""
+    evidence: str
+    why: str
+    data: bytes = b''
+    replace: bool = False
+    """Whether it replaces a table of the template (otherwise, the template has none)."""
+    describe: dict = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Participants:
+    """How to convert a template's participants table (``participants``)."""
+
+    id: str
+    template: str
+    header: tuple[str, ...]
+    columns: dict
+    """New column -> old column (``source_id`` gives ``participant_id``)."""
+    describe: dict
+    why: str
+    repeats: str | None = None
+    """A column counting the rows of a participant, merged into one (none: rows are unique)."""
+    set: dict = field(default_factory=dict)
+    """``{source_id: {column: value}}``: corrections, with their evidence."""
+    evidence: str = ''
+
+
+@dataclass(frozen=True)
 class Config:
     version: str
     policies: dict
@@ -76,6 +145,9 @@ class Config:
     """``tpl-<label>/<path>`` -> ``{'res': key, 'why': ...}``."""
     gitattributes: str = ''
     edits: tuple[Edit, ...] = ()
+    layouts: tuple[Layout, ...] = ()
+    sources: tuple[Source, ...] = ()
+    participants: tuple[Participants, ...] = ()
     digest: str = ''
 
     def atlas_label(self, template: str, label: str) -> str | None:
@@ -89,6 +161,15 @@ class Config:
 
     def edits_for(self, template: str) -> list[Edit]:
         return [e for e in self.edits if e.template == template]
+
+    def layouts_for(self, template: str) -> list[Layout]:
+        return [layout for layout in self.layouts if template in layout.count]
+
+    def sources_for(self, template: str) -> list[Source]:
+        return [s for s in self.sources if s.template == template]
+
+    def participants_for(self, template: str) -> Participants | None:
+        return next((p for p in self.participants if p.template == template), None)
 
     def assigned(self, template: str) -> dict[str, str]:
         prefix = f'{template}/'
@@ -121,10 +202,33 @@ def _check(data: dict) -> list[str]:
     for item in data.get('atlas_labels', []):
         if (item['template'], item['to']) in froms:
             problems.append(f'atlas_labels: {item["to"]} is renamed again (a chain).')
-    for part in ('renames', 'edits'):
-        ids = [r['id'] for r in data.get(part, [])]
+    parts = {
+        'renames': data.get('renames', []),
+        'edits': data.get('edits', []),
+        'tables.layouts': data.get('tables', {}).get('layouts', []),
+        'tables.sources': data.get('tables', {}).get('sources', []),
+        'participants': data.get('participants', []),
+    }
+    for part, items in parts.items():
+        ids = [r['id'] for r in items]
         for dup in sorted({i for i in ids if ids.count(i) > 1}):
             problems.append(f'{part}: the id {dup} is used twice.')
+    for item in parts['tables.layouts']:
+        problems += [f'tables.layouts {item["id"]}: {p}' for p in _check_layout(item, rs)]
+    templates = [p['template'] for p in parts['participants']]
+    for dup in sorted({t for t in templates if templates.count(t) > 1}):
+        problems.append(f'participants: {dup} is listed twice.')
+    for item in parts['participants']:
+        unknown = sorted(set(item['columns'].values()) - set(item['header']))
+        if unknown:
+            problems.append(f'participants {item["id"]}: no column {", ".join(unknown)}.')
+        wanted = (set(item['columns']) | {item.get('repeats')}) - {'source_id', None}
+        for source, values in item.get('set', {}).items():
+            unknown = sorted(set(values) - set(item['columns']) - {'source_id'})
+            if unknown:
+                problems.append(f'participants {item["id"]}: set {source}: no {unknown}.')
+        if set(item['describe']) != wanted:
+            problems.append(f'participants {item["id"]}: describe exactly {sorted(wanted)}.')
     for item in data.get('edits', []):
         both = set(item.get('set', {})) & set(item.get('remove', []))
         if both:
@@ -147,8 +251,62 @@ def _check(data: dict) -> list[str]:
     return problems
 
 
+def _check_layout(item: dict, rs) -> list[str]:
+    """Problems of a ``tables.layouts`` entry."""
+    problems = []
+    header, fields = item['header'], item.get('fields')
+    if header is None and not (fields and item.get('paths')):
+        problems.append('a table without header needs fields and paths.')
+    if header is not None and fields:
+        problems.append('fields are for tables without header.')
+    have = set(header or fields or ())
+    split = item.get('split_hemi', {})
+    missing = set(split.values()) - have
+    if split:
+        have = (have - set(split.values())) | {'index', 'hemi'}
+    for spec in item.get('columns', {}).values():
+        if isinstance(spec, str):
+            missing |= {spec} - have
+        elif 'rgb' in spec:
+            missing |= set(spec['rgb']) - have
+        else:
+            missing |= {spec['from']} - have
+    if missing:
+        problems.append(f'no column {", ".join(sorted(missing))} in the header.')
+    extra = {c for c in item.get('columns', {}) if c not in LOOKUP_COLUMNS}
+    if item.get('rebuild') is None and set(item.get('describe', {})) != extra:
+        problems.append(f'describe exactly the extra columns {sorted(extra)}.')
+    unknown = sorted(set(item.get('prefer', {})) - set(rs.entities))
+    if unknown:
+        problems.append(f'prefer: unknown entities {", ".join(unknown)}.')
+    return problems
+
+
+def _source_data(item: dict, base) -> tuple[bytes, list[str]]:
+    """The content of a ``tables.sources`` entry, and its problems."""
+    if '..' in item['file'].split('/'):
+        return b'', [f'tables.sources {item["id"]}: {item["file"]} leaves tables/.']
+    path = base / 'tables' / item['file']
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return b'', [f'tables.sources {item["id"]}: no file tables/{item["file"]}.']
+    table = read_tsv(data)
+    problems = [f'tables.sources {item["id"]}: {p}.' for p in table.problems]
+    if table.columns[:2] != ['index', 'name']:
+        problems.append(f'tables.sources {item["id"]}: the columns start with index, name.')
+    extra = sorted(set(table.columns) - set(LOOKUP_COLUMNS) - set(item.get('describe', {})))
+    if extra:
+        problems.append(f'tables.sources {item["id"]}: describe {", ".join(extra)}.')
+    return data, problems
+
+
 def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Config:
-    """Load and check a config (by default, the one shipped for ``version``)."""
+    """Load and check a config (by default, the one shipped for ``version``).
+
+    The tables of ``tables.sources`` are read from ``tables/`` next to the config.
+    """
+    base = Path(path).parent if path else CONFIG_DIR
     text = Path(path).read_text() if path else (CONFIG_DIR / f'{version}.yaml').read_text()
     data = yaml.safe_load(text)
     try:
@@ -157,6 +315,23 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
         where = '/'.join(str(p) for p in exc.absolute_path)
         raise ConfigError(f'{where or "config"}: {exc.message}') from exc
     problems = _check(data)
+    sources = []
+    for item in data.get('tables', {}).get('sources', []):
+        content, found = _source_data(item, base)
+        problems += found
+        sources.append(
+            Source(
+                id=item['id'],
+                template=item['template'],
+                path=item['path'],
+                file=item['file'],
+                evidence=item['evidence'],
+                why=item['why'],
+                data=content,
+                replace=item.get('replace', False),
+                describe=dict(item.get('describe', {})),
+            )
+        )
     if problems:
         raise ConfigError('\n'.join(problems))
     return Config(
@@ -187,6 +362,38 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
                 remove=tuple(e.get('remove', ())),
             )
             for e in data.get('edits', [])
+        ),
+        layouts=tuple(
+            Layout(
+                id=item['id'],
+                count=dict(item['count']),
+                header=None if item['header'] is None else tuple(item['header']),
+                why=item['why'],
+                columns=dict(item.get('columns', {})),
+                paths=tuple(item.get('paths', ())),
+                fields=tuple(item.get('fields', ())),
+                split_hemi=dict(item.get('split_hemi', {})),
+                rebuild=item.get('rebuild'),
+                prefer=dict(item.get('prefer', {})),
+                describe=dict(item.get('describe', {})),
+                evidence=item.get('evidence', ''),
+            )
+            for item in data.get('tables', {}).get('layouts', [])
+        ),
+        sources=tuple(sources),
+        participants=tuple(
+            Participants(
+                id=item['id'],
+                template=item['template'],
+                header=tuple(item['header']),
+                columns=dict(item['columns']),
+                describe=dict(item['describe']),
+                why=item['why'],
+                repeats=item.get('repeats'),
+                set=dict(item.get('set', {})),
+                evidence=item.get('evidence', ''),
+            )
+            for item in data.get('participants', [])
         ),
         digest=hashlib.sha256(text.encode()).hexdigest(),
     )

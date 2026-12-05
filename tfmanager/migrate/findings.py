@@ -15,13 +15,19 @@ CODES = {
     'M107': (True, 'A file would move to another directory.'),
     'M108': (True, 'A decision of the config matches no file, or not as many as it says.'),
     'M109': (True, 'The res key of a file is ambiguous.'),
-    'M110': (True, 'The header facts of a volume are missing.'),
-    'M111': (True, 'The header facts of a volume are stale (the file changed).'),
+    'M110': (True, 'The facts about a file (its header or label values) are missing.'),
+    'M111': (True, 'The facts about a file are stale (the file changed).'),
     'M112': (True, 'The content of a GIFTI file does not fit the rule that renames it.'),
     'M113': (True, 'A decision of the config also matches a new name (it would apply again).'),
     'M201': (False, 'README.md is missing: written by hand (T10), the template cannot flip.'),
+    'M202': (False, 'A segmentation has no lookup table: T02 writes it from its source, or TODO.'),
     'M204': (True, 'A generated file cannot be computed (its metadata cannot be read).'),
     'M205': (False, 'The result is not strict-clean: versions and CHANGES stay as they are.'),
+    'M206': (True, 'A lookup table does not describe its image: values or volumes without row.'),
+    'M207': (False, 'Rows of a lookup table label no voxel or vertex of the images it describes.'),
+    'M208': (False, 'The values of a segmentation are not integers, or carry a scale factor.'),
+    'M209': (True, 'A table matches no layout of the config, or several, or cannot convert.'),
+    'M210': (False, 'The GIFTI files of a surface atlas disagree on its label table.'),
 }
 
 

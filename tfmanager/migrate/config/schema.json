@@ -96,9 +96,164 @@
         },
         "anyOf": [{"required": ["set"]}, {"required": ["remove"]}]
       }
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "count", "header", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+              "count": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {"$ref": "#/$defs/template"},
+                "additionalProperties": {"type": "integer", "minimum": 1}
+              },
+              "paths": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "pattern": "^[^/].*_(dseg|probseg)\\.tsv$"}
+              },
+              "header": {
+                "oneOf": [
+                  {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/column"}},
+                  {"type": "null"}
+                ]
+              },
+              "fields": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/column"}},
+              "split_hemi": {
+                "type": "object",
+                "required": ["L", "R"],
+                "additionalProperties": false,
+                "properties": {"L": {"$ref": "#/$defs/column"}, "R": {"$ref": "#/$defs/column"}}
+              },
+              "columns": {
+                "type": "object",
+                "required": ["index", "name"],
+                "propertyNames": {"$ref": "#/$defs/snake"},
+                "additionalProperties": {
+                  "oneOf": [
+                    {"$ref": "#/$defs/column"},
+                    {
+                      "type": "object",
+                      "required": ["rgb"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "rgb": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {"$ref": "#/$defs/column"}
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": ["from", "values"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "from": {"$ref": "#/$defs/column"},
+                        "values": {
+                          "type": "object",
+                          "minProperties": 1,
+                          "additionalProperties": {"type": "string"}
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "rebuild": {"const": "gifti"},
+              "prefer": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {"type": "string"}
+              },
+              "describe": {"$ref": "#/$defs/describe"},
+              "evidence": {"type": "string", "minLength": 20},
+              "why": {"type": "string", "minLength": 10}
+            },
+            "oneOf": [{"required": ["columns"]}, {"required": ["rebuild"]}]
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "template", "path", "file", "evidence", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+              "template": {"$ref": "#/$defs/template"},
+              "path": {"type": "string", "pattern": "^[^/].*_(dseg|probseg)\\.tsv$"},
+              "file": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]*\\.tsv$"},
+              "replace": {"type": "boolean"},
+              "describe": {"$ref": "#/$defs/describe"},
+              "evidence": {"type": "string", "minLength": 20},
+              "why": {"type": "string", "minLength": 10}
+            }
+          }
+        }
+      }
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "template", "header", "columns", "describe", "why"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
+          "template": {"$ref": "#/$defs/template"},
+          "header": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/column"}},
+          "columns": {
+            "type": "object",
+            "required": ["source_id"],
+            "propertyNames": {"$ref": "#/$defs/snake"},
+            "additionalProperties": {"$ref": "#/$defs/column"}
+          },
+          "repeats": {"$ref": "#/$defs/snake"},
+          "set": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {"type": "string"}
+            }
+          },
+          "describe": {"$ref": "#/$defs/describe"},
+          "evidence": {"type": "string", "minLength": 20},
+          "why": {"type": "string", "minLength": 10}
+        },
+        "dependentRequired": {"set": ["evidence"]}
+      }
     }
   },
   "$defs": {
-    "template": {"type": "string", "pattern": "^tpl-[A-Za-z0-9]+$"}
+    "template": {"type": "string", "pattern": "^tpl-[A-Za-z0-9]+$"},
+    "column": {"type": "string", "minLength": 1},
+    "snake": {"pattern": "^[a-z][a-z0-9_]*$"},
+    "describe": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/snake"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["Description"],
+        "additionalProperties": false,
+        "properties": {
+          "Description": {"type": "string", "minLength": 10},
+          "LongName": {"type": "string", "minLength": 1},
+          "Levels": {"type": "object", "additionalProperties": {"type": "string"}},
+          "Units": {"type": "string", "minLength": 1}
+        }
+      }
+    }
   }
 }

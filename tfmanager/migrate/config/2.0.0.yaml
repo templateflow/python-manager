@@ -184,3 +184,283 @@ edits:
       name the repository and its commit; at that commit, the file
       Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii has the sidecar's SourceSHA256
       (434471d8..., checked 2026-12-04).
+
+# Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
+# abbreviation, color, mapping), and what the extra columns they keep mean (written in the
+# table's JSON sidecar). Tables of BIDS columns only need no layout: T01 fixes their format
+# (UTF-8, LF, tabs, n/a, no quotes) and sorts their rows by index. count: the tables a
+# layout converts in each template (paths are new names, relative to the template).
+tables:
+  layouts:
+    - id: NMT-CHARM-SARM
+      count: {tpl-NMT31Sym: 12}
+      header: [Index, Abbreviation, Full_Name, First_Level, Last_Level]
+      columns:
+        index: Index
+        name: Full_Name
+        abbreviation: Abbreviation
+        first_level: First_Level
+        last_level: Last_Level
+      describe:
+        first_level:
+          Description: >-
+            The broadest level of the atlas hierarchy (1, broadest, to 6, finest) at which
+            the region is a label.
+        last_level:
+          Description: >-
+            The finest level of the atlas hierarchy (1, broadest, to 6, finest) at which the
+            region is a label; at finer levels it is divided.
+      evidence: >-
+        AFNI's CHARM and SARM pages (afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/
+        macaque_tempatl/atlas_charm.html, atlas_sarm.html): six levels, "the finest level is
+        based on the D99 atlas, while the broadest level forms four cortical lobes"; the
+        level-1 table has the four lobes. Every row of the scale-N table has First_Level <= N
+        <= Last_Level (all 12 tables, checked 2026-12-04). The pages do not define the
+        columns.
+      why: The key tables of NMT v2 (CHARM and SARM), one per scale.
+    - id: DiFuMo
+      count: {tpl-MNI152NLin2009cAsym: 5, tpl-MNI152NLin6Asym: 5}
+      header: [Component, Difumo_names, Yeo_networks7, Yeo_networks17, GM, WM, CSF]
+      columns:
+        index: Component
+        name: Difumo_names
+        yeo_networks7: Yeo_networks7
+        yeo_networks17: Yeo_networks17
+        gm: GM
+        wm: WM
+        csf: CSF
+      describe:
+        yeo_networks7:
+          Description: >-
+            The network of Yeo et al. (2011, 7 networks) that overlaps the component most
+            ('No network found' when none does).
+        yeo_networks17:
+          Description: >-
+            The network of Yeo et al. (2011, 17 networks) that overlaps the component most
+            ('No network found' when none does).
+        gm:
+          Description: >-
+            Overlap of the component with the gray-matter probability map of ICBM152 2009
+            (dot product); DiFuMo suggests components above 0.3 for fMRI analyses.
+        wm:
+          Description: >-
+            Overlap of the component with the white-matter probability map of ICBM152 2009
+            (dot product).
+        csf:
+          Description: >-
+            Overlap of the component with the CSF probability map of ICBM152 2009 (dot
+            product).
+      evidence: >-
+        github.com/Parietal-INRIA/DiFuMo, difumo_labels/README.md ("Yeo et al. 2011
+        network names to each mode", "three columns that give the overlap to gm, wm, csf in
+        numerical values. The values we provide helps to pick on GM regions > 0.3") and
+        region_labeling/brain_masks_overlaps.py (dot product with the ICBM 2009 GM, WM and
+        CSF maps), region_overlaps.py (the top overlapping network); Component counts the
+        4D volumes from 1 (labels_64_dictionary.csv, the component pages).
+      why: The DiFuMo label tables (one per dimension), 4D probseg in volume order.
+    - id: dhcpVol-ITK-SNAP
+      count: {tpl-dhcpVol: 4}
+      header: [index, red, green, blue, opacity, thing, name]
+      columns:
+        index: index
+        name: name
+        color: {rgb: [red, green, blue]}
+      why: >-
+        ITK-SNAP label descriptions: the color in one #rrggbb column; opacity (all 1) and the
+        visibility flag (all 1) are display settings of ITK-SNAP, dropped (yours, 2026-12-04).
+    - id: tissues-BIDS-mapping
+      count: {tpl-NKI: 1, tpl-OASIS30ANTs: 2}
+      header: [index, name, abbr, mapping]
+      columns:
+        index: index
+        name: name
+        abbreviation: {from: abbr, values: {SCGM: SGM}}
+        mapping: {from: mapping, values: {'9': '8', '10': '9', '11': '10', '12': '11'}}
+      evidence: >-
+        BIDS 1.11.0, Derivatives, Imaging data types, Common image-derived labels: 8
+        Cortical Gray Matter (CGM), 9 Subcortical Gray Matter (SGM), 10 Brainstem (BS), 11
+        Cerebellum (CBM); the tables gave 9, 10, 11, 12 and SCGM.
+      why: >-
+        mapping is the BIDS standard label; the values were off by one from cortical gray
+        matter on (yours, 2026-12-04).
+    - id: carpet-xyz
+      count: {tpl-MNI152NLin2009cAsym: 1}
+      header: [index, name, xyz]
+      columns: {index: index, name: name, xyz: xyz}
+      describe:
+        xyz:
+          Description: >-
+            Centroid of the label, in voxel indices (i, j, k) of the res-2 grid.
+      evidence: >-
+        The rounded center of mass of each label of
+        tpl-MNI152NLin2009cAsym_res-2_desc-carpet_dseg.nii.gz (checked 2026-12-04, e.g.
+        label 1 at 35.4, 57.7, 48.0 for 35, 58, 48).
+      why: The table of the carpet-plot segmentation; xyz kept, described (yours, 2026-12-04).
+    - id: FSL-Harvard-Oxford-xyz
+      count: {tpl-MNI152NLin6Asym: 2}
+      header: [index, name, xyz]
+      columns: {index: index, name: name, xyz: xyz}
+      describe:
+        xyz:
+          Description: >-
+            Centre of gravity of the label, in voxel coordinates of the 2 mm images, from
+            FSL's description of the Harvard-Oxford atlas (attributes x, y and z).
+      evidence: >-
+        FSL, "FSL XML atlas description file format" (fsl.fmrib.ox.ac.uk/fsl/docs/other/
+        atlas_xml.html): x, y and z are "the coordinates of a pre-calculated
+        centre-of-gravity for this region", "specified as voxel coordinates, relative to
+        the first image" (the 2 mm probabilistic image).
+      why: The HOSPA and HOCPAL tables of FSL's Harvard-Oxford atlas; xyz kept, described.
+    - id: fsaverage-GIFTI
+      count: {tpl-fsaverage: 39}
+      header: [index, hemi, name, color]
+      rebuild: gifti
+      prefer: {den: 164k}
+      why: &fsaverage >-
+        The index column held FreeSurfer annotation values (colors), repeated for both
+        hemispheres, while the .label.gii files key their labels 0 to N-1: the tables are
+        rebuilt from the label tables of the GIFTI files, one table per atlas when both
+        hemispheres agree, one per hemisphere otherwise (yours, 2026-12-04). Where densities
+        disagree, the native 164k mesh wins (Desikan2006: the temporal pole color of
+        FreeSurfer, #4614aa).
+    - id: fsaverage-GIFTI-FreeSurfer
+      count: {tpl-fsaverage: 3}
+      header: [index, hemi, name, color, fs_index, fs_name]
+      rebuild: gifti
+      prefer: {den: 164k}
+      why: *fsaverage
+    - id: Fischer344-Goerzen2020
+      count: {tpl-Fischer344: 1}
+      header:
+        - Left Label Value
+        - Right Label Value
+        - abbreviation
+        - structure
+        - Matter Type {Gray,White,Ventricular}
+        - region
+      split_hemi: {L: Left Label Value, R: Right Label Value}
+      columns:
+        index: index
+        name: structure
+        abbreviation: abbreviation
+        hemi: hemi
+        matter_type: Matter Type {Gray,White,Ventricular}
+        region: region
+      describe:
+        hemi:
+          Description: The hemisphere of the label (n/a when both hemispheres share it).
+          Levels: {L: left, R: right}
+        matter_type:
+          Description: The tissue of the structure, as the atlas table gives it.
+          Levels: {G: gray matter, W: white matter, V: ventricular}
+        region:
+          Description: The division of the brain the structure belongs to.
+      why: >-
+        One row per label (yours, 2026-12-04): structures with a label per hemisphere give
+        two rows, labels of both hemispheres one row; the header names the matter types.
+    - id: CerebrA
+      count: {tpl-MNI152NLin2009cSym: 1}
+      header: [label, name, hemi, mindboggle mapping, dice/kappa, notes]
+      columns:
+        index: label
+        name: name
+        hemi: hemi
+        mindboggle_index: mindboggle mapping
+        dice_kappa: dice/kappa
+        notes: notes
+      describe:
+        hemi:
+          Description: The hemisphere of the label.
+          Levels: {L: left, R: right}
+        mindboggle_index:
+          Description: >-
+            The label of the region in Mindboggle-101 (MB ID), from which the CerebrA label
+            derives.
+        dice_kappa:
+          Description: >-
+            Dice kappa between the CerebrA label and the original Mindboggle-101 label,
+            registered to MNI-ICBM2009c.
+        notes:
+          Description: The corrections made to the label, if any.
+      evidence: >-
+        Manera et al. 2020, Scientific Data 7:237 (doi 10.1038/s41597-020-0557-9), Table 1
+        ("Original label numbers from Mindboggle with new label numbers", columns MB ID,
+        CerebrA ID, Notes, Kappa: "the agreement between the two labelling methods (Dice
+        Kappa coefficient)").
+      why: >-
+        mindboggle mapping is not a BIDS standard label, so it goes to mindboggle_index,
+        never mapping.
+    - id: NMT-D99
+      count: {tpl-NMT31Sym: 1}
+      paths: [tpl-NMT31Sym_atlas-D99_dseg.tsv]
+      header: null
+      fields: [index, name]
+      columns: {index: index, name: name}
+      evidence: >-
+        AFNI's D99 v2 page (afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/
+        atlas_d99v2.html): D99_v2.0_labels_semicolon.txt holds the "abbreviations of the 368
+        areas used in this atlas".
+      why: >-
+        No header and space-separated rows (label value, area code): the code goes in name
+        (yours, 2026-12-04).
+    - id: VALiDATe
+      count: {tpl-VALiDATe29: 1}
+      header: [label, tissue, abbreviation, name, comment]
+      columns:
+        index: label
+        name: name
+        abbreviation: abbreviation
+        tissue: tissue
+        comment: comment
+      describe:
+        tissue:
+          Description: The tissue of the label, as the atlas table gives it.
+          Levels: {GM: gray matter, WM: white matter, Other: other}
+        comment:
+          Description: Remarks of the atlas authors about the label.
+      why: The label table of the VALiDATe29 atlas (label is the index).
+
+# Participants tables (T03): participant_id is sub- and the letters and digits of the
+# original identifier, which source_id keeps.
+participants:
+  - id: NKI
+    template: tpl-NKI
+    header: [ID, AGE, M/F]
+    columns: {source_id: ID, age: AGE, sex: M/F}
+    describe:
+      age:
+        Description: The age of the participant.
+        Units: years
+      sex:
+        Description: The sex of the participant.
+        Levels: {M: male, F: female}
+    why: >-
+      The children averaged in the NKI template (ages 4 to 10: years, the only unit that
+      fits); M/F is the sex (yours, 2026-12-04).
+  - id: OASIS30ANTs
+    template: tpl-OASIS30ANTs
+    header: [ID0, AGE, M/F]
+    columns: {source_id: ID0, age: AGE, sex: M/F}
+    repeats: images
+    set:
+      OAS1_0379: {sex: F}
+      OAS1_0395: {sex: F}
+    describe:
+      age:
+        Description: The age of the participant.
+        Units: years
+      sex:
+        Description: The sex of the participant.
+        Levels: {M: male, F: female}
+      images:
+        Description: >-
+          How many of the images averaged into the template are of this participant (2:
+          both OASIS-1 sessions, MR1 and MR2).
+    evidence: >-
+      OASIS-1, oasis_cross-sectional.xlsx (sites.wustl.edu/oasisbrains, checked
+      2026-12-05): OAS1_0379 and OAS1_0395 are F in both sessions (MR1, MR2), like the
+      first of their two rows here; the second rows said M.
+    why: >-
+      OASIS-1 subjects (OAS1_xxxx; Marcus et al. 2007, doi 10.1162/jocn.2007.19.9.1498:
+      "416 subjects aged 18 to 96 years"); M/F is the sex. 35 rows for 30 subjects: five
+      were imaged twice; one row each, with the number of images (yours, 2026-12-05).

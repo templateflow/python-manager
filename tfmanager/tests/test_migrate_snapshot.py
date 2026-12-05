@@ -355,3 +355,136 @@ def test_cli_headers(tmp_path, git):
     assert sorted(facts) == [f'{T}/tpl-Test_T1w.nii.gz', f'{T}/tpl-Test_hemi-L_label.gii']
     assert facts[f'{T}/tpl-Test_T1w.nii.gz'].md5 == hashlib.md5(volume).hexdigest()
     assert facts[f'{T}/tpl-Test_hemi-L_label.gii'].intent == 'NIFTI_INTENT_POINTSET'
+
+
+def _segmentation(path: Path, data, slope: float | None = None) -> Path:
+    img = nb.Nifti1Image(np.asarray(data, dtype='uint8' if slope else 'int16'), np.eye(4))
+    if slope:
+        img.header.set_slope_inter(slope, 0)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.to_filename(path)
+    return path
+
+
+def _label_gifti(path: Path, values, labels) -> Path:
+    table = nb.gifti.GiftiLabelTable()
+    for key, name, rgba in labels:
+        label = nb.gifti.GiftiLabel(key, *rgba)
+        label.label = name
+        table.labels.append(label)
+    array = nb.gifti.GiftiDataArray(np.asarray(values, dtype='int32'), intent='NIFTI_INTENT_LABEL')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    nb.save(nb.gifti.GiftiImage(darrays=[array], labeltable=table), path)
+    return path
+
+
+def test_read_labels(tmp_path):
+    from tfmanager.migrate.labels import read_labels
+
+    facts, table = read_labels(_segmentation(tmp_path / 'a.nii.gz', [[[0, 3], [5, 3]]]))
+    assert facts == {'values': frozenset({0, 3, 5}), 'rounding': 0.0} and table is None
+    # Labels stored with a scale factor read as near-integers: kept, rounded
+    facts, _ = read_labels(_segmentation(tmp_path / 'b.nii.gz', [[[0, 85, 170]]], 1 / 85 + 1e-4))
+    assert facts['values'] == {0, 1, 2} and 0 < facts['rounding'] < 0.05
+    # Not labels
+    facts, _ = read_labels(_segmentation(tmp_path / 'c.nii.gz', [[[0, 1, 2]]], 0.5))
+    assert facts == {'values': None, 'rounding': 0.5}
+    path = _label_gifti(
+        tmp_path / 'd.label.gii',
+        [-1, 0, 1, 1],
+        [(1, ' A ', (1.0, 0.0, 0.0, 1.0)), (0, 'unknown', (0.1, 0.02, 0.1, 0.0))],
+    )
+    facts, table = read_labels(path)
+    assert facts['values'] == {-1, 0, 1}
+    assert table == [(0, 'unknown', '#1a051a'), (1, 'A', '#ff0000')]
+    with pytest.raises(ValueError, match='e.nii.gz'):
+        read_labels(tmp_path / 'e.nii.gz')
+
+
+def test_labels_table_roundtrip():
+    from tfmanager.migrate.labels import LabelIndex, Labels, dump, load, table_id
+
+    rows = [(0, 'unknown', '#000000'), (1, 'A', '#ff0000')]
+    tid = table_id(rows)
+    found = [
+        Labels(f'{T}/b_dseg.label.gii', 'b' * 32, frozenset({0, 1}), 0.0, tid),
+        Labels(f'{T}/a_dseg.nii.gz', 'a' * 32, frozenset({0, 1, 2, 7}), 0.0118),
+        Labels(f'{T}/c_dseg.nii.gz', 'c' * 32, None, 0.5),
+    ]
+    text, tables = dump(found, {tid: rows})
+    assert text.splitlines()[1:] == [
+        f'{T}/a_dseg.nii.gz\t{"a" * 32}\t0-2,7\t0.0118\tn/a',
+        f'{T}/b_dseg.label.gii\t{"b" * 32}\t0-1\tn/a\t{tid}',
+        f'{T}/c_dseg.nii.gz\t{"c" * 32}\tn/a\t0.5\tn/a',
+    ]
+    labels, back = load(text, tables)
+    assert labels == {lab.path: lab for lab in found} and back == {tid: rows}
+    index = LabelIndex(labels, back)
+    assert index.get(f'{T}/a_dseg.nii.gz', 'a' * 32)[1] == 'ok'
+    assert index.get(f'{T}/a_dseg.nii.gz', 'x' * 32) == (None, 'stale')
+    assert index.get(f'{T}/z_dseg.nii.gz', None) == (None, 'missing')
+
+
+def test_bundled_labels(skeleton_v2):
+    """The label facts shipped with tfmanager cover every segmentation of the Archive."""
+    from tfmanager.migrate.labels import LabelIndex
+    from tfmanager.migrate.labels import needed as needed_labels
+
+    wanted = {}
+    for name, snapshot in load_v2_zip(skeleton_v2).items():
+        for path in needed_labels(snapshot):
+            wanted[f'{name}/{path}'] = snapshot.entries[path].md5
+    assert len(wanted) == 306
+    index = LabelIndex.bundled()
+    assert Counter(index.get(path, md5)[1] for path, md5 in wanted.items()) == {'ok': 306}
+    assert sorted(index.labels) == sorted(wanted)
+    used = {lab.table for lab in index.labels.values() if lab.table}
+    assert used == set(index.tables) and len(used) == 77
+
+
+def test_cli_labels(tmp_path, git):
+    from tfmanager.migrate.labels import LabelIndex
+
+    archive = tmp_path / 'archive'
+    root = archive / T
+    root.mkdir(parents=True)
+    git(root, 'init', '-q')
+    (root / 'template_description.json').write_text(DESCRIPTION)
+    volume = _segmentation(tmp_path / 'data' / 'v.nii.gz', [[[0, 2]]]).read_bytes()
+    surface = _label_gifti(
+        tmp_path / 'data' / 's.label.gii', [0, 1], [(1, 'A', (1.0, 0.0, 0.0, 1.0))]
+    ).read_bytes()
+    _annex(root, 'tpl-Test_atlas-A_res-1_dseg.nii.gz', volume, present=True)
+    _annex(root, 'tpl-Test_res-1_T1w.nii.gz', b'not needed')
+    _annex(root, 'tpl-Test_hemi-L_atlas-A_den-1k_dseg.label.gii', surface)
+    git(root, 'add', '-A')
+    git(root, 'commit', '-q', '-m', 'Template')
+
+    runner = CliRunner()
+    result = runner.invoke(cli, ['migrate', 'labels', str(archive)])
+    assert result.exit_code == 2 and 'Give -o DIR' in result.output
+    result = runner.invoke(cli, ['migrate', 'labels', str(archive), '--needs'])
+    assert result.exit_code == 0
+    assert result.stdout == f'{T}/tpl-Test_hemi-L_atlas-A_den-1k_dseg.label.gii\n'
+    assert '2 files needed, 1 without data' in result.stderr
+    out = tmp_path / 'facts'
+    result = runner.invoke(cli, ['migrate', 'labels', str(archive), '-o', str(out)])
+    assert result.exit_code == 1
+
+    objects = root / '.git' / 'annex' / 'objects' / 'Xx' / 'Yy'
+    key = _key(surface, '.gii')
+    obj = objects / key / key
+    obj.parent.mkdir(parents=True)
+    obj.write_bytes(b'not GIFTI')
+    result = runner.invoke(cli, ['migrate', 'labels', str(archive), '-o', str(out)])
+    assert result.exit_code == 2
+    assert f'{T}/tpl-Test_hemi-L_atlas-A_den-1k_dseg.label.gii' in result.stderr
+
+    obj.write_bytes(surface)
+    result = runner.invoke(cli, ['migrate', 'labels', str(archive), '-o', str(out)])
+    assert result.exit_code == 0, result.output
+    index = LabelIndex.from_files(out / 'labels-2.0.0.tsv', out / 'labeltables-2.0.0.tsv')
+    facts = index.labels[f'{T}/tpl-Test_atlas-A_res-1_dseg.nii.gz']
+    assert facts.values == {0, 2} and facts.md5 == hashlib.md5(volume).hexdigest()
+    gifti = index.labels[f'{T}/tpl-Test_hemi-L_atlas-A_den-1k_dseg.label.gii']
+    assert index.tables[gifti.table] == [(1, 'A', '#ff0000')]
