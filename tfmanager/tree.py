@@ -186,10 +186,18 @@ class GitTree(Tree):
 
     """
 
-    def __init__(self, repo: str | os.PathLike, treeish: str = 'HEAD', name: str | None = None):
+    def __init__(
+        self,
+        repo: str | os.PathLike,
+        treeish: str = 'HEAD',
+        name: str | None = None,
+        env: Mapping[str, str] | None = None,
+    ):
         self.repo = Path(repo)
         self.treeish = treeish
         self.name = name or self.repo.resolve().name
+        self.env = dict(env) if env else None
+        """Extra environment of git (e.g. a temporary object store)."""
         self._files: dict[str, tuple[str, str, int]] | None = None
         self._links: dict[str, str] = {}
         self._blobs: dict[str, bytes] = {}
@@ -201,7 +209,11 @@ class GitTree(Tree):
         if not wanted:
             return {}
         out = run_git(
-            self.repo, 'cat-file', '--batch', input=''.join(f'{s}\n' for s in wanted).encode()
+            self.repo,
+            'cat-file',
+            '--batch',
+            input=''.join(f'{s}\n' for s in wanted).encode(),
+            env=self.env,
         )
         blobs = {}
         pos = 0
@@ -217,7 +229,9 @@ class GitTree(Tree):
         """``{path: (mode, blob sha, size)}`` of the files that count."""
         if self._files is not None:
             return self._files
-        listing = run_git(self.repo, 'ls-tree', '-r', '-z', '-l', '--full-tree', self.treeish)
+        listing = run_git(
+            self.repo, 'ls-tree', '-r', '-z', '-l', '--full-tree', self.treeish, env=self.env
+        )
         entries = {}
         for record in listing.split(b'\0'):
             if not record:

@@ -84,6 +84,28 @@ Unreleased
   config ``edits`` may create a sidecar (``create: true``): the migration describes the
   ``desc`` and ``atlas`` values that renames drop, corrects authors, broken links and the
   ages of the dhcp surface templates (postmenstrual weeks).
+* New commands ``tfmgr migrate plan``, ``apply`` and ``verify`` move templates to
+  TemplateFlow 2.0. ``plan (-t tpl-<label> | --all) --source ZIP|DIR -o OUT`` writes, for
+  each template, ``plan.json`` (what ``apply`` reads: fingerprints and manifests of the
+  base and the result, the renames with their rules, the text and git blob of each file
+  written, the findings, the validation it predicts and the two commit messages),
+  ``plan.md`` (the complete plan, with diffs, for review), ``pr.md`` (the body of the
+  template's pull request, within GitHub's limit) and ``renames.tsv``, and exits with 1
+  when a plan is blocked. ``--headers`` and ``--labels`` add facts read later,
+  ``--authored DIR`` adds files written by hand (``DIR/tpl-<label>/<path>``), and
+  ``--config`` replaces the shipped config. ``apply PLAN DIR`` builds two commits with git
+  plumbing, the file names and then the metadata, checks them (fingerprints, annex keys,
+  only planned paths changed, the validation predicted) and only then creates and checks
+  out the branch ``migrate/2.0.0``. It refuses a blocked plan, a checkout that is not the
+  plan's base (listing what differs), changes in the worktree, an existing branch, an
+  ``adjusted/`` branch and unlocked annexed files; it rolls back on failure and never
+  pushes. ``--dry-run`` builds the commits in a temporary object store. ``verify PLAN DIR
+  [--ref REF]`` checks a commit, such as a rebased pull request, against the plan. A CI
+  job runs these tests with git-annex.
+* A plan simulates the legacy skeleton the superdataset builds (M301, blocking): every
+  name that released clients know must stay, with the rule of
+  templateflow/templateflow#219 for files merged into another. ``--legacy-skeleton ZIP``
+  gives the exact names; without it, they are inferred from the template and its rows.
 * New warning TF118 redundant-entity: a ``desc``, ``seg`` or ``label`` that tells its file
   apart from no other file of the template (``res``, ``den``, ``hemi`` and ``cohort``
   aside). Masks keep ``desc``, probabilistic segmentations keep ``label``, and

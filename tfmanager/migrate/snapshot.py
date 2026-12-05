@@ -15,9 +15,9 @@ from __future__ import annotations
 import hashlib
 import os
 import zipfile
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 from ..add import ANNEX_KEY
 from ..io import run_git
@@ -130,9 +130,14 @@ def load_v2_zip(path: str | os.PathLike) -> dict[str, Snapshot]:
     return snapshots
 
 
-def load_checkout(root: str | os.PathLike, ref: str = 'HEAD') -> Snapshot:
-    """A template from a commit of its repository (the checkout itself is not read)."""
-    tree = GitTree(root, ref)
+def load_checkout(
+    root: str | os.PathLike, ref: str = 'HEAD', env: Mapping[str, str] | None = None
+) -> Snapshot:
+    """A template from a commit of its repository (the checkout itself is not read).
+
+    ``env`` is passed to git (e.g. a temporary object store, for commits not kept).
+    """
+    tree = GitTree(root, ref, env=env)
     entries = {}
     for path in visible(tree.files()):
         mode = tree.mode(path)
@@ -161,13 +166,40 @@ def load_checkout(root: str | os.PathLike, ref: str = 'HEAD') -> Snapshot:
             mode=mode,
         )
     fragment = tree.read_text(FRAGMENT)
-    commit = run_git(tree.repo, 'rev-parse', f'{ref}^{{commit}}').decode().strip()
+    commit = run_git(tree.repo, 'rev-parse', f'{ref}^{{commit}}', env=env).decode().strip()
     return Snapshot(
         name=tree.name,
         entries=entries,
         rows=read_rows(fragment) if fragment else (),
         origin={'kind': 'checkout', 'commit': commit},
     )
+
+
+def load_source(
+    path: str | os.PathLike, names: Iterable[str] | None = None
+) -> dict[str, Snapshot]:
+    """Templates by name, from a v2 skeleton zip, a template checkout (``tpl-<label>``), or
+    an Archive checkout (its installed templates). ``names`` picks some (all by default)."""
+    path = Path(path)
+    wanted = None if names is None else list(names)
+    if path.is_file():
+        found = load_v2_zip(path)
+    elif path.resolve().name.startswith('tpl-'):
+        found = {path.resolve().name: path}
+    else:
+        found = {
+            p.name: p
+            for p in sorted(path.iterdir())
+            if p.name.startswith('tpl-') and (p / '.git').exists()
+        }
+    missing = sorted(set(wanted or ()) - set(found))
+    if missing:
+        raise ValueError(f'{path}: no {", ".join(missing)} (or not installed).')
+    out = {}
+    for name in wanted if wanted is not None else sorted(found):
+        item = found[name]
+        out[name] = item if isinstance(item, Snapshot) else load_checkout(item)
+    return out
 
 
 def _file_md5(path: str | os.PathLike) -> str:
