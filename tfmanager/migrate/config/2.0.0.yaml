@@ -181,7 +181,8 @@ res_assign:
     why: As its hemi-L twin.
 
 # Edits of JSON files, after the renames (paths are new names, relative to the template):
-# fields to set or remove, with the reason
+# fields to set or remove, with the reason. create: the file is a new sidecar (its data file
+# must exist).
 edits:
   - id: Diedrichsen2009-source
     template: tpl-MNI152NLin6Asym
@@ -192,6 +193,237 @@ edits:
       name the repository and its commit; at that commit, the file
       Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii has the sidecar's SourceSHA256
       (434471d8..., checked 2026-12-04).
+
+  # Authors that T06 cannot write as "Family I" by rule (it rewrites "Family, I." forms):
+  # the same people, with the initials of a cited Crossref record (retrieved 2026-12-05)
+  - id: UNCInfant-authors
+    template: tpl-UNCInfant
+    path: template_description.json
+    set:
+      Authors: [Shi F, Yap PT, Wu G, Jia H, Gilmore JH, Lin W, Shen D]
+    why: >-
+      Written given-name first (Feng Shi, Pew-Thian Yap, Guorong Wu, Hongjun Jia, John H.
+      Gilmore, Weili Lin, Dinggang Shen). Same people and order, initials from the
+      template's cited paper (doi 10.1371/journal.pone.0018746).
+  - id: fsLR-authors
+    template: tpl-fsLR
+    path: template_description.json
+    set:
+      Authors: [Coalson TS, Glasser MF, Harms MP, Van Essen DC]
+    why: >-
+      Written given-name first (Tim Coalson, Matt Glasser, Mike Harms, David Van Essen).
+      Initials from Glasser et al. 2016 (doi 10.1038/nn.4361), which has all four; the
+      template's cited paper (doi 10.1093/cercor/bhr291) lacks Harms and gives Coalson T
+      (yours, 2026-12-05).
+  - id: fsaverage-authors
+    template: tpl-fsaverage
+    path: template_description.json
+    set:
+      Authors: [Fischl B, Sereno MI, Tootell RBH, Dale AM]
+    why: >-
+      Authors was empty (TF301). The authors of the template's cited paper
+      (doi 10.1002/(SICI)1097-0193(1999)8:4<272::AID-HBM10>3.0.CO;2-4).
+  - id: VALiDATe29-authors
+    template: tpl-VALiDATe29
+    path: template_description.json
+    set:
+      Authors: [Schilling KG, Gao Y, Stepniewska I, Wu TL, Wang F, Landman BA, Gore JC, Chen LM,
+                Anderson AW]
+    why: >-
+      Landmann B.A. is Landman BA in the template's cited paper (doi
+      10.1007/s12021-017-9334-0; Crossref and Europe PMC agree). Same people and order
+      (yours, 2026-12-05).
+
+  # Broken links (every ReferencesAndLinks of the Archive checked on 2026-12-05)
+  - id: RESILIENT-links
+    template: tpl-RESILIENT
+    path: template_description.json
+    set:
+      ReferencesAndLinks: ['https://doi.org/10.3389/fninf.2021.669049', 'https://osf.io/u4gtw/']
+    why: >-
+      osf.io/nwy9e is gone (the OSF API answers 410 Gone). The template's paper gives its
+      data at osf.io/U4GTW ("available under a Creative Commons Attribution 4.0 license from
+      the open science framework"), the OSF project tpl-RESILIENT (doi 10.17605/osf.io/u4gtw).
+  - id: NMT31Sym-links
+    template: tpl-NMT31Sym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2021.117997
+        - https://doi.org/10.1101/2020.09.16.300053
+        - https://doi.org/10.1093/cercor/bhw248
+    why: >-
+      The DOI 10.1101/2020.09.16.30005 is not registered (the DOI handle API answers 404):
+      it lost its last digit. NMT v2's readme cites the SARM preprint as
+      10.1101/2020.09.16.300053.
+
+  # Cohort ages of the dhcp surface templates: postmenstrual weeks, not months
+  - id: dhcpAsym-ages
+    template: tpl-dhcpAsym
+    path: template_description.json
+    set:
+      cohort:
+        '36': {age: [36, 36], units: weeks}
+        '37': {age: [37, 37], units: weeks}
+        '38': {age: [38, 38], units: weeks}
+        '39': {age: [39, 39], units: weeks}
+        '40': {age: [40, 40], units: weeks}
+        '41': {age: [41, 41], units: weeks}
+        '42': {age: [42, 42], units: weeks}
+        '43': {age: [43, 43], units: weeks}
+        '44': {age: [44, 44], units: weeks}
+    why: >-
+      The cohorts are weeks of postmenstrual age: "age-dependant atlases for 9 weeks (36 to
+      44 weeks PMA)" (brain-development.org, Cortical Surface Atlas (Bozek et al.),
+      retrieved 2026-12-05). The Archive said months.
+  - id: dhcpSym-ages
+    template: tpl-dhcpSym
+    path: template_description.json
+    set:
+      cohort:
+        '28': {age: [28, 28], units: weeks}
+        '29': {age: [29, 29], units: weeks}
+        '30': {age: [30, 30], units: weeks}
+        '31': {age: [31, 31], units: weeks}
+        '32': {age: [32, 32], units: weeks}
+        '33': {age: [33, 33], units: weeks}
+        '34': {age: [34, 34], units: weeks}
+        '35': {age: [35, 35], units: weeks}
+        '36': {age: [36, 36], units: weeks}
+        '37': {age: [37, 37], units: weeks}
+        '38': {age: [38, 38], units: weeks}
+        '39': {age: [39, 39], units: weeks}
+        '40': {age: [40, 40], units: weeks}
+        '41': {age: [41, 41], units: weeks}
+        '42': {age: [42, 42], units: weeks}
+        '43': {age: [43, 43], units: weeks}
+        '44': {age: [44, 44], units: weeks}
+    why: >-
+      The cohorts are weeks of postmenstrual age: "age-specific symmetric cortical surface
+      atlases from 28 to 44 weeks' postmenstrual age" (brain-development.org, Cortical
+      Surface Template, retrieved 2026-12-05). The Archive said months.
+
+  # New sidecars: what the desc or atlas that a rename dropped meant (renames drop-desc-*
+  # and tissues-*), in the file's Description
+  - id: fMRIPrep-boldref
+    template: tpl-MNI152NLin2009cAsym
+    path: tpl-MNI152NLin2009cAsym_res-2_boldref.json
+    create: true
+    set:
+      Description: >-
+        BOLD reference template of fMRIPrep (formerly desc-fMRIPrep). NiWorkflows registers
+        it to the BOLD reference of a run (9 parameters) to bring the brain mask of
+        MNI152NLin2009cAsym into that run, as a first, tentative mask.
+    why: >-
+      NiWorkflows 1.14.4, niworkflows/func/util.py: init_enhance_and_skullstrip_bold_wf
+      loads it (desc='fMRIPrep', suffix='boldref') for step 1 of its docstring, "Calculate a
+      tentative mask by registering (9-parameters) to fMRIPrep's EPI -boldref template".
+  - id: MouseIn-CCFv3-DC
+    template: tpl-MouseIn
+    path: tpl-MouseIn_atlas-CCFv3_res-1_dseg.json
+    create: true
+    set:
+      Description: >-
+        The regions of the Allen Mouse Brain Common Coordinate Framework, version 3 (Wang et
+        al., 2020), in this template, grouped into the 71 labels of the authors' table
+        (formerly desc-DC). The authors' OSF project (osf.io/szyqe) also has a desc-DChv2
+        version.
+    why: >-
+      The OSF project has tpl-MouseIn_res-orig_atlas-CCFv3_desc-DC_dseg.nii.gz with its
+      table (71 labels, the values of this image) and a desc-DChv2 pair; it does not say
+      what DC stands for (a WP5 question for the authors; yours, 2026-12-05).
+  - id: dhcpAsym-sphere-reg-L
+    template: tpl-dhcpAsym
+    path: cohort-42/tpl-dhcpAsym_cohort-42_hemi-L_space-fsaverage_den-41k_sphere.json
+    create: true
+    set:
+      Description: &dhcp-sphere >-
+        Registration sphere between fsaverage and the week-42 template, with 40962 vertices
+        (fsaverage's 41k density); its GIFTI metadata names it lh.sphere.reg.dHCP42 or
+        rh.sphere.reg.dHCP42. Formerly desc-reg, as sMRIPrep names FreeSurfer's sphere.reg
+        files (space-fsaverage_desc-reg_sphere).
+    why: &dhcp-sphere-why >-
+      Added as "week 42 fsaverage registration spheres" (tpl-dhcpAsym commit 7b1cc96). Both
+      files have 40962 vertices on a sphere of radius 100, and the GIFTI Name
+      Desktop/lh.sphere.reg.dHCP42 (rh for the right hemisphere), read 2026-12-05. sMRIPrep
+      (src/smriprep/workflows/outputs.py, commit df280b4) writes sphere_reg as
+      space-fsaverage, desc-reg.
+  - id: dhcpAsym-sphere-reg-R
+    template: tpl-dhcpAsym
+    path: cohort-42/tpl-dhcpAsym_cohort-42_hemi-R_space-fsaverage_den-41k_sphere.json
+    create: true
+    set: {Description: *dhcp-sphere}
+    why: *dhcp-sphere-why
+  - id: UNCInfant-avgseg-1
+    template: tpl-UNCInfant
+    path: cohort-1/tpl-UNCInfant_cohort-1_res-1_label-all_probseg.json
+    create: true
+    set:
+      Description: &avgseg >-
+        Average segmentation (formerly desc-avgseg): its values equal (10 CSF + 150 GM + 250
+        WM) / 250, where CSF, GM and WM are this cohort's label-CSF, label-GM and label-WM
+        probseg maps, and 10, 150 and 250 the values of CSF, gray matter and white matter
+        in the template's desc-cerebrum segmentation.
+    why: &avgseg-why >-
+      The release document of the UNC 0-1-2 atlases does not list these images. In each of
+      the three cohorts, the image equals (10 CSF + 150 GM + 250 WM) / 250 of the cohort's
+      tissue probability maps within 0.016 (checked 2026-12-05).
+  - id: UNCInfant-avgseg-2
+    template: tpl-UNCInfant
+    path: cohort-2/tpl-UNCInfant_cohort-2_res-1_label-all_probseg.json
+    create: true
+    set: {Description: *avgseg}
+    why: *avgseg-why
+  - id: UNCInfant-avgseg-3
+    template: tpl-UNCInfant
+    path: cohort-3/tpl-UNCInfant_cohort-3_res-1_label-all_probseg.json
+    create: true
+    set: {Description: *avgseg}
+    why: *avgseg-why
+  - id: RESILIENT-tissues-1
+    template: tpl-RESILIENT
+    path: cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.json
+    create: true
+    set:
+      Description: &resilient-tissues >-
+        Tissue type atlas of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
+        regions of the Waxholm Space atlas, third edition, categorized as gray matter (1),
+        white matter (2) or CSF (3), as MacNicol et al. (2021) describe.
+    why: &resilient-tissues-why >-
+      MacNicol et al. 2021 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm atlas
+      third edition (Osen et al., 2019) were categorized as GM (1), WM (2), or
+      cerebrospinal fluid (CSF; 3)".
+  - id: RESILIENT-tissues-2
+    template: tpl-RESILIENT
+    path: cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json
+    create: true
+    set: {Description: *resilient-tissues}
+    why: *resilient-tissues-why
+  - id: RESILIENT-tissues-3
+    template: tpl-RESILIENT
+    path: cohort-3/tpl-RESILIENT_cohort-3_res-1_desc-tissues_dseg.json
+    create: true
+    set: {Description: *resilient-tissues}
+    why: *resilient-tissues-why
+  - id: RESILIENT-tissues-4
+    template: tpl-RESILIENT
+    path: cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-tissues_dseg.json
+    create: true
+    set: {Description: *resilient-tissues}
+    why: *resilient-tissues-why
+  - id: WHS-tissues
+    template: tpl-WHS
+    path: tpl-WHS_res-2_desc-tissues_dseg.json
+    create: true
+    set:
+      Description: >-
+        Tissue image of RESILIENT (MacNicol et al., 2021) in this template (formerly
+        atlas-v3, although it is not the v3 atlas): the regions of the Waxholm Space atlas,
+        third edition, categorized as gray matter (1), white matter (2) or CSF (3).
+    why: >-
+      As RESILIENT's tissue images (MacNicol et al. 2021, doi 10.3389/fninf.2021.669049);
+      its label 1 lies on gray structures, 2 on white matter and 3 on the ventricles
+      (checked 2026-12-05, see tables.sources WHS-tissues).
 
 # Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
 # abbreviation, color, mapping), and what the extra columns they keep mean (written in the
@@ -1692,3 +1924,497 @@ licenses:
       why: >-
         The download page's agreement, verbatim (the sidecar paraphrased it); it also limits
         use to colleges, universities and non-profits.
+
+# Atlases tables (T04): one row per atlas, its license from licenses.table. Authors: those
+# of the atlas's primary paper, from its Crossref record ("Family I", full initials;
+# Europe PMC where Crossref is incomplete); curators: those of the sidecars, otherwise the
+# author of the commit that added the atlas to the template (retrieved 2026-12-05).
+atlases:
+  - template: tpl-Fischer344
+    atlas: Goerzen2020
+    name: MRI-derived neuroanatomical atlas of the Fischer 344 rat brain
+    description: >-
+      A high-resolution 3D MRI atlas of the adult Fischer 344 rat brain, with 71 manually
+      delineated structures and substructures (Goerzen et al., 2020).
+    authors: [Goerzen D, Fowler C, Devenyi GA, Germann J, Madularu D, Chakravarty MM,
+                       Near J]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1038/s41598-020-63965-x
+      - https://doi.org/10.5281/zenodo.3900544
+    evidence: >-
+      Authors and description: doi 10.1038/s41598-020-63965-x (Crossref; abstract). Curator:
+      commit 30c0ce23f425 of tpl-Fischer344 (2020-07-30).
+
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: DKT31
+    name: Mindboggle DKT31 labels
+    description: >-
+      Cortical labels of the Desikan-Killiany-Tourville protocol (31 regions per
+      hemisphere) and the non-cortical labels of Mindboggle (Klein and Tourville, 2012).
+    authors: [Klein A, Tourville J]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.3389/fnins.2012.00171
+      - https://osf.io/kgdey/
+    evidence: >-
+      Authors: doi 10.3389/fnins.2012.00171 (Crossref). Labels: tables.sources
+      2009cAsym-DKT31. Curator: commit dd8f7f79237d (2019-01-16).
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: DiFuMo
+    name: &row-difumo-name Dictionaries of Functional Modes (DiFuMo)
+    description: &row-difumo >-
+      Probabilistic atlases of 64 to 1024 functional modes, trained on millions of fMRI
+      volumes from 27 studies (Dadi et al., 2020).
+    authors: &row-difumo-authors [Dadi K, Varoquaux G, Machlouzarides-Shalit A, Gorgolewski KJ,
+                              Wassermann D, Thirion B, Mensch A]
+    curators: [Esteban O]
+    references_and_links: &row-difumo-refs
+      - https://doi.org/10.1016/j.neuroimage.2020.117126
+      - https://osf.io/k8w5s/
+    evidence: >-
+      Authors and description: doi 10.1016/j.neuroimage.2020.117126 (Crossref; abstract).
+      Curator: commit cd7e25c883f5 (2021-08-26).
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: HOCPA
+    name: &row-hocpa-name Harvard-Oxford cortical structural atlas
+    description: &row-hocpa >-
+      Probabilistic atlas of 48 cortical structural areas, derived from structural data
+      and segmentations of the Harvard Center for Morphometric Analysis, as distributed
+      by FSL.
+    authors: &row-ho-authors [Makris N, Goldstein JM, Kennedy D, Hodge SM, Caviness VS,
+                          Faraone SV, Tsuang MT, Seidman LJ]
+    curators: [Esteban O]
+    references_and_links: &row-ho-refs
+      - https://doi.org/10.1016/j.schres.2005.11.020
+      - https://doi.org/10.1176/appi.ajp.162.7.1256
+      - https://doi.org/10.1016/j.neuroimage.2006.01.021
+      - https://doi.org/10.1016/j.biopsych.2006.06.027
+      - https://fsl.fmrib.ox.ac.uk/fsl/docs/#/other/datasets
+    evidence: &row-ho-evidence >-
+      FSL's Atlases page (fslwiki, archived 2021): "Probabilistic atlases covering 48
+      cortical and 21 subcortical structural areas, derived from structural data and
+      segmentations kindly provided by the Harvard Center for Morphometric Analysis", with
+      four references in this order. Authors: the first, Makris et al. 2006 (Crossref,
+      doi 10.1016/j.schres.2005.11.020; yours, 2026-12-05). Curator: commit 67528aa2fde7
+      (2019-05-12) in 2009cAsym, e5d661bbac2d (2019-05-08) in 6Asym.
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: HOCPAL
+    name: &row-hocpal-name Harvard-Oxford cortical structural atlas, lateralized
+    description: &row-hocpal >-
+      The 48 cortical structural areas of the Harvard-Oxford atlas, with separate labels
+      for the left and right hemispheres, as distributed by FSL.
+    authors: *row-ho-authors
+    curators: [Esteban O]
+    references_and_links: *row-ho-refs
+    evidence: *row-ho-evidence
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: HOSPA
+    name: &row-hospa-name Harvard-Oxford subcortical structural atlas
+    description: &row-hospa >-
+      Probabilistic atlas of 21 subcortical structural areas, derived from structural data
+      and segmentations of the Harvard Center for Morphometric Analysis, as distributed
+      by FSL.
+    authors: *row-ho-authors
+    curators: [Esteban O]
+    references_and_links: *row-ho-refs
+    evidence: *row-ho-evidence
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: MASSP20
+    name: MASSP 2.0 lifespan atlas of subcortical structures
+    description: >-
+      Parcellation of the MASSP 2.0 lifespan atlas, whose probabilistic maps cover 35
+      subcortical structures in 97 subjects (18 to 80 years old) of the AHEAD database.
+    authors: [Bazin PLEA, Forstmann BU, Alkemade A, Miletic S]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.21942/uva.27291579.v2
+      - https://doi.org/10.7554/eLife.59430
+    evidence: >-
+      Authors and description: the dataset record (figshare, doi 10.21942/uva.27291579.v2;
+      creators P.L.E.A. Bazin, B.U. Forstmann, Anneke Alkemade, Steven Miletic), with the
+      method paper (doi 10.7554/eLife.59430) cited too (yours, 2026-12-05). Curator: commit
+      42eeb3bf2f1c (2026-01-06).
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: MIAL67ThalamicNuclei
+    name: Probabilistic atlas of the thalamic nuclei
+    description: >-
+      In-vivo probabilistic atlas of human thalamic nuclei based on diffusion weighted
+      magnetic resonance imaging of 67 healthy controls
+    authors: [Najdenovska E, Alemán-Gómez Y, Battistella G, Descoteaux M, Hagmann P,
+              Jacquemont S, Maeder P, Thiran JP, Fornari E, Bach Cuadra M]
+    curators: [Aleman-Gomez Y, Esteban O]
+    references_and_links:
+      - https://doi.org/10.1038/sdata.2018.270
+      - https://doi.org/10.5281/zenodo.1241074
+    evidence: >-
+      Name, description, curators and references: the atlas's sidecar. Authors: doi
+      10.1038/sdata.2018.270 (Crossref; the sidecar's list).
+  - template: tpl-MNI152NLin2009cAsym
+    atlas: Schaefer2018
+    name: &row-schaefer-name >-
+      Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional
+      Connectivity MRI
+    description: &row-schaefer >-
+      Multi-scale parcellation of the cerebral cortex, from 100 to 1000 parcels, matched
+      with the 7 and 17 networks of Yeo et al. (2011).
+    authors: &row-schaefer-authors [Schaefer A, Kong R, Gordon EM, Laumann TO, Zuo XN,
+                                Holmes AJ, Eickhoff SB, Yeo BTT]
+    curators: [Esteban O]
+    references_and_links: &row-schaefer-refs
+      - https://doi.org/10.1093/cercor/bhx179
+      - https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal
+    evidence: &row-schaefer-evidence >-
+      Name and description: tpl-fsaverage's sidecar of the atlas. Authors: doi
+      10.1093/cercor/bhx179 (Crossref). Curator: commit 67528aa2fde7 (2019-05-12) in
+      2009cAsym, 1f6a39cd00d9 (2019-05-10) in 6Asym.
+
+  - template: tpl-MNI152NLin2009cSym
+    atlas: CerebrA
+    name: Cerebrum Atlas (CerebrA)
+    description: >-
+      Cortical and subcortical labels of Mindboggle-101, registered non-linearly to the
+      symmetric MNI-ICBM2009c template and edited by hand (Manera et al., 2020).
+    authors: [Manera AL, Dadar M, Fonov V, Collins DL]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1038/s41597-020-0557-9
+      - https://doi.org/10.12751/g-node.be5e62
+    evidence: >-
+      Authors and description: doi 10.1038/s41597-020-0557-9 (Crossref; abstract). Curator:
+      commit 39469db728e4 (2020-04-07).
+
+  - template: tpl-MNI152NLin6Asym
+    atlas: Buckner2011
+    name: &row-buckner-name Resting state network parcellation
+    description: &row-buckner >-
+      Buckner et al. (2011) presented the first comprehensive functional atlas of the human
+      cerebellum, based on the correlation of each cerebellar voxel and with the 7 or 17
+      cortical resting state networks, described in Yeo et al. Parcellation is based on the
+      data from 1000 subjects.
+    authors: &row-buckner-authors [Buckner RL, Krienen FM, Castellanos A, Diaz JC, Yeo BTT]
+    curators: [Esteban O]
+    references_and_links: &row-buckner-refs
+      - https://doi.org/10.1152/jn.00339.2011
+      - https://github.com/DiedrichsenLab/cerebellar_atlases
+    evidence: &row-buckner-evidence >-
+      Name and description: Name and LongDesc of DiedrichsenLab's
+      Buckner_2011/atlas_description.json (commit 6857dfa) and of tpl-SUIT's sidecar.
+      Authors: doi 10.1152/jn.00339.2011 (Crossref). Curator: commit 69f3e0ee3e17
+      (2026-10-07) in 6Asym; the sidecar in SUIT.
+  - template: tpl-MNI152NLin6Asym
+    atlas: DiFuMo
+    name: *row-difumo-name
+    description: >-
+      Probabilistic atlases of 64 to 1024 functional modes, trained on millions of fMRI
+      volumes from 27 studies (Dadi et al., 2020), resampled from their
+      MNI152NLin2009cAsym version.
+    authors: *row-difumo-authors
+    curators: [Esteban O]
+    references_and_links: *row-difumo-refs
+    evidence: >-
+      As in MNI152NLin2009cAsym; "add: DiFuMo atlas resampled from MNI152NLin2009cAsym"
+      (commit e7d9833a91d5, 2022-01-06, the curator's).
+  - template: tpl-MNI152NLin6Asym
+    atlas: Diedrichsen2009
+    name: &row-diedrichsen-name Probabilistic atlas of cerebellar lobules
+    description: &row-diedrichsen >-
+      The anatomical definitions are based on the fMRI atlas of an individual cerebellum by
+      Schmahmann et al. (2000). We manually identified the main lobules on MRI scans of 20
+      healthy young participants (ROIs 1-28). Using a different set of 23 participants, we
+      also identified the deep cerebellar nuclei (ROIs 29-34).
+    authors: &row-diedrichsen-authors [Diedrichsen J, Balsters JH, Flavell J, Cussans E, Ramnani N]
+    curators: [Esteban O]
+    references_and_links: &row-diedrichsen-refs
+      - https://doi.org/10.1016/j.neuroimage.2009.01.045
+      - https://doi.org/10.1016/j.neuroimage.2010.10.035
+      - https://www.diedrichsenlab.org/imaging/propatlas.htm
+    evidence: &row-diedrichsen-evidence >-
+      Name, description and references: DiedrichsenLab's Diedrichsen_2009/atlas_description.json
+      (commit 6857dfa) and tpl-SUIT's sidecar. Authors: doi 10.1016/j.neuroimage.2009.01.045
+      (Crossref). Curator: commit a72ae0fc51e9 (2026-11-30) in 6Asym; the sidecar in SUIT.
+  - template: tpl-MNI152NLin6Asym
+    atlas: HCP
+    name: Subcortical structures of the HCP greyordinates
+    description: >-
+      The 19 subcortical structures of the greyordinates of the Human Connectome Project
+      (CIFTI), from the HCP Pipelines.
+    authors: [Glasser MF, Sotiropoulos SN, Wilson JA, Coalson TS, Fischl B, Andersson JL,
+              Xu J, Jbabdi S, Webster M, Polimeni JR, Van Essen DC, Jenkinson M]
+    curators: [Goncalves M]
+    references_and_links:
+      - https://doi.org/10.1016/j.neuroimage.2013.04.127
+      - https://github.com/Washington-University/HCPpipelines
+    evidence: >-
+      Structures: tables.sources MNI152NLin6Asym-HCP. Authors: the HCP Pipelines' paper,
+      doi 10.1016/j.neuroimage.2013.04.127 (Crossref; the consortium is not a person).
+      Curator: commit 9bdd5fc28103 (2019-11-22, mathiasg).
+  - template: tpl-MNI152NLin6Asym
+    atlas: HOCPA
+    name: *row-hocpa-name
+    description: *row-hocpa
+    authors: *row-ho-authors
+    curators: [Esteban O]
+    references_and_links: *row-ho-refs
+    evidence: *row-ho-evidence
+  - template: tpl-MNI152NLin6Asym
+    atlas: HOCPAL
+    name: *row-hocpal-name
+    description: *row-hocpal
+    authors: *row-ho-authors
+    curators: [Esteban O]
+    references_and_links: *row-ho-refs
+    evidence: *row-ho-evidence
+  - template: tpl-MNI152NLin6Asym
+    atlas: HOSPA
+    name: *row-hospa-name
+    description: *row-hospa
+    authors: *row-ho-authors
+    curators: [Esteban O]
+    references_and_links: *row-ho-refs
+    evidence: *row-ho-evidence
+  - template: tpl-MNI152NLin6Asym
+    atlas: Schaefer2018
+    name: *row-schaefer-name
+    description: *row-schaefer
+    authors: *row-schaefer-authors
+    curators: [Esteban O]
+    references_and_links: *row-schaefer-refs
+    evidence: *row-schaefer-evidence
+
+  - template: tpl-MouseIn
+    atlas: CCFv3
+    name: Allen Mouse Brain Common Coordinate Framework, version 3 (CCFv3)
+    description: >-
+      The Allen Mouse Brain Common Coordinate Framework, version 3 (Wang et al., 2020), in
+      this template.
+    authors: [Wang Q, Ding SL, Li Y, Royall J, Feng D, Lesnar P, Graddis N, Naeemi M, Facer B,
+              Ho A, Dolbeare T, Blanchard B, Dee N, Wakeman W, Hirokawa KE, Szafer A,
+              Sunkin SM, Oh SW, Bernard A, Phillips JW, Hawrylycz M, Koch C, Zeng H,
+              Harris JA, Ng L]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1016/j.cell.2020.04.007
+      - https://osf.io/szyqe/
+    evidence: >-
+      Authors: doi 10.1016/j.cell.2020.04.007 (Crossref). Curator: yours, 2026-12-05 (a
+      bot's commit added it).
+
+  - template: tpl-NMT31Sym
+    atlas: CHARM
+    name: Cortical Hierarchy Atlas of the Rhesus Macaque (CHARM)
+    description: >-
+      Six-level anatomical parcellation of the macaque cerebral cortex, each level finer
+      than the one before: the broadest has the four cortical lobes, and the finest is
+      based on the D99 atlas.
+    authors: [Jung B, Taylor PA, Seidlitz J, Sponheim C, Perkins P, Ungerleider LG, Glen D,
+              Messinger A]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1016/j.neuroimage.2021.117997
+      - https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/atlas_charm.html
+    evidence: &row-nmt-evidence >-
+      Descriptions: NMT v2's readme (Atlases). Authors: the paper the readme cites for each
+      atlas (Crossref): doi 10.1016/j.neuroimage.2021.117997 (CHARM, the NMT v2 paper),
+      10.1093/cercor/bhw248 (D99, where Crossref and PubMed give E Russ B and K Seth A for
+      Russ BE and Seth AK; yours, 2026-12-05), 10.1016/j.neuroimage.2021.117996 (SARM).
+      Curator: commit 3a642b8f4d5d (2021-12-12).
+  - template: tpl-NMT31Sym
+    atlas: D99
+    name: D99 digital atlas of the macaque brain
+    description: >-
+      The D99 atlas (Reveley et al., 2017), warped to the NMT v2 and refined by hand to
+      match its morphology.
+    authors: [Reveley C, Gruslys A, Ye FQ, Glen D, Samaha J, Russ BE, Saad Z, Seth AK,
+              Leopold DA, Saleem KS]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1093/cercor/bhw248
+      - https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/template_nmtv2.html
+    evidence: *row-nmt-evidence
+  - template: tpl-NMT31Sym
+    atlas: SARM
+    name: Subcortical Atlas of the Rhesus Macaque (SARM)
+    description: >-
+      Six-level hierarchy of the subcortical regions of the rhesus macaque, based on regions
+      defined by Paxinos et al. (2008), drawn on an ex vivo MRI template, warped to the
+      symmetric NMT v2 and refined by hand.
+    authors: [Hartig R, Glen D, Jung B, Logothetis NK, Paxinos G, Garza-Villarreal EA,
+              Messinger A, Evrard HC]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1016/j.neuroimage.2021.117996
+      - https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/atlas_sarm.html
+    evidence: *row-nmt-evidence
+
+  - template: tpl-SUIT
+    atlas: Buckner2011
+    name: *row-buckner-name
+    description: *row-buckner
+    authors: *row-buckner-authors
+    curators: [Diedrichsen J]
+    references_and_links: *row-buckner-refs
+    evidence: *row-buckner-evidence
+  - template: tpl-SUIT
+    atlas: Diedrichsen2009
+    name: *row-diedrichsen-name
+    description: *row-diedrichsen
+    authors: *row-diedrichsen-authors
+    curators: [Diedrichsen J]
+    references_and_links: *row-diedrichsen-refs
+    evidence: *row-diedrichsen-evidence
+
+  - template: tpl-UNCInfant
+    atlas: AAL
+    name: Infant AAL atlas
+    description: >-
+      Brain parcellation maps of the UNC 0-1-2 infant atlases, one for each age group: the
+      90 regions of the AAL atlas (Tzourio-Mazoyer et al., 2002).
+    authors: [Shi F, Yap PT, Wu G, Jia H, Gilmore JH, Lin W, Shen D]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1371/journal.pone.0018746
+      - https://doi.org/10.1006/nimg.2001.0978
+      - https://www.nitrc.org/projects/pediatricatlas
+    evidence: >-
+      Authors: doi 10.1371/journal.pone.0018746 (Crossref). Regions: the release document,
+      Table 2 (tables.sources UNCInfant-AAL). Curator: commit 79deb27b920b (2020-12-08).
+
+  - template: tpl-VALiDATe29
+    atlas: VALiDATe
+    name: VALiDATe29 squirrel monkey brain atlas
+    description: >-
+      Labels of the VALiDATe29 atlas of the squirrel monkey brain, built from MRI of 29
+      squirrel monkeys (Schilling et al., 2017).
+    authors: [Schilling KG, Gao Y, Stepniewska I, Wu TL, Wang F, Landman BA, Gore JC, Chen LM,
+              Anderson AW]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1007/s12021-017-9334-0
+      - https://www.nitrc.org/projects/validate29
+    evidence: >-
+      Authors and description: doi 10.1007/s12021-017-9334-0 (Crossref; abstract). Curator:
+      yours, 2026-12-05 (a bot's commit added it).
+
+  - template: tpl-WHS
+    atlas: Osen2019
+    name: Waxholm Space atlas of the Sprague Dawley rat brain, version 3
+    description: >-
+      Version 3 of the Waxholm Space atlas of the Sprague Dawley rat brain, with the
+      delineations of the auditory system by Osen et al. (2019).
+    authors: [Osen KK, Imad J, Wennberg AE, Papp EA, Leergaard TB]
+    curators: [Esteban O]
+    references_and_links:
+      - https://doi.org/10.1016/j.neuroimage.2019.05.016
+      - https://www.nitrc.org/projects/whs-sd-atlas
+    evidence: >-
+      Authors: doi 10.1016/j.neuroimage.2019.05.016 (Crossref; the label of R01). Curator:
+      commit a5727cb194cb (2020-03-03).
+
+  - template: tpl-fsaverage
+    atlas: Desikan2006
+    name: Desikan-Killiany Atlas distributed by FreeSurfer 7
+    description: Gyral-based parcellation of the cerebral cortex (FreeSurfer's aparc annotation).
+    authors: [Desikan RS, Ségonne F, Fischl B, Quinn BT, Dickerson BC, Blacker D, Buckner RL,
+              Dale AM, Maguire RP, Hyman BT, Albert MS, Killiany RJ]
+    curators: &row-fsaverage-curators [Aleman-Gomez Y, Esteban O]
+    references_and_links:
+      - https://doi.org/10.1016/j.neuroimage.2006.01.021
+      - https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation
+    evidence: &row-fsaverage-evidence >-
+      Names, curators and references: the atlases' sidecars. Authors: the first DOI of the
+      references (Crossref; Sabuncu 2011 from Europe PMC, Crossref lists its first author
+      only). Each person written as in the other rows, with the fuller initials: Yeo BTT
+      (Crossref's Thomas Yeo BT, Europe PMC's Yeo BT), Dale AM (the Destrieux 2010 record
+      gives Anders only; the sidecars say Dale AM) (yours, 2026-12-05).
+  - template: tpl-fsaverage
+    atlas: Destrieux2005
+    name: Destrieux Atlas (2005) distributed by FreeSurfer 7
+    description: >-
+      Parcellation of cortical gyri and sulci, 2005 version (FreeSurfer's aparc.a2005s
+      annotation), superseded by Destrieux2009.
+    authors: &row-destrieux [Destrieux C, Fischl B, Dale AM, Halgren E]
+    curators: *row-fsaverage-curators
+    references_and_links: &row-destrieux-refs
+      - https://doi.org/10.1016/j.neuroimage.2010.06.010
+      - https://doi.org/10.1016/S1053-8119(09)71561-7
+      - https://surfer.nmr.mgh.harvard.edu/fswiki/DestrieuxAtlasChanges
+    evidence: *row-fsaverage-evidence
+  - template: tpl-fsaverage
+    atlas: Destrieux2009
+    name: Destrieux Atlas (updated 2009) distributed by FreeSurfer 7
+    description: >-
+      Parcellation of cortical gyri and sulci with a standard anatomical nomenclature
+      (FreeSurfer's aparc.a2009s annotation).
+    authors: *row-destrieux
+    curators: *row-fsaverage-curators
+    references_and_links: *row-destrieux-refs
+    evidence: *row-fsaverage-evidence
+  - template: tpl-fsaverage
+    atlas: Lausanne2018
+    name: Lausanne multi-scale cortical parcellation
+    description: >-
+      The 2018 version of the multi-scale cortical parcellation of Cammoun et al. (2012), as
+      the Connectome Mapper's data (CMTKLIB) distribute it.
+    authors: [Tourbier S, Aleman-Gomez Y, Mullier E, Griffa A, Bach Cuadra M, Hagmann P]
+    curators: *row-fsaverage-curators
+    references_and_links:
+      - https://doi.org/10.1016/j.jneumeth.2011.09.031
+      - https://doi.org/10.5281/zenodo.4593058
+    evidence: >-
+      Name and curators: the atlas's sidecar. Authors: the creators of CMTKLIB-data v1.1
+      (doi 10.5281/zenodo.4593058, Zenodo record retrieved 2026-12-05), which distributes
+      the 2018 version, as MASSP20 takes its dataset's creators; the method is Cammoun et
+      al. 2012 (doi 10.1016/j.jneumeth.2011.09.031), the sidecar's only reference.
+    why: >-
+      The sidecar listed Aleman-Gomez Y, Cammoun L and Hagmann P; Cammoun et al. 2012 describe
+      the 2008 version, without Aleman-Gomez Y, who made the 2018 one (yours, 2026-12-05).
+  - template: tpl-fsaverage
+    atlas: Sabuncu2011
+    name: "'Cortical Hubs' (CHubs) from the OASIS template, distributed by FreeSurfer 7"
+    description: Cortical hubs (CHubs) estimated from the OASIS data, as FreeSurfer distributes them.
+    authors: [Sabuncu MR, Desikan RS, Sepulcre J, Yeo BTT, Liu H, Schmansky NJ, Reuter M,
+              Weiner MW, Buckner RL, Sperling RA, Fischl B]
+    curators: *row-fsaverage-curators
+    references_and_links:
+      - https://doi.org/10.1001/archneurol.2011.167
+      - https://surfer.nmr.mgh.harvard.edu/fswiki/Chubs
+    evidence: *row-fsaverage-evidence
+  - template: tpl-fsaverage
+    atlas: Schaefer2018
+    name: *row-schaefer-name
+    description: *row-schaefer
+    authors: *row-schaefer-authors
+    curators: *row-fsaverage-curators
+    references_and_links: *row-schaefer-refs
+    derived_from_atlas: Yeo2011
+    evidence: *row-fsaverage-evidence
+    why: The sidecar said IsDerivedFrom Yeo2011.
+  - template: tpl-fsaverage
+    atlas: Yeo2011
+    name: >-
+      Cortical Parcellation Estimated by Intrinsic Functional Connectivity, distributed by
+      FreeSurfer 7
+    description: >-
+      Parcellations of the cerebral cortex into 7 and 17 networks, estimated by intrinsic
+      functional connectivity in 1000 subjects.
+    authors: [Yeo BTT, Krienen FM, Sepulcre J, Sabuncu MR, Lashkari D, Hollinshead M,
+              Roffman JL, Smoller JW, Zöllei L, Polimeni JR, Fischl B, Liu H, Buckner RL]
+    curators: *row-fsaverage-curators
+    references_and_links:
+      - https://doi.org/10.1152/jn.00338.2011
+      - https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation_Yeo2011
+    evidence: *row-fsaverage-evidence
+  - template: tpl-fsaverage
+    atlas: brainnetome
+    name: Brainnetome cortical parcellation
+    description: >-
+      Cortical parcellation of the Human Brainnetome Atlas, based on connectional
+      architecture (Fan et al., 2016).
+    authors: [Fan L, Li H, Zhuo J, Zhang Y, Wang J, Chen L, Yang Z, Chu C, Xie S, Laird AR,
+              Fox PT, Eickhoff SB, Yu C, Jiang T]
+    curators: *row-fsaverage-curators
+    references_and_links:
+      - https://doi.org/10.1093/cercor/bhw157
+      - https://atlas.brainnetome.org/
+    evidence: *row-fsaverage-evidence

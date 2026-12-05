@@ -30,6 +30,7 @@ CODES = {
     'M209': (True, 'A table matches no layout of the config, or several, or cannot convert.'),
     'M210': (False, 'The GIFTI files of a surface atlas disagree on its label table.'),
     'M211': (True, 'A license text is needed but neither tfmanager nor the config has it.'),
+    'M212': (False, 'An atlas has no row in the config: the atlases table leaves it out.'),
 }
 
 

@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
@@ -24,6 +25,7 @@ from tfmanager.ruleset import load_ruleset
 T = 'tpl-Test'
 DATE = '2027-01-15'
 GOLDEN = Path(__file__).parent / 'data' / 'res-2.0.0.tsv'
+TRANSFORM = re.compile(r'^T[0-9]{2}$')
 GRID1 = {'zooms': [1.0, 1.0, 1.0], 'shape': [10, 10, 10], 'origin': [-5.0, -5.0, -5.0]}
 GRID2 = {'zooms': [2.0, 2.0, 2.0], 'shape': [5, 5, 5], 'origin': [-5.0, -5.0, -5.0]}
 GITATTRIBUTES = '* annex.backend=MD5E\n'
@@ -280,7 +282,7 @@ def test_changes_entry():
         load_ruleset(),
         renamed=1,
         removed=2,
-        fields=['RRID', 'sex', 'Authors'],
+        fields=['RRID', 'sex', 'Name'],
         references=['a.json', 'b.json'],
         edited={'a.json': ['Source']},
         created=[],
@@ -290,7 +292,7 @@ def test_changes_entry():
         '  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 1 file renamed and 2 removed.',
         '    .renames.tsv lists the former names, which the TemplateFlow client serves, with a',
         '    warning, until its version 27.0.',
-        '  - template_description.json: RRID with its prefix; cohort sex (was gender); Authors',
+        '  - template_description.json: RRID with its prefix; cohort sex (was gender); Name',
         '    updated.',
         '  - References to renamed files follow the new names in 2 JSON files.',
         '  - a.json: Source corrected.',
@@ -330,10 +332,10 @@ def test_config_edits(tmp_path, problem, items):
 
 
 def test_documented_codes():
-    assert set(TRANSFORMS) == {f'T{i:02d}' for i in range(1, 12)} - {'T04'}
-    assert {'M201', 'M203', 'M204', 'M205', 'M211'} <= set(CODES)
+    assert set(TRANSFORMS) == {f'T{i:02d}' for i in range(1, 12)}
+    assert {'M201', 'M203', 'M204', 'M205', 'M211', 'M212'} <= set(CODES)
     assert not CODES['M201'][0] and not CODES['M205'][0] and CODES['M204'][0]
-    assert not CODES['M203'][0] and CODES['M211'][0]
+    assert not CODES['M203'][0] and CODES['M211'][0] and not CODES['M212'][0]
 
 
 @pytest.fixture(scope='module')
@@ -353,39 +355,43 @@ def test_golden_res(archive):
 
 
 def test_archive(archive):
-    """What the transforms write; the errors that remain (PR 5c2, WP5)."""
+    """What the transforms write; the errors that remain (WP5)."""
     snapshots, plans = archive
     assert [name for name, p in plans.items() if p.blocked] == []
-    # Strict-clean with their licenses (and a README.md)
-    flip = {'tpl-MNI152NLin6Sym', 'tpl-MNI305', 'tpl-MNIColin27', 'tpl-onavg'}
+    # Strict-clean with their licenses and atlases (and a README.md)
+    flip = {
+        'tpl-MNI152NLin6Sym',
+        'tpl-MNI305',
+        'tpl-MNIColin27',
+        'tpl-NMT31Sym',
+        'tpl-SUIT',
+        'tpl-onavg',
+    }
     assert {name for name, p in plans.items() if p.content.flip} == flip
     done = Counter(
         c for p in plans.values() for codes in p.content.transforms.values() for c in codes
     )
-    assert done == {
+    assert {c: n for c, n in done.items() if TRANSFORM.match(c)} == {
         'T01': 137,
         'T02': 31,
         'T03': 4,
+        'T04': 22,
         'T05': 7,
-        'T06': 29,
-        'T07': 85,
-        'T08': 14,
-        'T11': 4,
-        'Diedrichsen2009-source': 1,
+        'T06': 27,
+        'T07': 82,
+        'T08': 49,
+        'T11': 6,
     }
+    # Every edit of the config writes its file once
+    edits = {c: n for c, n in done.items() if not TRANSFORM.match(c)}
+    assert edits == {e.id: 1 for e in load_config().edits}
     errors = Counter(
         i.code for p in plans.values() for i in p.content.after if i.severity == 'error'
     )
-    # fmt: off
-    assert errors == {
-        'TF301': 5, 'TF310': 50, 'TF314': 26, 'TF340': 24,
-        'TF508': 6, 'TF601': 11, 'TF608': 11,
-    }
+    # VALiDATe29 has no versions (TF301) until it flips
+    assert errors == {'TF301': 2, 'TF314': 24, 'TF340': 24, 'TF508': 6}
     findings = Counter(f.code for p in plans.values() for f in p.findings)
-    assert findings == {
-        'M201': 24, 'M205': 26, 'M207': 6, 'M208': 6, 'M210': 2,
-    }
-    # fmt: on
+    assert findings == {'M201': 24, 'M205': 24, 'M207': 6, 'M208': 6, 'M210': 2}
     frozen = sorted(f'{n}/{o}' for n, p in plans.items() for o, v in p.rows.items() if v == NA)
     # 8 from the names and T05; 30 renamed tables T01 or T03 rewrite; 31 fsaverage tables split
     # by hemisphere; 2 dhcpVol sidecars left empty
