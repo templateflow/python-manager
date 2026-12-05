@@ -105,10 +105,10 @@ def _convert(layout: Layout, lines: list[str]) -> tuple[list[str], list[dict], l
         raw = [line.split('\t') for line in body]
     rows = []
     for n, cells in enumerate(raw, start=1 if layout.header is None else 2):
-        if len(cells) > len(names):
+        if len(cells) != len(names):  # a missing cell would shift the others
             problems.append(f'row {n}: {len(cells)} cells, {len(names)} columns')
-        cells = [*cells, *[''] * (len(names) - len(cells))]
-        rows.append({k: _cell(v) for k, v in zip(names, cells, strict=False)})
+            continue
+        rows.append({k: _cell(v) for k, v in zip(names, cells, strict=True)})
     if layout.split_hemi:
         split = []
         for row in rows:

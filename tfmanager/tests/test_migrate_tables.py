@@ -165,10 +165,12 @@ def test_layout_findings():
     assert codes(p) == [('M108', 'tables.layouts/X-table')]
     p = plan(snap, replace(CONFIG, layouts=(other, replace(other, id='Z'))))
     assert ('M209', 'tpl-Test_atlas-X_dseg.tsv') in codes(p)
-    # Cells a layout cannot convert
-    snap = template({'tpl-Test_atlas-X_dseg.tsv': 'Index\tFull_Name\n1\tA\tB\n'})
-    p = plan(snap, replace(CONFIG, layouts=(other,)))
-    assert codes(p) == [('M209', 'tpl-Test_atlas-X_dseg.tsv')]
+    # Rows with more or fewer cells than columns
+    for row, cells in (('1\tA\tB', 3), ('1', 1)):
+        snap = template({'tpl-Test_atlas-X_dseg.tsv': f'Index\tFull_Name\n{row}\n'})
+        p = plan(snap, replace(CONFIG, layouts=(other,)))
+        assert codes(p) == [('M209', 'tpl-Test_atlas-X_dseg.tsv')]
+        assert f'row 2: {cells} cells, 2 columns' in p.findings[-1].message
     # Colors out of range
     snap = template(
         {
