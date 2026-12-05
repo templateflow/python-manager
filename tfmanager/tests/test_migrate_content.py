@@ -16,6 +16,7 @@ from tfmanager.migrate.engine import plan_template, res_table
 from tfmanager.migrate.findings import CODES
 from tfmanager.migrate.headers import Header, HeaderIndex
 from tfmanager.migrate.labels import LabelIndex
+from tfmanager.migrate.legacy import check_gate, load_legacy_zip
 from tfmanager.migrate.names import plan_names
 from tfmanager.migrate.renames import check_fragment, dump_fragment
 from tfmanager.migrate.res import ResPlan
@@ -344,6 +345,13 @@ def archive(skeleton_v2):
     config, headers = load_config(), HeaderIndex.bundled()
     plans = {name: plan_template(s, config, headers, date=DATE) for name, s in snapshots.items()}
     return snapshots, plans
+
+
+def test_archive_legacy_gate(archive, skeleton):
+    """No plan drops a name of the legacy skeleton (M301), with the zip's exact names."""
+    legacy = load_legacy_zip(skeleton)
+    for name, plan in archive[1].items():
+        assert check_gate(plan.content.files, plan.fragment, legacy[name]) == [], name
 
 
 def test_golden_res(archive):

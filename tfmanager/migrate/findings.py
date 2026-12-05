@@ -31,6 +31,7 @@ CODES = {
     'M210': (False, 'The GIFTI files of a surface atlas disagree on its label table.'),
     'M211': (True, 'A license text is needed but neither tfmanager nor the config has it.'),
     'M212': (False, 'An atlas has no row in the config: the atlases table leaves it out.'),
+    'M301': (True, 'A name released clients know would vanish from the legacy skeleton.'),
 }
 
 

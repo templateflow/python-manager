@@ -3,19 +3,11 @@
 from __future__ import annotations
 
 from collections import Counter
-from pathlib import Path
 
 import pytest
 
-from tfmanager.tests.conftest import pinned
 from tfmanager.validate import check_archive, validate_path
 
-#: A skeleton of the Archive (python-client, 2026-12-01), before TemplateFlow 2.0
-SKELETON_SHA = '597b047fe7264923c9ce768216056c22c848e367'
-SKELETON_URL = (
-    f'https://raw.githubusercontent.com/templateflow/python-client/{SKELETON_SHA}'
-    '/templateflow/conf/templateflow-skel.zip'
-)
 #: Issues of the legacy Archive (they reproduce the audit of 2026-12-02)
 SNAPSHOT = {
     'TF102': 2,  # tpl-SUIT stat-confidence
@@ -29,11 +21,6 @@ SNAPSHOT = {
     'TF504': 6,
     'TF117': 278,  # res-0N file names and res keys
 }
-
-
-@pytest.fixture(scope='module')
-def skeleton(tmp_path_factory) -> Path:
-    return pinned(tmp_path_factory, SKELETON_URL, f'templateflow-skel-{SKELETON_SHA[:7]}.zip')
 
 
 def test_legacy_snapshot(skeleton):
