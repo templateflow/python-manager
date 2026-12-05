@@ -857,7 +857,7 @@ licenses:
       license: GPL-2.0-or-later
       basis: upstream
       retrieved: '2026-12-05'
-      url: https://github.com/spm/spm12/blob/03ac9473ca/LICENCE.txt
+      url: https://github.com/spm/spm12/blob/03ac9473cad402407b6472228377c0167fdc54b8/LICENCE.txt
       quote: either version 2 of the Licence, or (at your option) any later version
       evidence: [mni/spm12_LICENCE.txt, mni/spm12_Contents.m, mni/gh_spm12_OldNorm_tree.html]
       why: >-
