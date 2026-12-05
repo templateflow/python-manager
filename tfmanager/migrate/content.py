@@ -6,15 +6,17 @@ text files only, in this order:
 * T05: references to files follow the renames (``bids::`` URIs and file names in JSON
   strings, ``Resolution`` keys), and paths into a TemplateFlow cache become ``bids::`` URIs;
   then the config's ``edits`` set or remove fields of JSON files (and create sidecars);
-* T01 to T03: lookup tables and participants (:mod:`.lookups`), then the check of every
-  lookup table against the label values of its images;
+* T01 to T03: lookup tables and participants (:mod:`~tfmanager.migrate.lookups`), then
+  the check of every lookup table against the label values of its images;
 * T06: template_description.json takes the ``res`` blocks of the res plan, ``RRID:``
   prefixes, ``Funding`` as a list, cohort ages as ``[min, max]`` with their units, DOIs
   as URLs, and Authors and Curators written "Family, I." as "Family I";
-* T04: the atlases table, from the config's cited rows (:mod:`.atlases`); the sidecars of
-  atlas files lose the fields of the atlas as a whole;
-* T07: licenses, from the config's cited table (:mod:`.licensing`): the License of the
-  template, LICENSE with its SPDX header, the License of sidecars, ``docs/licenses`` texts;
+* T04: the atlases table, from the config's cited rows
+  (:mod:`~tfmanager.migrate.atlases`); the sidecars of atlas files lose the fields of the
+  atlas as a whole;
+* T07: licenses, from the config's cited table (:mod:`~tfmanager.migrate.licensing`): the
+  License of the template, LICENSE with its SPDX header, the License of sidecars,
+  ``docs/licenses`` texts;
 * T10: files written by hand (README.md, ``docs/``);
 * T08: the generated files (atlas descriptions, cohorts table);
 * T09: ``.gitattributes`` (the config's text);
