@@ -11,6 +11,7 @@ Contents
     :maxdepth: 3
 
     usage
+    migration
     api
 
 What's new
