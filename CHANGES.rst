@@ -94,14 +94,15 @@ Unreleased
   when a plan is blocked. ``--headers`` and ``--labels`` add facts read later,
   ``--authored DIR`` adds files written by hand (``DIR/tpl-<label>/<path>``), and
   ``--config`` replaces the shipped config. ``apply PLAN DIR`` builds two commits with git
-  plumbing, the file names and then the metadata, checks them (fingerprints, annex keys,
-  only planned paths changed, the validation predicted) and only then creates and checks
-  out the branch ``migrate/2.0.0``. It refuses a blocked plan, a checkout that is not the
-  plan's base (listing what differs), changes in the worktree, an existing branch, an
-  ``adjusted/`` branch and unlocked annexed files; it rolls back on failure and never
-  pushes. ``--dry-run`` builds the commits in a temporary object store. ``verify PLAN DIR
-  [--ref REF]`` checks a commit, such as a rebased pull request, against the plan. A CI
-  job runs these tests with git-annex.
+  plumbing, the file names and then the metadata (a commit that would change nothing is
+  left out: a template planned again once its README is written gets one), checks them
+  (fingerprints, annex keys, only planned paths changed, the validation predicted) and
+  only then creates and checks out the branch ``migrate/2.0.0``. It refuses a blocked
+  plan, a checkout that is not the plan's base (listing what differs), changes in the
+  worktree, an existing branch, an ``adjusted/`` branch and unlocked annexed files; it
+  rolls back on failure and never pushes. ``--dry-run`` builds the commits in a temporary
+  object store. ``verify PLAN DIR [--ref REF]`` checks a commit, such as a rebased pull
+  request, against the plan. A CI job runs these tests with git-annex.
 * A plan simulates the legacy skeleton the superdataset builds (M301, blocking): every
   name that released clients know must stay, with the rule of
   templateflow/templateflow#219 for files merged into another. ``--legacy-skeleton ZIP``

@@ -554,16 +554,16 @@ def plan(
 @click.option('--branch', help="The branch to create (default: the plan's, migrate/2.0.0).")
 @click.option('--dry-run', is_flag=True, help='Build and check the commits, and keep nothing.')
 def apply_(plan_file, checkout, branch, dry_run):
-    """Apply a plan to a checkout of its template: two commits on a new branch.
+    """Apply a plan to a checkout of its template: commits on a new branch.
 
     The first commit renames files (annexed files keep their keys), the second writes the
-    metadata. Both are built and checked before any branch is created; the branch is then
-    checked out. Nothing is pushed.
+    metadata; a commit that would change nothing is left out. They are built and checked
+    before any branch is created; the branch is then checked out. Nothing is pushed.
 
     Exits with 1 when the plan does not apply (nothing was changed), and with 2 on errors.
     """
     from .io import CommandError
-    from .migrate.apply import ApplyError, apply_plan, load_plan
+    from .migrate.apply import LABELS, ApplyError, apply_plan, load_plan
 
     try:
         doc, digest = load_plan(plan_file)
@@ -576,8 +576,8 @@ def apply_(plan_file, checkout, branch, dry_run):
         raise SystemExit(2) from exc
     for check in done.checks:
         click.echo(f'ok: {check}')
-    first, second = done.commits
-    click.echo(f'names: {first}\nmetadata: {second}')
+    for part, commit in done.commits:
+        click.echo(f'{LABELS[part]}: {commit}')
     if done.dry_run:
         click.echo('Dry run: nothing was kept, and the repository is unchanged.')
         return

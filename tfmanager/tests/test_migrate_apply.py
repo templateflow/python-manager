@@ -118,16 +118,16 @@ def test_documents(plan):
     assert [w['kind'] for w in doc['content']['writes']] == ['changed', 'frozen']
     for item in doc['content']['writes'] + doc['content']['hidden']:
         assert blob_sha(item['text'].encode()) == item['sha']
-    assert [m['message'].split('\n')[0] for m in doc['commits']] == [
-        'migrate(2.0): file names of TemplateFlow 2.0 (1/2)',
-        'migrate(2.0): metadata of TemplateFlow 2.0 (2/2)',
+    assert [(c['part'], c['title']) for c in doc['commits']] == [
+        ('names', 'migrate(2.0): file names of TemplateFlow 2.0'),
+        ('content', 'migrate(2.0): metadata of TemplateFlow 2.0'),
     ]
     folder = plan.parent
     assert (folder / 'renames.tsv').read_text().splitlines()[1:] == [
         '\t'.join(row) for row in doc['content']['rows']
     ]
     text = (folder / 'plan.md').read_text()
-    for heading in ('## Renames (commit 1)', '## Content (commit 2)', '## .renames.tsv'):
+    for heading in ('## Renames', '## Content', '## .renames.tsv'):
         assert heading in text
     assert f'tfmgr migrate apply {T}/plan.json' in text
     body = (folder / 'pr.md').read_text()
@@ -320,6 +320,46 @@ def test_verify(repo, plan, git):
     assert 'README.md: changed' in verify_plan(doc, repo)[0]
     result = CliRunner().invoke(cli, ['migrate', 'verify', str(plan), str(repo)])
     assert result.exit_code == 1
+
+
+def test_apply_again(repo, git, tmp_path):
+    """Planned again once its README is written, a migrated template gets one commit."""
+    git(repo, 'rm', '-q', 'README.md')
+    git(repo, 'commit', '-q', '-m', 'No README')
+    assert _plan(repo, tmp_path / 'first').exit_code == 0
+    first, digest = load_plan(tmp_path / 'first' / T / 'plan.json')
+    assert not first['flip']
+    apply_plan(first, repo, plan_sha=digest)
+    migrated = git(repo, 'rev-parse', 'HEAD').strip()
+
+    authored = tmp_path / 'authored' / T
+    authored.mkdir(parents=True)
+    (authored / 'README.md').write_text(README)
+    out = tmp_path / 'second'
+    assert _plan(repo, out, '--authored', str(authored.parent)).exit_code == 0
+    plan = out / T / 'plan.json'
+    second, digest = load_plan(plan)
+    assert second['flip']
+    assert (second['names']['renames'], second['names']['rows']) == ([], first['content']['rows'])
+    result = CliRunner().invoke(
+        cli, ['migrate', 'apply', '--branch', 'readme', str(plan), str(repo)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "fingerprint of the metadata commit is the plan's" in result.output
+    assert 'file names:' not in result.output
+    assert git(repo, 'log', '--format=%s', f'{migrated}..readme').splitlines() == [
+        'migrate(2.0): metadata of TemplateFlow 2.0'
+    ]
+    assert (repo / 'README.md').read_text() == README
+    assert verify_plan(second, repo) == []
+
+    # Planned once more, nothing is left to do
+    assert _plan(repo, tmp_path / 'third', '--authored', str(authored.parent)).exit_code == 0
+    third, digest = load_plan(tmp_path / 'third' / T / 'plan.json')
+    state = _state(repo, git)
+    with pytest.raises(ApplyError, match='changes nothing'):
+        apply_plan(third, repo, plan_sha=digest, branch='again')
+    assert _state(repo, git) == state
 
 
 def test_archive_template(skeleton_v2, tmp_path, git):

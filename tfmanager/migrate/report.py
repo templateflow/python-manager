@@ -4,7 +4,7 @@
   ``tfmgr migrate apply`` needs, with the checkout: the inputs and their hashes, the base
   and the result (fingerprints, manifests, rows), the renames with the rules that fired,
   the files written (full text and git blob sha), the findings, the validation predicted,
-  and the messages of the two commits;
+  and the titles and bodies of the two commits (``apply`` numbers them when it makes both);
 * ``plan.md`` (:func:`plan_md`): the complete plan, for review, with the diff of every
   file written;
 * ``pr.md`` (:func:`pr_md`): the body of the template's pull request, which fits GitHub's
@@ -85,7 +85,14 @@ def _issues(issues, severities=('error', 'warning')) -> list[list[str]]:
     )
 
 
-def _messages(plan: Plan, version: str, date: str) -> list[str]:
+#: The commits of a plan, in order, and their titles
+TITLES = {
+    'names': 'migrate(2.0): file names of TemplateFlow 2.0',
+    'content': 'migrate(2.0): metadata of TemplateFlow 2.0',
+}
+
+
+def _messages(plan: Plan, version: str, date: str) -> list[dict]:
     names = plan.names
     renamed = [o for o in names.renames if o not in names.merged]
     rules = _counts(r for o in renamed for r in names.rules.get(o, ()))
@@ -97,9 +104,7 @@ def _messages(plan: Plan, version: str, date: str) -> list[str]:
         parts.append(f'{len(names.removed)} removed ({", ".join(f"{k} {n}" for k, n in by)})')
     added = len(rows_of(names))
     first = (
-        'migrate(2.0): file names of TemplateFlow 2.0 (1/2)\n\n'
-        + '; '.join(parts)
-        + f'.\n.renames.tsv: {_n(len(plan.names_rows), "row")} ({added} new).\n'
+        '; '.join(parts) + f'.\n.renames.tsv: {_n(len(plan.names_rows), "row")} ({added} new).\n'
     )
     content = plan.content
     done = _counts(c for codes in content.transforms.values() for c in codes)
@@ -123,9 +128,12 @@ def _messages(plan: Plan, version: str, date: str) -> list[str]:
     else:
         errors = sum(i.severity == 'error' for i in content.after)
         lines.append(f'Versions unchanged: {_n(errors, "strict error")} left.')
-    second = 'migrate(2.0): metadata of TemplateFlow 2.0 (2/2)\n\n' + '\n'.join(lines) + '\n'
+    second = '\n'.join(lines) + '\n'
     footer = f'\nPlanned by tfmanager {version} on {date}, from {plan.base}.\n'
-    return [first + footer, second + footer]
+    return [
+        {'part': part, 'title': TITLES[part], 'body': body + footer}
+        for part, body in (('names', first), ('content', second))
+    ]
 
 
 def document(
@@ -228,7 +236,7 @@ def document(
             'before': _issues(plan.before),
             'after': _issues(content.after),
         },
-        'commits': [{'message': m} for m in _messages(plan, version, date)],
+        'commits': _messages(plan, version, date),
     }
 
 
@@ -277,12 +285,12 @@ def _overview(doc: dict) -> str:
         ['Base', f'`{doc["base"]["fingerprint"]}` ({_source(doc["inputs"])})'],
         ['Result', f'`{content["fingerprint"]}`'],
         [
-            'Names (commit 1)',
+            'Names',
             f'{len(names["renames"])} renamed, {len(names["merged"])} merged, '
             f'{len(names["removed"])} removed',
         ],
         [
-            'Content (commit 2)',
+            'Content',
             f'{_n(len(content["writes"]), "file")} written, {len(content["deleted"])} deleted',
         ],
         [
@@ -396,8 +404,8 @@ def _apply(doc: dict) -> str:
     return (
         '## Apply\n\n```shell\n'
         f'tfmgr migrate apply {doc["template"]}/plan.json path/to/{doc["template"]}\n'
-        '```\n\nIt builds the two commits on a new branch '
-        f'(`{doc["branch"]}`) and never pushes.\n'
+        '```\n\nIt builds the commits (file names, then metadata; one that would change '
+        f'nothing is left out) on a new branch (`{doc["branch"]}`), and never pushes.\n'
     )
 
 
@@ -406,7 +414,7 @@ def plan_md(doc: dict, snapshot: Snapshot) -> str:
     out = f'# Migration of {doc["template"]} to TemplateFlow 2.0\n\n{_status(doc)}\n\n'
     out += _overview(doc) + '\n' + _findings(doc) + _decisions(doc)
     names = doc['names']
-    out += '## Renames (commit 1)\n\n'
+    out += '## Renames\n\n'
     for rules, items in _rule_groups(doc).items():
         body = _table(
             ['Old name', 'New name'], [[f'`{i["old"]}`', f'`{i["new"]}`'] for i in items]
@@ -433,7 +441,7 @@ def plan_md(doc: dict, snapshot: Snapshot) -> str:
             )
             + '\n'
         )
-    out += '## Content (commit 2)\n\n'
+    out += '## Content\n\n'
     for w in doc['content']['writes']:
         kind = {
             'new': 'new file',
@@ -473,7 +481,7 @@ def pr_md(doc: dict, limit: int = PR_LIMIT) -> str:
     head += _findings(doc, proposals=False) + _decisions(doc)
     groups = _rule_groups(doc)
     names = (
-        '## Names (commit 1)\n\n'
+        '## Names\n\n'
         + _table(
             ['Rules', 'Files', 'Example'],
             [[k, len(v), f'`{v[0]["old"]}` → `{v[0]["new"]}`'] for k, v in groups.items()],
@@ -501,7 +509,7 @@ def pr_md(doc: dict, limit: int = PR_LIMIT) -> str:
     rows = [[f'`{w["path"]}`', kinds[w['kind']], ', '.join(w['by'])] for w in writes]
     for shown in range(len(rows), -1, -1):
         more = len(rows) - shown
-        content = '## Content (commit 2)\n\n' + _table(['File', 'Change', 'By'], rows[:shown])
+        content = '## Content\n\n' + _table(['File', 'Change', 'By'], rows[:shown])
         if more:
             content += f'\n... and {_n(more, "more file")} (plan.md lists them all).\n'
         text = head + names + content + '\n' + tail

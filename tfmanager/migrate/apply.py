@@ -1,9 +1,9 @@
-"""Apply a migration plan to a template checkout: two commits on a new branch, never pushed.
+"""Apply a migration plan to a template checkout: commits on a new branch, never pushed.
 
 :func:`apply_plan` refuses when the plan is blocked, the worktree has changes, HEAD is on
 an ``adjusted/`` branch (git-annex), a file to rename or remove is an unlocked annexed
 file, the branch exists, or the checkout is not the snapshot the plan was made from (the
-refusal lists the files that differ). It then builds both commits with git plumbing, in a
+refusal lists the files that differ). It then builds the commits with git plumbing, in a
 temporary index, without touching HEAD or the worktree:
 
 1. the names: renames (same mode and blob, so annex keys and link targets do not change),
@@ -11,9 +11,11 @@ temporary index, without touching HEAD or the worktree:
 2. the content: the files written (hashed without filters, so they stay in git), the files
    deleted, ``.gitattributes``, and the final ``.renames.tsv``.
 
-Both are checked before any ref changes: their fingerprints are the plan's, annexed files
-keep their blobs, only planned paths change, both renames tables pass the template
-action's checks, and the second commit validates as the plan predicted. The branch is
+A commit that would change nothing is left out (a plan made again after a migration
+renames nothing), and a plan that changes nothing is refused. The commits are checked
+before any ref changes: their fingerprints are the plan's, annexed files keep their blobs,
+only planned paths change, the renames tables pass the template action's checks, and the
+last commit validates as the plan predicted. The branch is
 then created (only if absent) and checked out; the worktree must be clean afterwards. Any
 failure switches back and deletes the branch. With ``dry_run``, the commits are built in a
 temporary object store and the repository is left as it was.
@@ -40,6 +42,8 @@ from .snapshot import FRAGMENT, load_checkout
 ZERO = '0' * 40
 ANNEX_LINK = '120000'
 TRAILER = 'Migration-Plan'
+#: What each part of a plan is called in messages
+LABELS = {'names': 'file names', 'content': 'metadata'}
 
 
 class ApplyError(RuntimeError):
@@ -51,7 +55,8 @@ class Applied:
     """What :func:`apply_plan` did."""
 
     branch: str
-    commits: tuple[str, str]
+    commits: tuple[tuple[str, str], ...]
+    """``(part, sha)`` of each commit made: ``names``, then ``content``."""
     dry_run: bool
     checks: list[str] = field(default_factory=list)
 
@@ -199,18 +204,26 @@ def _index(repo: Path, records: list[tuple[str, str, str]], env: Mapping[str, st
     run_git(repo, 'update-index', '-z', '--index-info', input=data, env=env)
 
 
-def _commit(repo: Path, parent: str, message: str, env: Mapping[str, str]) -> str:
-    tree = _git(repo, 'write-tree', env=env).strip()
+def _commit(repo: Path, parent: str, tree: str, message: str, env: Mapping[str, str]) -> str:
     return _git(
         repo, 'commit-tree', tree, '-p', parent, '-F', '-', env=env, input=message.encode()
     ).strip()
 
 
+def _message(commit: dict, number: int, total: int, plan_sha: str) -> str:
+    """A commit's message: numbered when the plan makes two, with the plan's trailer."""
+    title = commit['title'] + (f' ({number}/{total})' if total > 1 else '')
+    return f'{title}\n\n{commit["body"]}\n{TRAILER}: sha256:{plan_sha}\n'
+
+
 def build_commits(
     doc: dict, repo: Path, head: str, base: Mapping[str, tuple[str, str]], plan_sha: str, env: dict
-) -> tuple[str, str]:
-    """The two commits of the plan, on top of ``head`` (no ref changes)."""
-    trailer = f'\n{TRAILER}: sha256:{plan_sha}\n'
+) -> tuple[tuple[str, str], ...]:
+    """The commits of the plan on top of ``head`` (no ref changes), as ``(part, sha)``.
+
+    A commit whose tree would be its parent's is left out; with none left, the plan is
+    refused (:class:`ApplyError`).
+    """
     names, content = doc['names'], doc['content']
     texts = [dump_fragment(tuple(r) for r in names['rows']).encode()]
     texts += [w['text'].encode() for w in content['writes']]
@@ -221,6 +234,7 @@ def build_commits(
     if shas[1:-1] != planned:
         raise ApplyError("The blobs written are not the plan's (its text was changed?).")
     _git(repo, 'read-tree', head, env=env)
+    trees = [_git(repo, 'rev-parse', f'{head}^{{tree}}', env=env).strip()]
 
     # 1. Names: removals first, so that a path can be freed and taken in one commit
     gone = [r['old'] for r in names['renames'] + names['merged']] + [
@@ -231,10 +245,10 @@ def build_commits(
     if names['rows'] != doc['base']['rows']:
         records.append(('100644', shas[0], FRAGMENT))
     _index(repo, records, env)
-    first = _commit(repo, head, doc['commits'][0]['message'] + trailer, env)
+    trees.append(_git(repo, 'write-tree', env=env).strip())
 
     # 2. Content
-    middle = _tree(repo, first, env)
+    middle = _tree(repo, trees[1], env)
     records = [('0', ZERO, p) for p in content['deleted']]
     for w, sha in zip(content['writes'], shas[1 : 1 + len(content['writes'])], strict=True):
         mode = middle.get(w['path'], ('100644',))[0]
@@ -244,8 +258,21 @@ def build_commits(
     if content['rows'] != names['rows']:
         records.append(('100644', shas[-1], FRAGMENT))
     _index(repo, records, env)
-    second = _commit(repo, first, doc['commits'][1]['message'] + trailer, env)
-    return first, second
+    trees.append(_git(repo, 'write-tree', env=env).strip())
+
+    made = [
+        (commit, tree)
+        for commit, tree, parent in zip(doc['commits'], trees[1:], trees[:-1], strict=True)
+        if tree != parent
+    ]
+    if not made:
+        raise ApplyError('The plan changes nothing in this checkout: there is nothing to apply.')
+    out, parent = [], head
+    for number, (commit, tree) in enumerate(made, 1):
+        message = _message(commit, number, len(made), plan_sha)
+        parent = _commit(repo, parent, tree, message, env)
+        out.append((commit['part'], parent))
+    return tuple(out)
 
 
 def _validation(repo: Path, ref: str, name: str, env=None) -> list[list[str]]:
@@ -258,12 +285,15 @@ def _validation(repo: Path, ref: str, name: str, env=None) -> list[list[str]]:
 
 
 def check_commits(
-    doc: dict, repo: Path, base: Mapping, commits: tuple[str, str], env=None
+    doc: dict, repo: Path, base: Mapping, commits: tuple[tuple[str, str], ...], env=None
 ) -> list[str]:
-    """What :func:`apply_plan` checks on the two commits (raises :class:`ApplyError`)."""
-    first, second = commits
+    """What :func:`apply_plan` checks on its commits (raises :class:`ApplyError`)."""
+    second = commits[-1][1]
     done = []
-    for commit, part, label in ((first, 'names', 'names'), (second, 'content', 'result')):
+    # The last commit is the result, even when the content commit was left out
+    checked = [*commits[:-1], ('content', second)]
+    for part, commit in checked:
+        label = 'names' if part == 'names' else 'result'
         snap = load_checkout(repo, commit, env=env)
         if snap.fingerprint() != doc[part]['fingerprint']:
             raise ApplyError(f"The {label} commit is not the plan's ({snap.fingerprint()}).")
@@ -274,13 +304,19 @@ def check_commits(
             problems = check_fragment(data, visible(tree))
             if problems:
                 raise ApplyError(f'.renames.tsv of the {label} commit: {problems[0]}.')
-    done.append("fingerprints of both commits are the plan's")
+    done.append(
+        "fingerprints of both commits are the plan's"
+        if len(commits) > 1
+        else f"fingerprint of the {LABELS[commits[0][0]]} commit is the plan's"
+    )
     final = _tree(repo, second, env)
     annexed = [r for r in doc['names']['renames'] if base[r['old']][0] == ANNEX_LINK]
     broken = [r['new'] for r in annexed if final.get(r['new']) != base[r['old']]]
     if broken:
         raise ApplyError(f'Annexed files lost their keys: {", ".join(broken[:5])}.')
-    done.append(f'{len(annexed)} renamed annexed files keep their keys')
+    n = len(annexed)
+    keep = 'file keeps its key' if n == 1 else 'files keep their keys'
+    done.append(f'{n} renamed annexed {keep}')
     planned = {r['old'] for r in doc['names']['renames'] + doc['names']['merged']}
     planned |= {r['old'] for r in doc['names']['removed']} | {
         r['new'] for r in doc['names']['renames']
@@ -290,7 +326,8 @@ def check_commits(
     changed = {p for p in set(base) | set(final) if base.get(p) != final.get(p)}
     if changed - planned:
         raise ApplyError(f'Unplanned changes: {", ".join(sorted(changed - planned)[:10])}.')
-    done.append(f'{len(changed)} paths change, all planned')
+    n = len(changed)
+    done.append(f'{n} {"path changes" if n == 1 else "paths change"}, all planned')
     if _validation(repo, second, doc['template'], env) != doc['validation']['after']:
         raise ApplyError('The result does not validate as the plan predicted.')
     done.append('the result validates as predicted')
@@ -336,10 +373,11 @@ def apply_plan(
         text=True,
         check=False,
     ).stdout.strip()
-    run_git(repo, 'update-ref', f'refs/heads/{branch}', commits[1], ZERO)
+    tip = commits[-1][1]
+    run_git(repo, 'update-ref', f'refs/heads/{branch}', tip, ZERO)
     try:
         _switch(repo, branch)
-        if _git(repo, 'rev-parse', 'HEAD').strip() != commits[1]:
+        if _git(repo, 'rev-parse', 'HEAD').strip() != tip:
             raise ApplyError(f"{branch} is not at the plan's commit after the switch.")
         status = _status(repo)
         if status.strip():
