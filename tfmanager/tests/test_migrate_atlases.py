@@ -106,6 +106,35 @@ def test_table():
     assert 'atlases.tsv' not in changes.partition('New files:')[2]
 
 
+def test_pages():
+    """An atlas with a page (written by hand, or in the template) gets it as its readme."""
+    cfg = config(row('A'), row('B'))
+    page = b'# Atlas A\n\nHow the A atlas was made.\n'
+    snap = snapshot()
+    p = plan(snap, config=cfg, authored={'docs/atlases/A.md': page})
+    assert p.content.files[TABLE].decode().splitlines() == [
+        'atlas_id\tname\tlicense\treadme',
+        'atlas-A\tAtlas A\tMIT\tdocs/atlases/A.md',
+        'atlas-B\tAtlas B\tMIT\tn/a',
+    ]
+    assert p.content.transforms['docs/atlases/A.md'] == ('T10',)
+    assert p.content.flip
+    assert not [i for i in p.content.after if i.code in ('TF606', 'TF609')]
+    # A page already in the template, and no page at all
+    p = plan(snapshot(**{'docs/atlases/B.md': page}), config=cfg)
+    assert [r.split('\t')[-1] for r in p.content.files[TABLE].decode().splitlines()] == [
+        'readme',
+        'n/a',
+        'docs/atlases/B.md',
+    ]
+    p = plan(snap, config=cfg)
+    assert 'readme' not in p.content.files[TABLE].decode().splitlines()[0]
+    # Planning the result again writes nothing
+    p = plan(snap, config=cfg, authored={'docs/atlases/A.md': page})
+    again = plan(Snapshot(T, p.entries(snap), tuple(p.fragment)), config=cfg)
+    assert again.content.writes == {}
+
+
 def test_missing_rows():
     """An atlas without row (M212) keeps its sidecar; a row without files is stale (M108)."""
     snap = snapshot()

@@ -349,6 +349,11 @@ TF608:
   legacy: info
   summary: A JSON sidecar repeats atlas-level fields that belong in the atlases table.
   fix: Move the fields to the atlases table (long texts to `docs/atlases/<label>.md`).
+TF609:
+  slug: orphan-atlas-page
+  severity: warning
+  summary: A page in `docs/atlases/` is the `readme` of no atlas in the atlases table.
+  fix: Point the `readme` of its atlas to it, or remove it.
 TF700:
   slug: content-unavailable
   severity: info

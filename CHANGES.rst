@@ -1,3 +1,13 @@
+Unreleased
+==========
+Pages for atlases in migrated templates.
+
+* The atlases table of a migrated template (T04) points to the page of each atlas that has
+  one: ``readme`` is ``docs/atlases/<label>.md`` when the template has that file, or when
+  it is written by hand (``tfmgr migrate plan --authored``).
+* New warning TF609 (orphan-atlas-page): a page in ``docs/atlases/`` that is the
+  ``readme`` of no atlas in the atlases table.
+
 26.0.0rc5 (December 5, 2026)
 ============================
 The tools of the migration to TemplateFlow 2.0: ``tfmgr migrate`` plans and applies it,
