@@ -11,6 +11,8 @@ text files only, in this order:
 * T06: template_description.json takes the ``res`` blocks of the res plan, ``RRID:``
   prefixes, ``Funding`` as a list, cohort ages as ``[min, max]`` with their units, and DOIs
   as URLs;
+* T07: licenses, from the config's cited table (:mod:`.licensing`): the License of the
+  template, LICENSE with its SPDX header, the License of sidecars, ``docs/licenses`` texts;
 * T10: files written by hand (README.md, ``docs/``);
 * T08: the generated files (atlas descriptions, cohorts table);
 * T09: ``.gitattributes`` (the config's text);
@@ -42,18 +44,20 @@ from .config import Config
 from .findings import Finding
 from .headers import HeaderIndex
 from .labels import LabelIndex
+from .licensing import LICENSES_DIR, changes_item, plan_licenses
 from .lookups import check_labels, plan_tables
 from .names import NamePlan
 from .res import ResPlan
 from .snapshot import Snapshot
 
-#: Every transform, by code (T04 and T07 come with the licenses)
+#: Every transform, by code (T04 comes with the atlases table)
 TRANSFORMS = {
     'T01': 'Lookup tables in BIDS columns and format; extra columns described in sidecars.',
     'T02': 'Lookup tables written from their upstream source.',
     'T03': 'The participants table: participant_id, source_id, and a JSON sidecar.',
     'T05': 'References to files follow the renames, in JSON files.',
     'T06': 'template_description.json in the form of TemplateFlow 2.0.',
+    'T07': 'Licenses: SPDX License, LICENSE header and text, sidecars, docs/licenses texts.',
     'T08': 'Generated files: atlas descriptions and the cohorts table.',
     'T09': '.gitattributes: binary files and GIFTI in the annex, text files in git.',
     'T10': 'Files written by hand (README.md, docs/).',
@@ -331,6 +335,7 @@ def changes_entry(
     references: list[str],
     edited: dict[str, list[str]],
     created: list[str],
+    licenses: str | None = None,
 ) -> str:
     """T11: the entry of CHANGES (BIDS form: version and date, then indented items).
 
@@ -360,6 +365,8 @@ def changes_entry(
         phrases.append(f'BIDSVersion {rs.bids_version}, TemplateFlowVersion {rs.version}')
     if phrases:
         items.append(f'{DESCRIPTION}: {"; ".join(phrases)}.')
+    if licenses:
+        items.append(licenses)
     if references:
         files = _count(len(references), 'JSON file')
         items.append(f'References to renamed files follow the new names in {files}.')
@@ -369,7 +376,9 @@ def changes_entry(
         items.append(f'New files: {", ".join(created)}.')
     lines = [f'{version} {date}']
     for item in items:
-        lines += textwrap.wrap(item, 86, initial_indent='  - ', subsequent_indent='    ')
+        lines += textwrap.wrap(
+            item, 86, initial_indent='  - ', subsequent_indent='    ', break_on_hyphens=False
+        )
     return '\n'.join(lines) + '\n'
 
 
@@ -445,6 +454,9 @@ def plan_content(
     if isinstance(desc, dict):
         work.write(DESCRIPTION, dump_json(description(desc, names.res)).encode(), 'T06')
 
+    # T07
+    plan.findings += plan_licenses(snapshot.name, work.files, work.write, config, rs)
+
     # T10, then T08
     for path, data in sorted((authored or {}).items()):
         if work.files.get(path, b'') is None:
@@ -488,7 +500,18 @@ def plan_content(
     changes = work.files.get('CHANGES', b'') or b''
     text = changes.decode('utf-8', 'replace')
     if plan.flip and not text.lstrip().startswith(f'{rs.version} '):
-        fields = changed_fields(before or {}, work.json(DESCRIPTION) or {})
+        # The licenses have their own item (T07's sidecars and texts too)
+        fields = [
+            f for f in changed_fields(before or {}, work.json(DESCRIPTION) or {}) if f != 'License'
+        ]
+        licensing = changes_item(
+            config, snapshot.name, work.base, work.files, work.done, (before or {}).get('License')
+        )
+        t07 = {
+            p
+            for p, codes in work.done.items()
+            if codes == ['T07'] and (p.startswith(LICENSES_DIR) or p.endswith('.json'))
+        }
         removed = len(names.removed) + len(names.merged) + len(work.deleted)
         entry = changes_entry(
             rs.version,
@@ -499,7 +522,10 @@ def plan_content(
             fields=fields,
             references=sorted(p for p, codes in work.done.items() if 'T05' in codes),
             edited=edited,
-            created=sorted(p for p in work.files if p not in work.base and p != 'CHANGES'),
+            created=sorted(
+                p for p in work.files if p not in work.base and p != 'CHANGES' and p not in t07
+            ),
+            licenses=licensing,
         )
         old = text.lstrip('\n')
         work.write('CHANGES', (entry + ('\n' + old if old else '')).encode(), 'T11')

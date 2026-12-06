@@ -1,0 +1,14 @@
+Welcome to the D99 macaque atlas. This text file briefly describes the files released with this atlas.
+If you have questions regarding the use of any of these files, please contact the authors. You may also
+post messages to the AFNI messageboard for AFNI specific questions.If you make use of the template
+or atlas in your research, we ask you cite this paper:
+
+          "Three-dimensional digital template atlas of the macaque brain"
+          Reveley, Gruslys, Ye, Samaha, Glen, Russ, Saad, Seth, Leopold, Saleem,
+          Cerebral Cortex, 2016, in press
+
+Note the atlas dataset may not be modified or redistributed without prior
+consent from the authors.
+
+Please contact glend@mail.nih.gov or saleemks@mail.nih.gov with questions,
+comments and suggestions.
