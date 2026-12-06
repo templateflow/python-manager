@@ -75,6 +75,16 @@ Unreleased
   ``migrate/config/licenses/``, each cited with its URL and sha256. A template or sidecar
   without an entry keeps its License (M203); a license
   without a text blocks a plan (M211). CHANGES entries say what changed in the licenses.
+* The atlases of the migration to TemplateFlow 2.0 (``tfmanager.migrate.atlases``, T04):
+  the config's ``atlases`` gives a row of ``tpl-<label>_atlases.tsv`` for each of the 35
+  atlases of the Archive (name, description, authors, curators, references), each citing
+  its sources, with the license of its ``licenses.table`` entry. The sidecars of an atlas
+  in the table lose the fields of the atlas as a whole, which its generated
+  ``atlas-<label>_description.json`` now holds. An atlas without a row keeps its sidecars
+  (M212). template_description.json writes Authors and Curators as "Family I" (T06), and
+  config ``edits`` may create a sidecar (``create: true``): the migration describes the
+  ``desc`` and ``atlas`` values that renames drop, corrects authors, broken links and the
+  ages of the dhcp surface templates (postmenstrual weeks).
 * New warning TF118 redundant-entity: a ``desc``, ``seg`` or ``label`` that tells its file
   apart from no other file of the template (``res``, ``den``, ``hemi`` and ``cohort``
   aside). Masks keep ``desc``, probabilistic segmentations keep ``label``, and

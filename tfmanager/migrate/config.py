@@ -61,6 +61,8 @@ class Edit:
     why: str
     set: dict = field(default_factory=dict)
     remove: tuple[str, ...] = ()
+    create: bool = False
+    """Write the file (a sidecar) when it is missing and its data file exists."""
 
     def apply(self, data: dict) -> dict:
         out = {k: v for k, v in data.items() if k not in self.remove}
@@ -181,6 +183,18 @@ class License:
 
 
 @dataclass(frozen=True)
+class Atlas:
+    """A row of a template's atlases table (``atlases``); its license comes from ``licenses``."""
+
+    template: str
+    atlas: str
+    columns: dict
+    """atlases.tsv column -> value (a string, an integer, or a list of strings)."""
+    evidence: str
+    why: str = ''
+
+
+@dataclass(frozen=True)
 class Config:
     version: str
     policies: dict
@@ -195,10 +209,14 @@ class Config:
     participants: tuple[Participants, ...] = ()
     license_texts: tuple[LicenseText, ...] = ()
     licenses: tuple[License, ...] = ()
+    atlases: tuple[Atlas, ...] = ()
     digest: str = ''
 
     def licenses_for(self, template: str) -> list[License]:
         return [item for item in self.licenses if item.template == template]
+
+    def atlases_for(self, template: str) -> list[Atlas]:
+        return [item for item in self.atlases if item.template == template]
 
     def license_text(self, license: str) -> str | None:
         """The text of a license: from the config, or bundled with tfmanager."""
@@ -291,6 +309,8 @@ def _check(data: dict) -> list[str]:
         if set(item['describe']) != wanted:
             problems.append(f'participants {item["id"]}: describe exactly {sorted(wanted)}.')
     for item in data.get('edits', []):
+        if item.get('create') and item.get('remove'):
+            problems.append(f'edits {item["id"]}: a file it creates has nothing to remove.')
         both = set(item.get('set', {})) & set(item.get('remove', []))
         if both:
             problems.append(f'edits {item["id"]}: sets and removes {", ".join(sorted(both))}.')
@@ -451,6 +471,41 @@ def _license_table(data: dict, texts: list[LicenseText]) -> tuple[list[License],
     return entries, problems
 
 
+def _atlas_rows(data: dict, table: list[License]) -> tuple[list[Atlas], list[str]]:
+    """The rows of the atlases tables: one per atlas, each with a license, people as "Family I"."""
+    from ..validate.atlases import PERSON
+
+    licensed = {(item.template, item.atlas) for item in table if item.atlas}
+    rows, problems, seen = [], [], set()
+    for item in data.get('atlases', []):
+        key = (item['template'], item['atlas'])
+        where = f'atlases {item["template"]} {item["atlas"]}'
+        if key in seen:
+            problems.append(f'{where}: listed twice.')
+        seen.add(key)
+        if key not in licensed:
+            problems.append(f'{where}: no entry of licenses.table gives its license.')
+        for column in ('authors', 'curators'):
+            for person in item.get(column, []):
+                if not PERSON.match(person):
+                    problems.append(f'{where}: {column} {person!r} is not "Family I".')
+        if item.get('derived_from_atlas') == item['atlas']:
+            problems.append(f'{where}: derived from itself.')
+        columns = {
+            k: v for k, v in item.items() if k not in ('template', 'atlas', 'evidence', 'why')
+        }
+        rows.append(
+            Atlas(
+                template=item['template'],
+                atlas=item['atlas'],
+                columns=columns,
+                evidence=item['evidence'],
+                why=item.get('why', ''),
+            )
+        )
+    return rows, problems
+
+
 def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Config:
     """Load and check a config (by default, the one shipped for ``version``).
 
@@ -486,6 +541,8 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
     problems += found
     table, found = _license_table(data, texts)
     problems += found
+    atlases, found = _atlas_rows(data, table)
+    problems += found
     if problems:
         raise ConfigError('\n'.join(problems))
     # The digest covers the files the config cites (tables, license texts)
@@ -520,6 +577,7 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
                 why=e['why'],
                 set=e.get('set', {}),
                 remove=tuple(e.get('remove', ())),
+                create=e.get('create', False),
             )
             for e in data.get('edits', [])
         ),
@@ -557,6 +615,7 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
         ),
         license_texts=tuple(texts),
         licenses=tuple(table),
+        atlases=tuple(atlases),
         digest=digest.hexdigest(),
     )
 

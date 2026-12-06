@@ -52,7 +52,7 @@ def plan(snap, config=CONFIG, values=None, tables=None, grids=None):
 
 
 def codes(p) -> list[tuple[str, str]]:
-    return sorted((f.code, f.path) for f in p.findings if f.code not in ('M201', 'M205'))
+    return sorted((f.code, f.path) for f in p.findings if f.code not in ('M201', 'M205', 'M212'))
 
 
 def table(p, path: str) -> list[list[str]]:
@@ -173,7 +173,9 @@ def test_layout_findings():
         snap = template({'tpl-Test_atlas-X_dseg.tsv': f'Index\tFull_Name\n{row}\n'})
         p = plan(snap, replace(CONFIG, layouts=(other,)))
         assert codes(p) == [('M209', 'tpl-Test_atlas-X_dseg.tsv')]
-        assert f'row 2: {cells} cells, 2 columns' in p.findings[-1].message
+        assert f'row 2: {cells} cells, 2 columns' in next(
+            f.message for f in p.findings if f.code == 'M209'
+        )
     # Colors out of range
     snap = template(
         {
@@ -471,7 +473,9 @@ def test_check_labels():
         'tpl-Test_atlas-A_res-2_dseg.nii.gz': GRID2,
     }
     p = plan(snap, values=values, grids=grids)
-    found = {(f.code, f.path): f.message for f in p.findings if f.code not in ('M201', 'M205')}
+    found = {
+        (f.code, f.path): f.message for f in p.findings if f.code not in ('M201', 'M205', 'M212')
+    }
     assert sorted(found) == [
         ('M202', 'tpl-Test_atlas-Q_res-1_probseg.nii.gz'),
         ('M206', 'tpl-Test_atlas-A_res-2_dseg.nii.gz'),

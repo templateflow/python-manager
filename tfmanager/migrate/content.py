@@ -5,12 +5,14 @@ text files only, in this order:
 
 * T05: references to files follow the renames (``bids::`` URIs and file names in JSON
   strings, ``Resolution`` keys), and paths into a TemplateFlow cache become ``bids::`` URIs;
-  then the config's ``edits`` set or remove fields of JSON files;
+  then the config's ``edits`` set or remove fields of JSON files (and create sidecars);
 * T01 to T03: lookup tables and participants (:mod:`.lookups`), then the check of every
   lookup table against the label values of its images;
 * T06: template_description.json takes the ``res`` blocks of the res plan, ``RRID:``
-  prefixes, ``Funding`` as a list, cohort ages as ``[min, max]`` with their units, and DOIs
-  as URLs;
+  prefixes, ``Funding`` as a list, cohort ages as ``[min, max]`` with their units, DOIs
+  as URLs, and Authors and Curators written "Family, I." as "Family I";
+* T04: the atlases table, from the config's cited rows (:mod:`.atlases`); the sidecars of
+  atlas files lose the fields of the atlas as a whole;
 * T07: licenses, from the config's cited table (:mod:`.licensing`): the License of the
   template, LICENSE with its SPDX header, the License of sidecars, ``docs/licenses`` texts;
 * T10: files written by hand (README.md, ``docs/``);
@@ -38,8 +40,11 @@ from ..ruleset import RuleSet, load_ruleset
 from ..tables import dump_json
 from ..tree import MappingTree
 from ..validate import validate_template
+from ..validate.atlases import PERSON
 from ..validate.core import Issue
 from ..validate.metadata import LOCAL_PATH
+from .atlases import changes_item as atlases_item
+from .atlases import plan_atlases, table_path
 from .config import Config
 from .findings import Finding
 from .headers import HeaderIndex
@@ -50,11 +55,12 @@ from .names import NamePlan
 from .res import ResPlan
 from .snapshot import Snapshot
 
-#: Every transform, by code (T04 comes with the atlases table)
+#: Every transform, by code
 TRANSFORMS = {
     'T01': 'Lookup tables in BIDS columns and format; extra columns described in sidecars.',
     'T02': 'Lookup tables written from their upstream source.',
     'T03': 'The participants table: participant_id, source_id, and a JSON sidecar.',
+    'T04': 'The atlases table, from cited rows; atlas-level fields leave the sidecars.',
     'T05': 'References to files follow the renames, in JSON files.',
     'T06': 'template_description.json in the form of TemplateFlow 2.0.',
     'T07': 'Licenses: SPDX License, LICENSE header and text, sidecars, docs/licenses texts.',
@@ -70,6 +76,10 @@ CACHE = re.compile(r'^\S*/templateflow/(?P<template>tpl-[A-Za-z0-9]+)/(?P<path>\
 DATE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
 UNITS = {'yr': 'years', 'year': 'years', 'mo': 'months', 'month': 'months', 'wk': 'weeks'}
 GRID_FIELDS = ('zooms', 'shape', 'origin')
+#: A person written "Family, I.I." or "Family I.": TF310 wants "Family II"
+LOOSE_PERSON = re.compile(r'^(?P<family>[^,]+?),?\s*(?P<initials>(?:[A-Z]\.?[\s-]*)+)$')
+#: Generated atlas descriptions (T08)
+ATLAS_DESCRIPTION = re.compile(r'^atlas-[0-9a-zA-Z+]+_description\.json$')
 #: What CHANGES says about a change of template_description.json
 PHRASES = {
     'res': 'res blocks follow the file names and the image headers',
@@ -79,6 +89,8 @@ PHRASES = {
     'age': 'cohort ages as [min, max]',
     'units': 'cohort age units in full',
     'sex': 'cohort sex (was gender)',
+    'Authors': 'Authors as "Family I"',
+    'Curators': 'Curators as "Family I"',
 }
 VERSIONS = ('BIDSVersion', 'TemplateFlowVersion')
 
@@ -134,6 +146,12 @@ class _Files:
             return json.loads(data)
         except ValueError:
             return None  # reported by TF300
+
+
+def _has_data(files: Mapping[str, bytes | None], sidecar: str) -> bool:
+    """Whether a file of ``files`` has ``sidecar`` (``<stem>.json``) as its own sidecar."""
+    stem = sidecar.removesuffix('.json')
+    return any(p != sidecar and p.startswith(f'{stem}.') for p in files)
 
 
 def _walk(value, text, mapping):
@@ -244,6 +262,24 @@ def _cohort(cohort: dict, res: dict | None) -> dict:
     return out
 
 
+def person(name: str) -> str:
+    """A person as "Family I" when written "Family, I." with punctuation (otherwise as is).
+
+    >>> [person(n) for n in ('Taylor, P.A.', 'Wu T.-L.', 'Esteban O.', 'Ramnani,N')]
+    ['Taylor PA', 'Wu TL', 'Esteban O', 'Ramnani N']
+    >>> [person(n) for n in ('Chakravarty, MM', 'Feng Shi', 'John H. Gilmore', 'Van Essen DC')]
+    ['Chakravarty MM', 'Feng Shi', 'John H. Gilmore', 'Van Essen DC']
+    """
+    if PERSON.match(name):
+        return name
+    match = LOOSE_PERSON.match(name.strip())
+    if match:
+        new = f'{match["family"].strip()} {re.sub(r"[^A-Z]", "", match["initials"])}'
+        if PERSON.match(new):
+            return new
+    return name
+
+
 def description(desc: dict, res: ResPlan) -> dict:
     """T06: template_description.json in the form of TemplateFlow 2.0 (versions aside).
 
@@ -276,6 +312,9 @@ def description(desc: dict, res: ResPlan) -> dict:
             for funder, grants in funding.items()
             for grant in (grants if isinstance(grants, list) else [grants])
         ]
+    for key in ('Authors', 'Curators'):
+        if isinstance(out.get(key), list):
+            out[key] = [person(p) if isinstance(p, str) else p for p in out[key]]
     refs = out.get('ReferencesAndLinks')
     if isinstance(refs, list):
         out['ReferencesAndLinks'] = [
@@ -336,6 +375,7 @@ def changes_entry(
     edited: dict[str, list[str]],
     created: list[str],
     licenses: str | None = None,
+    atlases: str | None = None,
 ) -> str:
     """T11: the entry of CHANGES (BIDS form: version and date, then indented items).
 
@@ -367,6 +407,8 @@ def changes_entry(
         items.append(f'{DESCRIPTION}: {"; ".join(phrases)}.')
     if licenses:
         items.append(licenses)
+    if atlases:
+        items.append(atlases)
     if references:
         files = _count(len(references), 'JSON file')
         items.append(f'References to renamed files follow the new names in {files}.')
@@ -414,16 +456,22 @@ def plan_content(
             work.write(path, dump_json(new).encode(), 'T05')
     edited: dict[str, list[str]] = {}
     for edit in config.edits_for(snapshot.name):
-        data = work.json(edit.path)
+        create = edit.create and edit.path not in work.files
+        data = {} if create else work.json(edit.path)
+        if create and not _has_data(work.files, edit.path):
+            message = f'{edit.path} would be the sidecar of no file (after the renames).'
+            plan.findings.append(Finding('M108', f'edits/{edit.id}', message))
+            continue
         if not isinstance(data, dict):
             what = 'is not a file of the template' if data is None else 'is not a JSON object'
             message = f'{edit.path} {what} (after the renames).'
             plan.findings.append(Finding('M108', f'edits/{edit.id}', message))
             continue
         new = edit.apply(data)
-        if new != data:
+        if new != data or create:
             work.write(edit.path, dump_json(new).encode(), edit.id)
-            edited[edit.path] = [*edit.set, *edit.remove]
+            if not create:
+                edited[edit.path] = [*edit.set, *edit.remove]
 
     # T01 to T03, then the check of the lookup tables against their images
     old_of = {new: old for old, new in result.items()}
@@ -454,7 +502,8 @@ def plan_content(
     if isinstance(desc, dict):
         work.write(DESCRIPTION, dump_json(description(desc, names.res)).encode(), 'T06')
 
-    # T07
+    # T04, then T07 (which reads the license column of the atlases table)
+    plan.findings += plan_atlases(snapshot.name, work.files, work.write, config)
     plan.findings += plan_licenses(snapshot.name, work.files, work.write, config, rs)
 
     # T10, then T08
@@ -512,6 +561,11 @@ def plan_content(
             for p, codes in work.done.items()
             if codes == ['T07'] and (p.startswith(LICENSES_DIR) or p.endswith('.json'))
         }
+        # The atlases too (the table and the descriptions it generates)
+        atlases = atlases_item(snapshot.name, work.base, work.files, work.done)
+        t04 = {
+            p for p in work.files if p == table_path(snapshot.name) or ATLAS_DESCRIPTION.match(p)
+        }
         removed = len(names.removed) + len(names.merged) + len(work.deleted)
         entry = changes_entry(
             rs.version,
@@ -523,9 +577,12 @@ def plan_content(
             references=sorted(p for p, codes in work.done.items() if 'T05' in codes),
             edited=edited,
             created=sorted(
-                p for p in work.files if p not in work.base and p != 'CHANGES' and p not in t07
+                p
+                for p in work.files
+                if p not in work.base and p != 'CHANGES' and p not in t07 | t04
             ),
             licenses=licensing,
+            atlases=atlases,
         )
         old = text.lstrip('\n')
         work.write('CHANGES', (entry + ('\n' + old if old else '')).encode(), 'T11')
