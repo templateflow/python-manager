@@ -1,5 +1,5 @@
-Unreleased
-==========
+26.0.0rc6 (December 6, 2026)
+============================
 Pages for atlases in migrated templates.
 
 * The atlases table of a migrated template (T04) points to the page of each atlas that has
