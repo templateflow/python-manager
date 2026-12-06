@@ -63,7 +63,8 @@ The steps for a template ``tpl-X``, checked out at ``path/to/tpl-X``:
    .. code-block:: shell
 
       tfmgr migrate headers -t tpl-X --needs path/to/templateflow
-      # fetch the files it lists (datalad get), then:
+      tfmgr migrate labels -t tpl-X --needs path/to/templateflow
+      # fetch the files they list (datalad get), then:
       tfmgr migrate headers -t tpl-X -o headers.tsv path/to/templateflow
       tfmgr migrate labels -t tpl-X -o labels/ path/to/templateflow
 
@@ -554,5 +555,6 @@ refuses the plan. The others are notes in ``plan.md``.
     ``.renames.tsv``, and stops when a name of the previous legacy skeleton would vanish.
     Every plan simulates that build, with the rule of
     `templateflow/templateflow#219 <https://github.com/templateflow/templateflow/pull/219>`__
-    for files merged into another (R22). Without ``--legacy-skeleton``, the names the
-    legacy skeleton lists are inferred from the template and its rows.
+    for files merged into another (R22). Without ``--legacy-skeleton``, the gate checks
+    every name the legacy skeleton may list: the template's files and the old paths of its
+    rows.
