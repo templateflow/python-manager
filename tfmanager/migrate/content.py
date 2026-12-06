@@ -12,8 +12,8 @@ text files only, in this order:
   prefixes, ``Funding`` as a list, cohort ages as ``[min, max]`` with their units, DOIs
   as URLs, and Authors and Curators written "Family, I." as "Family I";
 * T04: the atlases table, from the config's cited rows
-  (:mod:`~tfmanager.migrate.atlases`); the sidecars of atlas files lose the fields of the
-  atlas as a whole;
+  (:mod:`~tfmanager.migrate.atlases`), with the page of each atlas that has one (also when
+  written by hand, T10); the sidecars of atlas files lose the fields of the atlas as a whole;
 * T07: licenses, from the config's cited table (:mod:`~tfmanager.migrate.licensing`): the
   License of the template, LICENSE with its SPDX header, the License of sidecars,
   ``docs/licenses`` texts;
@@ -62,7 +62,7 @@ TRANSFORMS = {
     'T01': 'Lookup tables in BIDS columns and format; extra columns described in sidecars.',
     'T02': 'Lookup tables written from their upstream source.',
     'T03': 'The participants table: participant_id, source_id, and a JSON sidecar.',
-    'T04': 'The atlases table, from cited rows; atlas-level fields leave the sidecars.',
+    'T04': 'The atlases table (cited rows, atlas pages); atlas-level fields leave the sidecars.',
     'T05': 'References to files follow the renames, in JSON files.',
     'T06': 'template_description.json in the form of TemplateFlow 2.0.',
     'T07': 'Licenses: SPDX License, LICENSE header and text, sidecars, docs/licenses texts.',
@@ -505,7 +505,9 @@ def plan_content(
         work.write(DESCRIPTION, dump_json(description(desc, names.res)).encode(), 'T06')
 
     # T04, then T07 (which reads the license column of the atlases table)
-    plan.findings += plan_atlases(snapshot.name, work.files, work.write, config)
+    plan.findings += plan_atlases(
+        snapshot.name, work.files, work.write, config, pages=authored or {}
+    )
     plan.findings += plan_licenses(snapshot.name, work.files, work.write, config, rs)
 
     # T10, then T08

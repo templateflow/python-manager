@@ -1,8 +1,10 @@
 """T04: the atlases table of a template, from the cited rows of the config (``atlases``).
 
 * ``tpl-<label>_atlases.tsv`` has one row per atlas of the template's files: the config's
-  columns, and the license of the atlas's entry in ``licenses``; the columns are those of
-  BIDS and TemplateFlow (``ATLAS_COLUMNS``) that some row fills, in that order;
+  columns, the license of the atlas's entry in ``licenses``, and ``readme`` when the
+  template has a page for the atlas (``docs/atlases/<label>.md``, in the template or
+  written by hand); the columns are those of BIDS and TemplateFlow (``ATLAS_COLUMNS``) that
+  some row fills, in that order;
 * the JSON sidecars of the files of those atlases lose the fields of the atlas as a whole:
   those of the atlas description (``ATLAS_LEVEL_FIELDS``, TF608) and the fields that
   described the atlas before 2.0 (``FORMER_FIELDS``). Fields about the files stay
@@ -16,6 +18,7 @@ as they are. A row whose atlas has no file is a stale decision (M108).
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 
 from ..generate import ATLAS_COLUMNS
 from ..naming import parse
@@ -45,6 +48,11 @@ def table_path(template: str) -> str:
     return f'{template}_atlases.tsv'
 
 
+def page_path(label: str) -> str:
+    """The page of an atlas, whose path the ``readme`` column of its row gives."""
+    return f'docs/atlases/{label}.md'
+
+
 def _cell(value) -> str:
     if isinstance(value, list):
         return json.dumps(value, ensure_ascii=False)
@@ -72,8 +80,13 @@ def plan_atlases(
     files: dict[str, bytes | None],
     write: Write,
     config: Config,
+    pages: Iterable[str] = (),
 ) -> list[Finding]:
-    """T04 for one template: write its atlases table and clean the sidecars of its atlases."""
+    """T04 for one template: write its atlases table and clean the sidecars of its atlases.
+
+    ``pages`` are the paths of files written by hand later (T10), which the ``readme``
+    column may point to, besides the files of the template.
+    """
     findings: list[Finding] = []
     parsed = {p: parse(p) for p in sorted(files, key=str.encode)}
     parsed = {p: f for p, f in parsed.items() if f.is_bids}
@@ -89,6 +102,7 @@ def plan_atlases(
         findings.append(Finding('M212', table_path(template), message))
 
     described = sorted(labels & set(rows), key=str.encode)
+    present = {p for p, data in files.items() if data is not None} | set(pages)
     if described:
         table = [
             {
@@ -96,6 +110,7 @@ def plan_atlases(
                 'name': rows[label].columns['name'],
                 'license': licenses[label],
                 **{k: v for k, v in rows[label].columns.items() if k != 'name'},
+                **({'readme': page_path(label)} if page_path(label) in present else {}),
             }
             for label in described
         ]

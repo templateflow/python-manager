@@ -19,6 +19,8 @@ from .core import Context, check
 PERSON = re.compile(load_ruleset().description_schema['$defs']['person']['pattern'])
 
 ATLAS_ID = re.compile(r'^atlas-[0-9a-zA-Z+]+$')
+#: The page of an atlas (figures and other files of docs/atlases/ are not pages)
+PAGE = re.compile(r'^docs/atlases/[^/]+\.md$')
 #: Fields of the atlas description that do not belong in a file's sidecar
 ATLAS_LEVEL_FIELDS = (
     'Authors',
@@ -58,12 +60,13 @@ def atlas_labels(ctx: Context) -> set[str]:
 
 @check('metadata')
 def check_atlases(ctx: Context):
-    """TF601-TF607: the atlases table, its rows, and the generated descriptions."""
+    """TF601-TF607, TF609: the atlases table, its rows, and the generated descriptions."""
     from .licenses import report_expression
 
     labels = atlas_labels(ctx)
     path = atlas_table_path(ctx)
     table = atlas_table(ctx)
+    _check_pages(ctx, table)
     if table is None:
         if labels:
             ctx.report('TF601', path, f'Missing; atlases: {", ".join(sorted(labels))}.')
@@ -121,6 +124,14 @@ def check_atlases(ctx: Context):
         ctx.report('TF603', path, f'atlas-{label} matches no file.')
 
     _check_descriptions(ctx, table)
+
+
+def _check_pages(ctx: Context, table: Table | None):
+    """TF609: pages of ``docs/atlases/`` that no row of the atlases table points to."""
+    pointed = {row.get('readme', NA) for row in table.rows} if table is not None else set()
+    for page in ctx.files:
+        if PAGE.match(page) and page not in pointed:
+            ctx.report('TF609', page, 'No row of the atlases table has it as its readme.')
 
 
 def _check_descriptions(ctx: Context, table: Table | None):

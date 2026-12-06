@@ -417,9 +417,10 @@ the order T05, T01 to T03, T06, T04, T07, T10, T08, T09, then T11 with the flip.
 
 ``T04`` The atlases table
     ``tpl-<label>_atlases.tsv`` gets one row per atlas of the template, from the config's
-    cited ``atlases`` rows, with the license of the atlas's ``licenses`` entry. The JSON
-    sidecars of the atlas's files lose the fields of the atlas as a whole, which the
-    generated ``atlas-<label>_description.json`` holds (T08).
+    cited ``atlases`` rows, with the license of the atlas's ``licenses`` entry. An atlas
+    with a page, ``docs/atlases/<label>.md`` (in the template or in ``--authored``), gets
+    its path in ``readme``. The JSON sidecars of the atlas's files lose the fields of the
+    atlas as a whole, which the generated ``atlas-<label>_description.json`` holds (T08).
 
 ``T05`` References follow the renames
     In JSON files, ``bids::`` URIs and file names follow the renames, and so do the keys

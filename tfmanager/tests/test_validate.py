@@ -357,6 +357,11 @@ ATLAS_CASES = [
     ({'atlas-Smith2020_description.json': '{"Name": "Old"}'}, 'TF607'),
     ({'atlas-Smith2020_description.json': False}, 'TF607'),
     ({f'{T}_atlas-Smith2020_dseg.json': '{"Authors": ["Smith J"]}'}, 'TF608'),
+    ({'docs/atlases/Jones2021.md': '# The Jones atlas\n'}, 'TF609'),
+    (
+        {f'{T}_atlases.tsv': HEADER + ATLAS_ROW.replace('docs/atlases/Smith2020.md', 'n/a')},
+        'TF609',
+    ),
 ]
 
 
