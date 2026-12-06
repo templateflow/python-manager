@@ -15,6 +15,8 @@ from tfmanager.tables import dump_json
 from tfmanager.tree import MappingTree
 
 LABEL = 'Test'
+#: The legacy skeleton of the Archive (python-client, 2026-12-01), before TemplateFlow 2.0
+SKELETON_SHA = '597b047fe7264923c9ce768216056c22c848e367'
 #: The v2 skeleton of the Archive (python-client, 2026-12-03), before TemplateFlow 2.0
 SKELETON_V2_SHA = '45755e57ac4cd44727de31041760c47af8dc506b'
 SKELETON_V2_MD5 = 'cfb9f247ea8a56a4693e6662d05a3e24'
@@ -131,6 +133,17 @@ def pinned(tmp_path_factory, url: str, name: str, md5: str | None = None) -> Pat
         target.unlink()
         pytest.fail(f'{name}: unexpected md5 (removed from the cache; run again)')
     return target
+
+
+@pytest.fixture(scope='session')
+def skeleton(tmp_path_factory) -> Path:
+    """The legacy skeleton zip of the Archive before TemplateFlow 2.0 (old names)."""
+    return pinned(
+        tmp_path_factory,
+        f'https://raw.githubusercontent.com/templateflow/python-client/{SKELETON_SHA}'
+        '/templateflow/conf/templateflow-skel.zip',
+        f'templateflow-skel-{SKELETON_SHA[:7]}.zip',
+    )
 
 
 @pytest.fixture(scope='session')

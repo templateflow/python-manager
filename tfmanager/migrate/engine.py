@@ -4,13 +4,16 @@
 hand and date give the same plan. Rows follow the policy ``content_change: freeze``: a
 renamed file keeps a rename row when its bytes stay, and takes an ``n/a`` row when they
 change (its old name keeps serving its last old bytes).
+
+A plan is applied in two commits: the names (renames, merges and removals, with their
+rows), then the content. :meth:`Plan.names_entries` is the template between the two.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 
 from ..validate import validate_template
@@ -20,6 +23,7 @@ from .content import DESCRIPTION, ContentPlan, plan_content
 from .findings import Finding
 from .headers import HeaderIndex
 from .labels import LabelIndex
+from .legacy import check_gate, previous_names
 from .names import NamePlan, plan_names, rows_of
 from .renames import merge_fragment
 from .snapshot import NA, Entry, Snapshot
@@ -42,14 +46,27 @@ class Plan:
     """Fingerprint of the snapshot the plan was made from."""
     result: str = ''
     """Fingerprint of the template after the migration."""
+    names_rows: list[tuple[str, str]] = field(default_factory=list)
+    """Every row of ``.renames.tsv`` after the first commit (the names)."""
+    names_result: str = ''
+    """Fingerprint of the template after the first commit."""
+    gate: list[Finding] = field(default_factory=list)
+    """Names of the legacy skeleton the result would drop (M301)."""
 
     @property
     def findings(self) -> list[Finding]:
-        return sorted(self.names.findings + self.content.findings)
+        return sorted(self.names.findings + self.content.findings + self.gate)
 
     @property
     def blocked(self) -> bool:
         return any(f.blocking for f in self.findings)
+
+    def names_entries(self, snapshot: Snapshot) -> dict[str, Entry]:
+        """The visible files after the first commit: the same files under their new names."""
+        return {
+            new: snapshot.entries[old]
+            for old, new in self.names.new_paths(snapshot.entries).items()
+        }
 
     def entries(self, snapshot: Snapshot) -> dict[str, Entry]:
         """The visible files after the migration, as a snapshot holds them."""
@@ -84,10 +101,12 @@ def plan_template(
     date: str,
     authored: Mapping[str, bytes] | None = None,
     labels: LabelIndex | None = None,
+    legacy: Collection[str] | None = None,
 ) -> Plan:
     """Plan the migration of one template to TemplateFlow 2.0.
 
-    ``labels`` are the facts about segmentations (by default, those shipped with tfmanager).
+    ``labels`` are the facts about segmentations (by default, those shipped with tfmanager);
+    ``legacy`` the template's names in the legacy skeleton (by default, its current names).
     """
     names = plan_names(snapshot, config, headers)
     content = plan_content(
@@ -96,10 +115,15 @@ def plan_template(
     plan = Plan(template=snapshot.name, names=names, content=content)
     plan.rows = rows(snapshot, names, content)
     plan.fragment = merge_fragment(snapshot.rows, plan.rows)
+    plan.names_rows = merge_fragment(snapshot.rows, rows_of(names))
     plan.before = validate_template(snapshot.tree(), 'strict', 'metadata')
     plan.base = snapshot.fingerprint()
+    middle = Snapshot(snapshot.name, plan.names_entries(snapshot), tuple(plan.names_rows))
+    plan.names_result = middle.fingerprint()
     result = Snapshot(snapshot.name, plan.entries(snapshot), tuple(plan.fragment))
     plan.result = result.fingerprint()
+    previous = previous_names(snapshot) if legacy is None else set(legacy)
+    plan.gate = check_gate(content.files, plan.fragment, previous)
     return plan
 
 
