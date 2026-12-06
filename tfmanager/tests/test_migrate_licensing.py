@@ -16,6 +16,7 @@ from tfmanager.migrate.config import (
     load_config,
 )
 from tfmanager.migrate.findings import CODES
+from tfmanager.migrate.licensing import changes_item
 from tfmanager.migrate.snapshot import Snapshot
 from tfmanager.tests.test_migrate_content import CONFIG, DESC, README, T, plan, template, written
 
@@ -138,6 +139,33 @@ def test_sidecars():
     # An entry for an atlas the template does not have
     cfg = config(entry('D', 'MIT', atlas='D'))
     assert codes(plan(template({}), config=cfg)) == [('M108', 'licenses/D')]
+
+
+def test_atlases_table():
+    """The rows of the atlases table take their atlas's license, and so do its descriptions."""
+    path = f'{T}_atlases.tsv'
+    files = {
+        f'{T}_atlas-A_res-1_dseg.nii.gz': None,
+        f'{T}_atlas-B_res-1_dseg.nii.gz': None,
+        path: 'atlas_id\tname\tlicense\natlas-A\tA\tCC-BY-4.0\natlas-B\tB\tCC0-1.0\n',
+    }
+    snap, cfg = template(files), config(entry('A', 'MIT', atlas='A'))
+    p = plan(snap, config=cfg)
+    assert p.content.files[path] == (
+        b'atlas_id\tname\tlicense\natlas-A\tA\tMIT\natlas-B\tB\tCC0-1.0\n'
+    )
+    assert p.content.transforms[path] == ('T07',)
+    assert written(p, 'atlas-A_description.json')['License'] == 'MIT'
+    assert p.content.files['docs/licenses/MIT.txt'] == MIT.encode()
+    assert 'docs/licenses/CC-BY-4.0.txt' not in p.content.files
+    before = {k: e.content for k, e in snap.entries.items()}
+    item = changes_item(cfg, T, before, p.content.files, p.content.transforms, 'CC0-1.0')
+    assert item == (f'Licenses: License of 1 atlas in {path}; docs/licenses/ has the text of MIT.')
+    assert again(p, snap, cfg).content.writes == {}
+    # A table without a license column gets one, after atlas_id and name
+    files[path] = 'atlas_id\tname\natlas-A\tA\natlas-B\tB\n'
+    p = plan(template(files), config=cfg)
+    assert p.content.files[path] == b'atlas_id\tname\tlicense\natlas-A\tA\tMIT\natlas-B\tB\tn/a\n'
 
 
 def test_files():

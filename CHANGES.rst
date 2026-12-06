@@ -69,11 +69,12 @@ Unreleased
   quote, the evidence saved on 2026-12-05), or saying that there is none and TemplateFlow's
   assertion stands. template_description.json takes the SPDX ``License``; LICENSE starts
   with its ``SPDX-License-Identifier`` line, and the six missing LICENSE files are written
-  from the license texts; the ``License`` of JSON sidecars follows their atlas or files;
-  and ``docs/licenses/`` gets the text of each other license in use. Texts that tfmanager
-  does not bundle are under ``migrate/config/licenses/``, each cited with its URL and
-  sha256. A template or sidecar without an entry keeps its License (M203); a license
-  without a text blocks a plan (M211). CHANGES entries say what changed in the licenses.
+  from the license texts; the ``License`` of JSON sidecars and the ``license`` of rows of
+  the atlases table follow their atlas or files; and ``docs/licenses/`` gets the text of
+  each other license in use. Texts that tfmanager does not bundle are under
+  ``migrate/config/licenses/``, each cited with its URL and sha256. A template or sidecar
+  without an entry keeps its License (M203); a license without a text blocks a plan (M211).
+  CHANGES entries say what changed in the licenses.
 * New warning TF118 redundant-entity: a ``desc``, ``seg`` or ``label`` that tells its file
   apart from no other file of the template (``res``, ``den``, ``hemi`` and ``cohort``
   aside). Masks keep ``desc``, probabilistic segmentations keep ``label``, and

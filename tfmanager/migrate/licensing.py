@@ -8,6 +8,8 @@
   atlas (otherwise M203: the value stays);
 * the files of a ``files`` entry declare its license in JSON sidecars: one per directory and
   suffix when such a sidecar reaches those files only, one per file otherwise;
+* the rows of the atlases table take the license of their atlas's entry (T08 then generates
+  the atlas descriptions from them);
 * ``docs/licenses/<id>.txt`` holds the text of each license that the sidecars or the atlases
   table use and the template's License does not include (M211 when no text is known).
 """
@@ -18,9 +20,10 @@ import json
 from collections import defaultdict
 
 from .. import licenses
+from ..generate import atlas_label
 from ..naming import FileName, parse, serialize
 from ..ruleset import RuleSet
-from ..tables import dump_json, read_tsv
+from ..tables import NA, dump_json, read_tsv, write_tsv
 from ..validate.licenses import LICENSES_DIR
 from .config import Config, License
 from .findings import Finding
@@ -220,6 +223,20 @@ def plan_licenses(
             elif path not in files or data.get('License') != entry.license:
                 write(path, dump_json({**data, 'License': entry.license}).encode(), CODE)
 
+    # The atlases table: each row takes the license of its atlas's entry
+    atlases = f'{template}_atlases.tsv'
+    if files.get(atlases) is not None and by_atlas:
+        table = read_tsv(files[atlases])
+        rows = []
+        for row in table.rows:
+            entry = by_atlas.get(atlas_label(row.get('atlas_id', NA)))
+            rows.append(row if entry is None else {**row, 'license': entry.license})
+        if 'atlas_id' in table.columns and rows != table.rows:
+            columns = table.columns
+            if 'license' not in columns:
+                columns = [*columns[:2], 'license', *columns[2:]]
+            write(atlases, write_tsv(columns, rows).encode(), CODE)
+
     # docs/licenses: the texts of the licenses that parts of the template use
     desc = _json(files, DESCRIPTION)
     template_ids = _ids(desc.get('License')) if isinstance(desc, dict) else set()
@@ -228,11 +245,10 @@ def plan_licenses(
         data = _json(files, path) if path.endswith('.json') and path != DESCRIPTION else None
         if isinstance(data, dict) and 'License' in data and parse(path).is_bids:
             used |= _ids(data['License'])
-    table = files.get(f'{template}_atlases.tsv')
-    if table is not None:
-        rows = read_tsv(table)
-        if 'license' in rows.columns:
-            for value in rows.column('license'):
+    if files.get(atlases) is not None:
+        table = read_tsv(files[atlases])
+        if 'license' in table.columns:
+            for value in table.column('license'):
                 used |= _ids(value)
     for key in sorted(used - template_ids):
         path = f'{LICENSES_DIR}{key}.txt'
@@ -282,6 +298,12 @@ def changes_item(
     sidecars = [p for p in ours if p.endswith('.json') and p != DESCRIPTION]
     if sidecars:
         parts.append(f'License of {len(sidecars)} JSON sidecar{"s" if len(sidecars) > 1 else ""}')
+    atlases = f'{template}_atlases.tsv'
+    if atlases in ours and before.get(atlases) is not None:
+        was = {row.get('atlas_id'): row.get('license') for row in read_tsv(before[atlases]).rows}
+        rows = read_tsv(after[atlases]).rows
+        count = sum(row.get('license') != was.get(row.get('atlas_id')) for row in rows)
+        parts.append(f'License of {count} atlas{"es" if count > 1 else ""} in {atlases}')
     texts = [p[len(LICENSES_DIR) : -len('.txt')] for p in ours if p.startswith(LICENSES_DIR)]
     if texts:
         what = 'texts' if len(texts) > 1 else 'text'
