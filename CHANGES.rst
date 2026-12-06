@@ -106,7 +106,8 @@ Unreleased
 * A plan simulates the legacy skeleton the superdataset builds (M301, blocking): every
   name that released clients know must stay, with the rule of
   templateflow/templateflow#219 for files merged into another. ``--legacy-skeleton ZIP``
-  gives the exact names; without it, they are inferred from the template and its rows.
+  gives the exact names; without it, the gate checks every name the skeleton may list (the
+  template's files and the old paths of its rows).
 * New warning TF118 redundant-entity: a ``desc``, ``seg`` or ``label`` that tells its file
   apart from no other file of the template (``res``, ``den``, ``hemi`` and ``cohort``
   aside). Masks keep ``desc``, probabilistic segmentations keep ``label``, and

@@ -15,11 +15,12 @@ that a plan that would stop the build is caught before it is applied:
 * every file of the previous skeleton must be in the view, unless a row purges it.
 
 The previous skeleton's names come from the legacy zip (``tfmgr migrate plan
---legacy-skeleton``). Without it, :func:`previous_names` infers them from the template:
-its files, without the targets of its rename rows (new names, which the legacy skeleton
-did not list before), plus the old paths its rows keep. The inference misses a target
-that the legacy skeleton did list (a copy merged into a file that kept its name): only
-the zip is exact.
+--legacy-skeleton``). Without it, :func:`previous_names` takes every name the skeleton may
+list: the template's files and the old paths of its rows. Which of those the skeleton
+lists depends on its history (the targets of rows written after the rename are listed,
+their old paths are not), but the gate checks them all, so it never passes a result that
+the build would stop. The names it checks in excess stay in the view as long as each file
+a plan moves gets a row, as it does.
 """
 
 from __future__ import annotations
@@ -37,10 +38,9 @@ PURGE = 'purge'
 
 
 def previous_names(snapshot: Snapshot) -> set[str]:
-    """The names the legacy skeleton lists for a template, inferred from its rows."""
-    targets = {new for _, new in snapshot.rows if new not in (NA, PURGE)}
+    """Every name the legacy skeleton may list for a template: its files and old paths."""
     files = {p for p in snapshot.entries if not any(r.match(p) for r in V2_ONLY)}
-    return (files - targets) | {old for old, new in snapshot.rows if new != PURGE}
+    return files | {old for old, new in snapshot.rows if new != PURGE}
 
 
 def load_legacy_zip(path: str | os.PathLike) -> dict[str, set[str]]:

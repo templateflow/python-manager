@@ -16,7 +16,7 @@ from tfmanager.migrate.engine import plan_template, res_table
 from tfmanager.migrate.findings import CODES
 from tfmanager.migrate.headers import Header, HeaderIndex
 from tfmanager.migrate.labels import LabelIndex
-from tfmanager.migrate.legacy import check_gate, load_legacy_zip
+from tfmanager.migrate.legacy import check_gate, load_legacy_zip, previous_names
 from tfmanager.migrate.names import plan_names
 from tfmanager.migrate.renames import check_fragment, dump_fragment
 from tfmanager.migrate.res import ResPlan
@@ -352,6 +352,14 @@ def test_archive_legacy_gate(archive, skeleton):
     legacy = load_legacy_zip(skeleton)
     for name, plan in archive[1].items():
         assert check_gate(plan.content.files, plan.fragment, legacy[name]) == [], name
+
+
+def test_archive_previous_names(archive, skeleton):
+    """Without the legacy zip, the gate checks every name the zip lists (and passes)."""
+    legacy = load_legacy_zip(skeleton)
+    for name, snapshot in archive[0].items():
+        assert previous_names(snapshot) >= legacy[name], name
+        assert archive[1][name].gate == [], name
 
 
 def test_golden_res(archive):

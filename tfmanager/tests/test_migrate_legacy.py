@@ -35,9 +35,27 @@ def test_gate():
 
 
 def test_previous_names():
+    """Without the legacy zip, every name the skeleton may list: files and old paths."""
     entries = {p: Entry(1, 'md5', b'x') for p in ('new', 'kept', 'docs/a.md')}
     rows = (('old', 'new'), ('gone', 'n/a'), ('purged', 'purge'))
-    assert previous_names(Snapshot('tpl-X', entries, rows)) == {'kept', 'old', 'gone'}
+    assert previous_names(Snapshot('tpl-X', entries, rows)) == {'new', 'kept', 'old', 'gone'}
+
+
+def test_previous_names_targets():
+    """A row written after its rename: the skeleton lists the target, and the gate checks it."""
+    entries = {p: Entry(1, 'md5', b'x') for p in ('T', 'U')}
+    previous = previous_names(Snapshot('tpl-X', entries, (('O', 'T'),)))
+    assert previous >= {'T', 'U'}  # what the legacy zip lists
+    # T leaves without a row of its own: the build would stop, and the gate blocks
+    assert [f.path for f in check_gate(['U'], [('O', 'n/a')], previous)] == ['T']
+    # T renamed, merged or removed with its row: nothing vanishes
+    for files, rows in (
+        (['T2', 'U'], [('O', 'T2'), ('T', 'T2')]),
+        (['U'], [('O', 'U'), ('T', 'U')]),
+        (['U'], [('O', 'n/a'), ('T', 'n/a')]),
+    ):
+        assert check_gate(files, rows, previous) == []
+        assert check_gate(files, rows, {'T', 'U'}) == []
 
 
 def test_load_legacy_zip(tmp_path):
