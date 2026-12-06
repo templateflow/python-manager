@@ -25,10 +25,10 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version: '3.12'
-    - name: Build in confined environment and interpolate version
+        python-version: '3.13'
+    - name: Install tfmanager and Sphinx
       run: |
-        python -m pip install -U pip "setuptools >= 42.0" "setuptools_scm[toml] >= 8"
-        python setup.py --version
-        python -m pip install -r docs/requirements.txt
-        make -C docs/ html
+        python -m pip install -U pip
+        python -m pip install ".[content]" -r docs/requirements.txt
+    - name: Build (warnings are errors)
+      run: make -C docs/ html SPHINXOPTS="-W --keep-going"

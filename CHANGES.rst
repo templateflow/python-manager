@@ -1,5 +1,8 @@
-Unreleased
-==========
+26.0.0rc5 (December 5, 2026)
+============================
+The tools of the migration to TemplateFlow 2.0: ``tfmgr migrate`` plans and applies it,
+template by template, and ``tfmgr generate`` writes the generated files.
+
 * Python 3.13 or newer, following `SPEC 0 <https://scientific-python.org/specs/spec-0000/>`__
   (tested on 3.13 to 3.15).
 * New command ``tfmgr generate atlases|cohorts|templates|dataset|all [--check] [PATH]``
@@ -119,6 +122,12 @@ Unreleased
   from a git commit without checking it out, ``collect_archive`` gathers what the
   Archive's files and checks need from its templates, and ``renames_problems`` checks a
   root renames table from its text. The checks report the same issues as before.
+* New documentation page, *Migration to TemplateFlow 2.0*: what changes for the users of
+  the Archive, how a template is migrated, the config, and every rename rule, content
+  transform and finding of a plan, with examples from the Archive. A test keeps the page
+  and the code in step.
+* The documentation builds on Python 3.13 with tfmanager installed, and fails on
+  warnings; ``docs/requirements.txt`` and the ``doc`` extra list only what the build uses.
 
 26.0.0rc4 (December 3, 2026)
 ============================

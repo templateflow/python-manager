@@ -1,11 +1,5 @@
-nbsphinx
 packaging
-pydot>=1.2.3
-pydotplus
-requests
-sphinx>=2.1.2
-sphinx-argparse
+sphinx >= 8
 sphinx-click
 sphinx_rtd_theme
-sphinxcontrib-apidoc ~= 0.3.0
-templateflow ~= 0.5
+sphinxcontrib-apidoc >= 0.6

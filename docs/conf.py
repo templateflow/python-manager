@@ -10,7 +10,10 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
+import builtins
+
 from packaging.version import Version
+from sphinx.addnodes import pending_xref
 
 from tfmanager import __version__, __copyright__, __packagename__
 
@@ -40,19 +43,6 @@ extensions = [
     "sphinx.ext.napoleon",
 ]
 
-autodoc_mock_imports = [
-    "matplotlib",
-    "nilearn",
-    "nipy",
-    "nitime",
-    "numpy",
-    "pandas",
-    "seaborn",
-    "skimage",
-    "svgutils",
-    "transforms3d",
-]
-
 # Accept custom section names to be parsed for numpy-style docstrings
 # of parameters (supported by Sphinx's built-in napoleon).
 napoleon_use_param = False
@@ -78,7 +68,7 @@ master_doc = "index"
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = None
+language = "en"
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -218,3 +208,19 @@ intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 
 # -- Options for versioning extension ----------------------------------------
 scv_show_banner = True
+
+
+# -- Builtin types in annotations --------------------------------------------
+def _builtin_types(app, doctree):
+    """Link builtins named by annotations (``set[str]``) to Python, not to API attributes.
+
+    Sphinx looks up types in signatures by suffix, so ``set`` would also match the
+    ``set`` attributes of ``tfmanager.migrate.config`` (an ambiguous reference).
+    """
+    for node in doctree.findall(pending_xref):
+        if node.get("refdomain") == "py" and hasattr(builtins, node.get("reftarget", "")):
+            node.attributes.pop("refspecific", None)
+
+
+def setup(app):
+    app.connect("doctree-read", _builtin_types)
