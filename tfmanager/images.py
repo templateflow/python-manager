@@ -25,6 +25,10 @@ FEW_LEVELS = 128
 #: ... and so do those with fewer, spread over a range of at least twice their number
 #: (values truncated, then rescaled); 8-bit images have up to 256 values without gaps
 SPARSE_LEVELS = 300
+#: TF714 counts samples first: the central box leaves out this fraction at each end of an axis
+SAMPLE_MARGIN = 0.2
+#: ... and its voxels are drawn in rungs of a tenth, up to this many, before the whole image
+SAMPLE_RUNGS = 4
 
 
 @dataclass(frozen=True)
@@ -99,6 +103,35 @@ def _type_limits(stored) -> list:
     return edges
 
 
+def _levels(values):
+    """The distinct finite values of an array, sorted."""
+    distinct = np.unique(values)
+    return distinct[np.isfinite(distinct)] if distinct.dtype.kind == 'f' else distinct
+
+
+def _few_levels(stored):
+    """The distinct finite values of ``stored``, or ``None`` if a sample has SPARSE_LEVELS.
+
+    Counting every voxel sorts a copy of the image, so random samples of its central box
+    (the middle 60% of each axis) go first: a tenth of the box's voxels, then a tenth more,
+    up to SAMPLE_RUNGS tenths. A sample with SPARSE_LEVELS distinct values proves the image
+    has as many, and TF714 cannot apply; otherwise every voxel is counted. The seed is fixed,
+    so a file always gives the same findings.
+    """
+    box = stored[
+        tuple(slice(int(n * SAMPLE_MARGIN), n - int(n * SAMPLE_MARGIN)) for n in stored.shape)
+    ]
+    rung = np.random.default_rng(0).integers(0, 10, size=box.shape, dtype=np.uint8)
+    seen = _levels(box[rung == 0])
+    for tenth in range(1, SAMPLE_RUNGS):
+        if seen.size >= SPARSE_LEVELS:
+            return None
+        seen = np.union1d(seen, _levels(box[rung == tenth]))
+    if seen.size >= SPARSE_LEVELS:
+        return None
+    return _levels(stored)
+
+
 def payload_problem(path, img) -> str | None:
     """Why the voxel data of the NIfTI file at ``path`` cannot be read in full, if so.
 
@@ -169,8 +202,8 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
                     f'({" or ".join(map(str, edges))}): wrapped or cast values.',
                 )
             )
-    if anatomical and stored.size:
-        values = np.unique(stored[np.isfinite(stored)] if stored.dtype.kind == 'f' else stored)
+    values = _few_levels(stored) if anatomical and stored.size else None
+    if values is not None:
         span = float(values[-1]) - float(values[0]) if values.size else 0.0
         if 1 < values.size < FEW_LEVELS or (
             1 < values.size < SPARSE_LEVELS and span >= 2 * values.size

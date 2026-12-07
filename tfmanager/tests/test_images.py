@@ -183,6 +183,34 @@ def test_few_levels():
     assert 'TF714' in _codes(_img(fa), 'FA')
 
 
+def test_few_levels_samples_first(monkeypatch):
+    """TF714 counts samples of the central box first, and every voxel only if they fall short."""
+    counted = []
+    levels = images._levels
+
+    def recorded(values):
+        counted.append(np.size(values))
+        return levels(values)
+
+    monkeypatch.setattr(images, '_levels', recorded)
+    shape = (40, 40, 40)
+    many = (np.arange(np.prod(shape)) % 30000).astype('int16').reshape(shape)
+    # A tenth of the central box (24 voxels a side) has enough values: one rung, no full count
+    assert images._few_levels(many) is None
+    assert len(counted) == 1 and counted[0] < 24**3 // 8
+    # Few values in the box, many around it: four rungs, then every voxel, so nothing is missed
+    ring = many.copy()
+    ring[8:32, 8:32, 8:32] %= 5
+    counted.clear()
+    assert images._few_levels(ring).size >= images.SPARSE_LEVELS
+    assert len(counted) == images.SAMPLE_RUNGS + 1 and counted[-1] == ring.size
+    # The seed is fixed: the same voxels every time
+    first, counted[:] = list(counted), []
+    images._few_levels(ring)
+    assert counted == first
+    assert 'TF714' not in _codes(_img(ring))
+
+
 def test_payload_read_once(monkeypatch):
     """inspect holds one copy of the voxel data: large 4D probsegs take gigabytes."""
     from nibabel.arrayproxy import ArrayProxy
