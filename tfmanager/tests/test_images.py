@@ -1,4 +1,4 @@
-"""TF702-TF710 on synthetic images, and their fixes."""
+"""TF702-TF714 on synthetic images, and their fixes."""
 
 from __future__ import annotations
 
@@ -8,6 +8,8 @@ nb = pytest.importorskip('nibabel')
 np = pytest.importorskip('numpy')
 
 from tfmanager import images  # noqa: E402
+
+INT16 = np.iinfo(np.int16)
 
 SHAPE = (6, 7, 8)
 
@@ -30,8 +32,26 @@ def _world(img, ijk):
     return nb.affines.apply_affine(img.affine, ijk)
 
 
+def _ramp(dtype='int16'):
+    return np.arange(np.prod(SHAPE), dtype=dtype).reshape(SHAPE)
+
+
 def test_clean_image():
-    assert _codes(_img(np.ones(SHAPE, dtype='int16'))) == {}
+    assert _codes(_img(_ramp())) == {}
+
+
+def test_constant_image():
+    finding = _codes(_img(np.zeros(SHAPE, dtype='int16')))['TF712']
+    assert finding.message == 'Every voxel stores 0.'
+    assert finding.fix is None
+    assert 'TF712' in _codes(_img(np.full(SHAPE, 0.5, dtype='float32')), 'probseg', False)
+    # SPM-style data (uint8 scaled to 0 to 0.87) cast to uint8 without its slope: all zero
+    spm = (np.arange(np.prod(SHAPE)).reshape(SHAPE) % 224) * 0.0039
+    assert 'TF712' in _codes(_img(spm.astype('uint8')))
+    # A scaled image is judged by its stored values
+    scaled = _img(_ramp())
+    scaled.header.set_slope_inter(0.003, 0.0)
+    assert 'TF712' not in _codes(nb.Nifti1Image.from_bytes(scaled.to_bytes()))
 
 
 def test_reorient_is_safe_and_keeps_world_coordinates():
@@ -113,6 +133,54 @@ def test_float_anatomical_to_int16():
     with_nan = floats.copy()
     with_nan[0, 0, 0] = np.nan
     assert _codes(_img(with_nan))['TF709'].fix is None
+
+
+def _scaled(data, slope):
+    img = _img(data)
+    img.header.set_slope_inter(slope, 0.0)
+    return nb.Nifti1Image.from_bytes(img.to_bytes())
+
+
+def test_type_limits():
+    # NaN cast to int16 (VALiDATe29) and wrapped values (RESILIENT)
+    nan_cast = _ramp() % 3
+    nan_cast[:2] = INT16.min
+    finding = _codes(_img(nan_cast), 'FA')['TF713']
+    assert finding.message.startswith(f'{2 * 7 * 8} voxels at the limits of int16 (-32768 or ')
+    assert finding.fix is None
+    wrapped = _ramp() * 100
+    wrapped[0, 0, :2] = INT16.max
+    assert 'TF713' in _codes(_img(wrapped), 'MD', False)  # not only anatomical suffixes
+    # Scaled images may store their maximum at 32767 (int16 with a slope)
+    top = _ramp() * 97
+    assert 'TF713' not in _codes(_scaled(top, 0.003))
+    # 255 is an ordinary value of 8-bit images; labels may use any value
+    assert 'TF713' not in _codes(_img((_ramp() % 256).astype('uint8')))
+    full = _ramp('uint16')
+    full[0, 0, 0] = np.iinfo(np.uint16).max
+    assert 'TF713' in _codes(_img(full))
+    assert 'TF713' not in _codes(_img(nan_cast), 'dseg', False)
+
+
+def test_few_levels():
+    # Truncated to whole numbers (MNI152NLin2009cSym, MNIPediatricAsym): about 100 values
+    finding = _codes(_img(_ramp() % 99))['TF714']
+    assert finding.message.startswith('99 distinct values, from 0 to 98')
+    assert finding.fix is None
+    # Truncated, then rescaled (MNI305 in 2022): 111 values spread from 0 to 11,880
+    assert 'TF714' in _codes(_img((_ramp() % 111) * 108))
+    # 8-bit images (FSL, FreeSurfer) have up to 256 values without gaps
+    assert 'TF714' not in _codes(_img(_ramp() % 256))
+    assert 'TF714' not in _codes(_img((_ramp() % 203).astype('uint8')))
+    # Many values, scaled or not; and only anatomical images
+    assert 'TF714' not in _codes(_scaled(_ramp() * 97, 0.003))
+    assert 'TF714' not in _codes(_img(_ramp() % 99), 'dseg', False)
+    floats = (_ramp('float32') % 99) / 7
+    assert 'TF714' in _codes(_img(floats))  # few values, also as floats
+    # The span of int16 values is computed without overflow (-32768 to 1: VALiDATe29's FA)
+    fa = _ramp() % 200
+    fa[0] = INT16.min
+    assert 'TF714' in _codes(_img(fa), 'FA')
 
 
 def test_units():

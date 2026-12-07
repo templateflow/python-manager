@@ -35,6 +35,10 @@ def _image(path, data, zooms=(1.0, 1.0, 1.0), origin=(-5.0, -6.0, -5.0)):
     img.to_filename(path)
 
 
+def _ramp(shape, dtype):
+    return np.arange(np.prod(shape), dtype=dtype).reshape(shape)
+
+
 @pytest.fixture
 def template(tmp_path):
     root = tmp_path / T
@@ -43,14 +47,10 @@ def template(tmp_path):
     seg = np.zeros((10, 12, 10), dtype='uint8')
     seg[2:4, 2:4, 2:4] = 1
     seg[5:7, 5:7, 5:7] = 2
-    _image(root / f'{T}_res-1_T1w.nii.gz', np.ones((10, 12, 10), dtype='int16'))
-    _image(
-        root / f'{T}_res-2_T1w.nii.gz', np.ones((5, 6, 5), dtype='int16'), zooms=(2.0, 2.0, 2.0)
-    )
+    _image(root / f'{T}_res-1_T1w.nii.gz', _ramp((10, 12, 10), 'int16'))
+    _image(root / f'{T}_res-2_T1w.nii.gz', _ramp((5, 6, 5), 'int16'), zooms=(2.0, 2.0, 2.0))
     _image(root / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz', seg)
-    _image(
-        root / f'{T}_res-1_label-GM_probseg.nii.gz', np.full((10, 12, 10), 0.5, dtype='float32')
-    )
+    _image(root / f'{T}_res-1_label-GM_probseg.nii.gz', _ramp((10, 12, 10), 'float32') / 1200)
     return root
 
 

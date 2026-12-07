@@ -1,3 +1,15 @@
+Unreleased
+==========
+Warnings for damaged images.
+
+* New warnings for image content, each the mark of values lost when an image was written:
+  TF712 (``constant-image``), every voxel stores the same value; TF713 (``type-limits``),
+  voxels of an unscaled integer image at the limits of its type, where values that
+  overflowed wrap and missing values (NaN) cast to an integer land; TF714 (``few-levels``),
+  an anatomical image with fewer than 128 distinct values, or fewer than 300 spread over a
+  range of at least twice their number, as when values are truncated to whole numbers.
+  Images of the Archive with these defects passed ``tfmgr validate`` until now.
+
 26.0.0rc7 (December 7, 2026)
 ============================
 The scripts of migrated templates in the migration plan, a check of the keys of sidecars,
