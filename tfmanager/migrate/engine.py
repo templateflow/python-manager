@@ -26,6 +26,7 @@ from .labels import LabelIndex
 from .legacy import check_gate, previous_names
 from .names import NamePlan, plan_names, rows_of
 from .renames import merge_fragment
+from .scripts import Mention, scan_scripts
 from .snapshot import NA, Entry, Snapshot
 
 
@@ -52,6 +53,8 @@ class Plan:
     """Fingerprint of the template after the first commit."""
     gate: list[Finding] = field(default_factory=list)
     """Names of the legacy skeleton the result would drop (M301)."""
+    scripts: dict[str, list[Mention] | None] = field(default_factory=dict)
+    """The files of ``scripts/``, kept as they are, with the changed names they contain."""
 
     @property
     def findings(self) -> list[Finding]:
@@ -124,6 +127,7 @@ def plan_template(
     plan.result = result.fingerprint()
     previous = previous_names(snapshot) if legacy is None else set(legacy)
     plan.gate = check_gate(content.files, plan.fragment, previous)
+    plan.scripts = scan_scripts(snapshot, names, content.deleted)
     return plan
 
 

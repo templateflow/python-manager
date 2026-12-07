@@ -4,7 +4,8 @@
   ``tfmgr migrate apply`` needs, with the checkout: the inputs and their hashes, the base
   and the result (fingerprints, manifests, rows), the renames with the rules that fired,
   the files written (full text and git blob sha), the findings, the validation predicted,
-  and the titles and bodies of the two commits (``apply`` numbers them when it makes both);
+  the files of ``scripts/`` with the changed names they contain, and the titles and bodies
+  of the two commits (``apply`` numbers them when it makes both);
 * ``plan.md`` (:func:`plan_md`): the complete plan, for review, with the diff of every
   file written;
 * ``pr.md`` (:func:`pr_md`): the body of the template's pull request, which fits GitHub's
@@ -236,6 +237,14 @@ def document(
             'before': _issues(plan.before),
             'after': _issues(content.after),
         },
+        'scripts': [
+            {
+                'path': path,
+                'read': mentions is not None,
+                'names': [{'line': m.line, 'old': m.old, 'new': m.new} for m in mentions or ()],
+            }
+            for path, mentions in plan.scripts.items()
+        ],
         'commits': _messages(plan, version, date),
     }
 
@@ -400,6 +409,40 @@ def _validation(doc: dict) -> str:
     return out + '\n'
 
 
+def _scripts(doc: dict, shown: int | None = None) -> str:
+    """The files of ``scripts/``: kept as they are, with the changed names they contain.
+
+    ``shown`` keeps that many rows (pr.md, when its body is too long): first the files that
+    contain old names, then the others, each in path order.
+    """
+    scripts = doc.get('scripts') or []
+    if not scripts:
+        return ''
+
+    def name(m: dict) -> str:
+        new = 'removed (n/a row)' if m['new'] == NA else f'`{m["new"]}`'
+        return f'l.{m["line"]} `{m["old"]}` → {new}'
+
+    kept = sorted(sorted(range(len(scripts)), key=lambda i: not scripts[i]['names'])[:shown])
+    rows = [
+        [
+            f'`{s["path"]}`',
+            '<br>'.join(name(m) for m in s['names'])
+            if s['names']
+            else ('none found' if s['read'] else 'not read (annexed)'),
+        ]
+        for s in (scripts[i] for i in kept)
+    ]
+    more = len(scripts) - len(rows)
+    return (
+        '## Scripts (kept as they are)\n\n'
+        + _table(['File', 'Old names it contains'], rows)
+        + (f'\n... and {_n(more, "more file")} (plan.md lists them all).\n' if more else '')
+        + '\nThe migration leaves `scripts/` as it is: the scripts write the names of '
+        'TemplateFlow 1.x. Names that a script builds when it runs are not checked.\n\n'
+    )
+
+
 def _apply(doc: dict) -> str:
     return (
         '## Apply\n\n```shell\n'
@@ -463,6 +506,7 @@ def plan_md(doc: dict, snapshot: Snapshot) -> str:
         out += '### Deleted\n\n' + ''.join(f'- `{p}`\n' for p in doc['content']['deleted']) + '\n'
     for h in doc['content']['hidden']:
         out += f'### `{h["path"]}`\n\n```\n{h["text"].rstrip()}\n```\n\n'
+    out += _scripts(doc)
     old_rows = dump_fragment(tuple(r) for r in doc['base']['rows'])
     new_rows = dump_fragment(tuple(r) for r in doc['content']['rows'])
     diff = _diff(old_rows, new_rows, '.renames.tsv')
@@ -507,12 +551,16 @@ def pr_md(doc: dict, limit: int = PR_LIMIT) -> str:
         'frozen': 'renamed, n/a row',
     }
     rows = [[f'`{w["path"]}`', kinds[w['kind']], ', '.join(w['by'])] for w in writes]
-    for shown in range(len(rows), -1, -1):
+    # Too long: the content table loses rows, then the scripts table (plan.md has them all)
+    scripts = len(doc.get('scripts') or [])
+    sizes = [(shown, None) for shown in range(len(rows), -1, -1)]
+    sizes += [(0, kept) for kept in range(scripts - 1, -1, -1)]
+    for shown, kept in sizes:
         more = len(rows) - shown
         content = '## Content\n\n' + _table(['File', 'Change', 'By'], rows[:shown])
         if more:
             content += f'\n... and {_n(more, "more file")} (plan.md lists them all).\n'
-        text = head + names + content + '\n' + tail
+        text = head + names + content + '\n' + _scripts(doc, kept) + tail
         if len(text) <= limit:
             return text
     raise ValueError(f'{doc["template"]}: the pull request body exceeds {limit} characters.')
@@ -563,13 +611,19 @@ def summary_md(docs: Mapping[str, dict]) -> str:
 def write_plan(out: str | os.PathLike, doc: dict, snapshot: Snapshot) -> str:
     """Write plan.json, plan.md, pr.md and renames.tsv into ``out``.
 
-    Returns the sha256 of plan.json (``apply`` writes it into the commits).
+    Returns the sha256 of plan.json (``apply`` writes it into the commits). All four are
+    built before any is written, so an error (a pull request body too long) leaves no
+    partial plan.
     """
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(doc, indent=2, ensure_ascii=False) + '\n').encode()
+    texts = {
+        'plan.md': plan_md(doc, snapshot),
+        'pr.md': pr_md(doc),
+        'renames.tsv': dump_fragment(tuple(r) for r in doc['content']['rows']),
+    }
+    out.mkdir(parents=True, exist_ok=True)
     (out / 'plan.json').write_bytes(data)
-    (out / 'plan.md').write_text(plan_md(doc, snapshot))
-    (out / 'pr.md').write_text(pr_md(doc))
-    (out / 'renames.tsv').write_text(dump_fragment(tuple(r) for r in doc['content']['rows']))
+    for name, text in texts.items():
+        (out / name).write_text(text)
     return hashlib.sha256(data).hexdigest()

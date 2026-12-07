@@ -15,6 +15,7 @@ from click.testing import CliRunner
 from tfmanager.cli import cli
 from tfmanager.io import CommandError
 from tfmanager.migrate import apply as applying
+from tfmanager.migrate import report
 from tfmanager.migrate.apply import ApplyError, apply_plan, load_plan, verify_plan
 from tfmanager.migrate.report import PR_LIMIT, SCHEMA, blob_sha, pr_md
 from tfmanager.migrate.snapshot import load_checkout, load_v2_zip
@@ -137,6 +138,67 @@ def test_documents(plan):
     assert '... and 1 more file' in short
     with pytest.raises(ValueError, match='exceeds'):
         pr_md(doc, limit=100)
+
+
+def test_scripts(repo, git, tmp_path):
+    """plan.md and pr.md list the scripts, kept as they are, with the old names they use."""
+    assert _plan(repo, tmp_path / 'none').exit_code == 0
+    assert '## Scripts' not in (tmp_path / 'none' / T / 'plan.md').read_text()
+    (repo / 'scripts').mkdir()
+    (repo / 'scripts' / 'sidecar.py').write_text(f"path = '{SIDECAR}'\n")
+    (repo / 'scripts' / 'run.sh').write_text('python sidecar.py\n')
+    _commit_all(repo, git, 'Scripts')
+    assert _plan(repo, tmp_path / 'plans').exit_code == 0
+    doc, _ = load_plan(tmp_path / 'plans' / T / 'plan.json')
+    new = next(r['new'] for r in doc['names']['renames'] if r['old'] == SIDECAR)
+    assert doc['scripts'] == [
+        {'path': 'scripts/run.sh', 'read': True, 'names': []},
+        {
+            'path': 'scripts/sidecar.py',
+            'read': True,
+            'names': [{'line': 1, 'old': SIDECAR, 'new': new}],
+        },
+    ]
+    row = f'| `scripts/sidecar.py` | l.1 `{SIDECAR}` → `{new}` |'
+    for name in ('plan.md', 'pr.md'):
+        text = (tmp_path / 'plans' / T / name).read_text()
+        assert '## Scripts (kept as they are)' in text
+        assert row in text
+        assert '| `scripts/run.sh` | none found |' in text
+    # Scripts are not renamed, written or removed
+    assert not any(w['path'].startswith('scripts/') for w in doc['content']['writes'])
+    # Under smaller limits, pr.md loses the content rows, then the script rows (plan.md has
+    # them all). One script row is never shown here: with the line that counts the other
+    # file, the body is longer than with both rows.
+    counts, limit = [], PR_LIMIT
+    while True:
+        try:
+            body = pr_md(doc, limit=limit)
+        except ValueError:
+            break
+        content, scripts = body.split('## Scripts (kept as they are)')
+        scripts = scripts.split('\n## ')[0]
+        counts.append((content.split('## Content')[1].count('\n| `'), scripts.count('\n| `')))
+        limit = len(body) - 1
+    assert counts == [(2, 2), (1, 2), (0, 2), (0, 0)]
+    assert '\n... and 2 more files (plan.md lists them all).\n' in scripts
+    # The files that contain old names are the last to go
+    short = report._scripts(doc, shown=1)
+    assert row in short
+    assert 'run.sh' not in short
+    assert '\n... and 1 more file (plan.md lists them all).\n' in short
+
+
+def test_plan_all_or_nothing(repo, tmp_path, monkeypatch):
+    """A plan that fails while its documents are built writes none of them."""
+
+    def too_long(doc, limit=PR_LIMIT):
+        raise ValueError(f'{doc["template"]}: the pull request body exceeds {limit} characters.')
+
+    monkeypatch.setattr(report, 'pr_md', too_long)
+    result = _plan(repo, tmp_path / 'plans')
+    assert isinstance(result.exception, ValueError)
+    assert not (tmp_path / 'plans' / T).exists()
 
 
 def test_plan_deterministic(repo, plan, tmp_path):

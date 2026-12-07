@@ -87,8 +87,14 @@ The steps for a template ``tpl-X``, checked out at ``path/to/tpl-X``:
 3. **Review** ``plan.md``. A blocked plan lists its blocking findings under *Needs a
    decision*, most of them with a decision to complete and add to the config (`The
    config`_); *Notes* lists the findings that do not block. Then come the decisions of the
-   config that the plan used, the renames by rule, the diff of every file written, the diff
-   of ``.renames.tsv``, the strict validation before and after, and the impact on users.
+   config that the plan used, the renames by rule, the diff of every file written, the
+   files of ``scripts/``, the diff of ``.renames.tsv``, the strict validation before and
+   after, and the impact on users.
+
+   The migration leaves ``scripts/`` as it is: its scripts made the 1.x files and write
+   their names. *Scripts* (in ``plan.md`` and ``pr.md``) lists each of them with the names
+   it contains, as literal text, of files that the migration renames or removes, and their
+   new names. Names that a script builds when it runs are not checked.
 
 4. **Apply.**
 
