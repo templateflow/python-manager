@@ -183,6 +183,31 @@ def test_few_levels():
     assert 'TF714' in _codes(_img(fa), 'FA')
 
 
+def test_payload_read_once(monkeypatch):
+    """inspect holds one copy of the voxel data: large 4D probsegs take gigabytes."""
+    from nibabel.arrayproxy import ArrayProxy
+
+    reads = []
+    read = ArrayProxy._get_unscaled
+
+    def counted(self, *args, **kwargs):
+        reads.append(1)
+        return read(self, *args, **kwargs)
+
+    monkeypatch.setattr(ArrayProxy, '_get_unscaled', counted)
+    # Unscaled: the stored values are the data, read once for TF703 and TF712 to TF714
+    probseg = _ramp('float32') / np.prod(SHAPE)
+    assert 'TF703' in _codes(_img(probseg * 2), 'probseg', False)
+    assert len(reads) == 1
+    assert _codes(_img(_ramp())) == {}
+    assert len(reads) == 2
+    # Scaled: the stored values are released before the scaled values are read
+    scaled = _scaled(_ramp() * 97, 0.003)  # its helper reads the image it rewrites
+    reads.clear()
+    assert 'TF709' not in _codes(scaled)
+    assert len(reads) == 2
+
+
 def test_units():
     finding = _codes(_img(np.ones(SHAPE, dtype='int16'), units=None))['TF710']
     assert finding.fix == 'safe'

@@ -154,10 +154,11 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
         if axes != 'RAS':
             found.append(Finding('TF707', f'Axes {axes}, not RAS (fix: reorient).', 'safe'))
 
+    scaled = _scaled(img)
     stored = _stored(img)
     if stored.size and np.min(stored) == np.max(stored):
         found.append(Finding('TF712', f'Every voxel stores {stored.flat[0]}.'))
-    elif suffix not in LABELS and not _scaled(img):
+    elif suffix not in LABELS and not scaled:
         edges = _type_limits(stored)
         at_edges = int(np.isin(stored, edges).sum()) if edges else 0
         if at_edges:
@@ -183,8 +184,15 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
             )
 
     dtype = img.get_data_dtype()
+    data = None
+    if suffix in LABELS or anatomical or suffix == 'probseg':
+        # One payload in memory at a time: unscaled, the stored values are the data
+        if scaled:
+            del stored
+            data = np.asanyarray(img.dataobj)
+        else:
+            data = stored
     if suffix in LABELS or anatomical:
-        data = np.asanyarray(img.dataobj)
         integer = _integer_valued(data)
         if suffix in LABELS and integer:
             target = _label_dtype(data)
@@ -228,7 +236,6 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
                 )
 
     if suffix == 'probseg':
-        data = np.asanyarray(img.dataobj)
         low, high = float(np.nanmin(data)), float(np.nanmax(data))
         if low < -ATOL or high > 1 + ATOL:
             found.append(
