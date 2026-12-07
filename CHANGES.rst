@@ -1,3 +1,11 @@
+Unreleased
+==========
+The scripts of migrated templates in the migration plan.
+
+* ``plan.md`` and ``pr.md`` list the files of ``scripts/``, which the migration leaves as
+  they are, with the names of renamed or removed files that they contain as literal text,
+  and the new names (``plan.json``: ``scripts``).
+
 26.0.0rc6 (December 6, 2026)
 ============================
 Pages for atlases in migrated templates.

@@ -139,6 +139,35 @@ def test_documents(plan):
         pr_md(doc, limit=100)
 
 
+def test_scripts(repo, git, tmp_path):
+    """plan.md and pr.md list the scripts, kept as they are, with the old names they use."""
+    assert _plan(repo, tmp_path / 'none').exit_code == 0
+    assert '## Scripts' not in (tmp_path / 'none' / T / 'plan.md').read_text()
+    (repo / 'scripts').mkdir()
+    (repo / 'scripts' / 'sidecar.py').write_text(f"path = '{SIDECAR}'\n")
+    (repo / 'scripts' / 'run.sh').write_text('python sidecar.py\n')
+    _commit_all(repo, git, 'Scripts')
+    assert _plan(repo, tmp_path / 'plans').exit_code == 0
+    doc, _ = load_plan(tmp_path / 'plans' / T / 'plan.json')
+    new = next(r['new'] for r in doc['names']['renames'] if r['old'] == SIDECAR)
+    assert doc['scripts'] == [
+        {'path': 'scripts/run.sh', 'read': True, 'names': []},
+        {
+            'path': 'scripts/sidecar.py',
+            'read': True,
+            'names': [{'line': 1, 'old': SIDECAR, 'new': new}],
+        },
+    ]
+    row = f'| `scripts/sidecar.py` | l.1 `{SIDECAR}` → `{new}` |'
+    for name in ('plan.md', 'pr.md'):
+        text = (tmp_path / 'plans' / T / name).read_text()
+        assert '## Scripts (kept as they are)' in text
+        assert row in text
+        assert '| `scripts/run.sh` | none found |' in text
+    # Scripts are not renamed, written or removed
+    assert not any(w['path'].startswith('scripts/') for w in doc['content']['writes'])
+
+
 def test_plan_deterministic(repo, plan, tmp_path):
     assert _plan(repo, tmp_path / 'again').exit_code == 0
     for name in ('plan.json', 'plan.md', 'pr.md', 'renames.tsv'):

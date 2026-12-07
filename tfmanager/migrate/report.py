@@ -4,7 +4,8 @@
   ``tfmgr migrate apply`` needs, with the checkout: the inputs and their hashes, the base
   and the result (fingerprints, manifests, rows), the renames with the rules that fired,
   the files written (full text and git blob sha), the findings, the validation predicted,
-  and the titles and bodies of the two commits (``apply`` numbers them when it makes both);
+  the files of ``scripts/`` with the changed names they contain, and the titles and bodies
+  of the two commits (``apply`` numbers them when it makes both);
 * ``plan.md`` (:func:`plan_md`): the complete plan, for review, with the diff of every
   file written;
 * ``pr.md`` (:func:`pr_md`): the body of the template's pull request, which fits GitHub's
@@ -236,6 +237,14 @@ def document(
             'before': _issues(plan.before),
             'after': _issues(content.after),
         },
+        'scripts': [
+            {
+                'path': path,
+                'read': mentions is not None,
+                'names': [{'line': m.line, 'old': m.old, 'new': m.new} for m in mentions or ()],
+            }
+            for path, mentions in plan.scripts.items()
+        ],
         'commits': _messages(plan, version, date),
     }
 
@@ -400,6 +409,33 @@ def _validation(doc: dict) -> str:
     return out + '\n'
 
 
+def _scripts(doc: dict) -> str:
+    """The files of ``scripts/``: kept as they are, with the changed names they contain."""
+    scripts = doc.get('scripts') or []
+    if not scripts:
+        return ''
+
+    def name(m: dict) -> str:
+        new = 'removed (n/a row)' if m['new'] == NA else f'`{m["new"]}`'
+        return f'l.{m["line"]} `{m["old"]}` → {new}'
+
+    rows = [
+        [
+            f'`{s["path"]}`',
+            '<br>'.join(name(m) for m in s['names'])
+            if s['names']
+            else ('none found' if s['read'] else 'not read (annexed)'),
+        ]
+        for s in scripts
+    ]
+    return (
+        '## Scripts (kept as they are)\n\n'
+        + _table(['File', 'Old names it contains'], rows)
+        + '\nThe migration leaves `scripts/` as it is: the scripts write the names of '
+        'TemplateFlow 1.x. Names that a script builds when it runs are not checked.\n\n'
+    )
+
+
 def _apply(doc: dict) -> str:
     return (
         '## Apply\n\n```shell\n'
@@ -463,6 +499,7 @@ def plan_md(doc: dict, snapshot: Snapshot) -> str:
         out += '### Deleted\n\n' + ''.join(f'- `{p}`\n' for p in doc['content']['deleted']) + '\n'
     for h in doc['content']['hidden']:
         out += f'### `{h["path"]}`\n\n```\n{h["text"].rstrip()}\n```\n\n'
+    out += _scripts(doc)
     old_rows = dump_fragment(tuple(r) for r in doc['base']['rows'])
     new_rows = dump_fragment(tuple(r) for r in doc['content']['rows'])
     diff = _diff(old_rows, new_rows, '.renames.tsv')
@@ -498,7 +535,7 @@ def pr_md(doc: dict, limit: int = PR_LIMIT) -> str:
         )
         + '\n'
     )
-    tail = _validation(doc) + _impact(doc)
+    tail = _scripts(doc) + _validation(doc) + _impact(doc)
     writes = doc['content']['writes']
     kinds = {
         'new': 'new',
