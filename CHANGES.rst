@@ -13,6 +13,9 @@ sidecars.
   entity to ``None`` miss them.
 * The lookup tables of CerebrA (MNI152NLin2009cSym) and Goerzen2020 (Fischer344) name
   their hemisphere column ``hemisphere``, not ``hemi``.
+* ``tfmgr validate`` refuses a path that holds no template, with exit code 2: a template
+  directory must be named ``tpl-<label>``. Such a path (a worktree under another name)
+  passed with 0 errors, unchecked.
 
 26.0.0rc6 (December 6, 2026)
 ============================

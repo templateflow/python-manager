@@ -158,7 +158,7 @@ def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
     PATHS are template directories (tpl-<label>), Archive checkouts, or skeleton zips
     (default: the current directory). Exits with 1 if there are errors, 2 on usage errors.
     """
-    from .validate import render, summary, validate_path
+    from .validate import NoTemplateError, render, summary, validate_path
 
     issues, meta = [], {}
     try:
@@ -167,6 +167,8 @@ def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
                 path, mode=mode, level=level, archive=archive, trusted=trusted
             )
             issues += found
+    except NoTemplateError as exc:
+        raise click.UsageError(str(exc)) from exc
     except Exception as exc:  # an internal error must not read as "errors found"
         click.echo(f'tfmgr validate failed: {exc!r}', err=True)
         raise SystemExit(2) from exc

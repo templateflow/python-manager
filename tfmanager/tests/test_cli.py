@@ -55,3 +55,19 @@ def test_markdown_format(template):
 def test_usage_error_exit_2(tmp_path):
     result = CliRunner().invoke(cli, ['validate', str(tmp_path / 'missing')])
     assert result.exit_code == 2
+
+
+def test_no_template_exit_2(template, tmp_path):
+    """A template under another name (a worktree, say) is refused, not passed unchecked."""
+    other = template.rename(tmp_path / 'worktree')
+    result = CliRunner().invoke(cli, ['validate', str(other)])
+    assert result.exit_code == 2
+    assert 'No template at' in result.output
+    assert '0 errors' not in result.output
+    # An Archive checkout whose templates are not installed still gets its own checks
+    archive = tmp_path / 'archive'
+    (archive / f'tpl-{LABEL}').mkdir(parents=True)
+    (archive / '.gitmodules').write_text('')
+    result = CliRunner().invoke(cli, ['validate', str(archive), '--format', 'json'])
+    assert result.exit_code in (0, 1), result.output
+    assert {i['code'][:4] for i in json.loads(result.output)['issues']} <= {'TF80'}
