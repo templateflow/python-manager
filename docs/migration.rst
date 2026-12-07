@@ -461,8 +461,9 @@ the order T05, T01 to T03, T06, T04, T07, T10, T08, T09, then T11 with the flip.
 ``T11`` A 2.0.0 entry in CHANGES
     With the flip only: ``2.0.0 <date>`` at the top of ``CHANGES`` (``--date``, by default
     the day of the plan), with the renames and removals, the fields of
-    ``template_description.json`` that changed, the licenses and atlases, and the new files.
-    Older entries stay; a template without CHANGES gets one.
+    ``template_description.json`` that changed, the licenses and atlases, the files written
+    by hand over files of the template (``Rewritten``), and the new files. Older entries
+    stay; a template without CHANGES gets one.
 
 Findings
 --------

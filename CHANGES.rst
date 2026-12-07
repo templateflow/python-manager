@@ -1,7 +1,12 @@
 Unreleased
 ==========
-Warnings for damaged images.
+For the first templates after the pilot, and warnings for damaged images.
 
+* The 2.0.0 entry of CHANGES lists the files written by hand over files of the template
+  (``Rewritten: README.md.``); it listed only new files.
+* Config: MNI152NLin6Sym's ``ReferencesAndLinks`` point to the MNI page of the template
+  instead of FSL's former wiki page, which now redirects to FSL's documentation of its own,
+  asymmetric template.
 * New warnings for image content, each the mark of values lost when an image was written:
   TF712 (``constant-image``), every voxel stores the same value; TF713 (``type-limits``),
   voxels of an unscaled integer image at the limits of its type, where values that
