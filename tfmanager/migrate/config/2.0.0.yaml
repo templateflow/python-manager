@@ -568,11 +568,11 @@ tables:
         index: index
         name: structure
         abbreviation: abbreviation
-        hemi: hemi
+        hemisphere: hemi
         matter_type: Matter Type {Gray,White,Ventricular}
         region: region
       describe:
-        hemi:
+        hemisphere:
           Description: The hemisphere of the label (n/a when both hemispheres share it).
           Levels: {L: left, R: right}
         matter_type:
@@ -589,12 +589,12 @@ tables:
       columns:
         index: label
         name: name
-        hemi: hemi
+        hemisphere: hemi
         mindboggle_index: mindboggle mapping
         dice_kappa: dice/kappa
         notes: notes
       describe:
-        hemi:
+        hemisphere:
           Description: The hemisphere of the label.
           Levels: {L: left, R: right}
         mindboggle_index:
