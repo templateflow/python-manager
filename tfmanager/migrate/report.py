@@ -409,8 +409,12 @@ def _validation(doc: dict) -> str:
     return out + '\n'
 
 
-def _scripts(doc: dict) -> str:
-    """The files of ``scripts/``: kept as they are, with the changed names they contain."""
+def _scripts(doc: dict, shown: int | None = None) -> str:
+    """The files of ``scripts/``: kept as they are, with the changed names they contain.
+
+    ``shown`` keeps that many rows (pr.md, when its body is too long): first the files that
+    contain old names, then the others, each in path order.
+    """
     scripts = doc.get('scripts') or []
     if not scripts:
         return ''
@@ -419,6 +423,7 @@ def _scripts(doc: dict) -> str:
         new = 'removed (n/a row)' if m['new'] == NA else f'`{m["new"]}`'
         return f'l.{m["line"]} `{m["old"]}` → {new}'
 
+    kept = sorted(sorted(range(len(scripts)), key=lambda i: not scripts[i]['names'])[:shown])
     rows = [
         [
             f'`{s["path"]}`',
@@ -426,11 +431,13 @@ def _scripts(doc: dict) -> str:
             if s['names']
             else ('none found' if s['read'] else 'not read (annexed)'),
         ]
-        for s in scripts
+        for s in (scripts[i] for i in kept)
     ]
+    more = len(scripts) - len(rows)
     return (
         '## Scripts (kept as they are)\n\n'
         + _table(['File', 'Old names it contains'], rows)
+        + (f'\n... and {_n(more, "more file")} (plan.md lists them all).\n' if more else '')
         + '\nThe migration leaves `scripts/` as it is: the scripts write the names of '
         'TemplateFlow 1.x. Names that a script builds when it runs are not checked.\n\n'
     )
@@ -535,7 +542,7 @@ def pr_md(doc: dict, limit: int = PR_LIMIT) -> str:
         )
         + '\n'
     )
-    tail = _scripts(doc) + _validation(doc) + _impact(doc)
+    tail = _validation(doc) + _impact(doc)
     writes = doc['content']['writes']
     kinds = {
         'new': 'new',
@@ -544,12 +551,16 @@ def pr_md(doc: dict, limit: int = PR_LIMIT) -> str:
         'frozen': 'renamed, n/a row',
     }
     rows = [[f'`{w["path"]}`', kinds[w['kind']], ', '.join(w['by'])] for w in writes]
-    for shown in range(len(rows), -1, -1):
+    # Too long: the content table loses rows, then the scripts table (plan.md has them all)
+    scripts = len(doc.get('scripts') or [])
+    sizes = [(shown, None) for shown in range(len(rows), -1, -1)]
+    sizes += [(0, kept) for kept in range(scripts - 1, -1, -1)]
+    for shown, kept in sizes:
         more = len(rows) - shown
         content = '## Content\n\n' + _table(['File', 'Change', 'By'], rows[:shown])
         if more:
             content += f'\n... and {_n(more, "more file")} (plan.md lists them all).\n'
-        text = head + names + content + '\n' + tail
+        text = head + names + content + '\n' + _scripts(doc, kept) + tail
         if len(text) <= limit:
             return text
     raise ValueError(f'{doc["template"]}: the pull request body exceeds {limit} characters.')
@@ -600,13 +611,19 @@ def summary_md(docs: Mapping[str, dict]) -> str:
 def write_plan(out: str | os.PathLike, doc: dict, snapshot: Snapshot) -> str:
     """Write plan.json, plan.md, pr.md and renames.tsv into ``out``.
 
-    Returns the sha256 of plan.json (``apply`` writes it into the commits).
+    Returns the sha256 of plan.json (``apply`` writes it into the commits). All four are
+    built before any is written, so an error (a pull request body too long) leaves no
+    partial plan.
     """
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(doc, indent=2, ensure_ascii=False) + '\n').encode()
+    texts = {
+        'plan.md': plan_md(doc, snapshot),
+        'pr.md': pr_md(doc),
+        'renames.tsv': dump_fragment(tuple(r) for r in doc['content']['rows']),
+    }
+    out.mkdir(parents=True, exist_ok=True)
     (out / 'plan.json').write_bytes(data)
-    (out / 'plan.md').write_text(plan_md(doc, snapshot))
-    (out / 'pr.md').write_text(pr_md(doc))
-    (out / 'renames.tsv').write_text(dump_fragment(tuple(r) for r in doc['content']['rows']))
+    for name, text in texts.items():
+        (out / name).write_text(text)
     return hashlib.sha256(data).hexdigest()
