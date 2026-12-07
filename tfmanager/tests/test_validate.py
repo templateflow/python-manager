@@ -217,6 +217,19 @@ def test_local_path():
     assert 'TF320' in codes(tree)
 
 
+def test_entity_key():
+    """TF321: a sidecar key that is an entity; an error in 2.0, a warning before."""
+    table = f'{T}_atlas-X_dseg.json'
+    bad = '{"hemi": {"Description": "The hemisphere."}, "notes": {"Description": "Notes."}}'
+    for mode, severity in (('strict', 'error'), ('legacy', 'warning')):
+        issues = validate_template(make_tree(**{table: bad}), mode=mode)
+        assert [(i.severity, i.path, i.message) for i in issues if i.code == 'TF321'] == [
+            (severity, table, 'Keys that are entities: hemi.')
+        ]
+    good = bad.replace('"hemi"', '"hemisphere"')
+    assert 'TF321' not in codes(make_tree(**{table: good}))
+
+
 def test_readme():
     assert 'TF340' in codes(make_tree(**{'README.md': False}))
     assert 'TF341' in codes(make_tree(**{'README.md': '# Test\n\nTODO\n'}))

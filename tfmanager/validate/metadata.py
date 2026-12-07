@@ -104,6 +104,25 @@ def check_local_paths(ctx: Context):
             ctx.report('TF320', path, f'Contains a path starting with {found!r}.')
 
 
+@check('metadata')
+def check_entity_keys(ctx: Context):
+    """TF321: sidecar keys that are entities, which the client indexes as metadata."""
+    queried = {e.query for e in ctx.ruleset.entities.values()} | {'suffix', 'extension'}
+    for path in ctx.files:
+        if (
+            not path.endswith('.json')
+            or path == 'template_description.json'
+            or ctx.tree.is_annexed(path)
+        ):
+            continue
+        try:
+            data = json.loads(ctx.tree.read_bytes(path) or b'')
+        except ValueError:
+            continue  # TF300
+        if isinstance(data, dict) and (found := sorted(queried & set(data))):
+            ctx.report('TF321', path, f'Keys that are entities: {", ".join(found)}.')
+
+
 def _grid_keys(ctx: Context) -> tuple[set[str], dict[str, set[str]]]:
     """``res`` values of image files: all of them, and per cohort."""
     everywhere: set[str] = set()
