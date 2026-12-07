@@ -1415,7 +1415,9 @@ licenses:
         This brain atlas is distributed under the terms of the [Creative Commons Attribution
         4.0 International][license] license.
       evidence: [human/gin-dhcp-volumetric-atlas-groupwise-README.md, human/gin-doi-d2b353.html]
-      why: The GIN repository's README, LICENSE.md and DataCite record agree.
+      why: >-
+        The README, LICENSE.md and datacite.yml of the dHCP authors' GIN repository
+        (https://gin.g-node.org/BioMedIA/dhcp-volumetric-atlas-groupwise) agree.
       license_file: keep
     - id: fsLR
       template: tpl-fsLR
@@ -1625,7 +1627,10 @@ licenses:
       url: https://doi.org/10.12751/g-node.be5e62
       quote: 'name: "Creative Commons CC0 1.0 Universal"'
       evidence: [atlas-mni/gin-doi-CerebrA-datacite.yml, atlas-mni/gin-doi-CerebrA-LICENSE]
-      why: The GIN record; CerebrA derives from Mindboggle-101 labels (CC BY 4.0).
+      why: >-
+        The LICENSE and datacite.yml of the authors' GIN repository
+        (https://gin.g-node.org/anamanera/CerebrA); CerebrA derives from Mindboggle-101
+        labels (CC BY 4.0).
     - id: 6Asym-Buckner2011
       template: tpl-MNI152NLin6Asym
       atlas: Buckner2011
