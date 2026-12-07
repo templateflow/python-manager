@@ -426,7 +426,7 @@ TF711:
   fix: Replace the file with a valid NIfTI image.
 TF712:
   slug: constant-image
-  severity: warning
+  severity: error
   summary: Every voxel of the image has the same value, so the image holds no data.
   fix: Write the image again from its source; casting scaled values to an integer type can set every voxel to 0.
 TF713:

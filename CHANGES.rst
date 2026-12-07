@@ -1,19 +1,21 @@
 Unreleased
 ==========
-For the first templates after the pilot, and warnings for damaged images.
+For the first templates after the pilot, and checks for damaged images.
 
 * The 2.0.0 entry of CHANGES lists the files written by hand over files of the template
   (``Rewritten: README.md.``); it listed only new files.
 * Config: MNI152NLin6Sym's ``ReferencesAndLinks`` point to the MNI page of the template
   instead of FSL's former wiki page, which now redirects to FSL's documentation of its own,
   asymmetric template.
-* New warnings for image content, each the mark of values lost when an image was written:
-  TF712 (``constant-image``), every voxel stores the same value; TF713 (``type-limits``),
-  voxels of an unscaled integer image at the limits of its type, where values that
-  overflowed wrap and missing values (NaN) cast to an integer land; TF714 (``few-levels``),
-  an anatomical image with fewer than 128 distinct values, or fewer than 300 spread over a
-  range of at least twice their number, as when values are truncated to whole numbers.
-  Images of the Archive with these defects passed ``tfmgr validate`` until now.
+* New checks of image content, each the mark of values lost when an image was written.
+  An error, TF712 (``constant-image``): every voxel stores the same value, so the image
+  holds no data and ``tfmgr add`` refuses it, as it does an unreadable one (TF711). Two
+  warnings: TF713 (``type-limits``), voxels of an unscaled integer image at the limits of
+  its type, where values that overflowed wrap and missing values (NaN) cast to an integer
+  land; TF714 (``few-levels``), an anatomical image with fewer than 128 distinct values, or
+  fewer than 300 spread over a range of at least twice their number, as when values are
+  truncated to whole numbers. Images of the Archive with these defects passed
+  ``tfmgr validate`` until now.
 
 26.0.0rc7 (December 7, 2026)
 ============================
