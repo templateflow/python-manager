@@ -256,6 +256,19 @@ edits:
       The DOI 10.1101/2020.09.16.30005 is not registered (the DOI handle API answers 404):
       it lost its last digit. NMT v2's readme cites the SARM preprint as
       10.1101/2020.09.16.300053.
+  - id: MNI152NLin6Sym-links
+    template: tpl-MNI152NLin6Sym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1007/11866763_8
+        - >-
+          https://nist.mni.mcgill.ca/mni-icbm152-non-linear-6th-generation-symmetric-average-brain-stereotaxic-registration-model/
+    why: >-
+      https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases now redirects to the index of FSL's
+      documentation, whose datasets page describes FSL's MNI152 template, "the asymmetric
+      counterpart" of this one (checked 2026-12-07). The MNI page of this template, which
+      cites the same paper, replaces it (yours, 2026-12-07).
 
   # Cohort ages of the dhcp surface templates: postmenstrual weeks, not months
   - id: dhcpAsym-ages

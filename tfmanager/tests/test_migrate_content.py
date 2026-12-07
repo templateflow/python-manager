@@ -268,6 +268,17 @@ def test_flip():
     assert 'TF340' in {i.code for i in p.content.after}
 
 
+def test_rewritten():
+    """A file written by hand over one of the template is listed as rewritten, not new."""
+    files = {f'{T}_res-01_T1w.nii.gz': None, 'README.md': '# Old\n'}
+    p = plan(template(files), authored={'README.md': README})
+    changes = p.content.files['CHANGES'].decode()
+    assert '  - Rewritten: README.md.' in changes and 'New files' not in changes
+    p = plan(template({**files, 'README.md': README.decode()}), authored={'README.md': README})
+    assert 'README.md' not in p.content.writes
+    assert 'Rewritten' not in p.content.files['CHANGES'].decode()
+
+
 def test_authored_and_date():
     snap = template({f'{T}_res-01_T1w.nii.gz': None})
     with pytest.raises(ValueError, match='annexed'):

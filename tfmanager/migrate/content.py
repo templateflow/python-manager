@@ -33,7 +33,7 @@ import json
 import re
 import textwrap
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from ..add import normalize_reference
@@ -376,6 +376,7 @@ def changes_entry(
     references: list[str],
     edited: dict[str, list[str]],
     created: list[str],
+    rewritten: Sequence[str] = (),
     licenses: str | None = None,
     atlases: str | None = None,
 ) -> str:
@@ -416,6 +417,8 @@ def changes_entry(
         items.append(f'References to renamed files follow the new names in {files}.')
     for path, keys in sorted(edited.items()):
         items.append(f'{path.rpartition("/")[2]}: {", ".join(keys)} corrected.')
+    if rewritten:
+        items.append(f'Rewritten: {", ".join(rewritten)}.')
     if created:
         items.append(f'New files: {", ".join(created)}.')
     lines = [f'{version} {date}']
@@ -584,6 +587,12 @@ def plan_content(
                 p
                 for p in work.files
                 if p not in work.base and p != 'CHANGES' and p not in t07 | t04
+            ),
+            # Files written by hand over files of the template
+            rewritten=sorted(
+                p
+                for p, codes in work.done.items()
+                if 'T10' in codes and p in work.base and work.files.get(p) != work.base[p]
             ),
             licenses=licensing,
             atlases=atlases,
