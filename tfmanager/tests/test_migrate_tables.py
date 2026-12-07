@@ -213,15 +213,19 @@ def test_headerless_and_hemispheres():
         header=('Left', 'Right', 'structure'),
         why='Left and right.',
         split_hemi={'L': 'Left', 'R': 'Right'},
-        columns={'index': 'index', 'name': 'structure', 'hemi': 'hemi'},
+        # The split gives a column hemi; the table calls it hemisphere (hemi is an entity)
+        columns={'index': 'index', 'name': 'structure', 'hemisphere': 'hemi'},
         describe={
-            'hemi': {'Description': 'The hemisphere.', 'Levels': {'L': 'left', 'R': 'right'}}
+            'hemisphere': {
+                'Description': 'The hemisphere.',
+                'Levels': {'L': 'left', 'R': 'right'},
+            }
         },
     )
     p = plan(snap, replace(CONFIG, layouts=(headerless, split)))
     assert table(p, d99) == [['index', 'name'], ['2', '8Bm'], ['10', 'v23a b']]
     assert table(p, lr) == [
-        ['index', 'name', 'hemi'],
+        ['index', 'name', 'hemisphere'],
         ['2', 'CC', 'n/a'],
         ['5', 'Caudate', 'L'],
         ['6', 'Caudate', 'R'],
@@ -229,7 +233,8 @@ def test_headerless_and_hemispheres():
     again = replace(snap, entries=p.entries(snap))
     config = replace(CONFIG, layouts=(headerless, split))
     assert plan(again, config).content.writes == {}
-    assert json.loads(p.content.files['tpl-Test_atlas-F_dseg.json'])['hemi']['Levels'] == {
+    sidecar = json.loads(p.content.files['tpl-Test_atlas-F_dseg.json'])
+    assert sidecar['hemisphere']['Levels'] == {
         'L': 'left',
         'R': 'right',
     }

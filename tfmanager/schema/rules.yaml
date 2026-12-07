@@ -182,6 +182,12 @@ TF320:
   severity: warning
   summary: The JSON file contains a path of the author's computer.
   fix: Replace it with a path relative to the template, or remove it.
+TF321:
+  slug: entity-key
+  severity: error
+  legacy: warning
+  summary: "A key of the JSON sidecar is the name of an entity (`hemi`, `label`, `desc`, ...): the client indexes it as metadata of every file the sidecar applies to, so queries that set that entity to `None` miss them."
+  fix: Rename the key, and the table column it describes (e.g. `hemisphere` for `hemi`).
 TF330:
   slug: resolution-mismatch
   severity: error
