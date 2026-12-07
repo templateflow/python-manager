@@ -1,3 +1,13 @@
+Unreleased
+==========
+For the first templates after the pilot.
+
+* The 2.0.0 entry of CHANGES lists the files written by hand over files of the template
+  (``Rewritten: README.md.``); it listed only new files.
+* Config: MNI152NLin6Sym's ``ReferencesAndLinks`` point to the MNI page of the template
+  instead of FSL's former wiki page, which now redirects to FSL's documentation of its own,
+  asymmetric template.
+
 26.0.0rc7 (December 7, 2026)
 ============================
 The scripts of migrated templates in the migration plan, a check of the keys of sidecars,
