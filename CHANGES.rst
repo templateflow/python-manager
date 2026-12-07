@@ -1,6 +1,7 @@
-Unreleased
-==========
-For the first templates after the pilot, and checks for damaged images.
+26.0.0rc8 (December 7, 2026)
+============================
+Checks for damaged images (TF712 to TF714), the files written by hand in the 2.0.0 entry of
+CHANGES, and MNI152NLin6Sym's links: for the first templates after the pilot.
 
 * The 2.0.0 entry of CHANGES lists the files written by hand over files of the template
   (``Rewritten: README.md.``); it listed only new files.
