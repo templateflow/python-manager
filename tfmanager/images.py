@@ -1,4 +1,4 @@
-"""Problems of NIfTI images (TF702-TF710) and their fixes (``tfmgr sanitize``).
+"""Problems of NIfTI images (TF702-TF714) and their fixes (``tfmgr sanitize``).
 
 Each problem has a TF7xx code and, when tfmgr can correct it, a fix that is either
 *safe* (data values and world coordinates are preserved: ``--fix``) or *unsafe*
@@ -20,6 +20,15 @@ MAX_OBLIQUITY = 1e-2
 #: Suffixes whose values are labels (stored as unsigned integers)
 LABELS = ('dseg', 'mask')
 INT16 = np.iinfo(np.int16)
+#: Anatomical images with fewer distinct values hold values truncated to whole numbers (TF714)
+FEW_LEVELS = 128
+#: ... and so do those with fewer, spread over a range of at least twice their number
+#: (values truncated, then rescaled); 8-bit images have up to 256 values without gaps
+SPARSE_LEVELS = 300
+#: TF714 counts samples first: the central box leaves out this fraction at each end of an axis
+SAMPLE_MARGIN = 0.2
+#: ... and its voxels are drawn in rungs of a tenth, up to this many, before the whole image
+SAMPLE_RUNGS = 4
 
 
 @dataclass(frozen=True)
@@ -61,6 +70,66 @@ def _label_dtype(data):
         if high <= np.iinfo(dtype).max:
             return np.dtype(dtype)
     return None
+
+
+def _stored(img):
+    """The values as stored on disk, before any scaling (``scl_slope``, ``scl_inter``)."""
+    proxy = img.dataobj
+    return np.asanyarray(proxy.get_unscaled() if hasattr(proxy, 'get_unscaled') else proxy)
+
+
+def _scaled(img) -> bool:
+    """Whether the stored values are scaled (``scl_slope`` other than 1, or ``scl_inter``)."""
+    proxy = img.dataobj
+    if hasattr(proxy, 'slope'):
+        slope, inter = float(proxy.slope), float(proxy.inter)
+    else:
+        slope, inter = img.header.get_slope_inter()
+    return slope not in (None, 1.0) or inter not in (None, 0.0)
+
+
+def _type_limits(stored) -> list:
+    """The limits of an integer type that wrapped or cast values land on (TF713).
+
+    The minimum of a signed type (a value below it wraps there; NaN cast to int16 is -32768)
+    and the maximum of a type wider than 8 bits (255 is an ordinary value of 8-bit images).
+    """
+    if stored.dtype.kind not in 'iu':
+        return []
+    info = np.iinfo(stored.dtype)
+    edges = [int(info.min)] if stored.dtype.kind == 'i' else []
+    if stored.dtype.itemsize > 1:
+        edges.append(int(info.max))
+    return edges
+
+
+def _levels(values):
+    """The distinct finite values of an array, sorted."""
+    distinct = np.unique(values)
+    return distinct[np.isfinite(distinct)] if distinct.dtype.kind == 'f' else distinct
+
+
+def _few_levels(stored):
+    """The distinct finite values of ``stored``, or ``None`` if a sample has SPARSE_LEVELS.
+
+    Counting every voxel sorts a copy of the image, so random samples of its central box
+    (the middle 60% of each axis) go first: a tenth of the box's voxels, then a tenth more,
+    up to SAMPLE_RUNGS tenths. A sample with SPARSE_LEVELS distinct values proves the image
+    has as many, and TF714 cannot apply; otherwise every voxel is counted. The seed is fixed,
+    so a file always gives the same findings.
+    """
+    box = stored[
+        tuple(slice(int(n * SAMPLE_MARGIN), n - int(n * SAMPLE_MARGIN)) for n in stored.shape)
+    ]
+    rung = np.random.default_rng(0).integers(0, 10, size=box.shape, dtype=np.uint8)
+    seen = _levels(box[rung == 0])
+    for tenth in range(1, SAMPLE_RUNGS):
+        if seen.size >= SPARSE_LEVELS:
+            return None
+        seen = np.union1d(seen, _levels(box[rung == tenth]))
+    if seen.size >= SPARSE_LEVELS:
+        return None
+    return _levels(stored)
 
 
 def payload_problem(path, img) -> str | None:
@@ -118,9 +187,45 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
         if axes != 'RAS':
             found.append(Finding('TF707', f'Axes {axes}, not RAS (fix: reorient).', 'safe'))
 
+    scaled = _scaled(img)
+    stored = _stored(img)
+    if stored.size and np.min(stored) == np.max(stored):
+        found.append(Finding('TF712', f'Every voxel stores {stored.flat[0]}.'))
+    elif suffix not in LABELS and not scaled:
+        edges = _type_limits(stored)
+        at_edges = int(np.isin(stored, edges).sum()) if edges else 0
+        if at_edges:
+            found.append(
+                Finding(
+                    'TF713',
+                    f'{at_edges} voxels at the limits of {stored.dtype} '
+                    f'({" or ".join(map(str, edges))}): wrapped or cast values.',
+                )
+            )
+    values = _few_levels(stored) if anatomical and stored.size else None
+    if values is not None:
+        span = float(values[-1]) - float(values[0]) if values.size else 0.0
+        if 1 < values.size < FEW_LEVELS or (
+            1 < values.size < SPARSE_LEVELS and span >= 2 * values.size
+        ):
+            found.append(
+                Finding(
+                    'TF714',
+                    f'{values.size} distinct values, from {values[0]:g} to {values[-1]:g}: '
+                    'values truncated to whole numbers.',
+                )
+            )
+
     dtype = img.get_data_dtype()
+    data = None
+    if suffix in LABELS or anatomical or suffix == 'probseg':
+        # One payload in memory at a time: unscaled, the stored values are the data
+        if scaled:
+            del stored
+            data = np.asanyarray(img.dataobj)
+        else:
+            data = stored
     if suffix in LABELS or anatomical:
-        data = np.asanyarray(img.dataobj)
         integer = _integer_valued(data)
         if suffix in LABELS and integer:
             target = _label_dtype(data)
@@ -164,7 +269,6 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
                 )
 
     if suffix == 'probseg':
-        data = np.asanyarray(img.dataobj)
         low, high = float(np.nanmin(data)), float(np.nanmax(data))
         if low < -ATOL or high > 1 + ATOL:
             found.append(

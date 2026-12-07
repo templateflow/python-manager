@@ -424,6 +424,21 @@ TF711:
   severity: error
   summary: The image cannot be read (empty, truncated, or not a NIfTI file).
   fix: Replace the file with a valid NIfTI image.
+TF712:
+  slug: constant-image
+  severity: error
+  summary: Every voxel of the image has the same value, so the image holds no data.
+  fix: Write the image again from its source; casting scaled values to an integer type can set every voxel to 0.
+TF713:
+  slug: type-limits
+  severity: warning
+  summary: Voxels of an unscaled integer image sit at the limits of its data type, where values that overflowed wrap and missing values (NaN) cast to an integer land.
+  fix: Write the image again from its source, as int16 with a scaling slope (scl_slope) or as float32.
+TF714:
+  slug: few-levels
+  severity: warning
+  summary: An anatomical image has fewer than 128 distinct values, or fewer than 300 spread over a range of at least twice their number, as when values are truncated to whole numbers.
+  fix: Write the image again from its source, as int16 with a scaling slope (scl_slope) or as float32.
 TF801:
   slug: templates-table
   severity: error
