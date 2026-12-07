@@ -1,7 +1,7 @@
-Unreleased
-==========
-The scripts of migrated templates in the migration plan, and a check of the keys of
-sidecars.
+26.0.0rc7 (December 7, 2026)
+============================
+The scripts of migrated templates in the migration plan, a check of the keys of sidecars,
+and a ``tfmgr validate`` that refuses a path without templates.
 
 * ``plan.md`` and ``pr.md`` list the files of ``scripts/``, which the migration leaves as
   they are, with the names of renamed or removed files that they contain as literal text,
