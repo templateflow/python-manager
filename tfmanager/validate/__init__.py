@@ -21,12 +21,17 @@ from .report import render, summary
 
 __all__ = [
     'Issue',
+    'NoTemplateError',
     'check_archive',
     'render',
     'summary',
     'validate_path',
     'validate_template',
 ]
+
+
+class NoTemplateError(ValueError):
+    """:func:`validate_path` found nothing to check at the path."""
 
 
 def validate_template(tree: Tree, mode: str = 'auto', level: str = 'metadata') -> list[Issue]:
@@ -76,18 +81,29 @@ def validate_path(
     archive: bool | None = None,
     trusted: bool = False,
 ) -> tuple[list[Issue], dict]:
-    """Validate the templates at ``path`` (and the Archive, if ``path`` is one)."""
+    """Validate the templates at ``path`` (and the Archive, if ``path`` is one).
+
+    Raises :class:`NoTemplateError` when ``path`` holds no template and no Archive is
+    checked: a template directory must be named ``tpl-<label>``.
+    """
     path = Path(path)
-    issues: list[Issue] = []
-    modes = set()
-    for tree in trees(path, trusted=trusted):
-        ctx = Context(tree=tree, mode=mode, level=level)
-        modes.add(ctx.mode)
-        issues += run_checks(ctx)
+    found = trees(path, trusted=trusted)
     is_archive = (
         path.is_dir() and (path / '.gitmodules').exists() and not path.name.startswith('tpl-')
     )
-    if archive or (archive is None and is_archive):
+    with_archive = archive or (archive is None and is_archive)
+    if not found and not with_archive:
+        raise NoTemplateError(
+            f'No template at {path}: give a template directory named tpl-<label>, a '
+            'directory that holds them (an Archive checkout), or a skeleton zip.'
+        )
+    issues: list[Issue] = []
+    modes = set()
+    for tree in found:
+        ctx = Context(tree=tree, mode=mode, level=level)
+        modes.add(ctx.mode)
+        issues += run_checks(ctx)
+    if with_archive:
         issues += check_archive(path, legacy=archive_is_legacy(path, mode))
     meta = {
         'ruleset': load_ruleset().version,

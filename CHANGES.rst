@@ -6,6 +6,9 @@ The scripts of migrated templates in the migration plan.
   they are, with the names of renamed or removed files that they contain as literal text,
   and the new names (``plan.json``: ``scripts``).
 * The config's license notes for CerebrA and dhcpVol name the authors' GIN repositories.
+* ``tfmgr validate`` refuses a path that holds no template, with exit code 2: a template
+  directory must be named ``tpl-<label>``. Such a path (a worktree under another name)
+  passed with 0 errors, unchecked.
 
 26.0.0rc6 (December 6, 2026)
 ============================
