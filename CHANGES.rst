@@ -1,3 +1,9 @@
+Unreleased
+==========
+
+* Config: MNIInfant's ``Authors`` are those of the paper the MNI asks users to cite
+  (Fonov et al. 2009), and its ``RRID`` goes: it was the record of the ICBM 2009 atlases.
+
 26.0.0rc8 (December 7, 2026)
 ============================
 Checks for damaged images (TF712 to TF714), the files written by hand in the 2.0.0 entry of

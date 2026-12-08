@@ -438,6 +438,27 @@ edits:
       its label 1 lies on gray structures, 2 on white matter and 3 on the ventricles
       (checked 2026-12-05, see tables.sources WHS-tissues).
 
+  # MNIInfant (fact sheet of 2026-12-08)
+  - id: MNIInfant-authors
+    template: tpl-MNIInfant
+    path: template_description.json
+    set:
+      Authors: [Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL]
+    why: >-
+      Authors were those of Fonov et al. 2011 (doi 10.1016/j.neuroimage.2010.07.033), the
+      paper of the atlases from 4.5 to 18.5 years. The MNI asks users of these infant
+      atlases to cite Fonov et al. 2009 (doi 10.1016/S1053-8119(09)70884-5), as the
+      template's ReferencesAndLinks do: the authors of that record on Crossref (yours,
+      2026-12-08).
+  - id: MNIInfant-rrid
+    template: tpl-MNIInfant
+    path: template_description.json
+    remove: [RRID]
+    why: >-
+      SCR_008796 is the record of "ICBM 152 Nonlinear atlases version 2009" (SciCrunch,
+      retrieved 2026-12-08), not of these atlases; no RRID was found for them (yours,
+      2026-12-08).
+
 # Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
 # abbreviation, color, mapping), and what the extra columns they keep mean (written in the
 # table's JSON sidecar). Tables of BIDS columns only need no layout: T01 fixes their format
