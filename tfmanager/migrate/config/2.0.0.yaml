@@ -438,7 +438,7 @@ edits:
       its label 1 lies on gray structures, 2 on white matter and 3 on the ventricles
       (checked 2026-12-05, see tables.sources WHS-tissues).
 
-  # MNIInfant (fact sheet of 2026-12-08)
+  # NIHPD atlases: MNIInfant (fact sheet of 2026-12-08) and MNIPediatricAsym
   - id: MNIInfant-authors
     template: tpl-MNIInfant
     path: template_description.json
@@ -453,10 +453,22 @@ edits:
   - id: MNIInfant-rrid
     template: tpl-MNIInfant
     path: template_description.json
-    remove: [RRID]
+    set:
+      RRID: RRID:SCR_008795
     why: >-
-      SCR_008796 is the record of "ICBM 152 Nonlinear atlases version 2009" (SciCrunch,
-      retrieved 2026-12-08), not of these atlases; no RRID was found for them (yours,
+      SCR_008796 is the record of "ICBM 152 Nonlinear atlases version 2009"; SCR_008795 is
+      that of "NIHPD Objective 2 atlases (birth - 4.5 years)", these atlases, with the MNI's
+      NIHPD-obj2 page as its landing page (SciCrunch resolver, retrieved 2026-12-08; yours,
+      2026-12-08).
+  - id: MNIPediatricAsym-rrid
+    template: tpl-MNIPediatricAsym
+    path: template_description.json
+    set:
+      RRID: RRID:SCR_008794
+    why: >-
+      SCR_008796 is the record of "ICBM 152 Nonlinear atlases version 2009"; SCR_008794 is
+      that of "NIHPD Objective 1 atlases (4.5 - 18.5y)", these atlases, with the MNI's
+      NIHPD-obj1 page as its landing page (SciCrunch resolver, retrieved 2026-12-08; yours,
       2026-12-08).
 
   # ICBM 2009a asymmetric and 2009b (claim check of 2026-12-08)
