@@ -1,6 +1,7 @@
-Unreleased
-==========
-Names with placeholders and pieces of old names in the scripts of migrated templates.
+26.0.0rc9 (December 8, 2026)
+============================
+Names that scripts build at run time from old names, and the metadata of the NIHPD and ICBM
+2009a/b templates: for the second batch of migrations.
 
 * The files of ``scripts/`` in ``plan.md`` and ``pr.md`` also list names with placeholders
   (``{...}``, ``%s``, ``$var``, ``*``) that match old names and not their new names, as
