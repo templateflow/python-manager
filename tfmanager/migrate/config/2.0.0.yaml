@@ -438,6 +438,77 @@ edits:
       its label 1 lies on gray structures, 2 on white matter and 3 on the ventricles
       (checked 2026-12-05, see tables.sources WHS-tissues).
 
+  # NIHPD atlases: MNIInfant (fact sheet of 2026-12-08) and MNIPediatricAsym
+  - id: MNIInfant-authors
+    template: tpl-MNIInfant
+    path: template_description.json
+    set:
+      Authors: [Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL]
+    why: >-
+      Authors were those of Fonov et al. 2011 (doi 10.1016/j.neuroimage.2010.07.033), the
+      paper of the atlases from 4.5 to 18.5 years. The MNI asks users of these infant
+      atlases to cite Fonov et al. 2009 (doi 10.1016/S1053-8119(09)70884-5), as the
+      template's ReferencesAndLinks do: the authors of that record on Crossref (yours,
+      2026-12-08).
+  - id: MNIInfant-rrid
+    template: tpl-MNIInfant
+    path: template_description.json
+    set:
+      RRID: RRID:SCR_008795
+    why: >-
+      SCR_008796 is the record of "ICBM 152 Nonlinear atlases version 2009"; SCR_008795 is
+      that of "NIHPD Objective 2 atlases (birth - 4.5 years)", these atlases, with the MNI's
+      NIHPD-obj2 page as its landing page (SciCrunch resolver, retrieved 2026-12-08; yours,
+      2026-12-08).
+  - id: MNIPediatricAsym-rrid
+    template: tpl-MNIPediatricAsym
+    path: template_description.json
+    set:
+      RRID: RRID:SCR_008794
+    why: >-
+      SCR_008796 is the record of "ICBM 152 Nonlinear atlases version 2009"; SCR_008794 is
+      that of "NIHPD Objective 1 atlases (4.5 - 18.5y)", these atlases, with the MNI's
+      NIHPD-obj1 page as its landing page (SciCrunch resolver, retrieved 2026-12-08; yours,
+      2026-12-08).
+
+  # ICBM 2009a asymmetric and 2009b (claim check of 2026-12-08)
+  - id: MNI152NLin2009aAsym-links
+    template: tpl-MNI152NLin2009aAsym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which the MNI's 2009a asymmetric package does not include (NIST page
+      of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+  - id: MNI152NLin2009bAsym-links
+    template: tpl-MNI152NLin2009bAsym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which the MNI's 2009b asymmetric package does not include (NIST page
+      of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+  - id: MNI152NLin2009bSym-links
+    template: tpl-MNI152NLin2009bSym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which the MNI's 2009b symmetric package does not include (NIST page
+      of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+
 # Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
 # abbreviation, color, mapping), and what the extra columns they keep mean (written in the
 # table's JSON sidecar). Tables of BIDS columns only need no layout: T01 fixes their format

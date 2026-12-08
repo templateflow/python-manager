@@ -404,7 +404,7 @@ def test_archive(archive):
         'T03': 4,
         'T04': 22,
         'T05': 7,
-        'T06': 27,
+        'T06': 26,  # MNIInfant: its edits leave nothing to T06
         'T07': 82,
         'T08': 49,
         'T11': 6,

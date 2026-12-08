@@ -7,6 +7,14 @@ Names with placeholders and pieces of old names in the scripts of migrated templ
   when a script builds ``desc-{out_desc}_dseg.tsv``, and pieces of old names that no new
   name has (``atlas-v3``, ``dparc``), with what the renames make of them (``plan.json``:
   ``kind`` and ``names`` of each such mention). Names written in full are listed as before.
+* Config: MNIInfant's ``Authors`` are those of the paper the MNI asks users to cite
+  (Fonov et al. 2009).
+* Config: the ``RRID`` of MNIInfant and of MNIPediatricAsym was SciCrunch's record of the
+  ICBM 2009 atlases. They become the records of the NIHPD atlases: ``RRID:SCR_008795``
+  (Objective 2, birth to 4.5 years) and ``RRID:SCR_008794`` (Objective 1, 4.5 to 18.5 years).
+* Config: MNI152NLin2009aAsym, MNI152NLin2009bAsym and MNI152NLin2009bSym drop ANIMAL+INSECT
+  (Collins et al. 1999) from ``ReferencesAndLinks``: it is the reference of the lobe atlas,
+  which the MNI's packages of these templates do not include.
 
 26.0.0rc8 (December 7, 2026)
 ============================
