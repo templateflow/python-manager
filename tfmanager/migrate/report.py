@@ -4,7 +4,7 @@
   ``tfmgr migrate apply`` needs, with the checkout: the inputs and their hashes, the base
   and the result (fingerprints, manifests, rows), the renames with the rules that fired,
   the files written (full text and git blob sha), the findings, the validation predicted,
-  the files of ``scripts/`` with the changed names they contain, and the titles and bodies
+  the files of ``scripts/`` with the text that refers to changed files, and the titles and bodies
   of the two commits (``apply`` numbers them when it makes both);
 * ``plan.md`` (:func:`plan_md`): the complete plan, for review, with the diff of every
   file written;
@@ -27,6 +27,7 @@ from .config import Config
 from .engine import Plan
 from .names import V2_ONLY, rows_of
 from .renames import dump_fragment
+from .scripts import NAME, PATTERN, PIECE, Mention
 from .snapshot import NA, Snapshot
 
 SCHEMA = 'tfmanager.migration-plan/1'
@@ -241,7 +242,7 @@ def document(
             {
                 'path': path,
                 'read': mentions is not None,
-                'names': [{'line': m.line, 'old': m.old, 'new': m.new} for m in mentions or ()],
+                'names': [_mention(m) for m in mentions or ()],
             }
             for path, mentions in plan.scripts.items()
         ],
@@ -409,6 +410,14 @@ def _validation(doc: dict) -> str:
     return out + '\n'
 
 
+def _mention(m: Mention) -> dict:
+    """A mention of plan.json: ``kind`` and ``names`` only for patterns and pieces."""
+    out = {'line': m.line, 'old': m.old, 'new': m.new}
+    if m.kind != NAME:
+        out |= {'kind': m.kind, 'names': [list(pair) for pair in m.names]}
+    return out
+
+
 def _scripts(doc: dict, shown: int | None = None) -> str:
     """The files of ``scripts/``: kept as they are, with the changed names they contain.
 
@@ -419,9 +428,27 @@ def _scripts(doc: dict, shown: int | None = None) -> str:
     if not scripts:
         return ''
 
+    def renamed(new: str) -> str:
+        return 'removed (n/a row)' if new == NA else f'`{new}`'
+
     def name(m: dict) -> str:
-        new = 'removed (n/a row)' if m['new'] == NA else f'`{m["new"]}`'
-        return f'l.{m["line"]} `{m["old"]}` → {new}'
+        kind, line = m.get('kind', NAME), f'l.{m["line"]}'
+        if kind == PATTERN:
+            (old, new), count = m['names'][0], len(m['names'])
+            first = f'`{old}` → {renamed(new)}'
+            if count == 1:
+                return f'{line} builds 1 old name: {first}'
+            return f'{line} builds {count} old names, e.g. {first}'
+        if kind == PIECE:
+            news = [n for n in m['new'].split(' or ') if n != NA]
+            if not news:
+                old, new = m['names'][0]
+                return f'{line} `{m["old"]}` (in no new name; e.g. `{old}` → `{new}`)'
+            dropped = ', or dropped' if NA in m['new'].split(' or ') else ''
+            return (
+                f'{line} `{m["old"]}` (renamed to {" or ".join(f"`{n}`" for n in news)}{dropped})'
+            )
+        return f'{line} `{m["old"]}` → {renamed(m["new"])}'
 
     kept = sorted(sorted(range(len(scripts)), key=lambda i: not scripts[i]['names'])[:shown])
     rows = [
@@ -436,10 +463,13 @@ def _scripts(doc: dict, shown: int | None = None) -> str:
     more = len(scripts) - len(rows)
     return (
         '## Scripts (kept as they are)\n\n'
-        + _table(['File', 'Old names it contains'], rows)
+        + _table(['File', 'Old names it contains or builds'], rows)
         + (f'\n... and {_n(more, "more file")} (plan.md lists them all).\n' if more else '')
         + '\nThe migration leaves `scripts/` as it is: the scripts write the names of '
-        'TemplateFlow 1.x. Names that a script builds when it runs are not checked.\n\n'
+        'TemplateFlow 1.x. Besides names in full, the table lists names with placeholders '
+        '(`{...}`, `%s`, `$var`, `*`) that match old names and not their new names, and '
+        'pieces of old names that no new name has. Names put together in other ways are not '
+        'checked.\n\n'
     )
 
 

@@ -1,6 +1,12 @@
 Unreleased
 ==========
+Names with placeholders and pieces of old names in the scripts of migrated templates.
 
+* The files of ``scripts/`` in ``plan.md`` and ``pr.md`` also list names with placeholders
+  (``{...}``, ``%s``, ``$var``, ``*``) that match old names and not their new names, as
+  when a script builds ``desc-{out_desc}_dseg.tsv``, and pieces of old names that no new
+  name has (``atlas-v3``, ``dparc``), with what the renames make of them (``plan.json``:
+  ``kind`` and ``names`` of each such mention). Names written in full are listed as before.
 * Config: MNIInfant's ``Authors`` are those of the paper the MNI asks users to cite
   (Fonov et al. 2009), and its ``RRID`` goes: it was the record of the ICBM 2009 atlases.
 * Config: MNI152NLin2009aAsym, MNI152NLin2009bAsym and MNI152NLin2009bSym drop ANIMAL+INSECT
