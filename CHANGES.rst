@@ -1,3 +1,13 @@
+Unreleased
+==========
+Names with placeholders and pieces of old names in the scripts of migrated templates.
+
+* The files of ``scripts/`` in ``plan.md`` and ``pr.md`` also list names with placeholders
+  (``{...}``, ``%s``, ``$var``, ``*``) that match old names and not their new names, as
+  when a script builds ``desc-{out_desc}_dseg.tsv``, and pieces of old names that no new
+  name has (``atlas-v3``, ``dparc``), with what the renames make of them (``plan.json``:
+  ``kind`` and ``names`` of each such mention). Names written in full are listed as before.
+
 26.0.0rc8 (December 7, 2026)
 ============================
 Checks for damaged images (TF712 to TF714), the files written by hand in the 2.0.0 entry of

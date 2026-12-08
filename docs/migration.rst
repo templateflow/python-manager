@@ -92,9 +92,19 @@ The steps for a template ``tpl-X``, checked out at ``path/to/tpl-X``:
    after, and the impact on users.
 
    The migration leaves ``scripts/`` as it is: its scripts made the 1.x files and write
-   their names. *Scripts* (in ``plan.md`` and ``pr.md``) lists each of them with the names
-   it contains, as literal text, of files that the migration renames or removes, and their
-   new names. Names that a script builds when it runs are not checked.
+   their names. *Scripts* (in ``plan.md`` and ``pr.md``) lists each of them with what, in
+   its lines, refers to files that the migration renames or removes:
+
+   * names of such files, as literal text, with their new names;
+   * names with placeholders (``{...}``, ``%s``, ``$var``, ``${var}``, ``*``) that a script
+     fills in when it runs: listed when one matches the old name of a renamed file and not
+     its new name, or the old name of a removed file and no name of the result, with the
+     number of old names it matches and one of them;
+   * pieces of old names (an entity, a suffix or an extension, such as ``atlas-v3`` or
+     ``dparc``) that no name of the result has, with what the renames make of them.
+
+   Names that a script puts together in other ways (strings joined at run time, variables
+   alone) are not checked.
 
 4. **Apply.**
 
