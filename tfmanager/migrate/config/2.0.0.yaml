@@ -459,6 +459,44 @@ edits:
       retrieved 2026-12-08), not of these atlases; no RRID was found for them (yours,
       2026-12-08).
 
+  # ICBM 2009a asymmetric and 2009b (claim check of 2026-12-08)
+  - id: MNI152NLin2009aAsym-links
+    template: tpl-MNI152NLin2009aAsym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which the MNI's 2009a asymmetric package does not include (NIST page
+      of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+  - id: MNI152NLin2009bAsym-links
+    template: tpl-MNI152NLin2009bAsym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which the MNI's 2009b asymmetric package does not include (NIST page
+      of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+  - id: MNI152NLin2009bSym-links
+    template: tpl-MNI152NLin2009bSym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which the MNI's 2009b symmetric package does not include (NIST page
+      of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+
 # Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
 # abbreviation, color, mapping), and what the extra columns they keep mean (written in the
 # table's JSON sidecar). Tables of BIDS columns only need no layout: T01 fixes their format

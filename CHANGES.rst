@@ -3,6 +3,9 @@ Unreleased
 
 * Config: MNIInfant's ``Authors`` are those of the paper the MNI asks users to cite
   (Fonov et al. 2009), and its ``RRID`` goes: it was the record of the ICBM 2009 atlases.
+* Config: MNI152NLin2009aAsym, MNI152NLin2009bAsym and MNI152NLin2009bSym drop ANIMAL+INSECT
+  (Collins et al. 1999) from ``ReferencesAndLinks``: it is the reference of the lobe atlas,
+  which the MNI's packages of these templates do not include.
 
 26.0.0rc8 (December 7, 2026)
 ============================
