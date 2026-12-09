@@ -10,7 +10,7 @@ from tfmanager.validate import check_archive, validate_path
 
 #: Issues of the legacy Archive (they reproduce the audit of 2026-12-02)
 SNAPSHOT = {
-    'TF102': 2,  # tpl-SUIT stat-confidence
+    'TF102': 0,  # tpl-SUIT stat-confidence: stat is an entity since rc10
     'TF103': 1153,
     'TF105': 1,  # res-iso4mm
     'TF106': 1,

@@ -85,6 +85,24 @@ renames:
     why: >-
       Tissue maps are not atlases: desc-tissues, as dhcpVol. What atlas-WHS and
       desc-Cerebrum3TissueLabels said goes into the JSON sidecar.
+  - id: VALiDATe29-T2starw
+    template: tpl-VALiDATe29
+    match: {desc: brain, suffix: T2w}
+    set: {suffix: T2starw}
+    count: 1
+    why: >-
+      The authors list VALiDATe22-t2.nii.gz as the "T2*-weighted template" (gradient echo,
+      TE 20 ms; Schilling et al. 2017, doi 10.1007/s12021-017-9334-0): BIDS T2starw (yours,
+      2026-12-09).
+  - id: SUIT-curv
+    template: tpl-SUIT
+    match: {suffix: sulc}
+    set: {suffix: curv}
+    count: 1
+    why: >-
+      The lab's flat-map underlay names its data "Folding (Mean Curvature)" in its GIFTI
+      metadata (tpl-SUIT/tpl-SUIT_sulc.shape.gii, DiedrichsenLab/cerebellar_atlases
+      6857dfa); no source calls it sulcal depth (yours, 2026-12-09).
   - id: tissues-WHS
     template: tpl-WHS
     match: {atlas: v3, res: '2', desc: null, suffix: dseg}
@@ -401,11 +419,16 @@ edits:
       Description: &resilient-tissues >-
         Tissue type atlas of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
         regions of the Waxholm Space atlas, third edition, categorized as gray matter (1),
-        white matter (2) or CSF (3), as MacNicol et al. (2021) describe.
+        white matter (2) or CSF (3), as MacNicol et al. (2022) describe. Regions with
+        non-homogeneous tissue composition are left out, so the labels cover structures of
+        the forebrain and midbrain only (no cerebellum, no hindbrain).
     why: &resilient-tissues-why >-
-      MacNicol et al. 2021 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm atlas
-      third edition (Osen et al., 2019) were categorized as GM (1), WM (2), or
-      cerebrospinal fluid (CSF; 3)".
+      MacNicol et al. 2022 (doi 10.3389/fninf.2021.669049; Front. Neuroinform. 15, online
+      2022-01-07): "Regions from the Waxholm atlas third edition (Osen et al., 2019) were
+      categorized as GM (1), WM (2), or cerebrospinal fluid (CSF; 3). To reduce the impact
+      of partial volume effects, regions with non-homogeneous tissue compositions were
+      excluded." The authors' region lists (tpl-WHS scripts/cerebrum_dseg.py) hold forebrain
+      and midbrain structures only (yours, 2026-12-09: year 2022, as Crossref).
   - id: RESILIENT-tissues-2
     template: tpl-RESILIENT
     path: cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json
@@ -472,6 +495,88 @@ edits:
       2026-12-08).
 
   # ICBM 2009a asymmetric and 2009b (claim check of 2026-12-08)
+  - id: MNIPediatricAsym-links
+    template: tpl-MNIPediatricAsym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=974
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the ICBM 2009 lobe atlas; no source of the NIHPD Objective 1 atlases cites it and no
+      file of the template uses it (yours, 2026-12-09, as for the 2009a/b templates).
+  - id: MNIPediatricAsym-cohorts
+    template: tpl-MNIPediatricAsym
+    path: template_description.json
+    set:
+      cohort:
+        '1': {age: [4.5, 18.5], name: whole age range, units: yr}
+        '2': {age: [4.5, 8.5], name: prepuberty, units: yr}
+        '3': {age: [7.0, 11.0], name: pre- to early puberty, units: yr}
+        '4': {age: [7.5, 13.5], name: pre- to mid-puberty, units: yr}
+        '5': {age: [10.0, 14.0], name: early to advanced puberty, units: yr}
+        '6': {age: [13.0, 18.5], name: postpuberty, units: yr}
+    why: >-
+      Cohort 4 was "pre- to mid- puberty", with a stray space; the MNI's page writes "pre- to
+      mid puberty" and Fonov et al. 2011 "pre- to mid-puberty" (yours, 2026-12-09: only that
+      name changes). No sample sizes: Fonov et al. 2011 give 324/82/112/162/105/108 subjects
+      and the MINC histories of the averages 323/81/113/162/104/106 scans (the README gives
+      both; yours, 2026-12-09).
+  - id: RESILIENT-cohorts
+    template: tpl-RESILIENT
+    path: template_description.json
+    set:
+      cohort:
+        '1': {name: 3 months, age: [11.86, 14.43], units: weeks, samplesize: 48, sex: M}
+        '2': {name: 5 months, age: [21.86, 24.43], units: weeks, samplesize: 48, sex: M,
+              res: {'1': {origin: [-15.1129, -12.1553, -12.2591]}}}
+        '3': {name: 11 months, age: [48.86, 51.43], units: weeks, sex: M,
+              res: {'1': {origin: [-14.8654, -12.0066, -13.0358]}}}
+        '4': {name: 17 months, age: [71.86, 74.14], units: weeks, sex: M,
+              res: {'1': {origin: [-15.1129, -12.6297, -14.3589]}}}
+    why: >-
+      The paper (MacNicol et al. 2022, doi 10.3389/fninf.2021.669049) and the authors'
+      template_description.json of OSF revision 2 (https://osf.io/u4gtw/) give 39 and 30 rats
+      for cohorts 3 and 4, revision 1 (the files TemplateFlow holds) 40 and 31: no sample size
+      for those two (the README gives both); all rats were male (the paper). The cohorts'
+      res overrides are those T06 builds from the image headers (RAS; the old origin was LPS),
+      so planning a migrated tree changes nothing (yours, 2026-12-09).
+  - id: Fischer344-links
+    template: tpl-Fischer344
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1038/s41598-020-63965-x
+        - https://doi.org/10.5281/zenodo.3555555
+        - https://doi.org/10.5281/zenodo.3900544
+    why: >-
+      The paper; the Zenodo concept record (all versions); and version v4
+      (10.5281/zenodo.3900544), whose files TemplateFlow holds (the paper cites v3,
+      10.5281/zenodo.3700210; yours, 2026-12-09).
+  - id: SUIT-confidence-7n
+    template: tpl-SUIT
+    path: tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.json
+    create: true
+    set:
+      Description: &suit-confidence >-
+        Confidence of each voxel's assignment to its network in the 7- and 17-network
+        parcellations of Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al.
+        (2011) define them (formerly stat-confidence_dseg); not labels.
+    why: &suit-confidence-why >-
+      Upstream atl-Buckner7_desc-confid_space-SUIT.nii and atl-Buckner17_desc-confid_space-SUIT.nii
+      (DiedrichsenLab/cerebellar_atlases 6857dfa): values from -0.067 to 0.61 (7n) and -0.075 to
+      0.59 (17n), 1434 and 1328 voxels negative. Buckner et al. 2011 (doi 10.1152/jn.00339.2011,
+      Fig. 10): "Confidence (silhouette) values for each voxel of the cerebellum with respect to
+      its assigned network", estimated as in Yeo et al. 2011 (doi 10.1152/jn.00338.2011), where
+      the silhouette "lies between -1 and 1" (yours, 2026-12-09: stat-confidence_statmap).
+  - id: SUIT-confidence-17n
+    template: tpl-SUIT
+    path: tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_stat-confidence_statmap.json
+    create: true
+    set: {Description: *suit-confidence}
+    why: *suit-confidence-why
   - id: MNI152NLin2009aAsym-links
     template: tpl-MNI152NLin2009aAsym
     path: template_description.json
@@ -2027,13 +2132,15 @@ atlases:
       delineated structures and substructures (Goerzen et al., 2020).
     authors: [Goerzen D, Fowler C, Devenyi GA, Germann J, Madularu D, Chakravarty MM,
                        Near J]
-    curators: [Esteban O]
+    curators: [MacNicol E, Esteban O]
     references_and_links:
       - https://doi.org/10.1038/s41598-020-63965-x
       - https://doi.org/10.5281/zenodo.3900544
     evidence: >-
-      Authors and description: doi 10.1038/s41598-020-63965-x (Crossref; abstract). Curator:
-      commit 30c0ce23f425 of tpl-Fischer344 (2020-07-30).
+      Authors and description: doi 10.1038/s41598-020-63965-x (Crossref; abstract). Curators:
+      the template's (Eilidh MacNicol brought the v4 files in, templateflow/templateflow#78 and
+      https://osf.io/fj5r3/; commit 30c0ce23f425 of tpl-Fischer344, 2020-07-30; yours,
+      2026-12-09).
 
   - template: tpl-MNI152NLin2009cAsym
     atlas: DKT31
@@ -2178,7 +2285,7 @@ atlases:
     name: &row-buckner-name Resting state network parcellation
     description: &row-buckner >-
       Buckner et al. (2011) presented the first comprehensive functional atlas of the human
-      cerebellum, based on the correlation of each cerebellar voxel and with the 7 or 17
+      cerebellum, based on the correlation of each cerebellar voxel with the 7 or 17
       cortical resting state networks, described in Yeo et al. Parcellation is based on the
       data from 1000 subjects.
     authors: &row-buckner-authors [Buckner RL, Krienen FM, Castellanos A, Diaz JC, Yeo BTT]
@@ -2188,7 +2295,8 @@ atlases:
       - https://github.com/DiedrichsenLab/cerebellar_atlases
     evidence: &row-buckner-evidence >-
       Name and description: Name and LongDesc of DiedrichsenLab's
-      Buckner_2011/atlas_description.json (commit 6857dfa) and of tpl-SUIT's sidecar.
+      Buckner_2011/atlas_description.json (commit 6857dfa) and of tpl-SUIT's sidecar, without
+      the "and" of "each cerebellar voxel and with" (yours, 2026-12-09).
       Authors: doi 10.1152/jn.00339.2011 (Crossref). Curator: commit 69f3e0ee3e17
       (2026-10-07) in 6Asym; the sidecar in SUIT.
   - template: tpl-MNI152NLin6Asym
@@ -2208,7 +2316,7 @@ atlases:
     atlas: Diedrichsen2009
     name: &row-diedrichsen-name Probabilistic atlas of cerebellar lobules
     description: &row-diedrichsen >-
-      The anatomical definitions are based on the fMRI atlas of an individual cerebellum by
+      The anatomical definitions are based on the MRI atlas of an individual cerebellum by
       Schmahmann et al. (2000). We manually identified the main lobules on MRI scans of 20
       healthy young participants (ROIs 1-28). Using a different set of 23 participants, we
       also identified the deep cerebellar nuclei (ROIs 29-34).
@@ -2220,8 +2328,10 @@ atlases:
       - https://www.diedrichsenlab.org/imaging/propatlas.htm
     evidence: &row-diedrichsen-evidence >-
       Name, description and references: DiedrichsenLab's Diedrichsen_2009/atlas_description.json
-      (commit 6857dfa) and tpl-SUIT's sidecar. Authors: doi 10.1016/j.neuroimage.2009.01.045
-      (Crossref). Curator: commit a72ae0fc51e9 (2026-11-30) in 6Asym; the sidecar in SUIT.
+      (commit 6857dfa) and tpl-SUIT's sidecar, which say "fMRI atlas": Schmahmann et al. (2000)
+      is the "MRI Atlas of the Human Cerebellum" (yours, 2026-12-09). Authors: doi
+      10.1016/j.neuroimage.2009.01.045 (Crossref). Curator: commit a72ae0fc51e9 (2026-11-30) in
+      6Asym; the sidecar in SUIT.
   - template: tpl-MNI152NLin6Asym
     atlas: HCP
     name: Subcortical structures of the HCP greyordinates
@@ -2373,8 +2483,9 @@ atlases:
     atlas: VALiDATe
     name: VALiDATe29 squirrel monkey brain atlas
     description: >-
-      Labels of the VALiDATe29 atlas of the squirrel monkey brain, built from MRI of 29
-      squirrel monkeys (Schilling et al., 2017).
+      Labels of the VALiDATe29 atlas of the squirrel monkey brain: cortical regions defined
+      on Nissl-stained sections and white matter tracts from diffusion tractography, both in
+      three ex vivo brains, carried into the space of the templates (Schilling et al., 2017).
     authors: [Schilling KG, Gao Y, Stepniewska I, Wu TL, Wang F, Landman BA, Gore JC, Chen LM,
               Anderson AW]
     curators: [Esteban O]

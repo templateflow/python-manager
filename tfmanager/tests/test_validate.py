@@ -41,7 +41,7 @@ NAME_CASES = [
     ({f'{T}_res-1_atlas-Smith2020_dseg.nii.gz': None}, 'TF103'),
     ({'tpl-Other_res-1_T1w.nii.gz': None}, 'TF101'),
     ({f'{T}_res-1_res-2_T1w.nii.gz': None}, 'TF104'),
-    ({f'{T}_res-1_stat-mean_T1w.nii.gz': None}, 'TF102'),
+    ({f'{T}_res-1_run-1_T1w.nii.gz': None}, 'TF102'),
     ({f'{T}_res-iso4mm_T1w.nii.gz': None}, 'TF105'),
     ({f'{T}_res-1_desc-a_b_T1w.nii.gz': None}, 'TF100'),
     ({f'{T}_res-1_desc-brain.nii.gz': None}, 'TF108'),

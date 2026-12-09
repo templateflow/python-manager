@@ -13,7 +13,7 @@
 #   dtype:   ``int`` when the client compares values as integers (``res-01`` == ``res-1``)
 bids_version: 1.11.0
 inserts:
-  - entities: [from, to, mode]
+  - entities: [from, to, mode, stat]
     before: desc
 entities:
   tpl:
@@ -74,6 +74,12 @@ entities:
   mode:
     query: mode
     enum: [image, points]
+    client: '[a-zA-Z0-9]+'
+  # Not in BIDS 1.11: the statistic of a statistical map (statmap), as the BIDS statistical
+  # model derivatives draft (BEP041) and nilearn's save_glm_to_bids name it
+  stat:
+    query: stat
+    format: label
     client: '[a-zA-Z0-9]+'
   desc:
     query: desc

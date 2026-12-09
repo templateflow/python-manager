@@ -418,7 +418,7 @@ def test_archive(archive):
     # VALiDATe29 has no versions (TF301) until it flips
     assert errors == {'TF301': 2, 'TF314': 24, 'TF340': 24, 'TF508': 6}
     findings = Counter(f.code for p in plans.values() for f in p.findings)
-    assert findings == {'M201': 24, 'M205': 24, 'M207': 6, 'M208': 6, 'M210': 2}
+    assert findings == {'M201': 24, 'M205': 24, 'M207': 6, 'M208': 4, 'M210': 2}
     frozen = sorted(f'{n}/{o}' for n, p in plans.items() for o, v in p.rows.items() if v == NA)
     # 8 from the names and T05; 30 renamed tables T01 or T03 rewrite; 31 fsaverage tables split
     # by hemisphere; 2 dhcpVol sidecars left empty

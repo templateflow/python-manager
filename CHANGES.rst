@@ -1,3 +1,27 @@
+Unreleased
+==========
+* New entity ``stat`` and new suffix ``statmap``, for maps of a statistic. Neither is in BIDS
+  1.11: TemplateFlow takes them from the BIDS statistical model derivatives draft (BEP041),
+  as nilearn writes them (``stat-<label>_statmap``). ``stat`` goes just before ``desc``.
+* R10: a ``dseg`` with ``stat-<x>`` becomes a ``statmap`` (it kept ``dseg`` and moved
+  ``stat`` to ``desc``). SUIT's two Buckner2011 confidence maps hold silhouette values, not
+  labels: ``seg-7n_res-1_stat-confidence_statmap`` and ``seg-17n_...``, each with a sidecar
+  that says so. Clients that do not know ``stat`` no longer return them with the dseg.
+* The cohorts sidecar describes ``weeks`` as weeks; it said gestational weeks of neonates,
+  which does not fit RESILIENT's adult rats.
+* Config: VALiDATe29's ``desc-brain_T2w`` becomes ``desc-brain_T2starw`` (the authors'
+  T2\*-weighted template), and SUIT's ``sulc.shape.gii`` becomes ``curv.shape.gii`` (its data
+  are mean curvature, by its own metadata).
+* Config: MNIPediatricAsym drops ANIMAL+INSECT from ``ReferencesAndLinks``, and its cohort 4
+  is "pre- to mid-puberty". RESILIENT's cohorts give no sample size for cohorts 3 and 4
+  (the sources disagree) and sex ``M``; its tissue sidecars cite MacNicol et al. (2022) and
+  say that only forebrain and midbrain regions are labeled. Fischer344 cites the Zenodo
+  concept record and version v4, and its atlas row names both of its curators. The
+  VALiDATe29 atlas row says where its labels come from (three ex vivo brains).
+* Config: the Buckner2011 and Diedrichsen2009 rows (SUIT, MNI152NLin6Asym) correct two slips
+  of the lab's descriptions: "each cerebellar voxel with" (was "voxel and with"), and the
+  "MRI atlas" of Schmahmann et al. 2000 (was "fMRI atlas").
+
 26.0.0rc9 (December 8, 2026)
 ============================
 Names that scripts build at run time from old names, and the metadata of the NIHPD and ICBM

@@ -1248,11 +1248,12 @@ tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-brain_T1w.nii.gz	tpl-RESILIEN
 tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_desc-brain_mask.nii.gz	tpl-RESILIENT/cohort-4/tpl-RESILIENT_cohort-4_res-1_desc-brain_mask.nii.gz	R12 R99
 tpl-SUIT/tpl-SUIT_T1w.nii.gz	tpl-SUIT/tpl-SUIT_res-1_T1w.nii.gz	R12
 tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_dseg.nii.gz	R12
-tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_stat-confidence_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_desc-confidence_dseg.nii.gz	R10 R12 R99
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_stat-confidence_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_stat-confidence_statmap.nii.gz	R10 R12 R99
 tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_dseg.nii.gz	R12
-tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_stat-confidence_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_desc-confidence_dseg.nii.gz	R10 R12 R99
+tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_stat-confidence_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.nii.gz	R10 R12 R99
 tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_res-1_dseg.nii.gz	R12
 tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_probseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_res-1_probseg.nii.gz	R12
+tpl-SUIT/tpl-SUIT_sulc.shape.gii	tpl-SUIT/tpl-SUIT_curv.shape.gii	SUIT-curv
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_T1w.nii.gz	R12
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_atlas-AAL_dseg.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_atlas-AAL_res-1_dseg.nii.gz	R12
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-brain_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-brain_T1w.nii.gz	R12 R99
@@ -1297,7 +1298,7 @@ tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_FA.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_MD.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_MD.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_PD.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_PD.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T1w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_T1w.nii.gz	R12 R99
-tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T2w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_T2w.nii.gz	R12 R99
+tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T2w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_T2starw.nii.gz	VALiDATe29-T2starw R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_mask.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_mask.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_FA.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_FA.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_T1w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_T1w.nii.gz	R12 R99

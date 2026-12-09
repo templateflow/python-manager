@@ -88,7 +88,7 @@ COHORT_SIDECAR = {
     'age_units': {
         'Description': 'Units of age_min and age_max.',
         'Levels': {
-            'weeks': 'Weeks (gestational, for neonates)',
+            'weeks': 'Weeks',
             'months': 'Months',
             'years': 'Years',
         },
