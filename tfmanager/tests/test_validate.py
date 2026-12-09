@@ -152,6 +152,8 @@ LAYOUT_CASES = [
     ({'template_sample.tsv': 'participant_id\nsub-01\n'}, 'TF203'),
     ({'notes.txt': 'hello\n'}, 'TF203'),
     ({'docs/atlases/Smith 2020.md': 'x'}, 'TF203'),
+    ({'docs/notes.txt': 'x'}, 'TF203'),
+    ({'docs/My notes.md': 'x'}, 'TF203'),
 ]
 
 
@@ -161,7 +163,13 @@ def test_layout(changes, code):
 
 
 def test_scripts_and_docs_allowed():
-    tree = make_tree(**{'scripts/build.py': 'print()\n', 'scripts/sub/x.sh': 'true\n'})
+    tree = make_tree(
+        **{
+            'scripts/build.py': 'print()\n',
+            'scripts/sub/x.sh': 'true\n',
+            'docs/NMTv2-README.md': '# NMT v2\n',
+        }
+    )
     assert codes(tree) == set()
 
 
