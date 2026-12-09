@@ -109,7 +109,7 @@ renames:
     set: {atlas: null, desc: tissues}
     count: 1
     why: >-
-      Not the v3 atlas but RESILIENT's tissue image made from it (1 GM, 2 WM, 3 CSF):
+      Not the v3 atlas but a tissue image made from it (1 GM, 2 WM, 3 CSF):
       tissue maps are desc-tissues (yours, 2026-12-05).
   - id: tissues-Fischer344
     template: tpl-Fischer344
@@ -419,7 +419,7 @@ edits:
     create: true
     set:
       Description: &resilient-tissues >-
-        Tissue type atlas of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
+        Tissue labels of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
         regions of the Waxholm Space atlas, third edition, categorized as gray matter (1),
         white matter (2) or CSF (3), as MacNicol et al. (2022) describe. Regions with
         non-homogeneous tissue composition are left out, so the labels cover structures of
@@ -455,13 +455,16 @@ edits:
     create: true
     set:
       Description: >-
-        Tissue image of RESILIENT (MacNicol et al., 2021) in this template (formerly
-        atlas-v3, although it is not the v3 atlas): the regions of the Waxholm Space atlas,
-        third edition, categorized as gray matter (1), white matter (2) or CSF (3).
+        Tissue image made from the Waxholm Space atlas, third edition (formerly atlas-v3,
+        although it is not the v3 atlas): its regions categorized as gray matter (1), white
+        matter (2) or CSF (3), the classes of RESILIENT's tissue labels (MacNicol et al.,
+        2022).
     why: >-
-      As RESILIENT's tissue images (MacNicol et al. 2021, doi 10.3389/fninf.2021.669049);
-      its label 1 lies on gray structures, 2 on white matter and 3 on the ventricles
-      (checked 2026-12-05, see tables.sources WHS-tissues).
+      The three classes of RESILIENT's tissue labels (MacNicol et al. 2022, doi
+      10.3389/fninf.2021.669049); its label 1 lies on gray structures, 2 on white matter and 3
+      on the ventricles (checked 2026-12-05, see tables.sources WHS-tissues). Unlike RESILIENT's
+      labels, which cover the forebrain and midbrain only, it labels the cerebellum and the
+      hindbrain too, so it is not RESILIENT's image (yours, 2026-12-09).
 
   # NIHPD atlases: MNIInfant (fact sheet of 2026-12-08) and MNIPediatricAsym
   - id: MNIInfant-authors
@@ -562,10 +565,10 @@ edits:
     path: tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.json
     create: true
     set:
-      Description: &suit-confidence >-
-        Confidence of each voxel's assignment to its network in the 7- and 17-network
-        parcellations of Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al.
-        (2011) define them (formerly stat-confidence_dseg); not labels.
+      Description: >-
+        Confidence of each voxel's assignment to its network in the 7-network parcellation of
+        Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al. (2011) define them
+        (formerly stat-confidence_dseg); not labels.
     why: &suit-confidence-why >-
       Upstream atl-Buckner7_desc-confid_space-SUIT.nii and atl-Buckner17_desc-confid_space-SUIT.nii
       (DiedrichsenLab/cerebellar_atlases 6857dfa): values from -0.067 to 0.61 (7n) and -0.075 to
@@ -577,7 +580,11 @@ edits:
     template: tpl-SUIT
     path: tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_stat-confidence_statmap.json
     create: true
-    set: {Description: *suit-confidence}
+    set:
+      Description: >-
+        Confidence of each voxel's assignment to its network in the 17-network parcellation of
+        Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al. (2011) define them
+        (formerly stat-confidence_dseg); not labels.
     why: *suit-confidence-why
   - id: MNI152NLin2009aAsym-links
     template: tpl-MNI152NLin2009aAsym
@@ -1079,7 +1086,7 @@ tables:
       path: tpl-WHS_desc-tissues_dseg.tsv
       file: tpl-WHS_desc-tissues_dseg.tsv
       evidence: &resilient >-
-        MacNicol et al. 2021 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm
+        MacNicol et al. 2022 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm
         atlas third edition (Osen et al., 2019) were categorized as GM (1), WM (2), or
         cerebrospinal fluid (CSF; 3)". Abbreviations and mapping from the common
         image-derived labels of BIDS 1.11.0.
