@@ -285,8 +285,13 @@ template first, from the header facts and the ``res`` blocks of
 
 ``R10`` A map of a statistic is a ``statmap``
     A ``dseg`` with ``stat-<x>`` holds the values of a statistic, not labels: its suffix
-    becomes ``statmap``. Neither ``stat`` nor ``statmap`` is in BIDS 1.11; TemplateFlow takes
-    them from the BIDS statistical model derivatives draft (BEP041), as nilearn writes them.
+    becomes ``statmap``, for the files a ``statmap`` can be. A volume becomes a ``statmap``;
+    a table or a label GIFTI with ``stat-<x>`` keeps its suffix. A JSON sidecar follows the
+    data files it applies to (BIDS inheritance): it keeps ``dseg`` when they are tables or
+    label GIFTIs only, and becomes a ``statmap`` sidecar otherwise, also when it applies to
+    no file. A sidecar that applies to both kinds is ``M114``. Neither ``stat``
+    nor ``statmap`` is in BIDS 1.11; TemplateFlow takes them from the BIDS statistical model
+    derivatives draft (BEP041), as nilearn writes them.
 
     .. code-block:: text
 
@@ -529,6 +534,11 @@ refuses the plan. The others are notes in ``plan.md``.
 ``M113`` A decision of the config also matches a new name (blocks)
     It would apply again to a migrated template: narrow its ``match`` so that it matches
     old names only.
+
+``M114`` A sidecar applies to files that take different suffixes (blocks)
+    For R10, a ``stat-<x>`` sidecar applies to a volume, which becomes a ``statmap``, and to
+    a table or a label GIFTI, which keeps ``dseg``: one name cannot serve both. Write a
+    ``renames`` decision for the sidecar, or split it.
 
 ``M201`` README.md is missing
     Write it by hand (T10, ``--authored``). Until then the template cannot move to 2.0.

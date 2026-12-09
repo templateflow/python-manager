@@ -77,6 +77,7 @@ COHORT_COLUMNS = [
     'age_min',
     'age_max',
     'age_units',
+    'age_reference',
     'sample_size',
     'sex',
 ]
@@ -91,6 +92,16 @@ COHORT_SIDECAR = {
             'weeks': 'Weeks',
             'months': 'Months',
             'years': 'Years',
+        },
+    },
+    'age_reference': {
+        'Description': 'What age_min and age_max count from.',
+        'Levels': {
+            'postnatal': 'Birth: time since birth',
+            'postmenstrual': (
+                "The first day of the mother's last menstrual period: gestational age at "
+                'birth plus time since birth'
+            ),
         },
     },
     'sample_size': {'Description': 'Number of participants averaged into the cohort.'},
@@ -165,6 +176,8 @@ def cohorts_table(description: dict) -> tuple[str, str] | None:
                 'age_min': _num(age[0]) if age[0] is not None else None,
                 'age_max': _num(age[1]) if age[1] is not None else None,
                 'age_units': cohort.get('units'),
+                'age_reference': cohort.get('age_reference')
+                or ('postnatal' if age[0] is not None else None),
                 'sample_size': cohort.get('samplesize'),
                 'sex': cohort.get('sex'),
             }

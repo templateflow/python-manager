@@ -3,16 +3,24 @@ Unreleased
 * New entity ``stat`` and new suffix ``statmap``, for maps of a statistic. Neither is in BIDS
   1.11: TemplateFlow takes them from the BIDS statistical model derivatives draft (BEP041),
   as nilearn writes them (``stat-<label>_statmap``). ``stat`` goes just before ``desc``.
-* R10: a ``dseg`` with ``stat-<x>`` becomes a ``statmap`` (it kept ``dseg`` and moved
-  ``stat`` to ``desc``). SUIT's two Buckner2011 confidence maps hold silhouette values, not
-  labels: ``seg-7n_res-1_stat-confidence_statmap`` and ``seg-17n_...``, each with a sidecar
-  that says so. Clients that do not know ``stat`` no longer return them with the dseg.
+* R10: a ``dseg`` volume with ``stat-<x>`` becomes a ``statmap`` (it kept ``dseg`` and moved
+  ``stat`` to ``desc``); tables and label GIFTIs keep ``dseg``. A JSON sidecar follows the
+  files it applies to (BIDS inheritance): it keeps ``dseg`` when they are tables or label
+  GIFTIs only, and a sidecar that applies to both kinds blocks the plan (new finding
+  ``M114``). SUIT's two Buckner2011 confidence maps hold silhouette values, not labels:
+  ``seg-7n_res-1_stat-confidence_statmap`` and ``seg-17n_...``, each with a sidecar that
+  says so. Clients that do not know ``stat`` no longer return them with the dseg.
 * R12: a volume without ``res`` in a cohort that has no file named with a new key joins
   that key when its grid differs from the other cohorts' only in the origin, as cohorts
   share a new key. RESILIENT's T1 maps (cohorts 1 to 3) name ``res-1``; without this, its
   cohort-4 files took a ``res-2`` of their own.
-* The cohorts sidecar describes ``weeks`` as weeks; it said gestational weeks of neonates,
-  which does not fit RESILIENT's adult rats.
+* Cohort ages say what they count from: a cohort's new ``age_reference`` is ``postnatal``
+  (birth, the default) or ``postmenstrual`` (the first day of the mother's last menstrual
+  period), and the cohorts table has an ``age_reference`` column. The same unit carried both:
+  UNCInfant's and the dHCP templates' weeks are postmenstrual, RESILIENT's are postnatal. The
+  cohorts sidecar describes ``weeks`` as weeks; it said gestational weeks of neonates.
+* Config: the cohorts of UNCInfant, dhcpVol, dhcpAsym and dhcpSym have
+  ``age_reference: postmenstrual``.
 * Config: VALiDATe29's ``desc-brain_T2w`` becomes ``desc-brain_T2starw`` (the authors'
   T2\*-weighted template), and SUIT's ``sulc.shape.gii`` becomes ``curv.shape.gii`` (its data
   are mean curvature, by its own metadata).

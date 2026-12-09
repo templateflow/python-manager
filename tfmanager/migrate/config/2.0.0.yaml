@@ -109,7 +109,7 @@ renames:
     set: {atlas: null, desc: tissues}
     count: 1
     why: >-
-      Not the v3 atlas but RESILIENT's tissue image made from it (1 GM, 2 WM, 3 CSF):
+      Not the v3 atlas but a tissue image made from it (1 GM, 2 WM, 3 CSF):
       tissue maps are desc-tissues (yours, 2026-12-05).
   - id: tissues-Fischer344
     template: tpl-Fischer344
@@ -290,51 +290,88 @@ edits:
       counterpart" of this one (checked 2026-12-07). The MNI page of this template, which
       cites the same paper, replaces it (yours, 2026-12-07).
 
-  # Cohort ages of the dhcp surface templates: postmenstrual weeks, not months
+  # Cohort ages counted from the first day of the mother's last menstrual period
+  # (age_reference: postmenstrual); the dhcp surface templates said months
   - id: dhcpAsym-ages
     template: tpl-dhcpAsym
     path: template_description.json
     set:
       cohort:
-        '36': {age: [36, 36], units: weeks}
-        '37': {age: [37, 37], units: weeks}
-        '38': {age: [38, 38], units: weeks}
-        '39': {age: [39, 39], units: weeks}
-        '40': {age: [40, 40], units: weeks}
-        '41': {age: [41, 41], units: weeks}
-        '42': {age: [42, 42], units: weeks}
-        '43': {age: [43, 43], units: weeks}
-        '44': {age: [44, 44], units: weeks}
+        '36': {age: [36, 36], units: weeks, age_reference: postmenstrual}
+        '37': {age: [37, 37], units: weeks, age_reference: postmenstrual}
+        '38': {age: [38, 38], units: weeks, age_reference: postmenstrual}
+        '39': {age: [39, 39], units: weeks, age_reference: postmenstrual}
+        '40': {age: [40, 40], units: weeks, age_reference: postmenstrual}
+        '41': {age: [41, 41], units: weeks, age_reference: postmenstrual}
+        '42': {age: [42, 42], units: weeks, age_reference: postmenstrual}
+        '43': {age: [43, 43], units: weeks, age_reference: postmenstrual}
+        '44': {age: [44, 44], units: weeks, age_reference: postmenstrual}
     why: >-
       The cohorts are weeks of postmenstrual age: "age-dependant atlases for 9 weeks (36 to
       44 weeks PMA)" (brain-development.org, Cortical Surface Atlas (Bozek et al.),
-      retrieved 2026-12-05). The Archive said months.
+      retrieved 2026-12-05). The Archive said months. The ages count from the mother's last
+      menstrual period (age_reference; yours, 2026-12-09).
   - id: dhcpSym-ages
     template: tpl-dhcpSym
     path: template_description.json
     set:
       cohort:
-        '28': {age: [28, 28], units: weeks}
-        '29': {age: [29, 29], units: weeks}
-        '30': {age: [30, 30], units: weeks}
-        '31': {age: [31, 31], units: weeks}
-        '32': {age: [32, 32], units: weeks}
-        '33': {age: [33, 33], units: weeks}
-        '34': {age: [34, 34], units: weeks}
-        '35': {age: [35, 35], units: weeks}
-        '36': {age: [36, 36], units: weeks}
-        '37': {age: [37, 37], units: weeks}
-        '38': {age: [38, 38], units: weeks}
-        '39': {age: [39, 39], units: weeks}
-        '40': {age: [40, 40], units: weeks}
-        '41': {age: [41, 41], units: weeks}
-        '42': {age: [42, 42], units: weeks}
-        '43': {age: [43, 43], units: weeks}
-        '44': {age: [44, 44], units: weeks}
+        '28': {age: [28, 28], units: weeks, age_reference: postmenstrual}
+        '29': {age: [29, 29], units: weeks, age_reference: postmenstrual}
+        '30': {age: [30, 30], units: weeks, age_reference: postmenstrual}
+        '31': {age: [31, 31], units: weeks, age_reference: postmenstrual}
+        '32': {age: [32, 32], units: weeks, age_reference: postmenstrual}
+        '33': {age: [33, 33], units: weeks, age_reference: postmenstrual}
+        '34': {age: [34, 34], units: weeks, age_reference: postmenstrual}
+        '35': {age: [35, 35], units: weeks, age_reference: postmenstrual}
+        '36': {age: [36, 36], units: weeks, age_reference: postmenstrual}
+        '37': {age: [37, 37], units: weeks, age_reference: postmenstrual}
+        '38': {age: [38, 38], units: weeks, age_reference: postmenstrual}
+        '39': {age: [39, 39], units: weeks, age_reference: postmenstrual}
+        '40': {age: [40, 40], units: weeks, age_reference: postmenstrual}
+        '41': {age: [41, 41], units: weeks, age_reference: postmenstrual}
+        '42': {age: [42, 42], units: weeks, age_reference: postmenstrual}
+        '43': {age: [43, 43], units: weeks, age_reference: postmenstrual}
+        '44': {age: [44, 44], units: weeks, age_reference: postmenstrual}
     why: >-
       The cohorts are weeks of postmenstrual age: "age-specific symmetric cortical surface
       atlases from 28 to 44 weeks' postmenstrual age" (brain-development.org, Cortical
-      Surface Template, retrieved 2026-12-05). The Archive said months.
+      Surface Template, retrieved 2026-12-05). The Archive said months. The ages count from
+      the mother's last menstrual period (age_reference; yours, 2026-12-09).
+  - id: dhcpVol-ages
+    template: tpl-dhcpVol
+    path: template_description.json
+    set:
+      cohort:
+        '36': {age: [36, 36], units: weeks, age_reference: postmenstrual}
+        '37': {age: [37, 37], units: weeks, age_reference: postmenstrual}
+        '38': {age: [38, 38], units: weeks, age_reference: postmenstrual}
+        '39': {age: [39, 39], units: weeks, age_reference: postmenstrual}
+        '40': {age: [40, 40], units: weeks, age_reference: postmenstrual}
+        '41': {age: [41, 41], units: weeks, age_reference: postmenstrual}
+        '42': {age: [42, 42], units: weeks, age_reference: postmenstrual}
+        '43': {age: [43, 43], units: weeks, age_reference: postmenstrual}
+        '44': {age: [44, 44], units: weeks, age_reference: postmenstrual}
+    why: >-
+      The cohorts are weeks of postmenstrual age: "a spatio-temporal atlas from 275 healthy
+      neonates between 35 and 44 weeks post-menstrual age (PMA)" (Schuh et al. 2018, doi
+      10.1101/251512, abstract; Europe PMC PPR19404, retrieved 2026-12-09). The cohorts are
+      restated whole, as an edit replaces the block (yours, 2026-12-09).
+  - id: UNCInfant-ages
+    template: tpl-UNCInfant
+    path: template_description.json
+    set:
+      cohort:
+        '1': {name: neonate, age: [38.7, 46.4], units: weeks, age_reference: postmenstrual,
+              gender: [56M, 39F], samplesize: 95}
+        '2': {name: 1-year-old, age: [87.9, 109.1], units: weeks, age_reference: postmenstrual}
+        '3': {name: 2-year-old, age: [131.4, 163.4], units: weeks, age_reference: postmenstrual}
+    why: >-
+      All three scans are aged in weeks from the mother's last menstrual period: Shi et al.
+      2011 (doi 10.1371/journal.pone.0018746), Table 2, "Age at MRI (weeks)" 38.7 to 46.4,
+      87.9 to 109.1 and 131.4 to 163.4, and "Gestational ages were between 38.7 and 46.4 weeks
+      at the first dates of examination" (PMC3077403, retrieved 2026-12-09). The cohorts are
+      restated whole, as an edit replaces the block (yours, 2026-12-09).
 
   # New sidecars: what the desc or atlas that a rename dropped meant (renames drop-desc-*
   # and tissues-*), in the file's Description
@@ -419,18 +456,21 @@ edits:
     create: true
     set:
       Description: &resilient-tissues >-
-        Tissue type atlas of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
+        Tissue labels of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
         regions of the Waxholm Space atlas, third edition, categorized as gray matter (1),
         white matter (2) or CSF (3), as MacNicol et al. (2022) describe. Regions with
-        non-homogeneous tissue composition are left out, so the labels cover structures of
-        the forebrain and midbrain only (no cerebellum, no hindbrain).
+        non-homogeneous tissue composition are left out, so the labels cover forebrain and
+        midbrain structures, with no cerebellum.
     why: &resilient-tissues-why >-
       MacNicol et al. 2022 (doi 10.3389/fninf.2021.669049; Front. Neuroinform. 15, online
       2022-01-07): "Regions from the Waxholm atlas third edition (Osen et al., 2019) were
       categorized as GM (1), WM (2), or cerebrospinal fluid (CSF; 3). To reduce the impact
       of partial volume effects, regions with non-homogeneous tissue compositions were
       excluded." The authors' region lists (tpl-WHS scripts/cerebrum_dseg.py) hold forebrain
-      and midbrain structures only (yours, 2026-12-09: year 2022, as Crossref).
+      and midbrain structures only; two of them, the medial lemniscus (34) and the
+      periaqueductal gray (51), reach a little into the pons (y = -10.1 and -10.8 mm in WHS
+      v3), so the text says no cerebellum, not no hindbrain (yours, 2026-12-09: year 2022, as
+      Crossref; wording).
   - id: RESILIENT-tissues-2
     template: tpl-RESILIENT
     path: cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json
@@ -455,13 +495,16 @@ edits:
     create: true
     set:
       Description: >-
-        Tissue image of RESILIENT (MacNicol et al., 2021) in this template (formerly
-        atlas-v3, although it is not the v3 atlas): the regions of the Waxholm Space atlas,
-        third edition, categorized as gray matter (1), white matter (2) or CSF (3).
+        Tissue image made from the Waxholm Space atlas, third edition (formerly atlas-v3,
+        although it is not the v3 atlas): its regions categorized as gray matter (1), white
+        matter (2) or CSF (3), the classes of RESILIENT's tissue labels (MacNicol et al.,
+        2022).
     why: >-
-      As RESILIENT's tissue images (MacNicol et al. 2021, doi 10.3389/fninf.2021.669049);
-      its label 1 lies on gray structures, 2 on white matter and 3 on the ventricles
-      (checked 2026-12-05, see tables.sources WHS-tissues).
+      The three classes of RESILIENT's tissue labels (MacNicol et al. 2022, doi
+      10.3389/fninf.2021.669049); its label 1 lies on gray structures, 2 on white matter and 3
+      on the ventricles (checked 2026-12-05, see tables.sources WHS-tissues). Unlike RESILIENT's
+      labels, forebrain and midbrain structures with no cerebellum, it labels the cerebellum
+      and the hindbrain too, so it is not RESILIENT's image (yours, 2026-12-09).
 
   # NIHPD atlases: MNIInfant (fact sheet of 2026-12-08) and MNIPediatricAsym
   - id: MNIInfant-authors
@@ -562,10 +605,10 @@ edits:
     path: tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.json
     create: true
     set:
-      Description: &suit-confidence >-
-        Confidence of each voxel's assignment to its network in the 7- and 17-network
-        parcellations of Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al.
-        (2011) define them (formerly stat-confidence_dseg); not labels.
+      Description: >-
+        Confidence of each voxel's assignment to its network in the 7-network parcellation of
+        Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al. (2011) define them
+        (formerly stat-confidence_dseg); not labels.
     why: &suit-confidence-why >-
       Upstream atl-Buckner7_desc-confid_space-SUIT.nii and atl-Buckner17_desc-confid_space-SUIT.nii
       (DiedrichsenLab/cerebellar_atlases 6857dfa): values from -0.067 to 0.61 (7n) and -0.075 to
@@ -577,7 +620,11 @@ edits:
     template: tpl-SUIT
     path: tpl-SUIT_atlas-Buckner2011_seg-17n_res-1_stat-confidence_statmap.json
     create: true
-    set: {Description: *suit-confidence}
+    set:
+      Description: >-
+        Confidence of each voxel's assignment to its network in the 17-network parcellation of
+        Buckner et al. (2011): silhouette values, from -1 to 1 as Yeo et al. (2011) define them
+        (formerly stat-confidence_dseg); not labels.
     why: *suit-confidence-why
   - id: MNI152NLin2009aAsym-links
     template: tpl-MNI152NLin2009aAsym
@@ -1079,7 +1126,7 @@ tables:
       path: tpl-WHS_desc-tissues_dseg.tsv
       file: tpl-WHS_desc-tissues_dseg.tsv
       evidence: &resilient >-
-        MacNicol et al. 2021 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm
+        MacNicol et al. 2022 (doi 10.3389/fninf.2021.669049): "Regions from the Waxholm
         atlas third edition (Osen et al., 2019) were categorized as GM (1), WM (2), or
         cerebrospinal fluid (CSF; 3)". Abbreviations and mapping from the common
         image-derived labels of BIDS 1.11.0.

@@ -155,6 +155,59 @@ def test_rule_r13():
     assert [(f.code, f.path) for f in result.findings if f.code == 'M112'] == [('M112', old)]
 
 
+def test_rule_r10_extensions():
+    """R10 renames the volume and its sidecar, not a table or a label GIFTI (no statmap)."""
+    stem = f'{T}_atlas-A_stat-confidence'
+    files = [f'{stem}_dseg.nii.gz', f'{stem}_dseg.json', f'{T}_atlas-B_stat-confidence_dseg.tsv']
+    files.append(f'{T}_hemi-L_den-32k_atlas-B_stat-confidence_dseg.label.gii')
+    result = plan(files)
+    assert result.renames[files[0]] == f'{T}_atlas-A_res-1_stat-confidence_statmap.nii.gz'
+    assert result.renames[files[1]] == f'{stem}_statmap.json'
+    for path in files[2:]:
+        assert 'R10' not in result.rules.get(path, ())
+        assert not result.renames.get(path, path).endswith(('_statmap.tsv', '_statmap.label.gii'))
+    assert not result.findings
+
+
+@pytest.mark.parametrize(
+    ('data', 'expected'),
+    [
+        # Codex review: the sidecar of a table keeps dseg with it
+        (['atlas-A_stat-confidence_dseg.tsv'], 'dseg'),
+        (['hemi-L_den-32k_atlas-A_stat-confidence_dseg.label.gii'], 'dseg'),
+        # BIDS inheritance: a sidecar without seg applies to both volumes
+        (
+            [
+                'atlas-A_seg-7n_stat-confidence_dseg.nii.gz',
+                'atlas-A_seg-17n_stat-confidence_dseg.nii.gz',
+            ],
+            'statmap',
+        ),
+        (['cohort-1/tpl-Test_cohort-1_atlas-A_stat-confidence_dseg.nii.gz'], 'statmap'),
+        # A sidecar that applies to no file follows its extension
+        ([], 'statmap'),
+        (['atlas-B_stat-confidence_dseg.tsv'], 'statmap'),
+    ],
+)
+def test_rule_r10_sidecars(data, expected):
+    """A sidecar with stat-<x> takes the suffix of the files it applies to."""
+    sidecar = f'{T}_atlas-A_stat-confidence_dseg.json'
+    files = [sidecar] + [path if '/' in path else f'{T}_{path}' for path in data]
+    result = plan(files)
+    assert not result.findings
+    assert result.renames.get(sidecar, sidecar) == f'{T}_atlas-A_stat-confidence_{expected}.json'
+
+
+def test_rule_r10_mixed_sidecar():
+    """M114: a sidecar that applies to a volume (statmap) and to a table (dseg) blocks."""
+    stem = f'{T}_atlas-A_stat-confidence'
+    files = [f'{stem}_dseg.nii.gz', f'{stem}_dseg.json', f'{stem}_dseg.tsv']
+    result = plan(files)
+    assert [(f.code, f.path) for f in result.findings] == [('M114', files[1])]
+    assert result.blocked
+    assert result.renames[files[0]] == f'{T}_atlas-A_res-1_stat-confidence_statmap.nii.gz'
+
+
 def test_rules_leave_new_names():
     """Masks keep desc (R07 aside); names of TemplateFlow 2.0 match no rule."""
     files = [
