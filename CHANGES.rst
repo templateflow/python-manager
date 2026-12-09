@@ -3,8 +3,8 @@ Unreleased
 * New entity ``stat`` and new suffix ``statmap``, for maps of a statistic. Neither is in BIDS
   1.11: TemplateFlow takes them from the BIDS statistical model derivatives draft (BEP041),
   as nilearn writes them (``stat-<label>_statmap``). ``stat`` goes just before ``desc``.
-* R10: a ``dseg`` with ``stat-<x>`` becomes a ``statmap`` (it kept ``dseg`` and moved
-  ``stat`` to ``desc``). SUIT's two Buckner2011 confidence maps hold silhouette values, not
+* R10: a ``dseg`` volume (or its JSON sidecar) with ``stat-<x>`` becomes a ``statmap`` (it
+  kept ``dseg`` and moved ``stat`` to ``desc``); tables and label GIFTIs keep ``dseg``. SUIT's two Buckner2011 confidence maps hold silhouette values, not
   labels: ``seg-7n_res-1_stat-confidence_statmap`` and ``seg-17n_...``, each with a sidecar
   that says so. Clients that do not know ``stat`` no longer return them with the dseg.
 * R12: a volume without ``res`` in a cohort that has no file named with a new key joins

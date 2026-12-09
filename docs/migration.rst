@@ -285,8 +285,10 @@ template first, from the header facts and the ``res`` blocks of
 
 ``R10`` A map of a statistic is a ``statmap``
     A ``dseg`` with ``stat-<x>`` holds the values of a statistic, not labels: its suffix
-    becomes ``statmap``. Neither ``stat`` nor ``statmap`` is in BIDS 1.11; TemplateFlow takes
-    them from the BIDS statistical model derivatives draft (BEP041), as nilearn writes them.
+    becomes ``statmap``, for the files a ``statmap`` can be (volumes and their JSON
+    sidecars); a table or a label GIFTI with ``stat-<x>`` keeps its suffix. Neither ``stat``
+    nor ``statmap`` is in BIDS 1.11; TemplateFlow takes them from the BIDS statistical model
+    derivatives draft (BEP041), as nilearn writes them.
 
     .. code-block:: text
 

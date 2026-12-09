@@ -186,7 +186,10 @@ def r09(n: Name, ctx: Context) -> Name:
 
 @rule('R10', 'A map of a statistic (stat-<x>) is a statmap, not a dseg.')
 def r10(n: Name, ctx: Context) -> Name:
-    if n.get('stat') is not None and n.suffix == 'dseg':
+    # Only files a statmap can be (volumes and their sidecars): a table or a label GIFTI
+    # with stat-<x> keeps its suffix
+    statmap = load_ruleset().suffixes['statmap']['extensions']
+    if n.get('stat') is not None and n.suffix == 'dseg' and n.extension in statmap:
         return replace(n, suffix='statmap')
     return n
 

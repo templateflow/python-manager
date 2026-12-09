@@ -155,6 +155,19 @@ def test_rule_r13():
     assert [(f.code, f.path) for f in result.findings if f.code == 'M112'] == [('M112', old)]
 
 
+def test_rule_r10_extensions():
+    """R10 renames the volume and its sidecar, not a table or a label GIFTI (no statmap)."""
+    stem = f'{T}_atlas-A_stat-confidence'
+    files = [f'{stem}_dseg.nii.gz', f'{stem}_dseg.json', f'{stem}_dseg.tsv']
+    files.append(f'{T}_hemi-L_den-32k_atlas-A_stat-confidence_dseg.label.gii')
+    result = plan(files)
+    assert result.renames[files[0]] == f'{T}_atlas-A_res-1_stat-confidence_statmap.nii.gz'
+    assert result.renames[files[1]] == f'{stem}_statmap.json'
+    for path in files[2:]:
+        assert 'R10' not in result.rules.get(path, ())
+        assert not result.renames.get(path, path).endswith(('_statmap.tsv', '_statmap.label.gii'))
+
+
 def test_rules_leave_new_names():
     """Masks keep desc (R07 aside); names of TemplateFlow 2.0 match no rule."""
     files = [
