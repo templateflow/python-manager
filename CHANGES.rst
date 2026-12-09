@@ -1,5 +1,9 @@
-Unreleased
-==========
+26.0.0rc10 (December 9, 2026)
+=============================
+Maps of a statistic (``stat``, ``statmap``), cohort ages that say what they count from
+(``age_reference``), and the metadata of MNIPediatricAsym, RESILIENT, VALiDATe29, SUIT and
+Fischer344: for the third batch of migrations.
+
 * New entity ``stat`` and new suffix ``statmap``, for maps of a statistic. Neither is in BIDS
   1.11: TemplateFlow takes them from the BIDS statistical model derivatives draft (BEP041),
   as nilearn writes them (``stat-<label>_statmap``). ``stat`` goes just before ``desc``.
@@ -30,6 +34,9 @@ Unreleased
   say that only forebrain and midbrain regions are labeled. Fischer344 cites the Zenodo
   concept record and version v4, and its atlas row names both of its curators. The
   VALiDATe29 atlas row says where its labels come from (three ex vivo brains).
+* Config: tpl-WHS's ``res-2`` tissue sidecar no longer calls the image RESILIENT's: it
+  labels the cerebellum and the hindbrain too. RESILIENT's tissue sidecars say "Tissue
+  labels", and each SUIT confidence sidecar names its parcellation (7 or 17 networks).
 * Config: the Buckner2011 and Diedrichsen2009 rows (SUIT, MNI152NLin6Asym) correct two slips
   of the lab's descriptions: "each cerebellar voxel with" (was "voxel and with"), and the
   "MRI atlas" of Schmahmann et al. 2000 (was "fMRI atlas").
