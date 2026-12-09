@@ -411,8 +411,8 @@ TF709:
   slug: storage-dtype
   severity: warning
   legacy: info
-  summary: The image is stored with a wider data type than its values need.
-  fix: Store labels as the smallest unsigned integer type, and images as int16 (`tfmgr sanitize --fix`; with `--fix-unsafe`, floating-point images become int16 with a slope and intercept, which rounds their values).
+  summary: An anatomical image is stored with a wider data type than its values need.
+  fix: Store the image as int16 (`tfmgr sanitize --fix`; with `--fix-unsafe`, floating-point images become int16 with a slope and intercept, which rounds their values). Segmentations and masks follow TF715.
 TF710:
   slug: image-units
   severity: warning
@@ -439,6 +439,12 @@ TF714:
   severity: warning
   summary: An anatomical image has fewer than 128 distinct values, or fewer than 300 spread over a range of at least twice their number, as when values are truncated to whole numbers.
   fix: Write the image again from its source, as int16 with a scaling slope (scl_slope) or as float32.
+TF715:
+  slug: label-storage
+  severity: warning
+  legacy: info
+  summary: A discrete segmentation is not stored as int16, or a mask as uint8, without scaling (scl_slope 0, 1 or NaN and scl_inter 0).
+  fix: Store segmentations (dseg) as int16 and masks as uint8, without scaling (`tfmgr sanitize --fix`; scaled labels that read off whole numbers are rounded only with `--fix-unsafe`).
 TF801:
   slug: templates-table
   severity: error

@@ -2,6 +2,13 @@ Unreleased
 ==========
 * ``docs/`` may hold markdown pages of its own (``docs/<name>.md``), such as the authors'
   README of a template, which a TemplateFlow README replaces: TF203 no longer reports them.
+* New warning TF715 (``label-storage``): a discrete segmentation (``dseg``) not stored as
+  int16, or a mask not stored as uint8, without scaling (``scl_slope`` 0, 1 or NaN and
+  ``scl_inter`` 0). ``tfmgr sanitize --fix`` stores the labels in that type when they are whole
+  numbers it holds; scaled labels that read off whole numbers (uint8 with ``scl_slope``
+  207/255, as NKI's were) are rounded only with ``--fix-unsafe``. TF709 checks anatomical images
+  only: it no longer narrows labels to the smallest unsigned type, which would undo int16
+  segmentations.
 
 26.0.0rc10 (December 9, 2026)
 =============================

@@ -1,4 +1,4 @@
-"""TF702-TF714 on synthetic images, and their fixes."""
+"""TF702-TF715 on synthetic images, and their fixes."""
 
 from __future__ import annotations
 
@@ -88,19 +88,85 @@ def test_oblique_is_unsafe():
     assert np.allclose(_world(fixed.image, center), _world(img, center))
 
 
-def test_labels_narrow_safely():
+def _reloaded(fixed):
+    return nb.Nifti1Image.from_bytes(fixed.image.to_bytes())
+
+
+def _raw_scaling(img, slope, inter=0.0):
+    """The image with these bytes in scl_slope and scl_inter (nibabel refuses a slope of 0)."""
+    raw = bytearray(img.to_bytes())
+    raw[112:120] = np.array([slope, inter], dtype=img.header.endianness + 'f4').tobytes()
+    return nb.Nifti1Image.from_bytes(bytes(raw))
+
+
+def test_label_storage():
+    """TF715: masks as uint8 and segmentations as int16, without scaling."""
     mask = np.zeros(SHAPE, dtype='float64')
     mask[1:3, 1:3, 1:3] = 1
-    img = _img(mask)
-    finding = _codes(img, 'mask', False)['TF709']
-    assert finding.fix == 'safe'
-    fixed = images.apply(img, [finding])
+    finding = _codes(_img(mask), 'mask', False)['TF715']
+    assert finding.message == 'Mask stored as float64 (fix: uint8).'
+    assert (finding.fix, finding.action) == ('safe', 'uint8')
+    fixed = images.apply(_img(mask), [finding])
     assert fixed.image.get_data_dtype() == np.uint8
     assert np.array_equal(np.asanyarray(fixed.image.dataobj), mask)
     assert not fixed.moved
 
-    many = np.arange(np.prod(SHAPE), dtype='int32').reshape(SHAPE)
-    assert 'uint16' in _codes(_img(many), 'dseg', False)['TF709'].message
+    # Segmentations are int16, also when uint8 holds their labels
+    labels = (_ramp() % 7).astype('uint8')
+    finding = _codes(_img(labels), 'dseg', False)['TF715']
+    assert finding.message == 'Segmentation stored as uint8 (fix: int16).'
+    assert (finding.fix, finding.action) == ('safe', 'int16')
+    out = _reloaded(images.apply(_img(labels), [finding]))
+    assert out.get_data_dtype() == np.int16
+    assert np.array_equal(np.asanyarray(out.dataobj), labels)
+    assert not images._scaled(out)
+    assert 'TF709' not in _codes(_img(labels), 'dseg', False)  # TF709 is for anatomical images
+
+    # As the rule says, with scl_slope 0 or NaN (nibabel's default) or 1 and scl_inter 0
+    assert _codes(_img(labels.astype('int16')), 'dseg', False) == {}
+    assert _codes(_img(mask.astype('uint8')), 'mask', False) == {}
+    for slope in (0.0, np.nan, 1.0):
+        same = _raw_scaling(_img(labels.astype('int16')), slope)
+        assert _codes(same, 'dseg', False) == {}
+    assert 'TF715' in _codes(_raw_scaling(_img(labels.astype('int16')), 1.0, 2.0), 'dseg', False)
+
+    # Values that int16 or uint8 does not hold are reported, without a fix
+    many = _ramp('int32') * 1000
+    finding = _codes(_img(many), 'dseg', False)['TF715']
+    assert finding.message == (
+        'Segmentation stored as int32: values from 0 to 335000 do not fit int16.'
+    )
+    assert finding.fix is None
+    assert _codes(_img(mask * 300), 'mask', False)['TF715'].fix is None
+    assert _codes(_img(mask - 1), 'mask', False)['TF715'].fix is None
+    halves = _codes(_img(mask / 2), 'mask', False)['TF715']
+    assert halves.message == 'Mask stored as float64, with non-integer values.'
+    assert halves.fix is None
+
+
+def test_scaled_labels_round_only_unsafe():
+    """TF715: scaled labels (NKI's, uint8 with scl_slope 207/255) are rounded with --fix-unsafe."""
+    img = _scaled((_ramp() % 8).astype('uint8'), 207 / 255)
+    read = np.asanyarray(img.dataobj)
+    assert not np.array_equal(read, np.rint(read))  # 0.81, 1.62, ...
+    finding = _codes(img, 'dseg', False)['TF715']
+    assert finding.message.startswith(
+        'Segmentation stored as uint8 with scl_slope 0.811765 and scl_inter 0: values up to 0.'
+    )
+    assert finding.message.endswith(' off whole numbers (fix: round them, as int16).')
+    assert (finding.fix, finding.action) == ('unsafe', 'round-int16')
+    assert images.apply(img, [finding]).applied == []  # not with --fix alone
+    out = _reloaded(images.apply(img, [finding], unsafe=True))
+    assert out.get_data_dtype() == np.int16
+    assert not images._scaled(out)
+    assert np.array_equal(np.asanyarray(out.dataobj), np.rint(read))
+
+    # Scaled values that are whole numbers are stored as they read: a safe fix
+    doubled = _scaled((_ramp() % 8).astype('uint8'), 2.0)
+    finding = _codes(doubled, 'mask', False)['TF715']
+    assert (finding.fix, finding.action) == ('safe', 'uint8')
+    out = _reloaded(images.apply(doubled, [finding]))
+    assert np.array_equal(np.asanyarray(out.dataobj), (_ramp() % 8) * 2)
 
 
 def test_float_anatomical_to_int16():
