@@ -1,5 +1,9 @@
-Unreleased
-==========
+26.0.0rc11 (December 9, 2026)
+=============================
+How segmentations and masks are stored (TF715), markdown pages of a template's own under
+``docs/``, and the metadata of NKI, OASIS30ANTs, NMT31Sym, PNC, UNCInfant and WHS: for the
+fourth batch of migrations.
+
 * ``docs/`` may hold markdown pages of its own (``docs/<name>.md``), such as the authors'
   README of a template, which a TemplateFlow README replaces: TF203 no longer reports them.
 * New warning TF715 (``label-storage``): a discrete segmentation (``dseg``) not stored as
