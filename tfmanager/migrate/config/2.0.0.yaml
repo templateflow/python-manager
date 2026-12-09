@@ -192,8 +192,10 @@ res_assign:
   tpl-Fischer344/tpl-Fischer344_hemi-L_desc-brain_mask.nii.gz:
     res: '1'
     why: >-
-      Stored with x and z swapped (data and affine); transposed back, it covers the brain
-      mask of res-1 (Dice 0.997). The transpose is a data fix of the template's 2.0 PR.
+      Stored with x and z swapped (data and affine) until the data fix of the template's 2.0
+      PR, whose first commit writes it on the template's grid (the authors' array with the
+      template's affine; Dice 0.997 with the brain mask of res-1). The pin gives the stored
+      file the key of the fixed one.
   tpl-Fischer344/tpl-Fischer344_hemi-R_desc-brain_mask.nii.gz:
     res: '1'
     why: As its hemi-L twin.
