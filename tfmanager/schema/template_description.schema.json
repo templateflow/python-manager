@@ -130,7 +130,11 @@
           "description": "Age range [min, max] of the cohort (min == max for a single age).",
           "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}
         },
-        "units": {"enum": ["weeks", "months", "years"], "description": "Units of `age` (gestational or postnatal weeks, months, years)."},
+        "units": {"enum": ["weeks", "months", "years"], "description": "Units of `age`."},
+        "age_reference": {
+          "enum": ["postnatal", "postmenstrual"], "default": "postnatal",
+          "description": "What `age` counts from: birth (`postnatal`, the default), or the first day of the mother's last menstrual period (`postmenstrual`: gestational age at birth plus time since birth)."
+        },
         "samplesize": {"type": "integer", "minimum": 1, "description": "Number of participants."},
         "sex": {"type": "string", "description": "Sex of the participants (e.g. `56M/39F`, `female`)."},
         "res": {

@@ -11,8 +11,13 @@ Unreleased
   that key when its grid differs from the other cohorts' only in the origin, as cohorts
   share a new key. RESILIENT's T1 maps (cohorts 1 to 3) name ``res-1``; without this, its
   cohort-4 files took a ``res-2`` of their own.
-* The cohorts sidecar describes ``weeks`` as weeks; it said gestational weeks of neonates,
-  which does not fit RESILIENT's adult rats.
+* Cohort ages say what they count from: a cohort's new ``age_reference`` is ``postnatal``
+  (birth, the default) or ``postmenstrual`` (the first day of the mother's last menstrual
+  period), and the cohorts table has an ``age_reference`` column. The same unit carried both:
+  UNCInfant's and the dHCP templates' weeks are postmenstrual, RESILIENT's are postnatal. The
+  cohorts sidecar describes ``weeks`` as weeks; it said gestational weeks of neonates.
+* Config: the cohorts of UNCInfant, dhcpVol, dhcpAsym and dhcpSym have
+  ``age_reference: postmenstrual``.
 * Config: VALiDATe29's ``desc-brain_T2w`` becomes ``desc-brain_T2starw`` (the authors'
   T2\*-weighted template), and SUIT's ``sulc.shape.gii`` becomes ``curv.shape.gii`` (its data
   are mean curvature, by its own metadata).

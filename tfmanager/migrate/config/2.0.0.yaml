@@ -290,51 +290,88 @@ edits:
       counterpart" of this one (checked 2026-12-07). The MNI page of this template, which
       cites the same paper, replaces it (yours, 2026-12-07).
 
-  # Cohort ages of the dhcp surface templates: postmenstrual weeks, not months
+  # Cohort ages counted from the first day of the mother's last menstrual period
+  # (age_reference: postmenstrual); the dhcp surface templates said months
   - id: dhcpAsym-ages
     template: tpl-dhcpAsym
     path: template_description.json
     set:
       cohort:
-        '36': {age: [36, 36], units: weeks}
-        '37': {age: [37, 37], units: weeks}
-        '38': {age: [38, 38], units: weeks}
-        '39': {age: [39, 39], units: weeks}
-        '40': {age: [40, 40], units: weeks}
-        '41': {age: [41, 41], units: weeks}
-        '42': {age: [42, 42], units: weeks}
-        '43': {age: [43, 43], units: weeks}
-        '44': {age: [44, 44], units: weeks}
+        '36': {age: [36, 36], units: weeks, age_reference: postmenstrual}
+        '37': {age: [37, 37], units: weeks, age_reference: postmenstrual}
+        '38': {age: [38, 38], units: weeks, age_reference: postmenstrual}
+        '39': {age: [39, 39], units: weeks, age_reference: postmenstrual}
+        '40': {age: [40, 40], units: weeks, age_reference: postmenstrual}
+        '41': {age: [41, 41], units: weeks, age_reference: postmenstrual}
+        '42': {age: [42, 42], units: weeks, age_reference: postmenstrual}
+        '43': {age: [43, 43], units: weeks, age_reference: postmenstrual}
+        '44': {age: [44, 44], units: weeks, age_reference: postmenstrual}
     why: >-
       The cohorts are weeks of postmenstrual age: "age-dependant atlases for 9 weeks (36 to
       44 weeks PMA)" (brain-development.org, Cortical Surface Atlas (Bozek et al.),
-      retrieved 2026-12-05). The Archive said months.
+      retrieved 2026-12-05). The Archive said months. The ages count from the mother's last
+      menstrual period (age_reference; yours, 2026-12-09).
   - id: dhcpSym-ages
     template: tpl-dhcpSym
     path: template_description.json
     set:
       cohort:
-        '28': {age: [28, 28], units: weeks}
-        '29': {age: [29, 29], units: weeks}
-        '30': {age: [30, 30], units: weeks}
-        '31': {age: [31, 31], units: weeks}
-        '32': {age: [32, 32], units: weeks}
-        '33': {age: [33, 33], units: weeks}
-        '34': {age: [34, 34], units: weeks}
-        '35': {age: [35, 35], units: weeks}
-        '36': {age: [36, 36], units: weeks}
-        '37': {age: [37, 37], units: weeks}
-        '38': {age: [38, 38], units: weeks}
-        '39': {age: [39, 39], units: weeks}
-        '40': {age: [40, 40], units: weeks}
-        '41': {age: [41, 41], units: weeks}
-        '42': {age: [42, 42], units: weeks}
-        '43': {age: [43, 43], units: weeks}
-        '44': {age: [44, 44], units: weeks}
+        '28': {age: [28, 28], units: weeks, age_reference: postmenstrual}
+        '29': {age: [29, 29], units: weeks, age_reference: postmenstrual}
+        '30': {age: [30, 30], units: weeks, age_reference: postmenstrual}
+        '31': {age: [31, 31], units: weeks, age_reference: postmenstrual}
+        '32': {age: [32, 32], units: weeks, age_reference: postmenstrual}
+        '33': {age: [33, 33], units: weeks, age_reference: postmenstrual}
+        '34': {age: [34, 34], units: weeks, age_reference: postmenstrual}
+        '35': {age: [35, 35], units: weeks, age_reference: postmenstrual}
+        '36': {age: [36, 36], units: weeks, age_reference: postmenstrual}
+        '37': {age: [37, 37], units: weeks, age_reference: postmenstrual}
+        '38': {age: [38, 38], units: weeks, age_reference: postmenstrual}
+        '39': {age: [39, 39], units: weeks, age_reference: postmenstrual}
+        '40': {age: [40, 40], units: weeks, age_reference: postmenstrual}
+        '41': {age: [41, 41], units: weeks, age_reference: postmenstrual}
+        '42': {age: [42, 42], units: weeks, age_reference: postmenstrual}
+        '43': {age: [43, 43], units: weeks, age_reference: postmenstrual}
+        '44': {age: [44, 44], units: weeks, age_reference: postmenstrual}
     why: >-
       The cohorts are weeks of postmenstrual age: "age-specific symmetric cortical surface
       atlases from 28 to 44 weeks' postmenstrual age" (brain-development.org, Cortical
-      Surface Template, retrieved 2026-12-05). The Archive said months.
+      Surface Template, retrieved 2026-12-05). The Archive said months. The ages count from
+      the mother's last menstrual period (age_reference; yours, 2026-12-09).
+  - id: dhcpVol-ages
+    template: tpl-dhcpVol
+    path: template_description.json
+    set:
+      cohort:
+        '36': {age: [36, 36], units: weeks, age_reference: postmenstrual}
+        '37': {age: [37, 37], units: weeks, age_reference: postmenstrual}
+        '38': {age: [38, 38], units: weeks, age_reference: postmenstrual}
+        '39': {age: [39, 39], units: weeks, age_reference: postmenstrual}
+        '40': {age: [40, 40], units: weeks, age_reference: postmenstrual}
+        '41': {age: [41, 41], units: weeks, age_reference: postmenstrual}
+        '42': {age: [42, 42], units: weeks, age_reference: postmenstrual}
+        '43': {age: [43, 43], units: weeks, age_reference: postmenstrual}
+        '44': {age: [44, 44], units: weeks, age_reference: postmenstrual}
+    why: >-
+      The cohorts are weeks of postmenstrual age: "a spatio-temporal atlas from 275 healthy
+      neonates between 35 and 44 weeks post-menstrual age (PMA)" (Schuh et al. 2018, doi
+      10.1101/251512, abstract; Europe PMC PPR19404, retrieved 2026-12-09). The cohorts are
+      restated whole, as an edit replaces the block (yours, 2026-12-09).
+  - id: UNCInfant-ages
+    template: tpl-UNCInfant
+    path: template_description.json
+    set:
+      cohort:
+        '1': {name: neonate, age: [38.7, 46.4], units: weeks, age_reference: postmenstrual,
+              gender: [56M, 39F], samplesize: 95}
+        '2': {name: 1-year-old, age: [87.9, 109.1], units: weeks, age_reference: postmenstrual}
+        '3': {name: 2-year-old, age: [131.4, 163.4], units: weeks, age_reference: postmenstrual}
+    why: >-
+      All three scans are aged in weeks from the mother's last menstrual period: Shi et al.
+      2011 (doi 10.1371/journal.pone.0018746), Table 2, "Age at MRI (weeks)" 38.7 to 46.4,
+      87.9 to 109.1 and 131.4 to 163.4, and "Gestational ages were between 38.7 and 46.4 weeks
+      at the first dates of examination" (PMC3077403, retrieved 2026-12-09). The cohorts are
+      restated whole, as an edit replaces the block (yours, 2026-12-09).
 
   # New sidecars: what the desc or atlas that a rename dropped meant (renames drop-desc-*
   # and tissues-*), in the file's Description

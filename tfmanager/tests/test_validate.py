@@ -183,6 +183,10 @@ METADATA_CASES = [
     ({'res': {**description()['res'], '3': description()['res']['1']}}, 'TF330'),
     ({'res': {'01': description()['res']['1'], '2': description()['res']['2']}}, 'TF330'),
     ({'cohort': {'1': {'age': [20, 40], 'units': 'years'}}}, 'TF332'),
+    (
+        {'cohort': {'1': {'age': [36, 44], 'units': 'weeks', 'age_reference': 'gestational'}}},
+        'TF301',
+    ),
     ({'res': {'01': description()['res']['1'], '2': description()['res']['2']}}, 'TF117'),
     (
         {'cohort': {'01': {'age': [20, 40], 'units': 'years', 'res': {'02': {}}}}},

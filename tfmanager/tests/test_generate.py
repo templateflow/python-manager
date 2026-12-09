@@ -71,7 +71,11 @@ def test_atlas_descriptions(tmp_path):
 
 
 def test_cohorts(tmp_path):
-    cohorts = {'1': {'age': [20, 40], 'units': 'years'}, '2': {'name': 'Older adults'}}
+    cohorts = {
+        '1': {'age': [20, 40], 'units': 'years'},
+        '2': {'name': 'Older adults'},
+        '3': {'age': [36, 44], 'units': 'weeks', 'age_reference': 'postmenstrual'},
+    }
     desc = json.dumps(description(cohort=cohorts))
     root = _write(tmp_path / T, template_files(**{'template_description.json': desc}))
     assert _generate(root) == [
@@ -79,7 +83,11 @@ def test_cohorts(tmp_path):
         Change(f'{T}_cohorts.tsv', 'create'),
     ]
     assert 'TF410' not in _codes(root)
-    assert 'Older adults' in (root / f'{T}_cohorts.tsv').read_text()
+    rows = [line.split('\t') for line in (root / f'{T}_cohorts.tsv').read_text().splitlines()]
+    assert rows[0][3:6] == ['age_max', 'age_units', 'age_reference']
+    # an age counts from birth unless the cohort says otherwise; no age, no reference
+    assert rows[1][5] == 'postnatal' and rows[2][1:2] == ['Older adults'] and rows[2][5] == 'n/a'
+    assert rows[3][5] == 'postmenstrual'
 
     (root / 'template_description.json').write_text(json.dumps(description()))
     assert _generate(root) == [
