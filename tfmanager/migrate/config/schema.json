@@ -35,11 +35,12 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "template", "match", "count", "why"],
+        "required": ["id", "template", "count", "why"],
         "additionalProperties": false,
         "properties": {
           "id": {"type": "string", "pattern": "^[A-Za-z0-9-]+$"},
           "template": {"$ref": "#/$defs/template"},
+          "path": {"type": "string", "minLength": 1},
           "match": {
             "type": "object",
             "minProperties": 1,
@@ -64,7 +65,10 @@
           "count": {"type": "integer", "minimum": 1},
           "why": {"type": "string", "minLength": 10}
         },
-        "oneOf": [{"required": ["set"]}, {"required": ["remove"]}]
+        "allOf": [
+          {"oneOf": [{"required": ["set"]}, {"required": ["remove"]}]},
+          {"oneOf": [{"required": ["match"]}, {"required": ["path"]}]}
+        ]
       }
     },
     "res_assign": {
@@ -217,8 +221,10 @@
             "type": "object",
             "required": ["source_id"],
             "propertyNames": {"$ref": "#/$defs/snake"},
-            "additionalProperties": {"$ref": "#/$defs/column"}
+            "properties": {"source_id": {"$ref": "#/$defs/column"}},
+            "additionalProperties": {"oneOf": [{"$ref": "#/$defs/column"}, {"type": "null"}]}
           },
+          "file": {"type": "string", "pattern": "^[A-Za-z0-9._-]+\\.tsv$"},
           "repeats": {"$ref": "#/$defs/snake"},
           "set": {
             "type": "object",

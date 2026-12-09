@@ -1,0 +1,202 @@
+index	name	note
+1	Unlabeled	no voxels in the image
+2	aals	no voxels in the image
+3	ahls	no voxels in the image
+4	3rd Ventricle	n/a
+5	calcarine	no voxels in the image
+6	central	no voxels in the image
+7	central_insular	no voxels in the image
+8	cingulate	no voxels in the image
+9	circular	no voxels in the image
+10	collateral	no voxels in the image
+11	4th Ventricle	n/a
+12	first_transverse	no voxels in the image
+13	Heschls	no voxels in the image
+14	inferior_frontal	no voxels in the image
+15	5th Ventricle	no voxels in the image
+16	intraparietal	no voxels in the image
+17	primary_inter	no voxels in the image
+18	lateral_occipital	no voxels in the image
+19	occ_temporal	no voxels in the image
+20	olfactory	no voxels in the image
+21	par_occipital	no voxels in the image
+22	pals	no voxels in the image
+23	Right Accumbens Area	n/a
+24	phls	no voxels in the image
+25	postcentral	no voxels in the image
+26	precentral	no voxels in the image
+27	subparietal	no voxels in the image
+28	superior_frontal	no voxels in the image
+29	superior_temporal	no voxels in the image
+30	Left Accumbens Area	n/a
+31	Right Amygdala	n/a
+32	Left Amygdala	n/a
+33	Right Amygdala Anterior	no voxels in the image
+34	Left Amygdala Anterior	no voxels in the image
+35	Brain Stem	n/a
+36	Right Caudate	n/a
+37	Left Caudate	n/a
+38	Right Cerebellum Exterior	n/a
+39	Left Cerebellum Exterior	n/a
+40	Right Cerebellum White Matter	n/a
+41	Left Cerebellum White Matter	n/a
+42	Right Cerebral Exterior	no voxels in the image
+43	Left Cerebral Exterior	no voxels in the image
+44	Right Cerebral White Matter	n/a
+45	Left Cerebral White Matter	n/a
+46	CSF	n/a
+47	Right Hippocampus	n/a
+48	Left Hippocampus	n/a
+49	Right Inf Lat Vent	n/a
+50	Left Inf Lat Vent	n/a
+51	Right Lateral Ventricle	n/a
+52	Left Lateral Ventricle	n/a
+53	Right Lesion	no voxels in the image
+54	Left Lesion	no voxels in the image
+55	Right Pallidum	n/a
+56	Left Pallidum	n/a
+57	Right Putamen	n/a
+58	Left Putamen	n/a
+59	Right Thalamus Proper	n/a
+60	Left Thalamus Proper	n/a
+61	Right Ventral DC	n/a
+62	Left Ventral DC	n/a
+63	Right vessel	n/a
+64	Left vessel	n/a
+65	Left Insula	no voxels in the image
+66	Right Insula	no voxels in the image
+67	Left Operculum	no voxels in the image
+68	Right Operculum	no voxels in the image
+69	Optic Chiasm	n/a
+70	Basal Forebrain	no voxels in the image
+71	Cerebellar Vermal Lobules I-V	n/a
+72	Cerebellar Vermal Lobules VI-VII	n/a
+73	Cerebellar Vermal Lobules VIII-X	n/a
+74	Vitamin E Tablet	no voxels in the image
+75	Left Basal Forebrain	n/a
+76	Right Basal Forebrain	n/a
+80	frontomarginal	no voxels in the image
+81	inferior_rostral	no voxels in the image
+82	inferior_temporal	no voxels in the image
+83	lateral_orbital	no voxels in the image
+84	superior_rostral	no voxels in the image
+85	lateral	no voxels in the image
+86	anterior_occipital	no voxels in the image
+87	lhos	no voxels in the image
+88	mhos	no voxels in the image
+89	superior_vermal_sulcus	no voxels in the image
+90	central_vermal_sulcus	no voxels in the image
+91	inferior_vermal_sulcus	no voxels in the image
+92	lateral_vermal_sulcus	no voxels in the image
+93	thos	no voxels in the image
+97	RED	no voxels in the image
+98	YELLOW	no voxels in the image
+99	CYAN	no voxels in the image
+100	Right ACgG  anterior cingulate gyrus	n/a
+101	Left ACgG  anterior cingulate gyrus	n/a
+102	Right AIns  anterior insula	n/a
+103	Left AIns  anterior insula	n/a
+104	Right AOrG  anterior orbital gyrus	n/a
+105	Left AOrG  anterior orbital gyrus	n/a
+106	Right AnG   angular gyrus	n/a
+107	Left AnG   angular gyrus	n/a
+108	Right Calc  calcarine cortex	n/a
+109	Left Calc  calcarine cortex	n/a
+110	Right CgG   cingulate gyrus	no voxels in the image
+111	Left CgG   cingulate gyrus	no voxels in the image
+112	Right CO    central operculum	n/a
+113	Left CO    central operculum	n/a
+114	Right Cun   cuneus	n/a
+115	Left Cun   cuneus	n/a
+116	Right Ent   entorhinal area	n/a
+117	Left Ent   entorhinal area	n/a
+118	Right FO    frontal operculum	n/a
+119	Left FO    frontal operculum	n/a
+120	Right FRP   frontal pole	n/a
+121	Left FRP   frontal pole	n/a
+122	Right FuG   fusiform gyrus	n/a
+123	Left FuG   fusiform gyrus	n/a
+124	Right GRe   gyrus rectus	n/a
+125	Left GRe   gyrus rectus	n/a
+126	Right IFG   inferior frontal gyrus	no voxels in the image
+127	Left IFG   inferior frontal gyrus	no voxels in the image
+128	Right IOG   inferior occipital gyrus	n/a
+129	Left IOG   inferior occipital gyrus	n/a
+130	Right IOrG  intermediate orbital gyrus	no voxels in the image
+131	Left IOrG  intermediate orbital gyrus	no voxels in the image
+132	Right ITG   inferior temporal gyrus	n/a
+133	Left ITG   inferior temporal gyrus	n/a
+134	Right LiG   lingual gyrus	n/a
+135	Left LiG   lingual gyrus	n/a
+136	Right LOrG  lateral orbital gyrus	n/a
+137	Left LOrG  lateral orbital gyrus	n/a
+138	Right MCgG  middle cingulate gyrus	n/a
+139	Left MCgG  middle cingulate gyrus	n/a
+140	Right MFC   medial frontal cortex	n/a
+141	Left MFC   medial frontal cortex	n/a
+142	Right MFG   middle frontal gyrus	n/a
+143	Left MFG   middle frontal gyrus	n/a
+144	Right MOG   middle occipital gyrus	n/a
+145	Left MOG   middle occipital gyrus	n/a
+146	Right MOrG  medial orbital gyrus	n/a
+147	Left MOrG  medial orbital gyrus	n/a
+148	Right MPoG  postcentral gyrus medial segment	n/a
+149	Left MPoG  postcentral gyrus medial segment	n/a
+150	Right MPrG  precentral gyrus medial segment	n/a
+151	Left MPrG  precentral gyrus medial segment	n/a
+152	Right MSFG  superior frontal gyrus medial segment	n/a
+153	Left MSFG  superior frontal gyrus medial segment	n/a
+154	Right MTG   middle temporal gyrus	n/a
+155	Left MTG   middle temporal gyrus	n/a
+156	Right OCP   occipital pole	n/a
+157	Left OCP   occipital pole	n/a
+158	Right OFC   orbitofrontal cortex	no voxels in the image
+159	Left OFC   orbitofrontal cortex	no voxels in the image
+160	Right OFuG  occipital fusiform gyrus	n/a
+161	Left OFuG  occipital fusiform gyrus	n/a
+162	Right OpIFG opercular part of the inferior frontal gyrus	n/a
+163	Left OpIFG opercular part of the inferior frontal gyrus	n/a
+164	Right OrIFG orbital part of the inferior frontal gyrus	n/a
+165	Left OrIFG orbital part of the inferior frontal gyrus	n/a
+166	Right PCgG  posterior cingulate gyrus	n/a
+167	Left PCgG  posterior cingulate gyrus	n/a
+168	Right PCu   precuneus	n/a
+169	Left PCu   precuneus	n/a
+170	Right PHG   parahippocampal gyrus	n/a
+171	Left PHG   parahippocampal gyrus	n/a
+172	Right PIns  posterior insula	n/a
+173	Left PIns  posterior insula	n/a
+174	Right PO    parietal operculum	n/a
+175	Left PO    parietal operculum	n/a
+176	Right PoG   postcentral gyrus	n/a
+177	Left PoG   postcentral gyrus	n/a
+178	Right POrG  posterior orbital gyrus	n/a
+179	Left POrG  posterior orbital gyrus	n/a
+180	Right PP    planum polare	n/a
+181	Left PP    planum polare	n/a
+182	Right PrG   precentral gyrus	n/a
+183	Left PrG   precentral gyrus	n/a
+184	Right PT    planum temporale	n/a
+185	Left PT    planum temporale	n/a
+186	Right SCA   subcallosal area	n/a
+187	Left SCA   subcallosal area	n/a
+188	Right SCLC  supracalcarine cortex	no voxels in the image
+189	Left SCLC  supracalcarine cortex	no voxels in the image
+190	Right SFG   superior frontal gyrus	n/a
+191	Left SFG   superior frontal gyrus	n/a
+192	Right SMC   supplementary motor cortex	n/a
+193	Left SMC   supplementary motor cortex	n/a
+194	Right SMG   supramarginal gyrus	n/a
+195	Left SMG   supramarginal gyrus	n/a
+196	Right SOG   superior occipital gyrus	n/a
+197	Left SOG   superior occipital gyrus	n/a
+198	Right SPL   superior parietal lobule	n/a
+199	Left SPL   superior parietal lobule	n/a
+200	Right STG   superior temporal gyrus	n/a
+201	Left STG   superior temporal gyrus	n/a
+202	Right TMP   temporal pole	n/a
+203	Left TMP   temporal pole	n/a
+204	Right TrIFG triangular part of the inferior frontal gyrus	n/a
+205	Left TrIFG triangular part of the inferior frontal gyrus	n/a
+206	Right TTG   transverse temporal gyrus	n/a
+207	Left TTG   transverse temporal gyrus	n/a

@@ -302,6 +302,21 @@ def test_decisions():
     ]
 
 
+def test_path_decision():
+    """A decision with a path removes that file, whether it has a BIDS name or not."""
+    files = ['template_sample.tsv', f'{T}_atlas-A_dseg.tsv']
+    gone = Rename('sample', T, {}, 1, 'why', remove=True, path='template_sample.tsv')
+    result = plan(files, config=replace(CONFIG, renames=(gone,)))
+    assert result.removed == {'template_sample.tsv': 'sample'}
+    assert rows_of(result)['template_sample.tsv'] == NA
+    assert not result.findings
+    assert plan(files).renames['template_sample.tsv'] == f'{T}_participants.tsv'  # R15
+    # It matches no entities; once its file is gone, it is stale (M108)
+    assert not gone.matches({'atlas': 'A'}, 'dseg', '.tsv')
+    result = plan(files[1:], config=replace(CONFIG, renames=(gone,)))
+    assert [(f.code, f.path) for f in result.findings] == [('M108', 'renames/sample')]
+
+
 def test_uncovered():
     """Names that break the naming rules come with a decision to fill in (M101)."""
     files = [f'{T}_hemi-L_den-32k_roi.shape.gii', f'{T}_hemi-R_den-32k_roi.shape.gii']
@@ -507,6 +522,20 @@ def test_config():
         (lambda d: d['renames'][0]['set'].update(extension=None), "None is not of type 'string'"),
         (lambda d: d['renames'][0]['set'].update(extension='.roi.gii'), 'unknown extension'),
         (lambda d: d['renames'].append(dict(d['renames'][0])), 'is used twice'),
+        (lambda d: d['renames'][0].pop('match'), 'is not valid under any of the given schemas'),
+        (
+            lambda d: d['renames'].append(
+                {
+                    'id': 'p',
+                    'template': 'tpl-NKI',
+                    'path': 'a.tsv',
+                    'set': {'desc': 'b'},
+                    'count': 1,
+                    'why': 'A reason to test.',
+                }
+            ),
+            'a path decision removes its file',
+        ),
         (lambda d: d['atlas_labels'][0].update(to='v5'), 'is not an atlas name'),
         (
             lambda d: d['atlas_labels'].append(
@@ -574,16 +603,17 @@ def test_archive_rules(archive):
     fired = Counter(r for p in plans.values() for rules in p.rules.values() for r in rules)
     # fmt: off
     assert fired == {
-        'R01': 10, 'R02': 1, 'R03': 96, 'R04': 25, 'R05': 36, 'R06': 36, 'R07': 15,
+        'R01': 6, 'R02': 1, 'R03': 96, 'R04': 25, 'R05': 36, 'R06': 36, 'R07': 15,
         'R08': 3, 'R09': 6, 'R10': 2, 'R11': 1, 'R12': 161, 'R13': 831, 'R14': 1,
-        'R15': 2, 'R16': 243, 'R17': 12, 'R18': 18, 'R19': 30, 'R20': 8, 'R21': 2, 'R22': 1,
-        'R99': 1269, 'empty-HOSPA-probseg': 1,
+        'R15': 1, 'R16': 243, 'R17': 12, 'R18': 18, 'R19': 30, 'R20': 8, 'R21': 2, 'R22': 1,
+        'R99': 1267, 'empty-HOSPA-probseg': 1,
         'res_assign': 2, 'NMT31Sym-stacks': 6, 'SUIT-curv': 1, 'VALiDATe29-T2starw': 1,
         'dhcpAsym-cortex': 18,
         'dhcpAsym-parcellation': 18, 'drop-desc-DC': 1, 'drop-desc-avgseg': 3,
         'drop-desc-fMRIPrep': 1, 'drop-desc-reg': 2, 'tissues-Fischer344': 1,
         'tissues-NKI': 2, 'tissues-NMT31Sym': 2, 'tissues-RESILIENT': 4, 'tissues-WHS': 1,
         'tissues4-OASIS30ANTs': 2, 'tissues6-OASIS30ANTs': 2,
+        'NKI-sample': 1, 'UNCInfant-neonate-T2w': 3, 'WHS-v2brain': 2, 'WHS-Osen2019-brain': 2,
     }
     # fmt: on
 

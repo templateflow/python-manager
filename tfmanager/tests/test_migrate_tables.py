@@ -5,6 +5,7 @@ import shutil
 from dataclasses import replace
 
 import pytest
+import yaml
 
 from tfmanager.migrate.config import (
     CONFIG_DIR,
@@ -416,6 +417,53 @@ def test_participants():
     ]
     empty = template({})
     assert codes(plan(empty, replace(CONFIG, participants=(NKI,)))) == [('M108', 'participants/P')]
+
+
+def test_participants_from_file():
+    """A template with no participants table gets the one its config entry cites."""
+    path = 'tpl-Test_participants.tsv'
+    cited = replace(
+        NKI,
+        header=('id0', 'id1'),
+        columns={'source_id': 'id0', 'scan_id': 'id1', 'age': None, 'sex': None},
+        describe={**NKI.describe, 'scan_id': {'Description': 'The scan.'}},
+        file='sample.tsv',
+        data=b'id0\tid1\n101\t7\n102\t8\n',
+    )
+    empty = template({})
+    p = plan(empty, replace(CONFIG, participants=(cited,)))
+    assert table(p, path) == [
+        ['participant_id', 'source_id', 'scan_id', 'age', 'sex'],
+        ['sub-101', '101', '7', 'n/a', 'n/a'],
+        ['sub-102', '102', '8', 'n/a', 'n/a'],
+    ]
+    side = json.loads(p.content.files['tpl-Test_participants.json'])
+    assert list(side) == ['participant_id', 'source_id', 'scan_id', 'age', 'sex']
+    assert codes(p) == []
+    # Planning the result again writes nothing; a table of the template is not replaced
+    again = replace(empty, entries=p.entries(empty))
+    assert plan(again, replace(CONFIG, participants=(cited,))).content.writes == {}
+    own = template({path: 'ID\tAGE\tM/F\nA_1\t20\tF\n'})
+    assert codes(plan(own, replace(CONFIG, participants=(cited,)))) == [('M108', 'participants/P')]
+
+
+def test_participants_file_errors(tmp_path):
+    data = yaml.safe_load(CONFIG_DIR.joinpath('2.0.0.yaml').read_text())
+    pnc = next(p for p in data['participants'] if p['id'] == 'PNC')
+    for change, message in [
+        ({'file': 'none.tsv'}, 'no file participants/none.tsv'),
+        ({'header': ['id0', 'ID1'], 'columns': {'source_id': 'id0'}}, 'are not its header'),
+    ]:
+        item = {**pnc, **change}
+        if 'columns' in change:
+            item['describe'] = {}
+        data['participants'] = [item]
+        path = tmp_path / 'config.yaml'
+        path.write_text(yaml.safe_dump(data))
+        skip = shutil.ignore_patterns('*.yaml')
+        shutil.copytree(CONFIG_DIR, tmp_path, dirs_exist_ok=True, ignore=skip)
+        with pytest.raises(ConfigError, match=message):
+            load_config(path)
 
 
 def test_participants_repeats():
