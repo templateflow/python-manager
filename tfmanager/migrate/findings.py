@@ -19,6 +19,7 @@ CODES = {
     'M111': (True, 'The facts about a file are stale (the file changed).'),
     'M112': (True, 'The content of a GIFTI file does not fit the rule that renames it.'),
     'M113': (True, 'A decision of the config also matches a new name (it would apply again).'),
+    'M114': (True, 'A sidecar applies to files that take different suffixes.'),
     'M201': (False, 'README.md is missing: written by hand (T10), the template cannot flip.'),
     'M202': (False, 'A segmentation has no lookup table: T02 writes it from its source, or TODO.'),
     'M203': (False, 'A template or atlas has no license in the config: its License stays as is.'),

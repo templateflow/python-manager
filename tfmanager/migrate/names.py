@@ -41,7 +41,7 @@ INDEXES = ('cohort', 'scale', 'inv')
 
 
 class Conflict(Exception):
-    """A rule that cannot apply to a name (M102, M112)."""
+    """A rule that cannot apply to a name (M102, M112, M114)."""
 
     def __init__(self, code: str, message: str):
         super().__init__(message)
@@ -184,14 +184,45 @@ def r09(n: Name, ctx: Context) -> Name:
     return n
 
 
+def _described(ctx: Context) -> list[Name]:
+    """The data files the sidecar at ``ctx.path`` applies to (BIDS inheritance, old names)."""
+    sidecar = Name.of(ctx.path)
+    if sidecar is None:
+        return []
+    found = []
+    for path in ctx.snapshot.entries:
+        f = Name.of(path)
+        if (
+            f is not None
+            and f.extension != '.json'
+            and f.suffix == sidecar.suffix
+            and (
+                not sidecar.dirname
+                or f.dirname == sidecar.dirname
+                or f.dirname.startswith(sidecar.dirname + '/')
+            )
+            and set(sidecar.entities) <= set(f.entities)
+        ):
+            found.append(f)
+    return found
+
+
 @rule('R10', 'A map of a statistic (stat-<x>) is a statmap, not a dseg.')
 def r10(n: Name, ctx: Context) -> Name:
-    # Only files a statmap can be (volumes and their sidecars): a table or a label GIFTI
-    # with stat-<x> keeps its suffix
-    statmap = load_ruleset().suffixes['statmap']['extensions']
-    if n.get('stat') is not None and n.suffix == 'dseg' and n.extension in statmap:
-        return replace(n, suffix='statmap')
-    return n
+    if n.get('stat') is None or n.suffix != 'dseg':
+        return n
+    # Only files a statmap can be: volumes, and the sidecars of volumes. A table or a label
+    # GIFTI with stat-<x> keeps its suffix, and so does a sidecar that applies only to them
+    volumes = set(load_ruleset().suffixes['statmap']['extensions']) - {'.json'}
+    if n.extension != '.json':
+        return replace(n, suffix='statmap') if n.extension in volumes else n
+    kinds = {f.extension in volumes for f in _described(ctx)}
+    if kinds == {True, False}:
+        raise Conflict(
+            'M114',
+            'The sidecar applies to volumes, which become statmap, and to files that keep dseg.',
+        )
+    return n if kinds == {False} else replace(n, suffix='statmap')
 
 
 @rule('R12', 'Each volume takes the res key of its grid (R11, R12, R16, R19: see res.py).')
