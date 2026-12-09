@@ -80,6 +80,18 @@ def test_fix_reorients_and_updates_the_res_block(template):
     assert ''.join(nb.aff2axcodes(fixed.affine)) == 'RAS'
 
 
+def test_fix_stores_segmentations_as_int16(template):
+    path = template / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz'
+    labels = np.asanyarray(nb.load(path).dataobj)
+    _image(path, labels.astype('uint8'))
+    result = _run(template, '--fix', '--format', 'json')
+    assert result.exit_code == 0, result.output
+    assert set(json.loads(result.output)['fixed']) == {path.name}
+    fixed = nb.load(path)
+    assert fixed.get_data_dtype() == np.int16
+    assert np.array_equal(np.asanyarray(fixed.dataobj), labels)
+
+
 def test_res_block_kept_when_images_disagree(template):
     """Only the T1w moves: the res-1 block still describes the other res-1 images."""
     _lps_t1w(template)

@@ -64,7 +64,7 @@ def nifti_files(ctx: Context):
 
 @check('content')
 def check_images(ctx: Context):
-    """TF701-TF710: headers against the res block, storage, and segmentation values."""
+    """TF701-TF715: headers against the res block, storage, and segmentation values."""
     try:
         import nibabel as nb
         import numpy as np

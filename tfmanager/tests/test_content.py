@@ -44,7 +44,7 @@ def template(tmp_path):
     root = tmp_path / T
     files = {k: v for k, v in template_files().items() if v is not None}
     _write(root, files)
-    seg = np.zeros((10, 12, 10), dtype='uint8')
+    seg = np.zeros((10, 12, 10), dtype='int16')
     seg[2:4, 2:4, 2:4] = 1
     seg[5:7, 5:7, 5:7] = 2
     _image(root / f'{T}_res-1_T1w.nii.gz', _ramp((10, 12, 10), 'int16'))
@@ -85,10 +85,16 @@ def test_dseg_values(template):
 
 
 def test_dseg_labels(template):
-    seg = np.zeros((10, 12, 10), dtype='uint8')
+    seg = np.zeros((10, 12, 10), dtype='int16')
     seg[0, 0, 0] = 7
     _image(template / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz', seg)
     assert 'TF705' in content_codes(template)
+
+
+def test_label_storage(template):
+    path = template / f'{T}_atlas-Smith2020_res-1_dseg.nii.gz'
+    _image(path, np.asanyarray(nb.load(path).dataobj).astype('uint8'))
+    assert content_codes(template) == {'TF715'}
 
 
 def test_probseg_volumes(template):

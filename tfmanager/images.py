@@ -1,4 +1,4 @@
-"""Problems of NIfTI images (TF702-TF714) and their fixes (``tfmgr sanitize``).
+"""Problems of NIfTI images (TF702-TF715) and their fixes (``tfmgr sanitize``).
 
 Each problem has a TF7xx code and, when tfmgr can correct it, a fix that is either
 *safe* (data values and world coordinates are preserved: ``--fix``) or *unsafe*
@@ -17,8 +17,9 @@ import numpy as np
 ATOL = 1e-3
 #: Rotations (radians) beyond which an image is oblique
 MAX_OBLIQUITY = 1e-2
-#: Suffixes whose values are labels (stored as unsigned integers)
-LABELS = ('dseg', 'mask')
+#: Suffixes whose values are labels, and the type that stores them without scaling (TF715)
+LABEL_DTYPES = {'dseg': np.dtype(np.int16), 'mask': np.dtype(np.uint8)}
+LABELS = tuple(LABEL_DTYPES)
 INT16 = np.iinfo(np.int16)
 #: Anatomical images with fewer distinct values hold values truncated to whole numbers (TF714)
 FEW_LEVELS = 128
@@ -38,7 +39,8 @@ class Finding:
     fix: str | None = None
     """``'safe'``, ``'unsafe'``, or ``None`` when tfmgr cannot correct it."""
     action: str | None = None
-    """How the fix corrects it, when a code has several (TF709: ``int16``, ``scaled``)."""
+    """How the fix corrects it, when a code has several (TF709: ``int16``, ``scaled``; TF715:
+    the type to store, ``int16`` or ``uint8``, prefixed by ``round-`` when values are rounded)."""
 
 
 @dataclass
@@ -61,31 +63,59 @@ def _integer_valued(data) -> bool:
     return bool(np.all(np.isfinite(data)) and np.all(np.mod(data, 1) == 0))
 
 
-def _label_dtype(data):
-    """The smallest unsigned integer type that holds the (integer, non-negative) labels."""
-    low, high = (float(np.min(data)), float(np.max(data))) if data.size else (0.0, 0.0)
-    if low < 0:
-        return None
-    for dtype in (np.uint8, np.uint16, np.uint32):
-        if high <= np.iinfo(dtype).max:
-            return np.dtype(dtype)
-    return None
-
-
 def _stored(img):
     """The values as stored on disk, before any scaling (``scl_slope``, ``scl_inter``)."""
     proxy = img.dataobj
     return np.asanyarray(proxy.get_unscaled() if hasattr(proxy, 'get_unscaled') else proxy)
 
 
-def _scaled(img) -> bool:
-    """Whether the stored values are scaled (``scl_slope`` other than 1, or ``scl_inter``)."""
+def _slope_inter(img) -> tuple[float, float]:
+    """``scl_slope`` and ``scl_inter`` as nibabel applies them (1 and 0: unscaled).
+
+    nibabel reads a ``scl_slope`` of 0 or NaN as no scaling, and moves both values from the
+    header to the data proxy when it loads an image.
+    """
     proxy = img.dataobj
     if hasattr(proxy, 'slope'):
-        slope, inter = float(proxy.slope), float(proxy.inter)
+        slope, inter = proxy.slope, proxy.inter
     else:
         slope, inter = img.header.get_slope_inter()
-    return slope not in (None, 1.0) or inter not in (None, 0.0)
+    return (1.0 if slope is None else float(slope)), (0.0 if inter is None else float(inter))
+
+
+def _scaled(img) -> bool:
+    """Whether the stored values are scaled (``scl_slope`` other than 1, or ``scl_inter``)."""
+    return _slope_inter(img) != (1.0, 0.0)
+
+
+def _label_storage(img, suffix, data, scaled) -> Finding | None:
+    """TF715: segmentations stored as int16 and masks as uint8, without scaling."""
+    dtype, target = img.get_data_dtype(), LABEL_DTYPES[suffix]
+    if (dtype == target and not scaled) or not data.size:
+        return None
+    what = f'{"Segmentation" if suffix == "dseg" else "Mask"} stored as {dtype}'
+    if scaled:
+        slope, inter = _slope_inter(img)
+        what += f' with scl_slope {slope:g} and scl_inter {inter:g}'
+    if not np.all(np.isfinite(data)):
+        return Finding('TF715', f'{what}, with non-finite values.')
+    integer = _integer_valued(data)
+    if not integer and not scaled:
+        return Finding('TF715', f'{what}, with non-integer values.')
+    values = data if integer else np.rint(data)
+    low, high = float(values.min()), float(values.max())
+    info = np.iinfo(target)
+    if low < info.min or high > info.max:
+        return Finding('TF715', f'{what}: values from {low:g} to {high:g} do not fit {target}.')
+    if integer:
+        return Finding('TF715', f'{what} (fix: {target}).', 'safe', target.name)
+    off = float(np.max(np.abs(data - values)))
+    return Finding(
+        'TF715',
+        f'{what}: values up to {off:.3g} off whole numbers (fix: round them, as {target}).',
+        'unsafe',
+        f'round-{target.name}',
+    )
 
 
 def _type_limits(stored) -> list:
@@ -225,19 +255,13 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
             data = np.asanyarray(img.dataobj)
         else:
             data = stored
-    if suffix in LABELS or anatomical:
+    if suffix in LABELS:
+        finding = _label_storage(img, suffix, data, scaled)
+        if finding is not None:
+            found.append(finding)
+    elif anatomical:
         integer = _integer_valued(data)
-        if suffix in LABELS and integer:
-            target = _label_dtype(data)
-            if target is not None and (
-                not np.issubdtype(dtype, np.integer) or dtype.itemsize > target.itemsize
-            ):
-                found.append(
-                    Finding(
-                        'TF709', f'Labels stored as {dtype} (fix: {target}).', 'safe', 'labels'
-                    )
-                )
-        elif anatomical and np.issubdtype(dtype, np.integer):
+        if np.issubdtype(dtype, np.integer):
             if (
                 dtype.itemsize > 2
                 and integer
@@ -248,7 +272,7 @@ def inspect(img, suffix: str, anatomical: bool) -> list[Finding]:
                 found.append(
                     Finding('TF709', f'Values stored as {dtype} fit in int16.', 'safe', 'int16')
                 )
-        elif anatomical and np.issubdtype(dtype, np.floating):
+        elif np.issubdtype(dtype, np.floating):
             if not np.all(np.isfinite(data)):
                 found.append(Finding('TF709', f'Stored as {dtype}, with non-finite values.'))
             elif integer and data.size and INT16.min <= data.min() and data.max() <= INT16.max:
@@ -335,9 +359,12 @@ def apply(img, findings: list[Finding], unsafe: bool = False) -> Fixed:
             elif finding.action == 'int16':
                 data = np.asarray(data).astype(np.int16)
                 target = np.dtype(np.int16)
-            elif finding.action == 'labels':
-                target = _label_dtype(data)
-                data = np.asarray(data).astype(target)
+        elif finding.code == 'TF715':
+            target = np.dtype(finding.action.removeprefix('round-'))
+            values = np.asarray(data)
+            if finding.action.startswith('round-'):
+                values = np.rint(values)
+            data = values.astype(target)
 
     hdr.set_data_dtype(target)
     hdr.set_slope_inter(np.nan, np.nan)
