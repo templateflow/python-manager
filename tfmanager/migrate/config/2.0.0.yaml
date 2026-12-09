@@ -422,15 +422,18 @@ edits:
         Tissue labels of this cohort (formerly atlas-WHS_desc-Cerebrum3TissueLabels): the
         regions of the Waxholm Space atlas, third edition, categorized as gray matter (1),
         white matter (2) or CSF (3), as MacNicol et al. (2022) describe. Regions with
-        non-homogeneous tissue composition are left out, so the labels cover structures of
-        the forebrain and midbrain only (no cerebellum, no hindbrain).
+        non-homogeneous tissue composition are left out, so the labels cover forebrain and
+        midbrain structures, with no cerebellum.
     why: &resilient-tissues-why >-
       MacNicol et al. 2022 (doi 10.3389/fninf.2021.669049; Front. Neuroinform. 15, online
       2022-01-07): "Regions from the Waxholm atlas third edition (Osen et al., 2019) were
       categorized as GM (1), WM (2), or cerebrospinal fluid (CSF; 3). To reduce the impact
       of partial volume effects, regions with non-homogeneous tissue compositions were
       excluded." The authors' region lists (tpl-WHS scripts/cerebrum_dseg.py) hold forebrain
-      and midbrain structures only (yours, 2026-12-09: year 2022, as Crossref).
+      and midbrain structures only; two of them, the medial lemniscus (34) and the
+      periaqueductal gray (51), reach a little into the pons (y = -10.1 and -10.8 mm in WHS
+      v3), so the text says no cerebellum, not no hindbrain (yours, 2026-12-09: year 2022, as
+      Crossref; wording).
   - id: RESILIENT-tissues-2
     template: tpl-RESILIENT
     path: cohort-2/tpl-RESILIENT_cohort-2_res-1_desc-tissues_dseg.json
@@ -463,8 +466,8 @@ edits:
       The three classes of RESILIENT's tissue labels (MacNicol et al. 2022, doi
       10.3389/fninf.2021.669049); its label 1 lies on gray structures, 2 on white matter and 3
       on the ventricles (checked 2026-12-05, see tables.sources WHS-tissues). Unlike RESILIENT's
-      labels, which cover the forebrain and midbrain only, it labels the cerebellum and the
-      hindbrain too, so it is not RESILIENT's image (yours, 2026-12-09).
+      labels, forebrain and midbrain structures with no cerebellum, it labels the cerebellum
+      and the hindbrain too, so it is not RESILIENT's image (yours, 2026-12-09).
 
   # NIHPD atlases: MNIInfant (fact sheet of 2026-12-08) and MNIPediatricAsym
   - id: MNIInfant-authors
