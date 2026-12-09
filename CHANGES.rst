@@ -1,3 +1,8 @@
+Unreleased
+==========
+* ``docs/`` may hold markdown pages of its own (``docs/<name>.md``), such as the authors'
+  README of a template, which a TemplateFlow README replaces: TF203 no longer reports them.
+
 26.0.0rc10 (December 9, 2026)
 =============================
 Maps of a statistic (``stat``, ``statmap``), cohort ages that say what they count from

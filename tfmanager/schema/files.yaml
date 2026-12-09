@@ -21,8 +21,8 @@ directories:
     files: '^[A-Za-z0-9.+-]+\.txt$'
     description: Texts of licenses other than the template's (``<SPDX id>.txt``)
   '^docs$':
-    files: '^$'
-    description: Documentation
+    files: '^[0-9A-Za-z][0-9A-Za-z._+-]*\.md$'
+    description: Other documentation pages (``<name>.md``), such as the authors' own README
   '^scripts(/.*)?$':
     files: '.*'
     description: Scripts used to build or curate the template
