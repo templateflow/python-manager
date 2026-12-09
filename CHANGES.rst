@@ -9,6 +9,18 @@ Unreleased
   207/255, as NKI's were) are rounded only with ``--fix-unsafe``. TF709 checks anatomical images
   only: it no longer narrows labels to the smallest unsigned type, which would undo int16
   segmentations.
+* A ``renames`` entry of the migration config may remove one file by its old path
+  (``path``), also a file with no BIDS name; a ``participants`` entry may give a template
+  that has no table one from a cited upstream list (``file``, under
+  ``migrate/config/participants/``).
+* Batch-4 metadata: NKI's ``template_sample.tsv`` (the 13 children of ANTs' NKI10andUnder
+  template) is removed, its malf table notes the 65 labels without voxels, and its
+  references add Tustison et al. 2014; OASIS30ANTs names MICCAI 2012; NMT31Sym's tissue 5
+  is arterial blood vasculature; PNC gets a participants table (120 identifiers from
+  PennBBL, ages and sexes n/a) and two references; UNCInfant's neonatal images are T2w,
+  cohorts 2 and 3 have their sample, the version is 2.6 and the average segmentation is
+  described anew; WHS's ``atlas-v3`` brain masks become ``desc-v2brain`` and
+  ``atlas-Osen2019_desc-brain``, and its three brain masks get sidecars.
 
 26.0.0rc10 (December 9, 2026)
 =============================

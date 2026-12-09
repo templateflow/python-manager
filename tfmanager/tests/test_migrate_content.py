@@ -399,8 +399,8 @@ def test_archive(archive):
         c for p in plans.values() for codes in p.content.transforms.values() for c in codes
     )
     assert {c: n for c, n in done.items() if TRANSFORM.match(c)} == {
-        'T01': 137,
-        'T02': 31,
+        'T01': 136,
+        'T02': 33,
         'T03': 4,
         'T04': 22,
         'T05': 7,

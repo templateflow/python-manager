@@ -36,8 +36,12 @@ class Rename:
     why: str
     set: dict = field(default_factory=dict)
     remove: bool = False
+    path: str | None = None
+    """An exact old path to remove, instead of ``match`` (also for files with no BIDS name)."""
 
     def matches(self, entities: dict, suffix: str | None, extension: str) -> bool:
+        if self.path is not None:
+            return False  # it removes one path, whatever its entities
         have = {**entities, 'suffix': suffix, 'extension': extension}
         for key, want in self.match.items():
             value = have.get(key)
@@ -135,6 +139,10 @@ class Participants:
     set: dict = field(default_factory=dict)
     """``{source_id: {column: value}}``: corrections, with their evidence."""
     evidence: str = ''
+    file: str | None = None
+    """The table to convert when the template has none, under ``participants/`` next to the
+    config (its evidence cites the upstream file)."""
+    data: bytes = b''
 
 
 @dataclass(frozen=True)
@@ -298,7 +306,7 @@ def _check(data: dict) -> list[str]:
     for dup in sorted({t for t in templates if templates.count(t) > 1}):
         problems.append(f'participants: {dup} is listed twice.')
     for item in parts['participants']:
-        unknown = sorted(set(item['columns'].values()) - set(item['header']))
+        unknown = sorted(set(item['columns'].values()) - set(item['header']) - {None})
         if unknown:
             problems.append(f'participants {item["id"]}: no column {", ".join(unknown)}.')
         wanted = (set(item['columns']) | {item.get('repeats')}) - {'source_id', None}
@@ -315,6 +323,8 @@ def _check(data: dict) -> list[str]:
         if both:
             problems.append(f'edits {item["id"]}: sets and removes {", ".join(sorted(both))}.')
     for item in data.get('renames', []):
+        if 'path' in item and not item.get('remove'):
+            problems.append(f'renames {item["id"]}: a path decision removes its file.')
         for part in ('match', 'set'):
             for key, value in item.get(part, {}).items():
                 if key in NAME_KEYS:
@@ -379,6 +389,22 @@ def _source_data(item: dict, base) -> tuple[bytes, list[str]]:
     extra = sorted(set(table.columns) - set(LOOKUP_COLUMNS) - set(item.get('describe', {})))
     if extra:
         problems.append(f'tables.sources {item["id"]}: describe {", ".join(extra)}.')
+    return data, problems
+
+
+def _participants_data(item: dict, base) -> tuple[bytes, list[str]]:
+    """The table of a ``participants`` entry with a ``file``, and its problems."""
+    where = f'participants {item["id"]}'
+    if '..' in item['file'].split('/'):
+        return b'', [f'{where}: {item["file"]} leaves participants/.']
+    try:
+        data = (base / 'participants' / item['file']).read_bytes()
+    except OSError:
+        return b'', [f'{where}: no file participants/{item["file"]}.']
+    table = read_tsv(data)
+    problems = [f'{where}: {p}.' for p in table.problems]
+    if table.columns != list(item['header']):
+        problems.append(f'{where}: the columns of {item["file"]} are not its header.')
     return data, problems
 
 
@@ -509,7 +535,8 @@ def _atlas_rows(data: dict, table: list[License]) -> tuple[list[Atlas], list[str
 def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Config:
     """Load and check a config (by default, the one shipped for ``version``).
 
-    The tables of ``tables.sources`` are read from ``tables/`` next to the config.
+    The tables of ``tables.sources`` are read from ``tables/`` next to the config, those of
+    ``participants`` from ``participants/``.
     """
     base = Path(path).parent if path else CONFIG_DIR
     text = Path(path).read_text() if path else (CONFIG_DIR / f'{version}.yaml').read_text()
@@ -537,6 +564,11 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
                 describe=dict(item.get('describe', {})),
             )
         )
+    tables = {}
+    for item in data.get('participants', []):
+        if 'file' in item:
+            tables[item['id']], found = _participants_data(item, base)
+            problems += found
     texts, found = _license_texts(data, base)
     problems += found
     table, found = _license_table(data, texts)
@@ -549,6 +581,9 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
     digest = hashlib.sha256(text.encode())
     for item in sources:
         digest.update(f'\0tables/{item.file}\0'.encode() + item.data)
+    for item in data.get('participants', []):
+        if 'file' in item:
+            digest.update(f'\0participants/{item["file"]}\0'.encode() + tables[item['id']])
     for item in texts:
         digest.update(f'\0licenses/{item.file}\0{item.text}'.encode())
     return Config(
@@ -559,11 +594,12 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
             Rename(
                 id=r['id'],
                 template=r['template'],
-                match=r['match'],
+                match=r.get('match', {}),
                 count=r['count'],
                 why=r['why'],
                 set=r.get('set', {}),
                 remove=r.get('remove', False),
+                path=r.get('path'),
             )
             for r in data.get('renames', [])
         ),
@@ -610,6 +646,8 @@ def load_config(path: str | Path | None = None, version: str = '2.0.0') -> Confi
                 repeats=item.get('repeats'),
                 set=dict(item.get('set', {})),
                 evidence=item.get('evidence', ''),
+                file=item.get('file'),
+                data=tables.get(item['id'], b''),
             )
             for item in data.get('participants', [])
         ),

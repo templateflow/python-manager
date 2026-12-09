@@ -294,7 +294,7 @@ tpl-MouseIn/tpl-MouseIn_res-1_desc-WM_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res
 tpl-MouseIn/tpl-MouseIn_res-1_desc-brain_mask.nii.gz	tpl-MouseIn/tpl-MouseIn_res-3_desc-brain_mask.nii.gz	R19
 tpl-MouseIn/tpl-MouseIn_res-1_inv-1_MP2RAGE.nii.gz	tpl-MouseIn/tpl-MouseIn_inv-1_res-1_MP2RAGE.nii.gz	R99
 tpl-MouseIn/tpl-MouseIn_res-1_inv-2_MP2RAGE.nii.gz	tpl-MouseIn/tpl-MouseIn_inv-2_res-1_MP2RAGE.nii.gz	R99
-tpl-NKI/template_sample.tsv	tpl-NKI/tpl-NKI_participants.tsv	R15
+tpl-NKI/template_sample.tsv	n/a	NKI-sample
 tpl-NKI/tpl-NKI_res-01_T1w.nii.gz	tpl-NKI/tpl-NKI_res-1_T1w.nii.gz	R16
 tpl-NKI/tpl-NKI_res-01_desc-6_dseg.nii.gz	tpl-NKI/tpl-NKI_res-1_desc-tissues_dseg.nii.gz	tissues-NKI R16
 tpl-NKI/tpl-NKI_res-01_desc-6_dseg.tsv	tpl-NKI/tpl-NKI_desc-tissues_dseg.tsv	tissues-NKI R16 R20
@@ -1254,10 +1254,10 @@ tpl-SUIT/tpl-SUIT_atlas-Buckner2011_seg-7n_stat-confidence_dseg.nii.gz	tpl-SUIT/
 tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_dseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_res-1_dseg.nii.gz	R12
 tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_probseg.nii.gz	tpl-SUIT/tpl-SUIT_atlas-Diedrichsen2009_res-1_probseg.nii.gz	R12
 tpl-SUIT/tpl-SUIT_sulc.shape.gii	tpl-SUIT/tpl-SUIT_curv.shape.gii	SUIT-curv
-tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_T1w.nii.gz	R12
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_T2w.nii.gz	UNCInfant-neonate-T2w R12
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_atlas-AAL_dseg.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_atlas-AAL_res-1_dseg.nii.gz	R12
-tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-brain_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-brain_T1w.nii.gz	R12 R99
-tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-cerebrum_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-cerebrum_T1w.nii.gz	R12 R99
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-brain_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-brain_T2w.nii.gz	UNCInfant-neonate-T2w R12 R99
+tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-cerebrum_T1w.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-cerebrum_T2w.nii.gz	UNCInfant-neonate-T2w R12 R99
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_desc-cerebrum_dseg.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-cerebrum_dseg.nii.gz	R12 R99
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-BrainCerebellumExtraction_mask.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-BrainCerebellumExtraction_mask.nii.gz	R09 R12 R99
 tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_label-CSF_probseg.nii.gz	tpl-UNCInfant/cohort-1/tpl-UNCInfant_cohort-1_res-1_label-CSF_probseg.nii.gz	R12 R99
@@ -1302,13 +1302,13 @@ tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T2w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe2
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_mask.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_mask.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_FA.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_FA.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_T1w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_T1w.nii.gz	R12 R99
-tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-brain_mask.nii.gz	R01 R99
+tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_res-1_desc-v2brain_mask.nii.gz	WHS-v2brain
 tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-cerebrum_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-cerebrum_dseg.nii.gz	R01 R99
 tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-cerebrum_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-cerebrum_mask.nii.gz	R01 R99
-tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-origBrain_mask.nii.gz	R01 R99
+tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-brain_mask.nii.gz	WHS-Osen2019-brain R99
 tpl-WHS/tpl-WHS_res-1_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_dseg.nii.gz	R01 R99
-tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.nii.gz	R01 R99
-tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-origBrain_mask.nii.gz	R01 R99
+tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_res-2_desc-v2brain_mask.nii.gz	WHS-v2brain
+tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.nii.gz	WHS-Osen2019-brain R99
 tpl-WHS/tpl-WHS_res-2_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_res-2_desc-tissues_dseg.nii.gz	tissues-WHS
 tpl-WHS/tpl-WHS_res-2_desc-brain_probseg.nii.gz	tpl-WHS/tpl-WHS_res-2_label-brain_probseg.nii.gz	R21
 tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_label.gii	tpl-dhcpAsym/cohort-36/tpl-dhcpAsym_cohort-36_hemi-L_den-32k_dseg.label.gii	dhcpAsym-parcellation

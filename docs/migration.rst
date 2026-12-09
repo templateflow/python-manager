@@ -183,7 +183,8 @@ plan --config FILE`` tries a change first.
      - Names of files that no rule covers, and files to remove: ``match`` selects files of
        one template by entity, suffix and extension, ``set`` writes entities, suffix and
        extension, ``remove: true`` removes them (``n/a`` rows), and ``count`` says how many
-       files it matches.
+       files it matches. ``path`` with ``remove: true`` removes one file by its old path,
+       also a file with no BIDS name.
    * - ``res_assign``
      - The ``res`` key of single files (M109, and files whose grid is known to be wrong).
    * - ``edits``
@@ -193,7 +194,8 @@ plan --config FILE`` tries a change first.
      - ``layouts``: how each layout of lookup tables converts (T01). ``sources``: tables
        written from cited upstream files, kept under ``migrate/config/tables/`` (T02).
    * - ``participants``
-     - The participants tables (T03).
+     - The participants tables (T03). ``file`` gives a template that has none a table from
+       a cited upstream list, kept under ``migrate/config/participants/``.
    * - ``licenses``
      - ``table``: the license of each template, atlas and subset of files, citing its
        upstream statement (T07). ``texts``: license texts that tfmanager does not bundle,
@@ -344,7 +346,7 @@ template first, from the header facts and the ``res`` blocks of
     .. code-block:: text
 
        template_sample.tsv
-       tpl-NKI_participants.tsv
+       tpl-OASIS30ANTs_participants.tsv
 
 ``R16`` Index values are not zero-padded
     ``res``, ``cohort``, ``scale`` and ``inv`` values lose their leading zeros, in file
@@ -439,7 +441,8 @@ the order T05, T01 to T03, T06, T04, T07, T10, T08, T09, then T11 with the flip.
 ``T03`` Participants tables
     ``participant_id`` is ``sub-`` and the letters and digits of the original identifier,
     kept in ``source_id``; the rows of a participant imaged more than once merge, and
-    ``tpl-<label>_participants.json`` describes the columns (config ``participants``).
+    ``tpl-<label>_participants.json`` describes the columns (config ``participants``). A
+    template with no table gets one from the upstream list its config entry cites.
 
 ``T04`` The atlases table
     ``tpl-<label>_atlases.tsv`` gets one row per atlas of the template, from the config's

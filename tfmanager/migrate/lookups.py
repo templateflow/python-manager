@@ -390,7 +390,9 @@ def _participants(template: str, files: dict, write: Write, config: Config) -> l
     path = f'{template}_participants.tsv'
     data = files.get(path)
     item = config.participants_for(template)
-    if data is None:
+    if data is None and item is not None and item.file:
+        data = item.data  # the template has none: the table the config cites
+    elif data is None:
         if item is not None:
             message = f'{path} is not a text file of the template.'
             return [Finding('M108', f'participants/{item.id}', message)]
@@ -399,6 +401,9 @@ def _participants(template: str, files: dict, write: Write, config: Config) -> l
     header = tuple(c.strip() for c in lines[0].split('\t')) if lines else ()
     if header[:1] == ('participant_id',):
         return []  # converted already
+    if item is not None and item.file and files.get(path) is not None:
+        message = f'{path} exists: the config gives a table for templates without one.'
+        return [Finding('M108', f'participants/{item.id}', message)]
     if item is None:
         message = f'No participants entry of the config converts the columns {list(header)}.'
         return [Finding('M209', path, message)]

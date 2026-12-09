@@ -187,6 +187,48 @@ renames:
       Every voxel is 0 (3D uint8, 97x115x97, added 2019-05-12 with no res-01 sibling). The
       probabilistic Harvard-Oxford subcortical atlas is in MNI152NLin6Asym (21 volumes).
 
+  # Batch 4 (fact sheets of 2026-12-09)
+  - id: NKI-sample
+    template: tpl-NKI
+    path: template_sample.tsv
+    remove: true
+    count: 1
+    why: >-
+      The 13 children of ANTs' NKI10andUnder template (figshare 915436,
+      NKI10andUnder.zip), not the participants of this template: the adult template was
+      "created from 30 randomly sampled subjects" whose identifiers are not published
+      (Tustison's manuscript source, ntustison/KapowskiChronicles methods2.tex). The old name
+      keeps its bytes (yours, 2026-12-09).
+  - id: UNCInfant-neonate-T2w
+    template: tpl-UNCInfant
+    match: {cohort: '1', suffix: T1w}
+    set: {suffix: T2w}
+    count: 3
+    why: >-
+      "T2 images were used for neonates, and T1 for 1- and 2-year-olds" (Shi et al. 2011, doi
+      10.1371/journal.pone.0018746, Figure 3). The three neonatal intensity images have white
+      matter brighter than gray matter, as neonatal T2-weighted images do (median intensity in
+      the authors' WM, CSF and GM labels, checked 2026-12-09; yours, 2026-12-09).
+  - id: WHS-v2brain
+    template: tpl-WHS
+    match: {atlas: v3, desc: brain, suffix: mask}
+    set: {atlas: null, desc: v2brain}
+    count: 2
+    why: >-
+      At res-1, WHS_SD_v2_brainmask_bin.nii.gz of the Waxholm Space atlas version 2 (NITRC),
+      equal in every voxel (checked 2026-12-09): not made from the third edition, so no
+      atlas-Osen2019 (yours, 2026-12-09).
+  - id: WHS-Osen2019-brain
+    template: tpl-WHS
+    match: {atlas: v3, desc: origBrain, suffix: mask}
+    set: {atlas: Osen2019, desc: brain}
+    count: 2
+    why: >-
+      Made from the labels of the third edition (Osen et al. 2019): at most 0.03% of the
+      voxels of 16 nerve, spinal cord, inner ear and tract labels, at least 87% of every other
+      structure's, and inside the filled union of those (Dice 0.9984; checked 2026-12-09).
+      "orig" told it apart from nothing (yours, 2026-12-09).
+
 # Keys of files whose grid is known to be wrong (a data fix follows), or ambiguous (M109)
 res_assign:
   tpl-Fischer344/tpl-Fischer344_hemi-L_desc-brain_mask.nii.gz:
@@ -364,14 +406,29 @@ edits:
       cohort:
         '1': {name: neonate, age: [38.7, 46.4], units: weeks, age_reference: postmenstrual,
               gender: [56M, 39F], samplesize: 95}
-        '2': {name: 1-year-old, age: [87.9, 109.1], units: weeks, age_reference: postmenstrual}
-        '3': {name: 2-year-old, age: [131.4, 163.4], units: weeks, age_reference: postmenstrual}
+        '2': {name: 1-year-old, age: [87.9, 109.1], units: weeks, age_reference: postmenstrual,
+              gender: [56M, 39F], samplesize: 95}
+        '3': {name: 2-year-old, age: [131.4, 163.4], units: weeks, age_reference: postmenstrual,
+              gender: [56M, 39F], samplesize: 95}
     why: >-
       All three scans are aged in weeks from the mother's last menstrual period: Shi et al.
       2011 (doi 10.1371/journal.pone.0018746), Table 2, "Age at MRI (weeks)" 38.7 to 46.4,
       87.9 to 109.1 and 131.4 to 163.4, and "Gestational ages were between 38.7 and 46.4 weeks
       at the first dates of examination" (PMC3077403, retrieved 2026-12-09). The cohorts are
-      restated whole, as an edit replaces the block (yours, 2026-12-09).
+      restated whole, as an edit replaces the block (yours, 2026-12-09). The same 95 infants
+      at each age: "95 normal infants (56 males and 39 females) with MRI scanned at 3 ages"
+      (Shi et al. 2011, Table 2 for the first scan), so cohorts 2 and 3 have cohort 1's
+      sample size and sexes (yours, 2026-12-09).
+  - id: UNCInfant-version
+    template: tpl-UNCInfant
+    path: template_description.json
+    set: {Version: '2.6'}
+    why: >-
+      The authors' current release, V2.6 (2024-01-22, UNCInfant012Atlases-2022-10-21.zip on
+      their NITRC project): its 27 images, decompressed, are byte-identical to those of V2.3
+      (UNCInfant012Atlas_20140325.tar.gz), which TemplateFlow holds (checked 2026-12-09). The
+      old value, "2.3-20130325", gave V2.3 a date its tarball does not have; CC BY 4.0, the
+      template's license, dates from V2.4 (yours, 2026-12-09).
 
   # New sidecars: what the desc or atlas that a rename dropped meant (renames drop-desc-*
   # and tissues-*), in the file's Description
@@ -430,14 +487,17 @@ edits:
     create: true
     set:
       Description: &avgseg >-
-        Average segmentation (formerly desc-avgseg): its values equal (10 CSF + 150 GM + 250
-        WM) / 250, where CSF, GM and WM are this cohort's label-CSF, label-GM and label-WM
-        probseg maps, and 10, 150 and 250 the values of CSF, gray matter and white matter
-        in the template's desc-cerebrum segmentation.
+        The average segmentation of the UNC atlases (infant-*-avgseg.nii, values 0 to 250)
+        divided by 250 (formerly desc-avgseg): approximately (10 CSF + 150 GM + 250 WM) / 250,
+        where CSF, GM and WM are this cohort's label-CSF, label-GM and label-WM probseg maps
+        and 10, 150 and 250 the values of CSF, gray matter and white matter in the template's
+        desc-cerebrum segmentation. An average of label values (0, 0.04, 0.6 and 1), not a
+        probability.
     why: &avgseg-why >-
-      The release document of the UNC 0-1-2 atlases does not list these images. In each of
-      the three cohorts, the image equals (10 CSF + 150 GM + 250 WM) / 250 of the cohort's
-      tissue probability maps within 0.016 (checked 2026-12-05).
+      The release documents of the UNC 0-1-2 atlases (V2.3, V2.6) do not list these images.
+      In each cohort, the image equals the authors' infant-*-avgseg.nii divided by 250 within
+      7.4e-8, and (10 CSF + 150 GM + 250 WM) / 250 of the cohort's tissue probability maps
+      within 0.016 (checked 2026-12-05 and 2026-12-09; wording yours, 2026-12-09).
   - id: UNCInfant-avgseg-2
     template: tpl-UNCInfant
     path: cohort-2/tpl-UNCInfant_cohort-2_res-1_label-all_probseg.json
@@ -600,6 +660,110 @@ edits:
       The paper; the Zenodo concept record (all versions); and version v4
       (10.5281/zenodo.3900544), whose files TemplateFlow holds (the paper cites v3,
       10.5281/zenodo.3700210; yours, 2026-12-09).
+  - id: NKI-links
+    template: tpl-NKI
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.09.025
+        - https://doi.org/10.1016/j.neuroimage.2014.05.044
+        - https://doi.org/10.3389/fnins.2012.00152
+        - https://figshare.com/articles/ANTs_ANTsR_Brain_Templates/915436
+    why: >-
+      Adds Tustison et al. 2014 (Large-scale evaluation of ANTs and FreeSurfer cortical
+      thickness measurements), whose methods tell how the template's priors were made
+      (Tustison's manuscript source, ntustison/KapowskiChronicles methods2.tex; yours,
+      2026-12-09).
+  - id: OASIS30ANTs-name
+    template: tpl-OASIS30ANTs
+    path: template_description.json
+    set:
+      Name: OASIS30 - Generated with ANTs for MICCAI 2012
+    why: >-
+      The images are the OASIS scans of the MICCAI 2012 Multi-Atlas Labeling challenge
+      (figshare 915436 v2 description; the folder MICCAI2012-Multi-Atlas-Challenge-Data/ of
+      Oasis.zip; Wang and Yushkevich 2013, doi 10.3389/fninf.2013.00027); no source mentions
+      MICCAI 2016 (yours, 2026-12-09).
+  - id: PNC-links
+    template: tpl-PNC
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2015.03.056
+        - https://doi.org/10.1016/j.neuroimage.2010.09.025
+        - https://github.com/PennBBL/pncReproc2015Scripts
+    why: >-
+      Adds Avants et al. 2011, which PennBBL cites for building the template (Ciric et al.
+      2017, doi 10.1016/j.neuroimage.2017.03.020; Avants_2011 in xcpEngine's
+      PNC_reference.bib), and PennBBL's scripts that built it (template/ and jlf/ of
+      pncReproc2015Scripts; yours, 2026-12-09).
+  - id: WHS-v2brain-1
+    template: tpl-WHS
+    path: tpl-WHS_res-1_desc-v2brain_mask.json
+    create: true
+    set:
+      Description: >-
+        Brain mask of the Waxholm Space rat brain atlas, version 2 (WHS_SD_v2_brainmask_bin,
+        equal in every voxel); formerly atlas-v3_desc-brain, although it was not made from
+        the third edition.
+    why: &whs-masks-why >-
+      Measured on 2026-12-09 (fact sheet of WHS): the res-1 masks against the authors' v1.01,
+      v2 and v3 files; each res-2 mask matches its res-1 mask sampled at the res-2 voxel
+      centres (99.5% to 99.97% of voxels). TemplateFlow added the three in a5727cb
+      (2020-03-03), with no record of how the other two were made (yours, 2026-12-09).
+  - id: WHS-v2brain-2
+    template: tpl-WHS
+    path: tpl-WHS_res-2_desc-v2brain_mask.json
+    create: true
+    set:
+      Description: >-
+        The res-1 mask resampled to 0.1 mm: the brain mask of the Waxholm Space rat brain
+        atlas, version 2 (WHS_SD_v2_brainmask_bin); formerly atlas-v3_desc-brain, although it
+        was not made from the third edition.
+    why: *whs-masks-why
+  - id: WHS-Osen2019-brain-1
+    template: tpl-WHS
+    path: tpl-WHS_atlas-Osen2019_res-1_desc-brain_mask.json
+    create: true
+    set:
+      Description: &whs-osen-brain >-
+        Brain mask made from the labels of the Waxholm Space atlas, third edition (Osen et
+        al., 2019): its structures without the nerves, spinal cord, inner ear and a few
+        tracts, with holes filled; the exact steps are not recorded. Formerly
+        atlas-v3_desc-origBrain.
+    why: *whs-masks-why
+  - id: WHS-Osen2019-brain-2
+    template: tpl-WHS
+    path: tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.json
+    create: true
+    set:
+      Description: >-
+        The res-1 mask resampled to 0.1 mm. Brain mask made from the labels of the Waxholm
+        Space atlas, third edition (Osen et al., 2019): its structures without the nerves,
+        spinal cord, inner ear and a few tracts, with holes filled; the exact steps are not
+        recorded. Formerly atlas-v3_desc-origBrain.
+    why: *whs-masks-why
+  - id: WHS-brain-1
+    template: tpl-WHS
+    path: tpl-WHS_res-1_desc-brain_mask.json
+    create: true
+    set:
+      Description: >-
+        Brain mask whose making is not recorded (added in March 2020). It contains the
+        atlas-Osen2019 brain mask, with the same extent, plus parts of tracts and unlabeled
+        voxels around it.
+    why: *whs-masks-why
+  - id: WHS-brain-2
+    template: tpl-WHS
+    path: tpl-WHS_res-2_desc-brain_mask.json
+    create: true
+    set:
+      Description: >-
+        The res-1 mask resampled to 0.1 mm. Brain mask whose making is not recorded (added in
+        March 2020). It contains the atlas-Osen2019 brain mask, with the same extent, plus
+        parts of tracts and unlabeled voxels around it. The res-2
+        desc-BrainCerebellumExtraction mask and desc-brain probseg derive from it.
+    why: *whs-masks-why
   - id: SUIT-confidence-7n
     template: tpl-SUIT
     path: tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.json
@@ -1159,31 +1323,39 @@ tables:
       path: tpl-NMT31Sym_desc-tissues_dseg.tsv
       file: tpl-NMT31Sym_desc-tissues_dseg.tsv
       evidence: >-
-        Jung et al. 2021 (doi 10.1016/j.neuroimage.2021.117997), Table 2: five classes, CSF,
-        cortical GM, subcortical GM (scGM), WM and blood vasculature (BV), with their volumes
-        and intensities. Labels 1 to 5 of the image match them in that order (checked
+        Jung et al. 2021 (doi 10.1016/j.neuroimage.2021.117997): "5 tissue classes:
+        cerebrospinal fluid (CSF), WM, subcortical gray matter (scGM), cortical gray matter
+        (GM) and arterial blood vasculature (BV)" (label 5 named so: yours, 2026-12-09), and
+        Table 2, with their volumes and intensities. Labels 1 to 5 of the image match them in that order (checked
         2026-12-05): 13,987, 38,252, 16,649, 22,581 and 336 mm3 at res-1 (Table 2: 12,476,
         38,225, 15,732, 23,405 and 158), and mean intensities of labels 1 to 4 in the
         table's order. Abbreviations and mapping from BIDS 1.11.0 (no common label for BV).
       why: The five-class tissue segmentation of NMT v2 had no table.
+    - id: NKI-malf
+      template: tpl-NKI
+      path: tpl-NKI_desc-malf_dseg.tsv
+      file: tpl-NKI_desc-malf_dseg.tsv
+      replace: true
+      describe:
+        note:
+          Description: >-
+            Remarks on the label. 'no voxels in the image': the label is in the MICCAI 2012
+            label list, but no voxel of the segmentation has it.
+      evidence: >-
+        The template's table (201 rows, the MICCAI 2012 Multi-Atlas Labeling challenge's
+        label list, as ftdc-picsl/ITK-SNAP_Label_Definitions and
+        neuroconductor/malf.templates give it), names unquoted, with a note column. The
+        segmentation re-exported from ANTs' T_template_BrainCerebellum-malf.nii.gz (NKI.zip
+        of figshare 915436, sha256
+        f8aeb96de890f841c6a408a441f7b8993c91f3c15696a62f1b6355d54ba97f5a) has 136 labels:
+        the 134 the challenge evaluated and the two vessel labels; the other 65 rows, labels
+        the challenge ignored, have no voxels (checked 2026-12-09).
+      why: >-
+        All 201 rows stay, and the 65 without voxels say so (yours, 2026-12-09).
 
 # Participants tables (T03): participant_id is sub- and the letters and digits of the
 # original identifier, which source_id keeps.
 participants:
-  - id: NKI
-    template: tpl-NKI
-    header: [ID, AGE, M/F]
-    columns: {source_id: ID, age: AGE, sex: M/F}
-    describe:
-      age:
-        Description: The age of the participant.
-        Units: years
-      sex:
-        Description: The sex of the participant.
-        Levels: {M: male, F: female}
-    why: >-
-      The children averaged in the NKI template (ages 4 to 10: years, the only unit that
-      fits); M/F is the sex (yours, 2026-12-04).
   - id: OASIS30ANTs
     template: tpl-OASIS30ANTs
     header: [ID0, AGE, M/F]
@@ -1211,6 +1383,34 @@ participants:
       OASIS-1 subjects (OAS1_xxxx; Marcus et al. 2007, doi 10.1162/jocn.2007.19.9.1498:
       "416 subjects aged 18 to 96 years"); M/F is the sex. 35 rows for 30 subjects: five
       were imaged twice; one row each, with the number of images (yours, 2026-12-05).
+  - id: PNC
+    template: tpl-PNC
+    file: tpl-PNC_sample.tsv
+    header: [id0, id1]
+    columns: {source_id: id0, scan_id: id1, age: null, sex: null}
+    describe:
+      scan_id:
+        Description: The PNC identifier of the participant's scan averaged into the template.
+      age:
+        Description: >-
+          The age of the participant (n/a: the PNC shares ages under dbGaP's controlled
+          access).
+      sex:
+        Description: >-
+          The sex of the participant (n/a: the PNC shares it under dbGaP's controlled
+          access).
+    evidence: >-
+      participants/tpl-PNC_sample.tsv is xcpEngine's space/PNC/PNC_sample.csv (Docker image
+      pennbbl/xcpengine:1.0; sha256
+      6ccf08ef2b42caf21095d2e7e690b43e1853c69eba0dcdb5dca0fede5618a984) with tabs for commas:
+      120 pairs of BBL id and scan id, the same 120 as template/imageList.txt of
+      PennBBL/pncReproc2015Scripts at da00981 (sha256
+      f8d84cd7626725dc318fb3fb3cbe63773435054cdf322b7b67a7cd4300c978cd), the images fused
+      into the template (checked 2026-12-09).
+    why: >-
+      The template had no participants table. PennBBL publishes these identifiers; ages and
+      sexes are in the PNC data that dbGaP (phs000607) gives qualified investigators only,
+      so they are n/a (yours, 2026-12-09).
 
 # Licenses (T07). The table cites, for each template, each atlas and each subset of files with
 # another license, the statement of the upstream distribution: its url, a verbatim quote and the

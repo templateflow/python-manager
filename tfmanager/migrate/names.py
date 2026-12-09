@@ -339,6 +339,10 @@ class NamePlan:
 def _rename(path: str, ctx: Context, used: Counter) -> tuple[str | None, list[str]]:
     """The new path of one file (``None``: removed) and what renamed it."""
     label = ctx.snapshot.label
+    for decision in ctx.config.renames_for(ctx.snapshot.name):
+        if decision.path == path:  # a path decision removes its file (the config checks it)
+            used[decision.id] += 1
+            return None, [decision.id]
     n = Name.of(path)
     if n is None:
         new = _participants(path, label)
