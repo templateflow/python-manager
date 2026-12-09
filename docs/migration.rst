@@ -306,6 +306,9 @@ template first, from the header facts and the ``res`` blocks of
 ``R12`` Volumes without ``res``
     A volume without ``res`` takes the key of the block its grid matches (shape, voxel
     size and origin, compared as TF701 does), or a new key (policy ``res_key: zoom``).
+    Cohorts whose grids differ only in their origin share a new key: a cohort without a
+    file that names the key joins the key the other cohorts' files name, with an origin of
+    its own.
 
     .. code-block:: text
 

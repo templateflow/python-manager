@@ -7,6 +7,10 @@ Unreleased
   ``stat`` to ``desc``). SUIT's two Buckner2011 confidence maps hold silhouette values, not
   labels: ``seg-7n_res-1_stat-confidence_statmap`` and ``seg-17n_...``, each with a sidecar
   that says so. Clients that do not know ``stat`` no longer return them with the dseg.
+* R12: a volume without ``res`` in a cohort that has no file named with a new key joins
+  that key when its grid differs from the other cohorts' only in the origin, as cohorts
+  share a new key. RESILIENT's T1 maps (cohorts 1 to 3) name ``res-1``; without this, its
+  cohort-4 files took a ``res-2`` of their own.
 * The cohorts sidecar describes ``weeks`` as weeks; it said gestational weeks of neonates,
   which does not fit RESILIENT's adult rats.
 * Config: VALiDATe29's ``desc-brain_T2w`` becomes ``desc-brain_T2starw`` (the authors'

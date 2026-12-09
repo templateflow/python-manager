@@ -404,6 +404,17 @@ def test_res_cohorts():
     result = _res(files, grids, None)
     assert {result.keys[p] for p in files} == {'1'}
     assert set(result.blocks['1'].grids) == {'1', '2'}
+    # Also when some cohorts name their key and another cohort has no file with it
+    files += [f'cohort-1/{T}_cohort-1_res-1_T1map.nii.gz']
+    grids[files[2]] = small
+    result = _res(files, grids, None)
+    assert {result.keys[p] for p in files} == {'1'}
+    assert result.rules[files[1]] == 'R12'
+    assert result.blocks['1'].grids['2'].origin == (1.0, 0.0, 0.0)
+    # Unless the grid differs in more than its origin
+    grids[files[1]] = {**small, 'shape': [9, 9, 9]}
+    result = _res(files, grids, None)
+    assert result.keys[files[1]] != '1'
 
 
 def test_res_facts():
