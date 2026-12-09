@@ -14,10 +14,10 @@ PACKAGE = Path(__file__).parents[1]
 
 
 def test_entity_order_is_pinned():
-    """The order derived from BIDS 1.11.0 (plus from/to/mode before desc)."""
+    """The order derived from BIDS 1.11.0 (plus from/to/mode/stat before desc)."""
     assert load_ruleset().order == (
         'tpl', 'cohort', 'inv', 'hemi', 'space', 'atlas', 'seg', 'scale', 'res', 'den',
-        'label', 'from', 'to', 'mode', 'desc',
+        'label', 'from', 'to', 'mode', 'stat', 'desc',
     )  # fmt: skip
 
 
@@ -57,7 +57,7 @@ def test_bids_suffixes_exist_in_bids():
 def test_entities_exist_in_bids():
     rs = load_ruleset()
     bids_keys = {v['name'] for v in rs.bids['objects']['entities'].values()}
-    assert set(rs.entities) - bids_keys == {'from', 'to', 'mode'}
+    assert set(rs.entities) - bids_keys == {'from', 'to', 'mode', 'stat'}
 
 
 def test_description_schema_is_valid():

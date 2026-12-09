@@ -244,6 +244,20 @@ def plan_res(
         if p in assign:
             continue
         candidates = [key for key in keys_now if grid.matches(grid_for(key, cohort))]
+        if not candidates and cohort is not None:
+            # A new key whose files are in other cohorts only: this cohort joins it when only
+            # the origin differs, as cohorts share a new key
+            candidates = [
+                key
+                for key in keys_now
+                if key not in old_of
+                and (key, None) not in group_grid
+                and (key, cohort) not in group_grid
+                and {g.frame for (k, _), g in group_grid.items() if k == key} == {grid.frame}
+            ]
+            if len(candidates) == 1:
+                group_grid[(candidates[0], cohort)] = grid
+                plan.blocks[candidates[0]].grids[cohort] = grid
         if len(candidates) == 1:
             plan.keys[p] = candidates[0]
             plan.rules[p] = 'R19' if 'res' in f.entities else 'R12'

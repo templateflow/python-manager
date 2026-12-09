@@ -283,13 +283,15 @@ template first, from the header facts and the ``res`` blocks of
        tpl-UNCInfant_cohort-1_label-brain_mask.nii.gz
        tpl-UNCInfant_cohort-1_res-1_desc-brain_mask.nii.gz
 
-``R10`` ``stat`` is not an entity
-    ``stat-<x>`` becomes ``desc-<x>``.
+``R10`` A map of a statistic is a ``statmap``
+    A ``dseg`` with ``stat-<x>`` holds the values of a statistic, not labels: its suffix
+    becomes ``statmap``. Neither ``stat`` nor ``statmap`` is in BIDS 1.11; TemplateFlow takes
+    them from the BIDS statistical model derivatives draft (BEP041), as nilearn writes them.
 
     .. code-block:: text
 
        tpl-SUIT_atlas-Buckner2011_seg-7n_stat-confidence_dseg.nii.gz
-       tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_desc-confidence_dseg.nii.gz
+       tpl-SUIT_atlas-Buckner2011_seg-7n_res-1_stat-confidence_statmap.nii.gz
 
 ``R11`` ``res`` keys that are not indexes
     A key such as ``iso4mm`` follows the policy ``res_key: zoom``: the voxel size when it
@@ -304,6 +306,9 @@ template first, from the header facts and the ``res`` blocks of
 ``R12`` Volumes without ``res``
     A volume without ``res`` takes the key of the block its grid matches (shape, voxel
     size and origin, compared as TF701 does), or a new key (policy ``res_key: zoom``).
+    Cohorts whose grids differ only in their origin share a new key: a cohort without a
+    file that names the key joins the key the other cohorts' files name, with an origin of
+    its own.
 
     .. code-block:: text
 
@@ -396,7 +401,7 @@ template first, from the header facts and the ``res`` blocks of
 ``R99`` Entity order
     Entities are written in the order of the rule set: ``tpl``, ``cohort``, ``inv``,
     ``hemi``, ``space``, ``atlas``, ``seg``, ``scale``, ``res``, ``den``, ``label``,
-    ``from``, ``to``, ``mode``, ``desc``.
+    ``from``, ``to``, ``mode``, ``stat``, ``desc``.
 
     .. code-block:: text
 

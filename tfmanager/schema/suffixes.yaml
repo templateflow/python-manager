@@ -42,6 +42,11 @@ groups:
       thickness: Cortical thickness
       area: Vertex area
       myelinmap: Myelin map (T1w/T2w ratio)
+  statistical_maps:
+    description: Maps of a statistic, named by stat-<label> (not in BIDS 1.11)
+    extensions: [.nii.gz, .json]
+    suffixes:
+      statmap: Map of the statistic that stat-<label> names
   transforms:
     description: Spatial transforms between templates
     extensions: [.h5, .mat, .txt, .json]

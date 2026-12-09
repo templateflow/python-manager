@@ -184,9 +184,11 @@ def r09(n: Name, ctx: Context) -> Name:
     return n
 
 
-@rule('R10', 'stat-<x> (not an entity) becomes desc-<x>.')
+@rule('R10', 'A map of a statistic (stat-<x>) is a statmap, not a dseg.')
 def r10(n: Name, ctx: Context) -> Name:
-    return n.move('stat', 'desc') if n.get('stat') is not None else n
+    if n.get('stat') is not None and n.suffix == 'dseg':
+        return replace(n, suffix='statmap')
+    return n
 
 
 @rule('R12', 'Each volume takes the res key of its grid (R11, R12, R16, R19: see res.py).')
