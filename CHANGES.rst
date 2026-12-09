@@ -1,5 +1,8 @@
-Unreleased
-==========
+26.0.0rc12 (December 9, 2026)
+=============================
+The participants tables of the migration config, which 26.0.0rc11 left out of the package:
+with rc11, ``tfmgr migrate plan`` stopped on loading the config.
+
 * The package ships the participants tables of the migration config
   (``migrate/config/participants/``). 26.0.0rc11 left them out, so ``tfmgr migrate plan``
   stopped on loading the config of an installed rc11 ("participants PNC: no file
