@@ -1,3 +1,11 @@
+Unreleased
+==========
+* The package ships the participants tables of the migration config
+  (``migrate/config/participants/``). 26.0.0rc11 left them out, so ``tfmgr migrate plan``
+  stopped on loading the config of an installed rc11 ("participants PNC: no file
+  participants/tpl-PNC_sample.tsv"). A test checks that ``package_data`` covers every data
+  file of the package.
+
 26.0.0rc11 (December 9, 2026)
 =============================
 How segmentations and masks are stored (TF715), markdown pages of a template's own under
