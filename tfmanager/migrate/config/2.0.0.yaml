@@ -320,6 +320,15 @@ edits:
       who built it. Authors listed the six authors of Avants et al. 2011 (doi
       10.1016/j.neuroimage.2010.09.025), which ReferencesAndLinks keeps; initials as there
       (yours, 2026-12-09).
+  - id: OASIS30ANTs-authors
+    template: tpl-OASIS30ANTs
+    path: template_description.json
+    set:
+      Authors: [Avants BB, Tustison NJ]
+    why: >-
+      As NKI-authors: the same figshare record (915436) distributes this template, and its
+      creators are Brian Avants and Nick Tustison. Authors listed the six authors of Avants
+      et al. 2011, which ReferencesAndLinks keeps (yours, 2026-12-10).
 
   # Broken links (every ReferencesAndLinks of the Archive checked on 2026-12-05)
   - id: RESILIENT-links
