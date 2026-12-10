@@ -251,7 +251,8 @@ renames:
     count: 2
     why: >-
       Made from the labels of the third edition (Osen et al. 2019): at most 0.03% of the
-      voxels of 16 nerve, spinal cord, inner ear and tract labels, at least 87% of every other
+      voxels of 16 labels (nerves, spinal cord, inner ear, tracts, the periventricular gray and
+      the central canal), at least 87% of every other
       structure's, and inside the filled union of those (Dice 0.9984; checked 2026-12-09).
       "orig" told it apart from nothing (yours, 2026-12-09).
 
@@ -568,23 +569,6 @@ edits:
     set: {Description: *avgseg}
     why: *avgseg-why
 
-  # Sidecars of files TemplateFlow made, whose names do not say what they are
-  - id: UNCInfant-neonate-brain-mask
-    template: tpl-UNCInfant
-    path: cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-brain_mask.json
-    create: true
-    set:
-      Description: >-
-        Brain mask made by TemplateFlow in 2020, presumably from this cohort's
-        desc-brain_T2w image (UNC's infant-neo-withCerebellum.nii). How is not recorded: no
-        threshold of that image reproduces it, while the masks of cohorts 2 and 3 are their
-        desc-brain_T1w images above 119 and 186.
-    why: >-
-      Added in tpl-UNCInfant commit 79deb27 (2020-12-08) with no script or note. The masks
-      of cohorts 2 and 3 equal UNC's withCerebellum image above 119 and 186 exactly; for
-      cohort 1 the closest threshold (399) leaves 11,045 voxels off, and filling, the
-      largest component, closing and opening do not explain them (checked 2026-12-09;
-      sidecar yours, 2026-12-09).
   - id: RESILIENT-tissues-1
     template: tpl-RESILIENT
     path: cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.json
@@ -772,6 +756,17 @@ edits:
       2017, doi 10.1016/j.neuroimage.2017.03.020; Avants_2011 in xcpEngine's
       PNC_reference.bib), and PennBBL's scripts that built it (template/ and jlf/ of
       pncReproc2015Scripts; yours, 2026-12-09).
+  - id: PNC-authors
+    template: tpl-PNC
+    path: template_description.json
+    set:
+      Authors: [Satterthwaite TD, Connolly JJ, Ruparel K, Calkins ME, Jackson C, Elliott MA,
+                Roalf DR, Hopson R, Prabhakaran K, Behr M, Qiu H, Mentch FD, Chiavacci R,
+                Sleiman PMA, Gur RC, Hakonarson H, Gur RE]
+    why: >-
+      The authors of Satterthwaite et al. 2016 (doi 10.1016/j.neuroimage.2015.03.056), with
+      Crossref's initials: Patrick M.A. Sleiman is Sleiman PMA (was Sleiman PM; claim check of
+      the README, yours, 2026-12-10).
   - id: WHS-v2brain-1
     template: tpl-WHS
     path: tpl-WHS_res-1_desc-v2brain_mask.json
@@ -803,9 +798,9 @@ edits:
     set:
       Description: &whs-osen-brain >-
         Brain mask made from the labels of the Waxholm Space atlas, third edition (Osen et
-        al., 2019): its structures without the nerves, spinal cord, inner ear and a few
-        tracts, with holes filled; the exact steps are not recorded. Formerly
-        atlas-v3_desc-origBrain.
+        al., 2019): its structures without the nerves, spinal cord, inner ear, a few tracts,
+        the periventricular gray and the central canal, with holes filled; the exact steps are
+        not recorded. Formerly atlas-v3_desc-origBrain.
     why: *whs-masks-why
   - id: WHS-Osen2019-brain-2
     template: tpl-WHS
@@ -815,8 +810,8 @@ edits:
       Description: >-
         The res-1 mask resampled to 0.1 mm. Brain mask made from the labels of the Waxholm
         Space atlas, third edition (Osen et al., 2019): its structures without the nerves,
-        spinal cord, inner ear and a few tracts, with holes filled; the exact steps are not
-        recorded. Formerly atlas-v3_desc-origBrain.
+        spinal cord, inner ear, a few tracts, the periventricular gray and the central canal,
+        with holes filled; the exact steps are not recorded. Formerly atlas-v3_desc-origBrain.
     why: *whs-masks-why
   - id: WHS-brain-1
     template: tpl-WHS
@@ -1819,7 +1814,8 @@ licenses:
       evidence: [human/gh-templateflow-tpl-PNC.html, human/pmc-PMC4591095.html]
       why: >-
         TemplateFlow is the only distribution: the curator (PennBBL) uploaded the files on
-        2018-12-15 and a maintainer added CC BY 4.0 on 2018-12-20. The source images are
+        2018-12-15; on 2018-12-20 the curator's commit 216c9a0 set License to CC BY 4.0 and
+        commit e56f490 added the LICENSE file. The source images are
         dbGaP controlled-access. Kept, flagged (2026-12-05).
       license_file: keep
     - id: RESILIENT

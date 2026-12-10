@@ -3,12 +3,13 @@ Unreleased
 * Batch-4 metadata, second round: NMT31Sym's two grants are both NIMH's (``Funding`` paired
   ZICMH002888 with NINDS), its D99 row tells how Jung et al. (2021) brought the atlas to the
   NMT v2, and its SARM row no longer dates Paxinos et al.; NKI's and OASIS30ANTs's ``Authors``
-  are Avants BB and Tustison NJ, whom their figshare record credits; WHS's T2*-weighted images
-  become ``T2starw`` (BIDS 1.11 replaces ``T2star``), as VALiDATe29's; UNCInfant's three
-  ``label-cerebrum_probseg`` (rescaled intensities, not probabilities) are removed, and its
-  neonatal brain mask gets a sidecar that says what TemplateFlow made it from; MouseIn's CCFv3
-  regions become ``seg-v1``, next to the authors' second grouping (``seg-v2``, which the
-  template adds itself), and label 39 of its table is spelled "commissure".
+  are Avants BB and Tustison NJ, whom their figshare record credits, and PNC's spell Sleiman
+  PMA as Crossref does; WHS's T2*-weighted images become ``T2starw`` (BIDS 1.11 replaces
+  ``T2star``), as VALiDATe29's, and the sidecars of its ``atlas-Osen2019`` brain masks name
+  all the structures they leave out; UNCInfant's three ``label-cerebrum_probseg`` (rescaled
+  intensities, not probabilities) are removed; MouseIn's CCFv3 regions become ``seg-v1``, next
+  to the authors' second grouping (``seg-v2``, which the template adds itself), and label 39
+  of its table is spelled "commissure".
 
 26.0.0rc12 (December 9, 2026)
 =============================
