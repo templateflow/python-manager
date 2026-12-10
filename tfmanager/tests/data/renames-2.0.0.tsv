@@ -287,7 +287,7 @@ tpl-MNI305/tpl-MNI305_desc-head_mask.nii.gz	tpl-MNI305/tpl-MNI305_res-2_desc-hea
 tpl-MNIColin27/tpl-MNIColin27_T1w.nii.gz	tpl-MNIColin27/tpl-MNIColin27_res-1_T1w.nii.gz	R12
 tpl-MNIColin27/tpl-MNIColin27_desc-brain_mask.nii.gz	tpl-MNIColin27/tpl-MNIColin27_res-1_desc-brain_mask.nii.gz	R12 R99
 tpl-MNIColin27/tpl-MNIColin27_desc-head_mask.nii.gz	tpl-MNIColin27/tpl-MNIColin27_res-1_desc-head_mask.nii.gz	R12 R99
-tpl-MouseIn/tpl-MouseIn_res-1_atlas-CCFv3_desc-DC_dseg.nii.gz	tpl-MouseIn/tpl-MouseIn_atlas-CCFv3_res-1_dseg.nii.gz	drop-desc-DC R99
+tpl-MouseIn/tpl-MouseIn_res-1_atlas-CCFv3_desc-DC_dseg.nii.gz	tpl-MouseIn/tpl-MouseIn_atlas-CCFv3_seg-v1_res-1_dseg.nii.gz	MouseIn-seg-v1 R99
 tpl-MouseIn/tpl-MouseIn_res-1_desc-CSF_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res-1_label-CSF_probseg.nii.gz	R07
 tpl-MouseIn/tpl-MouseIn_res-1_desc-GM_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res-1_label-GM_probseg.nii.gz	R07
 tpl-MouseIn/tpl-MouseIn_res-1_desc-WM_probseg.nii.gz	tpl-MouseIn/tpl-MouseIn_res-1_label-WM_probseg.nii.gz	R07
@@ -1302,11 +1302,13 @@ tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_T2w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe2
 tpl-VALiDATe29/tpl-VALiDATe29_desc-brain_mask.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-brain_mask.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_FA.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_FA.nii.gz	R12 R99
 tpl-VALiDATe29/tpl-VALiDATe29_desc-exvivo_T1w.nii.gz	tpl-VALiDATe29/tpl-VALiDATe29_res-1_desc-exvivo_T1w.nii.gz	R12 R99
+tpl-WHS/tpl-WHS_res-1_T2star.nii.gz	tpl-WHS/tpl-WHS_res-1_T2starw.nii.gz	WHS-T2starw
 tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_res-1_desc-v2brain_mask.nii.gz	WHS-v2brain
 tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-cerebrum_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-cerebrum_dseg.nii.gz	R01 R99
 tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-cerebrum_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-cerebrum_mask.nii.gz	R01 R99
 tpl-WHS/tpl-WHS_res-1_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_desc-brain_mask.nii.gz	WHS-Osen2019-brain R99
 tpl-WHS/tpl-WHS_res-1_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-1_dseg.nii.gz	R01 R99
+tpl-WHS/tpl-WHS_res-2_T2star.nii.gz	tpl-WHS/tpl-WHS_res-2_T2starw.nii.gz	WHS-T2starw
 tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-brain_mask.nii.gz	tpl-WHS/tpl-WHS_res-2_desc-v2brain_mask.nii.gz	WHS-v2brain
 tpl-WHS/tpl-WHS_res-2_atlas-v3_desc-origBrain_mask.nii.gz	tpl-WHS/tpl-WHS_atlas-Osen2019_res-2_desc-brain_mask.nii.gz	WHS-Osen2019-brain R99
 tpl-WHS/tpl-WHS_res-2_atlas-v3_dseg.nii.gz	tpl-WHS/tpl-WHS_res-2_desc-tissues_dseg.nii.gz	tissues-WHS
