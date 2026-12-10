@@ -223,6 +223,18 @@ renames:
       10.1371/journal.pone.0018746, Figure 3). The three neonatal intensity images have white
       matter brighter than gray matter, as neonatal T2-weighted images do (median intensity in
       the authors' WM, CSF and GM labels, checked 2026-12-09; yours, 2026-12-09).
+  - id: UNCInfant-cerebrum-probseg
+    template: tpl-UNCInfant
+    match: {label: cerebrum, suffix: probseg}
+    remove: true
+    count: 3
+    why: >-
+      Not probabilities: each is clip(x / Q, 0, 1) exactly, x being the cohort's desc-cerebrum
+      image (UNC's image without cerebellum) and Q the 25th percentile of its non-zero values
+      (716, 205 and 272; three quarters of the non-zero voxels read 1). Added in tpl-UNCInfant
+      commit 79deb27 (2020-12-08) with no script or note; no NiPreps tool asks for them, and
+      anyone can recompute them from desc-cerebrum. The old names keep their bytes (Codex
+      review r4867573715 on templateflow/python-manager#50; yours, 2026-12-10).
   - id: WHS-v2brain
     template: tpl-WHS
     match: {atlas: v3, desc: brain, suffix: mask}
@@ -557,43 +569,6 @@ edits:
     why: *avgseg-why
 
   # Sidecars of files TemplateFlow made, whose names do not say what they are
-  - id: UNCInfant-cerebrum-probseg-1
-    template: tpl-UNCInfant
-    path: cohort-1/tpl-UNCInfant_cohort-1_res-1_label-cerebrum_probseg.json
-    create: true
-    set:
-      Description: >-
-        Made by TemplateFlow in 2020, not by UNC: this cohort's desc-cerebrum_T2w image
-        (UNC's infant-neo.nii, without skull or cerebellum) divided by 716, the 25th
-        percentile of its non-zero values, and clipped to 1. An intensity map, not a
-        probability: three quarters of its non-zero voxels read 1. No record of the step.
-    why: &cerebrum-probseg-why >-
-      Added in tpl-UNCInfant commit 79deb27 (2020-12-08) with no script or note. Each
-      cohort's image equals clip(x / Q, 0, 1) exactly, x being UNC's image without
-      cerebellum and Q the 25th percentile of its non-zero values: 716, 205 and 272 for
-      cohorts 1, 2 and 3 (checked 2026-12-09; sidecar yours, 2026-12-09).
-  - id: UNCInfant-cerebrum-probseg-2
-    template: tpl-UNCInfant
-    path: cohort-2/tpl-UNCInfant_cohort-2_res-1_label-cerebrum_probseg.json
-    create: true
-    set:
-      Description: >-
-        Made by TemplateFlow in 2020, not by UNC: this cohort's desc-cerebrum_T1w image
-        (UNC's infant-1yr.nii, without skull or cerebellum) divided by 205, the 25th
-        percentile of its non-zero values, and clipped to 1. An intensity map, not a
-        probability: three quarters of its non-zero voxels read 1. No record of the step.
-    why: *cerebrum-probseg-why
-  - id: UNCInfant-cerebrum-probseg-3
-    template: tpl-UNCInfant
-    path: cohort-3/tpl-UNCInfant_cohort-3_res-1_label-cerebrum_probseg.json
-    create: true
-    set:
-      Description: >-
-        Made by TemplateFlow in 2020, not by UNC: this cohort's desc-cerebrum_T1w image
-        (UNC's infant-2yr.nii, without skull or cerebellum) divided by 272, the 25th
-        percentile of its non-zero values, and clipped to 1. An intensity map, not a
-        probability: three quarters of its non-zero voxels read 1. No record of the step.
-    why: *cerebrum-probseg-why
   - id: UNCInfant-neonate-brain-mask
     template: tpl-UNCInfant
     path: cohort-1/tpl-UNCInfant_cohort-1_res-1_desc-brain_mask.json
