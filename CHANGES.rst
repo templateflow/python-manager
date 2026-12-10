@@ -1,5 +1,8 @@
-Unreleased
-==========
+26.0.0rc13 (December 10, 2026)
+==============================
+The second round of batch-4 metadata, from the review of its READMEs: authors, funding, atlas
+descriptions, WHS's T2starw, UNCInfant's removed intensity maps and MouseIn's two CCFv3 groupings.
+
 * Batch-4 metadata, second round: NMT31Sym's two grants are both NIMH's (``Funding`` paired
   ZICMH002888 with NINDS), its D99 row tells how Jung et al. (2021) brought the atlas to the
   NMT v2, and its SARM row no longer dates Paxinos et al.; NKI's and OASIS30ANTs's ``Authors``
