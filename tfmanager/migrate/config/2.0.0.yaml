@@ -94,6 +94,16 @@ renames:
       The authors list VALiDATe22-t2.nii.gz as the "T2*-weighted template" (gradient echo,
       TE 20 ms; Schilling et al. 2017, doi 10.1007/s12021-017-9334-0): BIDS T2starw (yours,
       2026-12-09).
+  - id: WHS-T2starw
+    template: tpl-WHS
+    match: {suffix: T2star}
+    set: {suffix: T2starw}
+    count: 2
+    why: >-
+      "T2*-weighted gradient recalled echo (GRE) anatomic images" (Papp et al. 2014, doi
+      10.1016/j.neuroimage.2014.04.001). BIDS 1.11 replaces T2star, which "may refer to a
+      parametric image or to a conventional image", with T2starw or T2starmap; T2starw, as
+      VALiDATe29 (yours, 2026-12-09).
   - id: SUIT-curv
     template: tpl-SUIT
     match: {suffix: sulc}
@@ -151,12 +161,16 @@ renames:
     set: {desc: null}
     count: 1
     why: The desc tells this file apart from no other; its meaning goes into the JSON sidecar.
-  - id: drop-desc-DC
+  - id: MouseIn-seg-v1
     template: tpl-MouseIn
     match: {desc: DC}
-    set: {desc: null}
+    set: {desc: null, seg: v1}
     count: 1
-    why: The desc tells this file apart from no other; its meaning goes into the JSON sidecar.
+    why: >-
+      The authors group the CCFv3 regions twice: desc-DC (71 regions) and desc-DChv2 (87,
+      added to their OSF project on 2026-05-18 and to TemplateFlow as seg-v2). BIDS: seg
+      tells apart the parcellations that realize one atlas; v1 and v2 for both (yours,
+      2026-12-10). What DC meant goes into the JSON sidecar.
   - id: drop-desc-reg
     template: tpl-dhcpAsym
     match: {desc: reg}
@@ -209,6 +223,18 @@ renames:
       10.1371/journal.pone.0018746, Figure 3). The three neonatal intensity images have white
       matter brighter than gray matter, as neonatal T2-weighted images do (median intensity in
       the authors' WM, CSF and GM labels, checked 2026-12-09; yours, 2026-12-09).
+  - id: UNCInfant-cerebrum-probseg
+    template: tpl-UNCInfant
+    match: {label: cerebrum, suffix: probseg}
+    remove: true
+    count: 3
+    why: >-
+      Not probabilities: each is clip(x / Q, 0, 1) exactly, x being the cohort's desc-cerebrum
+      image (UNC's image without cerebellum) and Q the 25th percentile of its non-zero values
+      (716, 205 and 272; three quarters of the non-zero voxels read 1). Added in tpl-UNCInfant
+      commit 79deb27 (2020-12-08) with no script or note; no NiPreps tool asks for them, and
+      anyone can recompute them from desc-cerebrum. The old names keep their bytes (Codex
+      review r4867573715 on templateflow/python-manager#50; yours, 2026-12-10).
   - id: WHS-v2brain
     template: tpl-WHS
     match: {atlas: v3, desc: brain, suffix: mask}
@@ -225,7 +251,8 @@ renames:
     count: 2
     why: >-
       Made from the labels of the third edition (Osen et al. 2019): at most 0.03% of the
-      voxels of 16 nerve, spinal cord, inner ear and tract labels, at least 87% of every other
+      voxels of 16 labels (nerves, spinal cord, inner ear, tracts, the periventricular gray and
+      the central canal), at least 87% of every other
       structure's, and inside the filled union of those (Dice 0.9984; checked 2026-12-09).
       "orig" told it apart from nothing (yours, 2026-12-09).
 
@@ -295,6 +322,26 @@ edits:
       Landmann B.A. is Landman BA in the template's cited paper (doi
       10.1007/s12021-017-9334-0; Crossref and Europe PMC agree). Same people and order
       (yours, 2026-12-05).
+  - id: NKI-authors
+    template: tpl-NKI
+    path: template_description.json
+    set:
+      Authors: [Avants BB, Tustison NJ]
+    why: >-
+      The figshare record that distributes the template (915436, "ANTs/ANTsR Brain
+      Templates", doi 10.6084/m9.figshare.915436.v2) credits Brian Avants and Nick Tustison,
+      who built it. Authors listed the six authors of Avants et al. 2011 (doi
+      10.1016/j.neuroimage.2010.09.025), which ReferencesAndLinks keeps; initials as there
+      (yours, 2026-12-09).
+  - id: OASIS30ANTs-authors
+    template: tpl-OASIS30ANTs
+    path: template_description.json
+    set:
+      Authors: [Avants BB, Tustison NJ]
+    why: >-
+      As NKI-authors: the same figshare record (915436) distributes this template, and its
+      creators are Brian Avants and Nick Tustison. Authors listed the six authors of Avants
+      et al. 2011, which ReferencesAndLinks keeps (yours, 2026-12-10).
 
   # Broken links (every ReferencesAndLinks of the Archive checked on 2026-12-05)
   - id: RESILIENT-links
@@ -429,6 +476,16 @@ edits:
       (UNCInfant012Atlas_20140325.tar.gz), which TemplateFlow holds (checked 2026-12-09). The
       old value, "2.3-20130325", gave V2.3 a date its tarball does not have; CC BY 4.0, the
       template's license, dates from V2.4 (yours, 2026-12-09).
+  - id: NMT31Sym-funding
+    template: tpl-NMT31Sym
+    path: template_description.json
+    set:
+      Funding: [NIMH ZICMH002899, NIMH ZICMH002888]
+    why: >-
+      Jung et al. 2021 (doi 10.1016/j.neuroimage.2021.117997) acknowledge "the Intramural
+      Research Program of the NIMH and NINDS (ZICMH002899 and ZICMH002888)" without pairing
+      agency and number; both are NIMH project numbers (ZIC MH). Funding paired ZICMH002888
+      with NINDS (yours, 2026-12-09).
 
   # New sidecars: what the desc or atlas that a rename dropped meant (renames drop-desc-*
   # and tissues-*), in the file's Description
@@ -445,20 +502,21 @@ edits:
       NiWorkflows 1.14.4, niworkflows/func/util.py: init_enhance_and_skullstrip_bold_wf
       loads it (desc='fMRIPrep', suffix='boldref') for step 1 of its docstring, "Calculate a
       tentative mask by registering (9-parameters) to fMRIPrep's EPI -boldref template".
-  - id: MouseIn-CCFv3-DC
+  - id: MouseIn-CCFv3-v1
     template: tpl-MouseIn
-    path: tpl-MouseIn_atlas-CCFv3_res-1_dseg.json
+    path: tpl-MouseIn_atlas-CCFv3_seg-v1_res-1_dseg.json
     create: true
     set:
       Description: >-
         The regions of the Allen Mouse Brain Common Coordinate Framework, version 3 (Wang et
-        al., 2020), in this template, grouped into the 71 labels of the authors' table
-        (formerly desc-DC). The authors' OSF project (osf.io/szyqe) also has a desc-DChv2
-        version.
+        al., 2020), in this template, in the authors' first grouping: 71 labels (formerly
+        desc-DC; the authors do not say what DC stands for). seg-v2 is their second
+        grouping, with 87 labels.
     why: >-
       The OSF project has tpl-MouseIn_res-orig_atlas-CCFv3_desc-DC_dseg.nii.gz with its
       table (71 labels, the values of this image) and a desc-DChv2 pair; it does not say
-      what DC stands for (a WP5 question for the authors; yours, 2026-12-05).
+      what DC stands for (a WP5 question for the authors; yours, 2026-12-05). seg-v1 and
+      seg-v2 (yours, 2026-12-10).
   - id: dhcpAsym-sphere-reg-L
     template: tpl-dhcpAsym
     path: cohort-42/tpl-dhcpAsym_cohort-42_hemi-L_space-fsaverage_den-41k_sphere.json
@@ -510,6 +568,7 @@ edits:
     create: true
     set: {Description: *avgseg}
     why: *avgseg-why
+
   - id: RESILIENT-tissues-1
     template: tpl-RESILIENT
     path: cohort-1/tpl-RESILIENT_cohort-1_res-1_desc-tissues_dseg.json
@@ -697,6 +756,17 @@ edits:
       2017, doi 10.1016/j.neuroimage.2017.03.020; Avants_2011 in xcpEngine's
       PNC_reference.bib), and PennBBL's scripts that built it (template/ and jlf/ of
       pncReproc2015Scripts; yours, 2026-12-09).
+  - id: PNC-authors
+    template: tpl-PNC
+    path: template_description.json
+    set:
+      Authors: [Satterthwaite TD, Connolly JJ, Ruparel K, Calkins ME, Jackson C, Elliott MA,
+                Roalf DR, Hopson R, Prabhakaran K, Behr M, Qiu H, Mentch FD, Chiavacci R,
+                Sleiman PMA, Gur RC, Hakonarson H, Gur RE]
+    why: >-
+      The authors of Satterthwaite et al. 2016 (doi 10.1016/j.neuroimage.2015.03.056), with
+      Crossref's initials: Patrick M.A. Sleiman is Sleiman PMA (was Sleiman PM; claim check of
+      the README, yours, 2026-12-10).
   - id: WHS-v2brain-1
     template: tpl-WHS
     path: tpl-WHS_res-1_desc-v2brain_mask.json
@@ -728,9 +798,9 @@ edits:
     set:
       Description: &whs-osen-brain >-
         Brain mask made from the labels of the Waxholm Space atlas, third edition (Osen et
-        al., 2019): its structures without the nerves, spinal cord, inner ear and a few
-        tracts, with holes filled; the exact steps are not recorded. Formerly
-        atlas-v3_desc-origBrain.
+        al., 2019): its structures without the nerves, spinal cord, inner ear, a few tracts,
+        the periventricular gray and the central canal, with holes filled; the exact steps are
+        not recorded. Formerly atlas-v3_desc-origBrain.
     why: *whs-masks-why
   - id: WHS-Osen2019-brain-2
     template: tpl-WHS
@@ -740,8 +810,8 @@ edits:
       Description: >-
         The res-1 mask resampled to 0.1 mm. Brain mask made from the labels of the Waxholm
         Space atlas, third edition (Osen et al., 2019): its structures without the nerves,
-        spinal cord, inner ear and a few tracts, with holes filled; the exact steps are not
-        recorded. Formerly atlas-v3_desc-origBrain.
+        spinal cord, inner ear, a few tracts, the periventricular gray and the central canal,
+        with holes filled; the exact steps are not recorded. Formerly atlas-v3_desc-origBrain.
     why: *whs-masks-why
   - id: WHS-brain-1
     template: tpl-WHS
@@ -1227,16 +1297,19 @@ tables:
         volumes also put most of their mass in that label, and volume 9 (vermis Crus I, 27
         voxels in the dseg) is spread over its neighbours.
       why: The 4D probabilistic atlas of the cerebellum (34 volumes) had no table.
-    - id: MouseIn-CCFv3
+    - id: MouseIn-CCFv3-v1
       template: tpl-MouseIn
-      path: tpl-MouseIn_atlas-CCFv3_dseg.tsv
-      file: tpl-MouseIn_atlas-CCFv3_dseg.tsv
+      path: tpl-MouseIn_atlas-CCFv3_seg-v1_dseg.tsv
+      file: tpl-MouseIn_atlas-CCFv3_seg-v1_dseg.tsv
       evidence: >-
         The authors' table, tpl-MouseIn_atlas-CCFv3_desc-DC_dseg.tsv in the template's OSF
         project (osf.io/szyqe, osf.io/download/u49fz, sha256
         7c5c3ac9e0061c9d71b9ea944f5f5becb6c263761a29d109e0210d56114c6279): 71 labels,
-        exactly the values of the image.
-      why: The table was left out when the image was added (2022-04-14).
+        exactly the values of the image. Columns "Label index" and "Label name" become
+        index and name; label 39, "nucleus of posterior commussure", is spelled commissure.
+      why: >-
+        The table was left out when the image was added (2022-04-14). The spelling is
+        corrected (yours, 2026-12-09).
     - id: UNCInfant-AAL
       template: tpl-UNCInfant
       path: tpl-UNCInfant_atlas-AAL_dseg.tsv
@@ -1741,7 +1814,8 @@ licenses:
       evidence: [human/gh-templateflow-tpl-PNC.html, human/pmc-PMC4591095.html]
       why: >-
         TemplateFlow is the only distribution: the curator (PennBBL) uploaded the files on
-        2018-12-15 and a maintainer added CC BY 4.0 on 2018-12-20. The source images are
+        2018-12-15; on 2018-12-20 the curator's commit 216c9a0 set License to CC BY 4.0 and
+        commit e56f490 added the LICENSE file. The source images are
         dbGaP controlled-access. Kept, flagged (2026-12-05).
       license_file: keep
     - id: RESILIENT
@@ -2635,7 +2709,8 @@ atlases:
     name: Allen Mouse Brain Common Coordinate Framework, version 3 (CCFv3)
     description: >-
       The Allen Mouse Brain Common Coordinate Framework, version 3 (Wang et al., 2020), in
-      this template.
+      this template, in two groupings of its regions by the template's authors: seg-v1 (71
+      regions) and seg-v2 (87 regions).
     authors: [Wang Q, Ding SL, Li Y, Royall J, Feng D, Lesnar P, Graddis N, Naeemi M, Facer B,
               Ho A, Dolbeare T, Blanchard B, Dee N, Wakeman W, Hirokawa KE, Szafer A,
               Sunkin SM, Oh SW, Bernard A, Phillips JW, Hawrylycz M, Koch C, Zeng H,
@@ -2671,22 +2746,30 @@ atlases:
     atlas: D99
     name: D99 digital atlas of the macaque brain
     description: >-
-      The D99 atlas (Reveley et al., 2017), warped to the NMT v2 and refined by hand to
-      match its morphology.
+      The D99 atlas (Reveley et al., 2017), version 1.2a, warped to the NMT v2, with its
+      cortical regions masked by the template's cortical gray matter and dilated within it
+      (Jung et al., 2021).
     authors: [Reveley C, Gruslys A, Ye FQ, Glen D, Samaha J, Russ BE, Saad Z, Seth AK,
               Leopold DA, Saleem KS]
     curators: [Esteban O]
     references_and_links:
       - https://doi.org/10.1093/cercor/bhw248
       - https://afni.nimh.nih.gov/pub/dist/doc/htmldoc/nonhuman/macaque_tempatl/template_nmtv2.html
-    evidence: *row-nmt-evidence
+    evidence: >-
+      Description: Jung et al. 2021 (doi 10.1016/j.neuroimage.2021.117997), who repaired
+      areas 1-2 and 24a of D99 v1.2a by hand, warped the atlas to the NMT v2, masked its
+      cortical regions with the template's cortical gray matter, kept the largest connected
+      part of each and dilated them (3dROIMaker); the subcortical regions were "taken as
+      is". The readme's "manually refined" does not tell this (yours, 2026-12-09). Authors:
+      doi 10.1093/cercor/bhw248 (Crossref and PubMed give E Russ B and K Seth A for Russ BE
+      and Seth AK; yours, 2026-12-05). Curator: commit 3a642b8f4d5d (2021-12-12).
   - template: tpl-NMT31Sym
     atlas: SARM
     name: Subcortical Atlas of the Rhesus Macaque (SARM)
     description: >-
       Six-level hierarchy of the subcortical regions of the rhesus macaque, based on regions
-      defined by Paxinos et al. (2008), drawn on an ex vivo MRI template, warped to the
-      symmetric NMT v2 and refined by hand.
+      defined by Paxinos et al., drawn on an ex vivo MRI template, warped to the symmetric
+      NMT v2 and refined by hand.
     authors: [Hartig R, Glen D, Jung B, Logothetis NK, Paxinos G, Garza-Villarreal EA,
               Messinger A, Evrard HC]
     curators: [Esteban O]

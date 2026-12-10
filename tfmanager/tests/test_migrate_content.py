@@ -420,9 +420,9 @@ def test_archive(archive):
     findings = Counter(f.code for p in plans.values() for f in p.findings)
     assert findings == {'M201': 24, 'M205': 24, 'M207': 6, 'M208': 4, 'M210': 2}
     frozen = sorted(f'{n}/{o}' for n, p in plans.items() for o, v in p.rows.items() if v == NA)
-    # 8 from the names and T05; 30 renamed tables T01 or T03 rewrite; 31 fsaverage tables split
+    # 11 from the names and T05; 30 renamed tables T01 or T03 rewrite; 31 fsaverage tables split
     # by hemisphere; 2 dhcpVol sidecars left empty
-    assert len(frozen) == 71
+    assert len(frozen) == 74
     assert sum('tpl-fsaverage/' in f for f in frozen) == 31
     assert (
         'tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.json' in frozen
