@@ -1,3 +1,14 @@
+Unreleased
+==========
+* Batch-5 metadata: dhcpAsym's ``Authors`` spell Teixeira RPAG as Crossref does, and the
+  sidecars of its two week-42 ``space-fsaverage`` spheres say they come from NiBabies (the
+  same bytes as its M-CRIB-S registration spheres) and name NiBabies' six authors, who release
+  them under CC BY 4.0, as the rest of the template; dhcpVol's lookup-table layout is named for
+  IRTK, whose segment tables they are (``dhcpVol-IRTK``, was ``dhcpVol-ITK-SNAP``); fsLR's
+  ``ReferencesAndLinks`` name HCPpipelines' ``standard_mesh_atlases`` at commit ec72955 instead
+  of its master branch, and the reason of its license entry calls the ``space-fsaverage``
+  spheres Workbench output on the fs_LR mesh.
+
 26.0.0rc13 (December 10, 2026)
 ==============================
 The second round of batch-4 metadata, from the review of its READMEs: authors, funding, atlas
