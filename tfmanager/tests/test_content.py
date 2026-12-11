@@ -147,3 +147,28 @@ def test_truncated_payloads(template):
     # A broken gzip stream
     boldref.write_bytes(boldref.read_bytes()[:-12])
     assert 'TF711' in content_codes(template)
+
+
+def _gifti(path, data, intent='NIFTI_INTENT_LABEL'):
+    darray = nb.gifti.GiftiDataArray(np.asarray(data), intent=intent)
+    nb.save(nb.gifti.GiftiImage(darrays=[darray]), path)
+
+
+@pytest.mark.parametrize(
+    ('data', 'intent', 'flagged'),
+    [
+        (np.array([0, 1, 1, 0], dtype='int32'), 'NIFTI_INTENT_LABEL', False),
+        (np.array([0, 1, 1, 0], dtype='uint8'), 'NIFTI_INTENT_LABEL', True),  # onavg, SUIT
+        (np.array([-0.0, 1, 1, 0], dtype='float32'), 'NIFTI_INTENT_NONE', True),  # fsLR
+    ],
+)
+def test_label_gifti_type(template, data, intent, flagged):
+    """TF716: label files store NIFTI_INTENT_LABEL arrays as NIFTI_TYPE_INT32."""
+    _gifti(template / f'{T}_hemi-L_den-10k_desc-cortex_mask.label.gii', data, intent)
+    assert content_codes(template) == ({'TF716'} if flagged else set())
+
+
+def test_label_gifti_unreadable(template):
+    (template / f'{T}_hemi-L_den-10k_desc-cortex_mask.label.gii').write_text('<GIFTI><Data')
+    issues = validate_template(DirectoryTree(template), mode='strict', level='content')
+    assert [i.message[:15] for i in issues if i.code == 'TF716'] == ['Unreadable XML:']

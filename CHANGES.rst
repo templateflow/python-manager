@@ -1,5 +1,12 @@
 Unreleased
 ==========
+* New warning TF716 (``label-gifti-type``; info for templates that predate 2.0): a GIFTI label
+  file (``.label.gii``) has a DataArray that is not stored as labels of type
+  ``NIFTI_TYPE_INT32`` with Intent ``NIFTI_INTENT_LABEL``, which the GIFTI 1.0 format sets for
+  label files (section 13.3). ``--level content`` reads the attributes from the XML. In the
+  Archive it flags fsLR's six medial-wall masks (float32 metrics, which its migration
+  re-encodes), onavg's six cortex masks and SUIT's three flat-map atlases (uint8;
+  templateflow/tpl-onavg#5 and templateflow/tpl-SUIT#5 re-encode them).
 * Batch-5 metadata: dhcpAsym's ``Authors`` spell Teixeira RPAG as Crossref does, and the
   sidecars of its two week-42 ``space-fsaverage`` spheres say they come from NiBabies (the
   same bytes as its M-CRIB-S registration spheres) and name NiBabies' six authors, who release
