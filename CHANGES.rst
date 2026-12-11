@@ -1,5 +1,9 @@
-Unreleased
-==========
+26.0.0rc14 (December 11, 2026)
+==============================
+The batch-5 metadata (dhcpAsym, dhcpVol, fsLR), a warning for label GIFTI files whose labels
+are not stored as INT32 (TF716), and 2.0.0 CHANGES entries that name every field the config's
+edits correct.
+
 * New warning TF716 (``label-gifti-type``; info for templates that predate 2.0): a GIFTI label
   file (``.label.gii``) has a DataArray that is not stored as labels of type
   ``NIFTI_TYPE_INT32`` with Intent ``NIFTI_INTENT_LABEL``, which the GIFTI 1.0 format sets for
