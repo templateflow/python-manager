@@ -450,6 +450,13 @@ the order T05, T01 to T03, T06, T04, T07, T10, T08, T09, then T11 with the flip.
     with a page, ``docs/atlases/<label>.md`` (in the template or in ``--authored``), gets
     its path in ``readme``. The JSON sidecars of the atlas's files lose the fields of the
     atlas as a whole, which the generated ``atlas-<label>_description.json`` holds (T08).
+    The description of an atlas that two or more templates hold is the Archive's,
+    ``tf::docs/atlases/<label>.md``; the page of each template points to it with that
+    TemplateFlow URI and describes the template's own files (TF807, TF808).
+
+    A TemplateFlow URI names a file as a BIDS URI does: ``tf::<path>`` a file of the
+    Archive, by its path from the Archive's root, and ``tf:<label>:<path>`` a file of
+    ``tpl-<label>``, by its path from the template's directory (TF342).
 
 ``T05`` References follow the renames
     In JSON files, ``bids::`` URIs and file names follow the renames, and so do the keys
@@ -468,7 +475,9 @@ the order T05, T01 to T03, T06, T04, T07, T10, T08, T09, then T11 with the flip.
     From the config's ``licenses.table``: the SPDX ``License`` of the template, a
     ``LICENSE`` that starts with its ``SPDX-License-Identifier`` line (written from the
     license's text when missing), the ``License`` of JSON sidecars, and
-    ``docs/licenses/<id>.txt`` for each other license in use.
+    ``docs/licenses/<id>.txt`` for each other license in use, unless the Archive holds its
+    text (``tf::docs/licenses/<id>.txt``: the licenses of the SPDX License List whose text
+    names no copyright holder).
 
 ``T08`` Generated files
     The atlas descriptions and the cohorts table, as ``tfmgr generate`` writes them; a

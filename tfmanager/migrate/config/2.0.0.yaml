@@ -1734,7 +1734,7 @@ licenses:
           new: |-
             distribution within the SPM12 software, which is distributed under the GNU General Public License,
             version 2 or (at your option) any later version (GPL-2.0-or-later).
-            Their JSON sidecars declare this license, and its text is in docs/licenses/GPL-2.0-or-later.txt.
+            Their JSON sidecars declare this license; its text is in the TemplateFlow Archive, tf::docs/licenses/GPL-2.0-or-later.txt.
     - id: MNI152Lin-SPM12
       template: tpl-MNI152Lin
       files: {desc: SPM12}

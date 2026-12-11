@@ -19,7 +19,7 @@ directories:
     description: Methods summary of each atlas (``<atlas label>.md``)
   '^docs/licenses$':
     files: '^[A-Za-z0-9.+-]+\.txt$'
-    description: Texts of licenses other than the template's (``<SPDX id>.txt``)
+    description: Texts of licenses other than the template's (``<id>.txt``), except those the Archive holds (``tf::docs/licenses/<id>.txt``)
   '^docs$':
     files: '^[0-9A-Za-z][0-9A-Za-z._+-]*\.md$'
     description: Other documentation pages (``<name>.md``), such as the authors' own README

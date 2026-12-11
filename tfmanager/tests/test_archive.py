@@ -162,3 +162,98 @@ def test_renames_problems():
     ]
     assert renames_problems(text, lambda path: True, installed=lambda template: False) == []
     assert renames_problems('', lambda path: True) == ['The header must be old_path<TAB>new_path.']
+
+
+def _docs_archive(tmp_path):
+    """Templates A and B both hold atlas Smith2020 (A's is CC-BY-SA-4.0); A links to its page."""
+    root = _archive(tmp_path)
+    for label in ('A', 'B'):
+        (root / f'tpl-{label}' / f'tpl-{label}_atlas-Smith2020_res-1_dseg.nii.gz').write_text('')
+    (root / 'tpl-A' / 'tpl-A_atlas-Smith2020_dseg.json').write_text('{"License": "CC-BY-SA-4.0"}')
+    (root / 'tpl-A' / 'docs' / 'atlases').mkdir(parents=True)
+    (root / 'tpl-A' / 'docs' / 'atlases' / 'Smith2020.md').write_text(
+        '# Smith2020 in A\n\nThe atlas is described in `tf::docs/atlases/Smith2020.md`.\n'
+    )
+    for folder in ('atlases', 'licenses'):
+        (root / 'docs' / folder).mkdir(parents=True)
+    (root / 'docs' / 'atlases' / 'Smith2020.md').write_text('# Smith2020\n')
+    (root / 'docs' / 'licenses' / 'CC-BY-SA-4.0.txt').write_text('Attribution-ShareAlike\n')
+    return root
+
+
+def _docs_issues(root):
+    return sorted((i.code, i.path, i.message) for i in check_archive(root) if i.code > 'TF804')
+
+
+def test_docs_clean(tmp_path):
+    assert _docs_issues(_docs_archive(tmp_path)) == []
+
+
+def test_global_license_texts(tmp_path):
+    root = _docs_archive(tmp_path)
+    licenses = root / 'docs' / 'licenses'
+    (licenses / 'CC-BY-SA-4.0.txt').unlink()
+    (licenses / 'CC0-1.0.txt').write_text('CC0\n')
+    (licenses / 'LicenseRef-Lab.txt').write_text('Terms\n')
+    (licenses / 'MIT.txt').write_text('Copyright (c) 2016 Lab\n')
+    assert _docs_issues(root) == [
+        (
+            'TF805',
+            'docs/licenses/CC-BY-SA-4.0.txt',
+            'CC-BY-SA-4.0 is used by tpl-A, but its text is missing.',
+        ),
+        ('TF806', 'docs/licenses/CC0-1.0.txt', 'CC0-1.0 is not used by part of any template.'),
+        (
+            'TF806',
+            'docs/licenses/LicenseRef-Lab.txt',
+            'The text of LicenseRef-Lab is not SPDX-listed: it belongs to the template that uses'
+            ' it.',
+        ),
+        (
+            'TF806',
+            'docs/licenses/MIT.txt',
+            'The text of MIT names its copyright holder: it belongs to the template that uses it.',
+        ),
+    ]
+
+
+def test_tf_uri_targets(tmp_path):
+    root = _docs_archive(tmp_path)
+    page = root / 'tpl-B' / 'README.md'
+    page.write_text('See tf::docs/atlases/Jones2021.md, tf:A:README.md and tf:C:README.md.\n')
+    missing = ['tf::docs/atlases/Jones2021.md', 'tf:A:README.md']
+    assert _docs_issues(root) == [
+        ('TF807', 'tpl-B/README.md', f'{uri}: no such file in the Archive.') for uri in missing
+    ]
+
+
+def test_global_atlas_pages(tmp_path):
+    root = _docs_archive(tmp_path)
+    (root / 'tpl-B' / 'tpl-B_atlas-Smith2020_res-1_dseg.nii.gz').unlink()
+    (root / 'docs' / 'atlases' / 'Jones2021.md').write_text('# Jones2021\n')
+    assert _docs_issues(root) == [
+        (
+            'TF808',
+            'docs/atlases/Jones2021.md',
+            'Jones2021: no template holds it; its description belongs to the template.',
+        ),
+        (
+            'TF808',
+            'docs/atlases/Jones2021.md',
+            'No template page points to it (tf::docs/atlases/Jones2021.md).',
+        ),
+        (
+            'TF808',
+            'docs/atlases/Smith2020.md',
+            'Smith2020: one template holds it; its description belongs to the template.',
+        ),
+    ]
+
+
+def test_docs_with_uninstalled_template(tmp_path):
+    """What no template uses cannot be told while a template is not installed."""
+    root = _docs_archive(tmp_path)
+    (root / 'docs' / 'licenses' / 'CC0-1.0.txt').write_text('CC0\n')
+    for path in sorted((root / 'tpl-B').iterdir()):
+        path.unlink()
+    assert _docs_issues(root) == []

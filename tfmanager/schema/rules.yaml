@@ -211,6 +211,12 @@ TF341:
   severity: warning
   summary: README.md is too short to be a methods summary.
   fix: Describe how the template was built and from whom (sample size, cohorts, methods).
+TF342:
+  slug: tf-uri
+  severity: error
+  legacy: warning
+  summary: A TemplateFlow URI of a Markdown page is malformed. `tf::<path>` names a file of the Archive by its path from the Archive's root, `tf:<label>:<path>` a file of `tpl-<label>`; the path is relative (no leading slash, no `..`).
+  fix: Write the path relative to the Archive's root, as in `tf::docs/atlases/Schaefer2018.md`.
 TF401:
   slug: missing-lookup
   severity: error
@@ -298,12 +304,12 @@ TF506:
   slug: missing-license-text
   severity: error
   legacy: warning
-  summary: A license used by part of the template has no text in `docs/licenses/`.
-  fix: Add `docs/licenses/<SPDX id>.txt`.
+  summary: A license used by part of the template has no text in `docs/licenses/`, and the Archive does not hold it (a `LicenseRef-` license, or one whose text names its copyright holder, such as MIT or BSD-3-Clause).
+  fix: Add `docs/licenses/<id>.txt`. The Archive holds the texts of the other licenses of the SPDX License List (TF805).
 TF507:
   slug: unused-license-text
   severity: warning
-  summary: A license text in `docs/licenses/` is not used by any file.
+  summary: A license text in `docs/licenses/` is not used by any file, or the Archive holds it (`tf::docs/licenses/<id>.txt`; SPDX-listed licenses whose text names no copyright holder).
   fix: Remove it.
 TF508:
   slug: license-not-for-data
@@ -473,3 +479,25 @@ TF804:
   severity: error
   summary: The renames table is inconsistent (old paths still present, new paths missing, duplicates).
   fix: "Fix the template's `.renames.tsv`: columns `old_path` and `new_path`, where `new_path` is the current path, `n/a` (removed, still served) or `purge` (removed from S3)."
+TF805:
+  slug: global-license-text
+  severity: error
+  legacy: warning
+  summary: A license on the SPDX License List whose text names no copyright holder, used by part of a template, has no text in the Archive's `docs/licenses/`.
+  fix: Add `docs/licenses/<SPDX id>.txt` at the root of the Archive (templates hold the texts of `LicenseRef-` licenses and of those that name their holder).
+TF806:
+  slug: unused-global-license-text
+  severity: warning
+  summary: A text in the Archive's `docs/licenses/` is not used by part of any template, or belongs to a template (a `LicenseRef-` license, or one whose text names its copyright holder).
+  fix: Remove it, or move it to the `docs/licenses/` of the template that uses it.
+TF807:
+  slug: tf-uri-target
+  severity: error
+  legacy: warning
+  summary: A TemplateFlow URI of a template's Markdown page names no file of the Archive.
+  fix: Point it to an existing file (`tf::<path from the Archive's root>`), or add the file.
+TF808:
+  slug: global-atlas-page
+  severity: warning
+  summary: A page of the Archive's `docs/atlases/` describes an atlas that fewer than two templates hold, or no template page points to it (`tf::docs/atlases/<label>.md`).
+  fix: Keep in the Archive's `docs/atlases/` the descriptions of atlases that two or more templates hold, and point to them from each template's `docs/atlases/<label>.md`; move the others into their template.
