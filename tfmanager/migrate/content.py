@@ -476,7 +476,8 @@ def plan_content(
         if new != data or create:
             work.write(edit.path, dump_json(new).encode(), edit.id)
             if not create:
-                edited[edit.path] = [*edit.set, *edit.remove]
+                keys = edited.setdefault(edit.path, [])
+                keys += [k for k in (*edit.set, *edit.remove) if k not in keys]
 
     # T01 to T03, then the check of the lookup tables against their images
     old_of = {new: old for old, new in result.items()}

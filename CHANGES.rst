@@ -15,6 +15,10 @@ Unreleased
   ``ReferencesAndLinks`` name HCPpipelines' ``standard_mesh_atlases`` at commit ec72955 instead
   of its master branch, and the reason of its license entry calls the ``space-fsaverage``
   spheres Workbench output on the fs_LR mesh.
+* The 2.0.0 ``CHANGES`` entry names every field that the config's edits correct in a file. When
+  two edits changed the same file, it named only the fields of the last one: the entries of
+  MNIInfant, MNIPediatricAsym, NKI, NMT31Sym, OASIS30ANTs, PNC, RESILIENT and UNCInfant each
+  left out fields of their ``template_description.json`` (their templates correct the line).
 
 26.0.0rc13 (December 10, 2026)
 ==============================

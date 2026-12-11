@@ -154,6 +154,22 @@ def test_edits():
     assert [(f.code, f.path) for f in p.findings if f.code == 'M108'] == [('M108', 'edits/gone')]
 
 
+def test_edits_changes():
+    """Every key of every effective edit of a file is listed, in config order, once."""
+    side = f'{T}_seg-x_dseg.json'
+    snap = template({f'{T}_res-01_T1w.nii.gz': None, side: '{"A": 1, "B": 2}'})
+    edits = (
+        Edit('one', T, side, 'A reason for it.', set={'C': 3}, remove=('A',)),
+        Edit('same', T, side, 'Already so.', set={'B': 2}),
+        Edit('two', T, side, 'A reason for it.', set={'D': 4, 'C': 5}),
+    )
+    p = plan(snap, config=replace(CONFIG, edits=edits), authored={'README.md': README})
+    assert written(p, side) == {'B': 2, 'C': 5, 'D': 4}
+    assert p.content.transforms[side] == ('one', 'two')
+    changes = p.content.files['CHANGES'].decode()
+    assert f'  - {side}: C, A, D corrected.' in changes
+
+
 def test_description_res():
     """T06: blocks kept (values and all), rebuilt, new, matched (R12), and unused.
 
