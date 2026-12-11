@@ -62,6 +62,50 @@ def nifti_files(ctx: Context):
             yield path, f, local
 
 
+def gifti_arrays(path) -> list[tuple[str, str]]:
+    """``(Intent, DataType)`` of each DataArray of a GIFTI file, read from its XML.
+
+    >>> from io import BytesIO
+    >>> gifti_arrays(BytesIO(b'<GIFTI><DataArray Intent="NIFTI_INTENT_LABEL" '
+    ...                      b'DataType="NIFTI_TYPE_UINT8"><Data/></DataArray></GIFTI>'))
+    [('NIFTI_INTENT_LABEL', 'NIFTI_TYPE_UINT8')]
+    """
+    from xml.etree.ElementTree import iterparse
+
+    arrays = []
+    for event, elem in iterparse(path, events=('start', 'end')):
+        if event == 'start' and elem.tag == 'DataArray':
+            arrays.append((elem.get('Intent', ''), elem.get('DataType', '')))
+        elif event == 'end' and elem.tag == 'DataArray':
+            elem.clear()
+    return arrays
+
+
+@check('content')
+def check_gifti_labels(ctx: Context):
+    """TF716: label files (``.label.gii``) store labels as NIFTI_TYPE_INT32 (GIFTI 1.0, 13.3)."""
+    for path, f in ctx.bids_files.items():
+        if f.extension != '.label.gii':
+            continue
+        local = ctx.tree.local_path(path)
+        if local is None:
+            continue
+        try:
+            arrays = gifti_arrays(local)
+        except Exception as exc:  # any reading error is the file's problem
+            ctx.report('TF716', path, f'Unreadable XML: {type(exc).__name__}: {exc}'[:300])
+            continue
+        wrong = [
+            f'DataArray {i}: {intent or "no Intent"}, {dtype or "no DataType"}'
+            for i, (intent, dtype) in enumerate(arrays, 1)
+            if (intent, dtype) != ('NIFTI_INTENT_LABEL', 'NIFTI_TYPE_INT32')
+        ]
+        if not arrays:
+            ctx.report('TF716', path, 'No DataArray.')
+        elif wrong:
+            ctx.report('TF716', path, '; '.join(wrong[:3]) + '.')
+
+
 @check('content')
 def check_images(ctx: Context):
     """TF701-TF715: headers against the res block, storage, and segmentation values."""

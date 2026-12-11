@@ -1,5 +1,12 @@
 Unreleased
 ==========
+* New warning TF716 (``label-gifti-type``; info for templates that predate 2.0): a GIFTI label
+  file (``.label.gii``) has a DataArray that is not stored as labels of type
+  ``NIFTI_TYPE_INT32`` with Intent ``NIFTI_INTENT_LABEL``, which the GIFTI 1.0 format sets for
+  label files (section 13.3). ``--level content`` reads the attributes from the XML. In the
+  Archive it flags fsLR's six medial-wall masks (float32 metrics, which its migration
+  re-encodes), onavg's six cortex masks and SUIT's three flat-map atlases (uint8;
+  templateflow/tpl-onavg#5 and templateflow/tpl-SUIT#5 re-encode them).
 * The 2.0.0 ``CHANGES`` entry names every field that the config's edits correct in a file. When
   two edits changed the same file, it named only the fields of the last one: the entries of
   MNIInfant, MNIPediatricAsym, NKI, NMT31Sym, OASIS30ANTs, PNC, RESILIENT and UNCInfant each
