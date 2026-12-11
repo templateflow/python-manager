@@ -52,6 +52,7 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_desc-600Parce
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_desc-600Parcels7Networks_dseg.tsv	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-600_dseg.tsv	R03
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_desc-800Parcels17Networks_dseg.tsv	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-17n_scale-800_dseg.tsv	R03
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_desc-800Parcels7Networks_dseg.tsv	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-Schaefer2018_seg-7n_scale-800_dseg.tsv	R03
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_from-OASISTRT20_mode-image_xfm.mat	n/a	2009cAsym-from-OASISTRT20
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_PD.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_PD.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_T1w.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T2w.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_T2w.nii.gz	R16
@@ -92,7 +93,7 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-brain_probseg.nii.gz
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-carpet_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-carpet_dseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-eye_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-eye_mask.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-face_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_desc-face_mask.nii.gz	R16
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-head_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-5_desc-head_mask.nii.gz	R19
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_desc-head_mask.nii.gz	n/a	2009cAsym-head-masks
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_label-CSF_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_label-CSF_probseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_label-GM_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_label-GM_probseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_label-WM_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-1_label-WM_probseg.nii.gz	R16
@@ -108,11 +109,11 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_seg-wmparc_dseg.nii.gz	tp
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_PD.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_PD.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_T1w.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_T1w.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_T2w.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_T2w.nii.gz	R16
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-6_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-6_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-6_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-6_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-6_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-5_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-5_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-5_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-5_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-5_probseg.nii.gz	R04 R19 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOCPAL_desc-th0_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOCPAL_seg-th0_res-2_dseg.nii.gz	R06 R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOCPAL_desc-th25_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOCPAL_seg-th25_res-2_dseg.nii.gz	R06 R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_atlas-HOCPAL_desc-th50_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-HOCPAL_seg-th50_res-2_dseg.nii.gz	R06 R16 R99
@@ -146,17 +147,17 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-carpet_dseg.nii.gz	t
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-eye_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_desc-eye_mask.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_boldref.nii.gz	drop-desc-fMRIPrep R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-face_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_desc-face_mask.nii.gz	R16
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-head_mask.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-7_desc-head_mask.nii.gz	R19
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-head_mask.nii.gz	n/a	2009cAsym-head-masks
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_label-CSF_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_label-CSF_probseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_label-GM_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_label-GM_probseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_label-WM_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-2_label-WM_probseg.nii.gz	R16
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_seg-aseg_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_seg-aseg_res-2_dseg.nii.gz	R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_seg-aseg_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_seg-aseg_res-2_probseg.nii.gz	R16 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-8_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-8_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-8_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-8_probseg.nii.gz	R04 R19 R99
-tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-8_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-1024_res-6_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-128_res-6_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-256_res-6_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-512_res-6_probseg.nii.gz	R04 R19 R99
+tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_atlas-DiFuMo_scale-64_res-6_probseg.nii.gz	R04 R19 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_seg-aseg_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_seg-aseg_res-3_dseg.nii.gz	R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-03_seg-aseg_probseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_seg-aseg_res-3_probseg.nii.gz	R16 R99
 tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-04_seg-aseg_dseg.nii.gz	tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_seg-aseg_res-4_dseg.nii.gz	R16 R99
@@ -164,11 +165,11 @@ tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-04_seg-aseg_probseg.nii.gz	t
 tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_atlas-CerebA_dseg.tsv	tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_atlas-CerebrA_dseg.tsv	R01
 tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-1_atlas-CerebrA_dseg.nii.gz	tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_atlas-CerebrA_res-1_dseg.nii.gz	R99
 tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-iso4mm_desc-face_mask.nii.gz	tpl-MNI152NLin2009cSym/tpl-MNI152NLin2009cSym_res-4_desc-face_mask.nii.gz	R11
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-1024dimensions_probseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-1024_probseg.tsv	R04
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-128dimensions_probseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-128_probseg.tsv	R04
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-256dimensions_probseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-256_probseg.tsv	R04
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-512dimensions_probseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-512_probseg.tsv	R04
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-64dimensions_probseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-64_probseg.tsv	R04
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-1024dimensions_probseg.tsv	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-128dimensions_probseg.tsv	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-256dimensions_probseg.tsv	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-512dimensions_probseg.tsv	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-64dimensions_probseg.tsv	n/a	6Asym-DiFuMo
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-1000Parcels17Networks_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_seg-17n_scale-1000_dseg.tsv	R03
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-1000Parcels7Networks_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_seg-7n_scale-1000_dseg.tsv	R03
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-100Parcels17Networks_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_seg-17n_scale-100_dseg.tsv	R03
@@ -185,6 +186,8 @@ tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-600Parcels17Netw
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-600Parcels7Networks_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_seg-7n_scale-600_dseg.tsv	R03
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-800Parcels17Networks_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_seg-17n_scale-800_dseg.tsv	R03
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-800Parcels7Networks_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Schaefer2018_seg-7n_scale-800_dseg.tsv	R03
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNI152NLin2009cAsym_mode-image_xfm.h5	n/a	6Asym-from-2009cAsym
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_from-MNI152NLin2009cAsym_mode-image_xfm.mat	n/a	6Asym-from-2009cAsym
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_T1w.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-1_T1w.nii.gz	R16
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-Buckner2011_seg-17n_dseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Buckner2011_seg-17n_res-1_dseg.nii.gz	R16 R99
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-Buckner2011_seg-17n_dseg.tsv	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-Buckner2011_seg-17n_dseg.tsv	R16 R20
@@ -225,11 +228,11 @@ tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_desc-HippocampusDil8_mask.nii.gz	
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_desc-brain_T1w.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-1_desc-brain_T1w.nii.gz	R16
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_desc-brain_mask.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-1_desc-brain_mask.nii.gz	R16
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_T1w.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-2_T1w.nii.gz	R16
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-1024_res-2_probseg.nii.gz	R04 R16 R99
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-128_res-2_probseg.nii.gz	R04 R16 R99
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-256_res-2_probseg.nii.gz	R04 R16 R99
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-512_res-2_probseg.nii.gz	R04 R16 R99
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-DiFuMo_scale-64_res-2_probseg.nii.gz	R04 R16 R99
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-1024dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-128dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HCP_desc-dilBrain_mask.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HCP_res-2_desc-dilBrain_mask.nii.gz	R16 R99
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HCP_dseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HCP_res-2_dseg.nii.gz	R16 R99
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HOCPAL_desc-th0_dseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HOCPAL_seg-th0_res-2_dseg.nii.gz	R06 R16 R99
@@ -1557,8 +1560,9 @@ tpl-fsaverage/tpl-fsaverage_hemi-R_den-41k_atlas-Destrieux2009_dseg.label.gii	tp
 tpl-fsaverage/tpl-fsaverage_hemi-R_den-41k_atlas-Yeo2011_seg-17n_dseg.label.gii	tpl-fsaverage/tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-17n_den-41k_dseg.label.gii	R99
 tpl-fsaverage/tpl-fsaverage_hemi-R_den-41k_atlas-Yeo2011_seg-7n_dseg.label.gii	tpl-fsaverage/tpl-fsaverage_hemi-R_atlas-Yeo2011_seg-7n_den-41k_dseg.label.gii	R99
 tpl-fsaverage/tpl-fsaverage_res-01_T1w.nii.gz	tpl-fsaverage/tpl-fsaverage_res-1_T1w.nii.gz	R16
-tpl-fsaverage/tpl-fsaverage_res-01_den-41k_T1w.nii.gz	tpl-fsaverage/tpl-fsaverage_res-1_den-41k_T1w.nii.gz	R16
+tpl-fsaverage/tpl-fsaverage_res-01_den-41k_T1w.nii.gz	tpl-fsaverage/tpl-fsaverage_res-1_desc-fsaverage6_T1w.nii.gz	fsaverage-fsaverage6-T1w R16
 tpl-fsaverage/tpl-fsaverage_res-01_desc-brain_mask.nii.gz	tpl-fsaverage/tpl-fsaverage_res-1_desc-brain_mask.nii.gz	R16
+tpl-fsaverage/tpl-fsaverage_seg-aparc_dseg.tsv	n/a	fsaverage-aparc-table
 tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-10k_desc-cortex_mask.label.gii	R17
 tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-164k_desc-cortex_mask.label.gii	R17
 tpl-onavg/tpl-onavg_hemi-L_den-41k_desc-cortex_dparc.label.gii	tpl-onavg/tpl-onavg_hemi-L_den-41k_desc-cortex_mask.label.gii	R17

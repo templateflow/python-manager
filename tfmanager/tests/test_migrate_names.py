@@ -392,12 +392,12 @@ def test_v2_only():
         assert not any(r.match(path) for r in V2_ONLY), path
 
 
-def _res(files, grids, res, assign=None):
+def _res(files, grids, res, assign=None, skip=()):
     headers = {}
     for path in files:
         h = header(path, grids.get(path, GRID1))
         headers[h.path] = h
-    return plan_res(snapshot(files, res), HeaderIndex(headers), assign)
+    return plan_res(snapshot(files, res), HeaderIndex(headers), assign, skip=skip)
 
 
 def test_res_keys():
@@ -494,6 +494,28 @@ def test_res_facts():
         ('M110', files[0]),
         ('M111', files[1]),
     ]
+
+
+def test_res_skip():
+    """A file that a decision removes makes no block, even off its grid."""
+    files = [f'{T}_res-1_T1w.nii.gz', f'{T}_res-1_desc-head_mask.nii.gz']
+    big = {**GRID1, 'shape': [20, 20, 20]}
+    result = _res(files, {files[1]: big}, {'1': GRID1})
+    assert sorted(result.blocks) == ['1', '2']
+    result = _res(files, {files[1]: big}, {'1': GRID1}, skip={files[1]})
+    assert sorted(result.blocks) == ['1']
+    assert files[1] not in result.keys
+
+
+def test_res_skip_frees_key():
+    """A key that only removed files name is not reserved: a new grid can take it."""
+    files = [f'{T}_res-1_T1w.nii.gz', f'{T}_res-2_desc-head_mask.nii.gz', f'{T}_desc-x_T1w.nii.gz']
+    grids = {files[1]: {**GRID2, 'shape': [7, 7, 7]}, files[2]: GRID2}
+    result = _res(files, grids, {'1': GRID1})
+    assert result.keys[files[2]] == '3'
+    result = _res(files, grids, {'1': GRID1}, skip={files[1]})
+    assert result.keymap == {'1': '1'}
+    assert result.keys[files[2]] == '2'
 
 
 def test_zoom_key():
@@ -603,10 +625,10 @@ def test_archive_rules(archive):
     fired = Counter(r for p in plans.values() for rules in p.rules.values() for r in rules)
     # fmt: off
     assert fired == {
-        'R01': 6, 'R02': 1, 'R03': 96, 'R04': 25, 'R05': 36, 'R06': 36, 'R07': 15,
+        'R01': 6, 'R02': 1, 'R03': 96, 'R04': 15, 'R05': 36, 'R06': 36, 'R07': 15,
         'R08': 3, 'R09': 6, 'R10': 2, 'R11': 1, 'R12': 158, 'R13': 831, 'R14': 1,
-        'R15': 1, 'R16': 243, 'R17': 12, 'R18': 18, 'R19': 30, 'R20': 8, 'R21': 2, 'R22': 1,
-        'R99': 1264, 'empty-HOSPA-probseg': 1,
+        'R15': 1, 'R16': 238, 'R17': 12, 'R18': 18, 'R19': 28, 'R20': 8, 'R21': 2, 'R22': 1,
+        'R99': 1259, 'empty-HOSPA-probseg': 1,
         'res_assign': 2, 'NMT31Sym-stacks': 6, 'SUIT-curv': 1, 'VALiDATe29-T2starw': 1,
         'WHS-T2starw': 2, 'dhcpAsym-cortex': 18,
         'dhcpAsym-parcellation': 18, 'MouseIn-seg-v1': 1, 'drop-desc-avgseg': 3,
@@ -615,6 +637,8 @@ def test_archive_rules(archive):
         'tissues4-OASIS30ANTs': 2, 'tissues6-OASIS30ANTs': 2,
         'NKI-sample': 1, 'UNCInfant-neonate-T2w': 3, 'UNCInfant-cerebrum-probseg': 3,
         'WHS-v2brain': 2, 'WHS-Osen2019-brain': 2,
+        '6Asym-from-2009cAsym': 2, '6Asym-DiFuMo': 10, '2009cAsym-from-OASISTRT20': 1,
+        '2009cAsym-head-masks': 2, 'fsaverage-aparc-table': 1, 'fsaverage-fsaverage6-T1w': 1,
     }
     # fmt: on
 

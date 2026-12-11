@@ -336,6 +336,33 @@ class NamePlan:
         }
 
 
+def _apply(decision, n: Name) -> Name:
+    """The name ``n`` with the entities, suffix and extension a decision sets."""
+    for key, value in decision.set.items():
+        if key == 'suffix':
+            n = replace(n, suffix=value)
+        elif key == 'extension':
+            n = replace(n, extension=value)
+        else:
+            n = n.set(key, value)
+    return n
+
+
+def _removed(path: str, decisions) -> bool:
+    """Whether a decision of the config removes the file (as ``_rename`` applies them)."""
+    if any(decision.path == path for decision in decisions):
+        return True
+    n = Name.of(path)
+    if n is None:
+        return False
+    for decision in decisions:
+        if decision.matches(dict(n.entities), n.suffix, n.extension):
+            if decision.remove:
+                return True
+            n = _apply(decision, n)
+    return False
+
+
 def _rename(path: str, ctx: Context, used: Counter) -> tuple[str | None, list[str]]:
     """The new path of one file (``None``: removed) and what renamed it."""
     label = ctx.snapshot.label
@@ -355,13 +382,7 @@ def _rename(path: str, ctx: Context, used: Counter) -> tuple[str | None, list[st
         fired.append(decision.id)
         if decision.remove:
             return None, fired
-        for key, value in decision.set.items():
-            if key == 'suffix':
-                n = replace(n, suffix=value)
-            elif key == 'extension':
-                n = replace(n, extension=value)
-            else:
-                n = n.set(key, value)
+        n = _apply(decision, n)
     for code, _, func in RULES:
         new = func(n, ctx)
         if new != n:
@@ -374,7 +395,9 @@ def _rename(path: str, ctx: Context, used: Counter) -> tuple[str | None, list[st
 
 def plan_names(snapshot: Snapshot, config: Config, headers: HeaderIndex) -> NamePlan:
     """Plan the new name of every file of ``snapshot``."""
-    res = plan_res(snapshot, headers, config.assigned(snapshot.name))
+    decisions = config.renames_for(snapshot.name)
+    gone = {path for path in snapshot.entries if _removed(path, decisions)}
+    res = plan_res(snapshot, headers, config.assigned(snapshot.name), skip=gone)
     plan = NamePlan(template=snapshot.name, res=res, findings=list(res.findings))
     ctx = Context(snapshot=snapshot, config=config, headers=headers, res=res)
     used: Counter = Counter()

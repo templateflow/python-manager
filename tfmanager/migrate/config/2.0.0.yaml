@@ -256,6 +256,65 @@ renames:
       structure's, and inside the filled union of those (Dice 0.9984; checked 2026-12-09).
       "orig" told it apart from nothing (yours, 2026-12-09).
 
+  # MNI152NLin6Asym, MNI152NLin2009cAsym and fsaverage (fact sheets of 2026-12-11)
+  - id: 6Asym-from-2009cAsym
+    template: tpl-MNI152NLin6Asym
+    match: {from: MNI152NLin2009cAsym}
+    remove: true
+    count: 2
+    why: >-
+      The ANTs transform (h5, 2022) and its affine part (.mat). The h5 moves images of
+      MNI152NLin6Asym onto MNI152NLin2009cAsym, the direction of the MNI152NLin2009cAsym
+      folder's from-MNI152NLin6Asym transform, not the one its name gives (same grid and
+      centre, nearly equal affines, displacements a median 0.11 mm apart; checked 2026-12-11;
+      templateflow/tpl-MNI152NLin6Asym#9). No file maps MNI152NLin2009cAsym onto
+      MNI152NLin6Asym after this (yours, 2026-12-11).
+  - id: 6Asym-DiFuMo
+    template: tpl-MNI152NLin6Asym
+    match: {atlas: DiFuMo}
+    remove: true
+    count: 10
+    why: >-
+      The five res-2 probseg images and their tables, TemplateFlow's resampling (2022) of the
+      MNI152NLin2009cAsym DiFuMo, most likely with the transform above (redone with it,
+      r 0.9985; checked 2026-12-11). DiFuMo stays in MNI152NLin2009cAsym, where its authors
+      made it (yours, 2026-12-11).
+  - id: 2009cAsym-from-OASISTRT20
+    template: tpl-MNI152NLin2009cAsym
+    match: {from: OASISTRT20}
+    remove: true
+    count: 1
+    why: >-
+      An affine to a template the Archive does not hold (TF803), with no file it could move
+      (yours, 2026-12-11).
+  - id: 2009cAsym-head-masks
+    template: tpl-MNI152NLin2009cAsym
+    match: {desc: head, suffix: mask}
+    remove: true
+    count: 2
+    why: >-
+      MNI152Lin's head mask (a 2016 threshold-and-opening recipe on MNI152Lin's T2w) padded
+      onto other grids, with the slices at and below z = 0 filled: not a head mask of this
+      template, and no NiPreps tool asks for it (checked 2026-12-11; yours, 2026-12-11).
+  - id: fsaverage-aparc-table
+    template: tpl-fsaverage
+    path: tpl-fsaverage_seg-aparc_dseg.tsv
+    remove: true
+    count: 1
+    why: >-
+      A FreeSurfer color table (1,374 rows; 2019, renamed 2024) that labels no image of the
+      template and matches neither FreeSurfer 6.0.1's nor 7.2.0's FreeSurferColorLUT.txt
+      (checked 2026-12-11; yours, 2026-12-11).
+  - id: fsaverage-fsaverage6-T1w
+    template: tpl-fsaverage
+    match: {den: 41k, suffix: T1w}
+    set: {den: null, desc: fsaverage6}
+    count: 1
+    why: >-
+      FreeSurfer's fsaverage6 average T1 (mri/T1.mgz, float32, built 2009-09-22) on the res-1
+      grid: den is a surface entity. res-1_T1w stays fsaverage's own 2007 T1 (uint8), which
+      differs from it (mean 1.1, r 0.9992; checked 2026-12-11; yours, 2026-12-11).
+
 # Keys of files whose grid is known to be wrong (a data fix follows), or ambiguous (M109)
 res_assign:
   tpl-Fischer344/tpl-Fischer344_hemi-L_desc-brain_mask.nii.gz:
@@ -509,12 +568,14 @@ edits:
     set:
       Description: >-
         BOLD reference template of fMRIPrep (formerly desc-fMRIPrep). NiWorkflows registers
-        it to the BOLD reference of a run (9 parameters) to bring the brain mask of
-        MNI152NLin2009cAsym into that run, as a first, tentative mask.
+        it to the BOLD reference of a run (an affine registration) to bring the brain mask
+        of MNI152NLin2009cAsym into that run, as a first, tentative mask.
     why: >-
       NiWorkflows 1.14.4, niworkflows/func/util.py: init_enhance_and_skullstrip_bold_wf
       loads it (desc='fMRIPrep', suffix='boldref') for step 1 of its docstring, "Calculate a
-      tentative mask by registering (9-parameters) to fMRIPrep's EPI -boldref template".
+      tentative mask by registering (9-parameters) to fMRIPrep's EPI -boldref template". The
+      registration it runs is ANTs Rigid then Affine (niworkflows/data/
+      epi_atlasbased_brainmask.json, read at niworkflows e6a4a89, 2026-12-11).
   - id: MouseIn-CCFv3-v1
     template: tpl-MouseIn
     path: tpl-MouseIn_atlas-CCFv3_seg-v1_res-1_dseg.json
@@ -935,6 +996,26 @@ edits:
       Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
       for the lobe atlas, which the MNI's 2009b symmetric package does not include (NIST page
       of the ICBM 2009 atlases, retrieved 2026-12-08; yours, 2026-12-08).
+  - id: MNI152NLin2009cAsym-links
+    template: tpl-MNI152NLin2009cAsym
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1016/j.neuroimage.2010.07.033
+        - https://doi.org/10.1016/S1053-8119(09)70884-5
+        - http://nist.mni.mcgill.ca/?p=904
+    why: >-
+      Collins et al. 1999 (ANIMAL+INSECT, doi 10.1007/3-540-48714-X_16) is the MNI's reference
+      for the lobe atlas, which neither the MNI's 2009c asymmetric package nor this template
+      includes (yours, 2026-12-11, as for the 2009a and 2009b templates).
+  - id: MNI152NLin6Asym-rrid
+    template: tpl-MNI152NLin6Asym
+    path: template_description.json
+    remove: [RRID]
+    why: >-
+      RRID:SCR_002823 is the record of FSL, the software ("FSL (RRID:SCR_002823)", SciCrunch
+      resolver, retrieved 2026-12-11); no record of the template was found. The README names
+      FSL and its page (yours, 2026-12-11; as MNI152NLin6Sym).
 
 # Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
 # abbreviation, color, mapping), and what the extra columns they keep mean (written in the
@@ -970,7 +1051,7 @@ tables:
         columns.
       why: The key tables of NMT v2 (CHARM and SARM), one per scale.
     - id: DiFuMo
-      count: {tpl-MNI152NLin2009cAsym: 5, tpl-MNI152NLin6Asym: 5}
+      count: {tpl-MNI152NLin2009cAsym: 5}
       header: [Component, Difumo_names, Yeo_networks7, Yeo_networks17, GM, WM, CSF]
       columns:
         index: Component
@@ -1046,12 +1127,16 @@ tables:
       describe:
         xyz:
           Description: >-
-            Centroid of the label, in voxel indices (i, j, k) of the res-2 grid.
+            Centre of mass of the label in the res-2 image, rounded to voxel indices (i, j,
+            k) of the res-2 grid.
       evidence: >-
-        The rounded center of mass of each label of
-        tpl-MNI152NLin2009cAsym_res-2_desc-carpet_dseg.nii.gz (checked 2026-12-04, e.g.
-        label 1 at 35.4, 57.7, 48.0 for 35, 58, 48).
-      why: The table of the carpet-plot segmentation; xyz kept, described (yours, 2026-12-04).
+        The rounded centre of mass of each label of
+        tpl-MNI152NLin2009cAsym_res-2_desc-carpet_dseg.nii.gz, recomputed for all 117 rows
+        by scripts/carpet_table.py in the WP5 PR of MNI152NLin2009cAsym (2026-12-11; 8 rows
+        changed, e.g. label 1 at 35.4, 57.7, 48.0 for 35, 58, 48).
+      why: >-
+        The table of the carpet-plot segmentation; xyz kept, described (yours, 2026-12-04 and
+        2026-12-11).
     - id: fsaverage-GIFTI
       count: {tpl-fsaverage: 39}
       header: [index, hemi, name, color]
@@ -1062,8 +1147,11 @@ tables:
         hemispheres, while the .label.gii files key their labels 0 to N-1: the tables are
         rebuilt from the label tables of the GIFTI files, one table per atlas when both
         hemispheres agree, one per hemisphere otherwise (yours, 2026-12-04). Where densities
-        disagree, the native 164k mesh wins (Desikan2006: the temporal pole color of
-        FreeSurfer, #4614aa).
+        disagree, the native 164k mesh wins. Desikan2006: temporalpole is #4614aa (70, 20,
+        170), as in the 164k aparc.annot of fsaverage and FreeSurfer's
+        average/colortable_desikan_killiany.txt; the aparc.annot of fsaverage4, 5 and 6 (the
+        3k, 10k and 41k files) and FreeSurferColorLUT.txt give 70, 70, 70 (checked
+        2026-12-11; yours, 2026-12-11).
     - id: fsaverage-GIFTI-FreeSurfer
       count: {tpl-fsaverage: 3}
       header: [index, hemi, name, color, fs_index, fs_name]
@@ -1174,9 +1262,10 @@ tables:
       describe: &ho-xyz
         xyz:
           Description: >-
-            Centre of gravity of the label, in voxel coordinates of the 2 mm images of
-            MNI152NLin6Asym, from FSL's description of the Harvard-Oxford atlas (attributes
-            x, y and z).
+            FSL's reference point of the label (attributes x, y and z of FSL's description of
+            the Harvard-Oxford atlas), in voxel indices (i, j, k) of the res-2 grid. FSL gives
+            them in its LAS voxel order: i is 90 - x. The point lies inside the label; it is
+            not the label's centre of mass.
       evidence: &hocpal >-
         HarvardOxford-Cortical-Lateralized.xml (sha256
         c4dcb7830b9006dc2f1f62ddb29f890122b0638a7418e0f6fb736f85f678f61b) of FSL 5's atlases
@@ -1186,10 +1275,17 @@ tables:
         value of FSL's maxprob images, to which the 2 mm HOCPAL dseg images of
         MNI152NLin6Asym are voxel-identical (checked 2026-12-05); x, y and z are "the
         coordinates of a pre-calculated centre-of-gravity for this region", "specified as
-        voxel coordinates" (fsl.fmrib.ox.ac.uk/fsl/docs/other/atlas_xml.html).
+        voxel coordinates" (fsl.fmrib.ox.ac.uk/fsl/docs/other/atlas_xml.html) of FSL's 2 mm
+        LAS images. With x mirrored (90 - x), every point of the 48, 96 and 21 rows lies on
+        its own label in the 2 mm th0 dseg of MNI152NLin6Asym (unmirrored: 44, 1 and 1),
+        a median of 4 voxels from the label's centre of mass (checked 2026-12-11).
       why: >-
-        The table had FSL's 0-based index and 52 of the 96 labels: each image had 43 to 45
-        values without a row (M206).
+        The table had FSL's 0-based index and 52 of the 96 labels (each image had 43 to 45
+        values without a row, M206) until templateflow/tpl-MNI152NLin6Asym#11 replaced it with
+        nilearn's: index 0 (Background) to 96, with index and name. This one adds FSL's
+        reference points, as the other Harvard-Oxford tables of the template have, and keeps
+        the names of FSL's XML, where nilearn's table writes Opercular for Operculum (rows 81,
+        82, 85 and 86).
     - id: 6Asym-HOCPA
       template: tpl-MNI152NLin6Asym
       path: tpl-MNI152NLin6Asym_atlas-HOCPA_dseg.tsv
@@ -1241,8 +1337,10 @@ tables:
       describe: *ho-xyz
       evidence: *hospa
       why: >-
-        Volume k of FSL's 4D probability image is the label of FSL index k - 1; each volume
-        of the template's HOSPA probseg correlates 1.0 with FSL's (checked 2026-12-05).
+        Volume k of FSL's 4D probability image is the label of FSL index k - 1. The
+        template's two probseg images of this atlas read FSL's probabilities times 0.0001
+        (sanitize.py scaled them twice in 2019); the WP5 PR of MNI152NLin6Asym replaces them
+        with FSL's images (yours, 2026-12-11).
     - id: 2009cAsym-HOCPAL
       template: tpl-MNI152NLin2009cAsym
       path: tpl-MNI152NLin2009cAsym_atlas-HOCPAL_dseg.tsv
@@ -2028,8 +2126,8 @@ licenses:
         - human/gh-hcppipelines-LICENSE.md-ec7295569797d08deae36df1821bb07e40c65cea.txt
         - human/gh-hcppipelines-tree-ec7295569797d08deae36df1821bb07e40c65cea.json
       why: >-
-        HCPpipelines' resample_fsaverage spheres (fsaverage.*_LR.spherical_std), derived from
-        FreeSurfer's (tpl-fsaverage/CHANGES).
+        HCPpipelines' resample_fsaverage/fsaverage_std_sphere.{L,R}.164k_fsavg_{L,R}.surf.gii,
+        FreeSurfer's sphere converted by HCP (byte-identical, checked 2026-12-11).
     - id: fsaverage-vaavg
       template: tpl-fsaverage
       files: {desc: vaavg}
@@ -2143,12 +2241,12 @@ licenses:
       license: CC-BY-4.0
       basis: upstream
       retrieved: '2026-12-05'
-      url: https://doi.org/10.21942/uva.27291579.v2
+      url: https://doi.org/10.21942/uva.27291963.v2
       quote: '"license": {"value": 1, "name": "CC BY 4.0"'
-      evidence: [atlas-mni/figshare-27291579.json, atlas-mni/figshare-27291579-massp_2p0-label-list.txt]
+      evidence: [atlas-mni/figshare-27291963.json, atlas-mni/figshare-27291579-massp_2p0-label-list.txt]
       why: >-
-        MASSP 2.0 on the UvA figshare (all five records CC BY 4.0); its label list matches
-        the template's table.
+        The MASSP 2.0 Younger atlas on the UvA figshare (all five MASSP 2.0 records CC BY
+        4.0); the label list of the records matches the template's table.
     - id: 2009cAsym-MIAL67ThalamicNuclei
       template: tpl-MNI152NLin2009cAsym
       atlas: MIAL67ThalamicNuclei
@@ -2161,6 +2259,20 @@ licenses:
       why: >-
         The Zenodo record's license. The Archive's 'CC-BY-4' is the paper's; the record's
         README says 'All rights reserved'. ShareAlike applies to the 2009cAsym version.
+    - id: 2009cAsym-carpet
+      template: tpl-MNI152NLin2009cAsym
+      files: {desc: carpet}
+      count: 3
+      license: CC-BY-SA-4.0
+      basis: derived
+      retrieved: '2026-12-05'
+      url: https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+      quote: *ho-quote
+      evidence: *ho-evidence
+      why: >-
+        Harvard-Oxford labels (MNI152NLin6Asym HOSPA th25 and HOCPAL th0) copied onto this
+        grid by nearest neighbour (niworkflows 2016; reproduced exactly, 2026-12-11), so
+        ShareAlike applies (yours, 2026-12-11).
     - id: 2009cAsym-Schaefer2018
       template: tpl-MNI152NLin2009cAsym
       atlas: Schaefer2018
@@ -2206,17 +2318,6 @@ licenses:
       why: &diedrichsen-why >-
         The current README (v1.2, 2026-09-12; CC BY-ND before, same data). It names no
         version: CC BY 4.0, noted (2026-12-05).
-    - id: 6Asym-DiFuMo
-      template: tpl-MNI152NLin6Asym
-      atlas: DiFuMo
-      license: CC-BY-4.0
-      basis: templateflow
-      retrieved: '2026-12-05'
-      url: https://osf.io/k8w5s/
-      evidence: [atlas-mni/osf-node-k8w5s.json, atlas-mni/gh-parietal-inria-difumo-repo.json]
-      why: >-
-        TemplateFlow's resampling of the 2009cAsym DiFuMo; no upstream statement. CC BY 4.0
-        as TemplateFlow's assertion, as in 2009cAsym (2026-12-05).
     - id: 6Asym-Diedrichsen2009
       template: tpl-MNI152NLin6Asym
       atlas: Diedrichsen2009
@@ -2410,8 +2511,9 @@ licenses:
         FreeSurfer.
       evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-CorticalParcellation.html]
       why: >-
-        From FreeSurfer 7's fsaverage. The desc-curated version is marked as modified in its
-        sidecar, as the agreement's Part B (1)(d) asks.
+        From FreeSurfer's fsaverage (the same annotations in FreeSurfer 6.0.1 and 7.2.0). The
+        desc-curated version is marked as modified in its sidecar, as the agreement's Part B
+        (1)(d) asks.
     - id: fsaverage-Destrieux2005
       template: tpl-fsaverage
       atlas: Destrieux2005
@@ -2421,7 +2523,7 @@ licenses:
       url: *fs-url
       quote: *fs-quote
       evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-DestrieuxAtlasChanges.html]
-      why: &fs-why From FreeSurfer 7's fsaverage.
+      why: &fs-why From FreeSurfer's fsaverage (the same annotations in FreeSurfer 6.0.1 and 7.2.0).
     - id: fsaverage-Destrieux2009
       template: tpl-fsaverage
       atlas: Destrieux2009
@@ -2436,12 +2538,17 @@ licenses:
       template: tpl-fsaverage
       atlas: Lausanne2018
       license: CC-BY-4.0
-      basis: upstream
+      basis: templateflow
       retrieved: '2026-12-05'
       url: https://doi.org/10.5281/zenodo.4593058
       quote: This dataset is licensed under CC BY 4.0.
       evidence: [atlas-other/CMTKLIB-data-v1.1-README.md, atlas-other/CMTKLIB-data-v1.1-LICENSE]
-      why: CMTKLIB-data v1.1 (connectomicslab); the Archive's 'CC-BY-4' is not an SPDX id.
+      why: >-
+        Yasser Aleman-Gomez's symmetric version, given to TemplateFlow in 2024 and published
+        nowhere else found: its files differ from CMTKLIB-data v1.1's at about 14,900
+        vertices per hemisphere (checked 2026-12-11). CC BY 4.0 is TemplateFlow's assertion,
+        from the sidecar's 'CC-BY-4' (not an SPDX id) and the license of CMTKLIB-data v1.1,
+        which distributes the 2018 version (yours, 2026-12-11).
     - id: fsaverage-Sabuncu2011
       template: tpl-fsaverage
       atlas: Sabuncu2011
@@ -2471,7 +2578,9 @@ licenses:
       url: *fs-url
       quote: *fs-quote
       evidence: [atlas-other/freesurfer-gh-fe590b4-LICENSE.txt, atlas-other/fswiki-CorticalParcellation_Yeo2011.html]
-      why: From FreeSurfer 7's fsaverage (the sidecar says 'distributed by FreeSurfer 7').
+      why: >-
+        From FreeSurfer's fsaverage (the same annotations in FreeSurfer 6.0.1 and 7.2.0; the
+        sidecar says 'distributed by FreeSurfer 7').
     - id: fsaverage-brainnetome
       template: tpl-fsaverage
       atlas: brainnetome
@@ -2585,20 +2694,23 @@ atlases:
     evidence: *row-ho-evidence
   - template: tpl-MNI152NLin2009cAsym
     atlas: MASSP20
-    name: MASSP 2.0 lifespan atlas of subcortical structures
+    name: MASSP 2.0 younger atlas of subcortical structures
     description: >-
-      Parcellation of the MASSP 2.0 lifespan atlas, whose probabilistic maps cover 35
-      subcortical structures in 97 subjects (18 to 80 years old) of the AHEAD database.
-    authors: [Bazin PLEA, Forstmann BU, Alkemade A, Miletic S]
+      Parcellation of the MASSP 2.0 younger atlas, whose probabilistic maps cover 35
+      subcortical structures in 50 subjects (18 to 40 years old) of the AHEAD database.
+    authors: [Bazin PLEA, Alkemade A, Miletic S, Forstmann BU]
     curators: [Esteban O]
     references_and_links:
-      - https://doi.org/10.21942/uva.27291579.v2
+      - https://doi.org/10.21942/uva.27291963.v2
       - https://doi.org/10.7554/eLife.59430
     evidence: >-
-      Authors and description: the dataset record (figshare, doi 10.21942/uva.27291579.v2;
-      creators P.L.E.A. Bazin, B.U. Forstmann, Anneke Alkemade, Steven Miletic), with the
-      method paper (doi 10.7554/eLife.59430) cited too (yours, 2026-12-05). Curator: commit
+      Authors and description: the dataset record (figshare, doi 10.21942/uva.27291963.v2;
+      DataCite creators Bazin, P.L.E.A.; Alkemade, Anneke; Miletic, Steven; Forstmann, B.U.),
+      with the method paper (doi 10.7554/eLife.59430) cited too. The template's image equals
+      its ahead-massp2_avg-bestlabel_decade-18to40 parcellation at every voxel centre; the
+      lifespan one differs in 3,549 voxels (checked 2026-12-11). Curator: commit
       42eeb3bf2f1c (2026-01-06).
+    why: The row named the lifespan atlas (doi 10.21942/uva.27291579.v2) (yours, 2026-12-11).
   - template: tpl-MNI152NLin2009cAsym
     atlas: MIAL67ThalamicNuclei
     name: Probabilistic atlas of the thalamic nuclei
@@ -2667,19 +2779,6 @@ atlases:
       the "and" of "each cerebellar voxel and with" (yours, 2026-12-09).
       Authors: doi 10.1152/jn.00339.2011 (Crossref). Curator: commit 69f3e0ee3e17
       (2026-10-07) in 6Asym; the sidecar in SUIT.
-  - template: tpl-MNI152NLin6Asym
-    atlas: DiFuMo
-    name: *row-difumo-name
-    description: >-
-      Probabilistic atlases of 64 to 1024 functional modes, trained on millions of fMRI
-      volumes from 27 studies (Dadi et al., 2020), resampled from their
-      MNI152NLin2009cAsym version.
-    authors: *row-difumo-authors
-    curators: [Esteban O]
-    references_and_links: *row-difumo-refs
-    evidence: >-
-      As in MNI152NLin2009cAsym; "add: DiFuMo atlas resampled from MNI152NLin2009cAsym"
-      (commit e7d9833a91d5, 2022-01-06, the curator's).
   - template: tpl-MNI152NLin6Asym
     atlas: Diedrichsen2009
     name: &row-diedrichsen-name Probabilistic atlas of cerebellar lobules
@@ -2931,21 +3030,24 @@ atlases:
     atlas: Lausanne2018
     name: Lausanne multi-scale cortical parcellation
     description: >-
-      The 2018 version of the multi-scale cortical parcellation of Cammoun et al. (2012), as
-      the Connectome Mapper's data (CMTKLIB) distribute it.
-    authors: [Tourbier S, Aleman-Gomez Y, Mullier E, Griffa A, Bach Cuadra M, Hagmann P]
+      Symmetric version, by Yasser Aleman-Gomez, of the multi-scale cortical parcellation of
+      Cammoun et al. (2012), given to TemplateFlow in 2024. CMTKLIB-data distributes the
+      2018 version of the original parcellation.
+    authors: [Aleman-Gomez Y, Cammoun L, Hagmann P]
     curators: *row-fsaverage-curators
     references_and_links:
       - https://doi.org/10.1016/j.jneumeth.2011.09.031
       - https://doi.org/10.5281/zenodo.4593058
     evidence: >-
-      Name and curators: the atlas's sidecar. Authors: the creators of CMTKLIB-data v1.1
-      (doi 10.5281/zenodo.4593058, Zenodo record retrieved 2026-12-05), which distributes
-      the 2018 version, as MASSP20 takes its dataset's creators; the method is Cammoun et
-      al. 2012 (doi 10.1016/j.jneumeth.2011.09.031), the sidecar's only reference.
+      Name, authors and curators: the atlas's sidecar ("Symmetric version of the original
+      parcellation by (Cammoun et al., 2012)"); added in 42d355d (2024-03-13) and 82b8a83
+      (2024-03-14) as Yasser Aleman-Gomez's annotations. The ten files differ from
+      CMTKLIB-data v1.1's (doi 10.5281/zenodo.4593058) at about 14,900 vertices per
+      hemisphere, and scale-1 follows the curated Desikan2006 boundaries of this template
+      (checked 2026-12-11).
     why: >-
-      The sidecar listed Aleman-Gomez Y, Cammoun L and Hagmann P; Cammoun et al. 2012 describe
-      the 2008 version, without Aleman-Gomez Y, who made the 2018 one (yours, 2026-12-05).
+      The sidecar's authors and description; CMTKLIB-data's creators made another file
+      (yours, 2026-12-11, superseding 2026-12-05).
   - template: tpl-fsaverage
     atlas: Sabuncu2011
     name: "'Cortical Hubs' (CHubs) from the OASIS template, distributed by FreeSurfer 7"

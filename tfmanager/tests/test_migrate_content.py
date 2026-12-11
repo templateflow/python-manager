@@ -415,14 +415,14 @@ def test_archive(archive):
         c for p in plans.values() for codes in p.content.transforms.values() for c in codes
     )
     assert {c: n for c, n in done.items() if TRANSFORM.match(c)} == {
-        'T01': 136,
+        'T01': 125,
         'T02': 33,
         'T03': 4,
         'T04': 22,
         'T05': 7,
         'T06': 26,  # MNIInfant: its edits leave nothing to T06
-        'T07': 82,
-        'T08': 49,
+        'T07': 83,
+        'T08': 48,
         'T11': 6,
     }
     # Every edit of the config writes its file once
@@ -436,10 +436,10 @@ def test_archive(archive):
     findings = Counter(f.code for p in plans.values() for f in p.findings)
     assert findings == {'M201': 24, 'M205': 24, 'M207': 6, 'M208': 4, 'M210': 2}
     frozen = sorted(f'{n}/{o}' for n, p in plans.items() for o, v in p.rows.items() if v == NA)
-    # 11 from the names and T05; 30 renamed tables T01 or T03 rewrite; 31 fsaverage tables split
-    # by hemisphere; 2 dhcpVol sidecars left empty
-    assert len(frozen) == 74
-    assert sum('tpl-fsaverage/' in f for f in frozen) == 31
+    # 27 from the names (16 files removed by decisions of 2026-12-11) and T05; 25 renamed tables
+    # T01 or T03 rewrite; 31 fsaverage tables split by hemisphere; 2 dhcpVol sidecars left empty
+    assert len(frozen) == 85
+    assert sum('tpl-fsaverage/' in f for f in frozen) == 32
     assert (
         'tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.json' in frozen
     )
