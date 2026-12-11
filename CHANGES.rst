@@ -7,6 +7,14 @@ Unreleased
   Archive it flags fsLR's six medial-wall masks (float32 metrics, which its migration
   re-encodes), onavg's six cortex masks and SUIT's three flat-map atlases (uint8;
   templateflow/tpl-onavg#5 and templateflow/tpl-SUIT#5 re-encode them).
+* Batch-5 metadata: dhcpAsym's ``Authors`` spell Teixeira RPAG as Crossref does, and the
+  sidecars of its two week-42 ``space-fsaverage`` spheres say they come from NiBabies (the
+  same bytes as its M-CRIB-S registration spheres) and name NiBabies' six authors, who release
+  them under CC BY 4.0, as the rest of the template; dhcpVol's lookup-table layout is named for
+  IRTK, whose segment tables they are (``dhcpVol-IRTK``, was ``dhcpVol-ITK-SNAP``); fsLR's
+  ``ReferencesAndLinks`` name HCPpipelines' ``standard_mesh_atlases`` at commit ec72955 instead
+  of its master branch, and the reason of its license entry calls the ``space-fsaverage``
+  spheres Workbench output on the fs_LR mesh.
 
 26.0.0rc13 (December 10, 2026)
 ==============================

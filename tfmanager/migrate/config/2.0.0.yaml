@@ -304,6 +304,19 @@ edits:
       Initials from Glasser et al. 2016 (doi 10.1038/nn.4361), which has all four; the
       template's cited paper (doi 10.1093/cercor/bhr291) lacks Harms and gives Coalson T
       (yours, 2026-12-05).
+  - id: fsLR-links
+    template: tpl-fsLR
+    path: template_description.json
+    set:
+      ReferencesAndLinks:
+        - https://doi.org/10.1093/cercor/bhr291
+        - >-
+          https://github.com/Washington-University/HCPpipelines/tree/ec7295569797d08deae36df1821bb07e40c65cea/global/templates/standard_mesh_atlases
+    why: >-
+      The link pointed to tree/master/global/templates, which moves with HCPpipelines; it now
+      names the folder the files come from, at the commit the README and the license evidence
+      cite (human/gh-hcppipelines-tree-ec7295569797d08deae36df1821bb07e40c65cea.json; yours,
+      2026-12-11).
   - id: fsaverage-authors
     template: tpl-fsaverage
     path: template_description.json
@@ -517,27 +530,53 @@ edits:
       table (71 labels, the values of this image) and a desc-DChv2 pair; it does not say
       what DC stands for (a WP5 question for the authors; yours, 2026-12-05). seg-v1 and
       seg-v2 (yours, 2026-12-10).
+  - id: dhcpAsym-authors
+    template: tpl-dhcpAsym
+    path: template_description.json
+    set:
+      Authors: [Bozek J, Makropoulos A, Schuh A, Fitzgibbon S, Wright R, Glasser MF, Coalson TS,
+        O'Muircheartaigh J, Hutter J, Price AN, Cordero-Grande L, Teixeira RPAG, Hughes E,
+        Tusor N, Baruteau KP, Rutherford MA, Edwards AD, Hajnal JV, Smith SM, Rueckert D,
+        Jenkinson M, Robinson EC]
+    why: >-
+      Full initials from the Crossref record of Bozek et al. (2018),
+      https://doi.org/10.1016/j.neuroimage.2018.06.018: Teixeira's given name is
+      "Rui Pedro A.G." (RPAG, not RPA); the other 21 authors were already right (read
+      2026-12-10, fact sheet of batch 5).
   - id: dhcpAsym-sphere-reg-L
     template: tpl-dhcpAsym
     path: cohort-42/tpl-dhcpAsym_cohort-42_hemi-L_space-fsaverage_den-41k_sphere.json
     create: true
-    set:
-      Description: &dhcp-sphere >-
+    set: &dhcp-sphere
+      Description: >-
         Registration sphere between fsaverage and the week-42 template, with 40962 vertices
         (fsaverage's 41k density); its GIFTI metadata names it lh.sphere.reg.dHCP42 or
         rh.sphere.reg.dHCP42. Formerly desc-reg, as sMRIPrep names FreeSurfer's sphere.reg
-        files (space-fsaverage_desc-reg_sphere).
+        files (space-fsaverage_desc-reg_sphere). Not a file of the dHCP authors: the same
+        bytes as nibabies/data/atlases/mcribs/lh.sphere.reg.dHCP42.surf.gii (rh for the right
+        hemisphere) of NiBabies (https://github.com/nipreps/nibabies, commit af0138a0a6,
+        nipreps/nibabies#301, 2023-06-15): fsaverage6, through the sphere.reg2 of M-CRIB-S,
+        registered to the week-42 sphere. How the registration was done is not documented.
+        NiBabies' authors release it under CC BY 4.0, as the rest of the template.
+      Authors: [Goncalves M, Markiewicz CJ, Esteban O, Feczko E, Poldrack RA, Fair DA]
     why: &dhcp-sphere-why >-
       Added as "week 42 fsaverage registration spheres" (tpl-dhcpAsym commit 7b1cc96). Both
       files have 40962 vertices on a sphere of radius 100, and the GIFTI Name
       Desktop/lh.sphere.reg.dHCP42 (rh for the right hemisphere), read 2026-12-05. sMRIPrep
       (src/smriprep/workflows/outputs.py, commit df280b4) writes sphere_reg as
-      space-fsaverage, desc-reg.
+      space-fsaverage, desc-reg. Their git blobs (8679d228, 998853ac) are those of NiBabies'
+      mcribs spheres, added by Mathias Goncalves in commit af0138a0a6 (GitHub commits API,
+      read 2026-12-10), renamed in e1c1ee6063 and removed in 36b5562f93 (2024-06-04,
+      "Template files now available in templateflow"); credited in the README (yours,
+      2026-12-10). NiBabies distributes them under Apache-2.0, but its authors release them
+      under CC-BY-4.0 (the template's License), and the Authors are the creators of NiBabies'
+      .zenodo.json (the same at af0138a0a6 and on master; yours, 2026-12-11). Config edits
+      write a file's own sidecar only, hence one per hemisphere.
   - id: dhcpAsym-sphere-reg-R
     template: tpl-dhcpAsym
     path: cohort-42/tpl-dhcpAsym_cohort-42_hemi-R_space-fsaverage_den-41k_sphere.json
     create: true
-    set: {Description: *dhcp-sphere}
+    set: *dhcp-sphere
     why: *dhcp-sphere-why
   - id: UNCInfant-avgseg-1
     template: tpl-UNCInfant
@@ -970,7 +1009,7 @@ tables:
         CSF maps), region_overlaps.py (the top overlapping network); Component counts the
         4D volumes from 1 (labels_64_dictionary.csv, the component pages).
       why: The DiFuMo label tables (one per dimension), 4D probseg in volume order.
-    - id: dhcpVol-ITK-SNAP
+    - id: dhcpVol-IRTK
       count: {tpl-dhcpVol: 4}
       header: [index, red, green, blue, opacity, thing, name]
       columns:
@@ -978,8 +1017,13 @@ tables:
         name: name
         color: {rgb: [red, green, blue]}
       why: >-
-        ITK-SNAP label descriptions: the color in one #rrggbb column; opacity (all 1) and the
-        visibility flag (all 1) are display settings of ITK-SNAP, dropped (yours, 2026-12-04).
+        IRTK segment tables (the authors' config/structures.txt and config/tissues.txt, whose
+        first line is irtkSegmentTable: 87 or 9), written as TSV in 2024 with the visibility
+        column named thing: the color in one #rrggbb column. Opacity and visibility are display
+        settings, dropped (yours, 2026-12-04; kept dropped on 2026-12-10, when they turned out
+        not to be all 1): opacity is 1 except Brainstem in the tissue table (0.36), and
+        visibility is 1 except structures 84 and 85 (the extra- and intra-cranial backgrounds,
+        hidden).
     - id: tissues-BIDS-mapping
       count: {tpl-NKI: 1, tpl-OASIS30ANTs: 2}
       header: [index, name, abbr, mapping]
@@ -1946,7 +1990,8 @@ licenses:
         - human/gh-hcppipelines-tree-ec7295569797d08deae36df1821bb07e40c65cea.json
       why: >-
         HCPpipelines' global/templates/standard_mesh_atlases, including the space-fsaverage
-        spheres of resample_fsaverage (derived from FreeSurfer's fsaverage). The six 32k
+        spheres of resample_fsaverage (Workbench output on the fs_LR mesh, registered to
+        FreeSurfer's fsaverage; batch-5 fact sheet, 2026-12-10). The six 32k
         Conte69 surfaces (no license found) take the template's (2026-12-05). The Archive
         said 'See LICENSE file' and had none.
       license_file: write
