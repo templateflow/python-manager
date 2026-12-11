@@ -6,6 +6,7 @@ import json
 import re
 from collections import defaultdict
 
+from .. import uris
 from .core import Context, check
 
 DOI_FORMS = re.compile(r'^(doi:|https?://(dx\.)?doi\.org/|http://doi|10\.[0-9]{4,}/)', re.I)
@@ -211,6 +212,18 @@ def check_padded_keys(ctx: Context):
                 'template_description.json',
                 f'{name} keys {", ".join(repr(k) for k in padded)}.',
             )
+
+
+@check('metadata')
+def check_tf_uris(ctx: Context):
+    """TF342: TemplateFlow URIs of the Markdown pages are well formed (``check_archive``
+    checks that they name files)."""
+    for path in uris.pages(ctx.files):
+        text = ctx.tree.read_text(path)
+        for uri in uris.find(text or ''):
+            problem = uri.problem()
+            if problem:
+                ctx.report('TF342', path, f'{uri}: {problem}.')
 
 
 @check('metadata')

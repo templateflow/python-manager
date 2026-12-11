@@ -6,10 +6,14 @@ import configparser
 from collections.abc import Callable
 from pathlib import Path
 
+from .. import uris
 from ..generate import collect_archive, templates_table
 from ..ruleset import load_ruleset
-from ..tree import DirectoryTree
-from .core import Issue
+from ..tree import DirectoryTree, Tree
+from .core import Context, Issue
+from .licenses import LICENSES_DIR, NOTICE_LICENSES, is_global, part_licenses
+
+ATLASES_DIR = 'docs/atlases/'
 
 
 def _issue(code: str, path: str | None, message: str, legacy: bool) -> Issue:
@@ -37,7 +41,7 @@ def template_dirs(root: Path) -> list[Path]:
 
 
 def check_archive(root: str | Path, legacy: bool = False) -> list[Issue]:
-    """TF801-TF804 on an Archive checkout (templates may be uninstalled subdatasets)."""
+    """TF801-TF808 on an Archive checkout (templates may be uninstalled subdatasets)."""
     root = Path(root)
     issues: list[Issue] = []
     templates = {p.name for p in template_dirs(root)}
@@ -70,6 +74,76 @@ def check_archive(root: str | Path, legacy: bool = False) -> list[Issue]:
         issues.append(_issue('TF801', 'templates.tsv', 'Out of date.', legacy))
 
     issues += check_renames(root, legacy)
+    trees = [DirectoryTree(root / name) for name in sorted(templates)]
+    installed = [tree for tree in trees if next(iter(tree.files()), None) is not None]
+    complete = len(installed) == len(trees)
+    issues += check_docs(root, installed, index.atlases, complete, legacy)
+    return issues
+
+
+def check_docs(
+    root: Path,
+    trees: list[Tree],
+    atlases: dict[str, list[str]],
+    complete: bool = True,
+    legacy: bool = False,
+) -> list[Issue]:
+    """TF805-TF808: the Archive's ``docs/`` and the TemplateFlow URIs of the templates' pages.
+
+    ``trees`` are the installed templates and ``atlases`` the atlas labels of each (by template
+    label). When some templates are not installed (``complete`` false), what no template uses
+    cannot be told, and TF806 and TF808 report nothing of that kind.
+    """
+    issues: list[Issue] = []
+    needed: dict[str, list[str]] = {}
+    linked: set[str] = set()
+    for tree in trees:
+        ctx = Context(tree)
+        for key in sorted(part_licenses(ctx)):
+            if is_global(key):
+                needed.setdefault(key, []).append(tree.name)
+        for page in uris.pages(ctx.files):
+            for uri in uris.find(tree.read_text(page) or ''):
+                if uri.problem():
+                    continue  # TF342
+                target = root / uri.archive_path
+                if uri.label and not any((root / f'tpl-{uri.label}').glob('*')):
+                    continue  # not installed (or absent: TF803 does not apply to pages)
+                if not (target.is_symlink() or target.is_file()):
+                    message = f'{uri}: no such file in the Archive.'
+                    issues.append(_issue('TF807', f'{tree.name}/{page}', message, legacy))
+                elif not uri.label and uri.path.startswith(ATLASES_DIR):
+                    linked.add(uri.path)
+
+    texts = {p.stem for p in (root / LICENSES_DIR).glob('*.txt')}
+    for key, users in sorted(needed.items()):
+        if key not in texts:
+            message = f'{key} is used by {", ".join(users)}, but its text is missing.'
+            issues.append(_issue('TF805', f'{LICENSES_DIR}{key}.txt', message, legacy))
+    for key in sorted(texts):
+        if not is_global(key):
+            why = 'names its copyright holder' if key in NOTICE_LICENSES else 'is not SPDX-listed'
+            message = f'The text of {key} {why}: it belongs to the template that uses it.'
+            issues.append(_issue('TF806', f'{LICENSES_DIR}{key}.txt', message, legacy))
+        elif complete and key not in needed:
+            message = f'{key} is not used by part of any template.'
+            issues.append(_issue('TF806', f'{LICENSES_DIR}{key}.txt', message, legacy))
+
+    if complete:
+        holders: dict[str, list[str]] = {}
+        for label, found in atlases.items():
+            for atlas in found:
+                holders.setdefault(atlas, []).append(label)
+        for page in sorted((root / ATLASES_DIR).glob('*.md')):
+            path = f'{ATLASES_DIR}{page.name}'
+            n = len(holders.get(page.stem, []))
+            if n < 2:
+                held = 'no template holds it' if not n else 'one template holds it'
+                message = f'{page.stem}: {held}; its description belongs to the template.'
+                issues.append(_issue('TF808', path, message, legacy))
+            if path not in linked:
+                message = f'No template page points to it (tf::{path}).'
+                issues.append(_issue('TF808', path, message, legacy))
     return issues
 
 

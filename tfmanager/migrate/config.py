@@ -14,6 +14,7 @@ import yaml
 
 from ..ruleset import load_ruleset
 from ..tables import read_tsv
+from ..validate.licenses import is_global
 from ..validate.names import VERSION_LABEL
 from ..validate.tables import LOOKUP_COLUMNS
 
@@ -487,12 +488,13 @@ def _license_table(data: dict, texts: list[LicenseText]) -> tuple[list[License],
     ids = [e.id for e in entries]
     for dup in sorted({i for i in ids if ids.count(i) > 1}):
         problems.append(f'licenses.table: the id {dup} is used twice.')
-    # Licenses other than the template's need their text in docs/licenses/
+    # Licenses other than the template's need their text in docs/licenses/, unless the Archive
+    # holds it (SPDX-listed texts that name no copyright holder)
     own = {e.template: e.license for e in entries if e.scope == 'template'}
     for entry in entries:
         if entry.scope != 'template' and entry.license != own.get(entry.template):
             for key in licenses.check(entry.license).identifiers:
-                if key not in have:
+                if not is_global(key) and key not in have:
                     problems.append(f'licenses.table {entry.id}: no text for {key}.')
     return entries, problems
 

@@ -83,7 +83,6 @@ def template_files(**overrides) -> dict:
         f'tpl-{LABEL}_from-MNI152NLin6Asym_mode-image_xfm.h5': None,
         f'tpl-{LABEL}_atlases.tsv': ATLASES_TSV,
         'docs/atlases/Smith2020.md': '# Smith 2020\n\nManual delineation.\n',
-        'docs/licenses/CC0-1.0.txt': 'Creative Commons Legal Code\n\nCC0 1.0 Universal\n',
         '.datalad/config': '[datalad "dataset"]\n',
         '.gitattributes': '* annex.backend=MD5E\n',
     }
