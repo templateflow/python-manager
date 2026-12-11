@@ -1,3 +1,10 @@
+Unreleased
+==========
+* The 2.0.0 ``CHANGES`` entry names every field that the config's edits correct in a file. When
+  two edits changed the same file, it named only the fields of the last one: the entries of
+  MNIInfant, MNIPediatricAsym, NKI, NMT31Sym, OASIS30ANTs, PNC, RESILIENT and UNCInfant each
+  left out fields of their ``template_description.json`` (their templates correct the line).
+
 26.0.0rc13 (December 10, 2026)
 ==============================
 The second round of batch-4 metadata, from the review of its READMEs: authors, funding, atlas
