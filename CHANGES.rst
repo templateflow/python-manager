@@ -3,7 +3,8 @@ Unreleased
 
 * Files that a decision of the config removes take no ``res`` key. Their grids made new blocks
   that no file used once they were gone (TF330): the two head masks that MNI152NLin2009cAsym
-  removes would have left blocks 5 and 7.
+  removes would have left blocks 5 and 7. A key that only removed files name is not reserved
+  either, so a new grid can take it.
 * MNI152NLin6Asym metadata: the transform named from MNI152NLin2009cAsym (h5 and .mat; it maps
   the other way) and the five DiFuMo images with their tables are removed (rows ``n/a``); the
   RRID (FSL's, the software) goes; the Harvard-Oxford tables give FSL's reference points as

@@ -507,6 +507,17 @@ def test_res_skip():
     assert files[1] not in result.keys
 
 
+def test_res_skip_frees_key():
+    """A key that only removed files name is not reserved: a new grid can take it."""
+    files = [f'{T}_res-1_T1w.nii.gz', f'{T}_res-2_desc-head_mask.nii.gz', f'{T}_desc-x_T1w.nii.gz']
+    grids = {files[1]: {**GRID2, 'shape': [7, 7, 7]}, files[2]: GRID2}
+    result = _res(files, grids, {'1': GRID1})
+    assert result.keys[files[2]] == '3'
+    result = _res(files, grids, {'1': GRID1}, skip={files[1]})
+    assert result.keymap == {'1': '1'}
+    assert result.keys[files[2]] == '2'
+
+
 def test_zoom_key():
     assert zoom_key((2.0, 2.0, 2.0), set()) == '2'
     assert zoom_key((0.25,) * 3, {'1', '2'}) == '3'

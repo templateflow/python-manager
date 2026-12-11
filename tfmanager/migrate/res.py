@@ -150,7 +150,11 @@ def plan_res(
 
     # Keys of the description and of file names (R16, then R11)
     parsed = {path: parse(path) for path in snapshot.entries}
-    named = {f.entities['res'] for f in parsed.values() if f.is_bids and 'res' in f.entities}
+    named = {
+        f.entities['res']
+        for path, f in parsed.items()
+        if f.is_bids and 'res' in f.entities and path not in skip
+    }
     taken: set[str] = set()
     for key in sorted(set(declared) | named, key=lambda k: (not k.isdigit(), k)):
         if key.isdigit():
