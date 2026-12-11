@@ -1280,8 +1280,12 @@ tables:
         its own label in the 2 mm th0 dseg of MNI152NLin6Asym (unmirrored: 44, 1 and 1),
         a median of 4 voxels from the label's centre of mass (checked 2026-12-11).
       why: >-
-        The table had FSL's 0-based index and 52 of the 96 labels: each image had 43 to 45
-        values without a row (M206).
+        The table had FSL's 0-based index and 52 of the 96 labels (each image had 43 to 45
+        values without a row, M206) until templateflow/tpl-MNI152NLin6Asym#11 replaced it with
+        nilearn's: index 0 (Background) to 96, with index and name. This one adds FSL's
+        reference points, as the other Harvard-Oxford tables of the template have, and keeps
+        the names of FSL's XML, where nilearn's table writes Opercular for Operculum (rows 81,
+        82, 85 and 86).
     - id: 6Asym-HOCPA
       template: tpl-MNI152NLin6Asym
       path: tpl-MNI152NLin6Asym_atlas-HOCPA_dseg.tsv

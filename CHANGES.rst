@@ -9,7 +9,8 @@ Unreleased
   the other way) and the five DiFuMo images with their tables are removed (rows ``n/a``); the
   RRID (FSL's, the software) goes; the Harvard-Oxford tables give FSL's reference points as
   voxels of the RAS ``res-2`` grid (``i = 90 - x``), described as points inside the label, not
-  centroids; the reason of the HOSPA probseg table names the scaling its images had.
+  centroids; the reason of the HOSPA probseg table names the scaling its images had; the HOCPAL
+  table keeps FSL's names and points over the one templateflow/tpl-MNI152NLin6Asym#11 merged.
 * MNI152NLin2009cAsym metadata: the OASISTRT20 affine and the two head masks are removed (rows
   ``n/a``), so DiFuMo's own grids take keys 5 and 6; the MASSP20 row names the MASSP 2.0
   younger atlas (doi 10.21942/uva.27291963.v2), which the image equals; the carpet segmentation
