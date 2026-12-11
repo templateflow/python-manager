@@ -4,6 +4,23 @@ Unreleased
 * Files that a decision of the config removes take no ``res`` key. Their grids made new blocks
   that no file used once they were gone (TF330): the two head masks that MNI152NLin2009cAsym
   removes would have left blocks 5 and 7.
+* MNI152NLin6Asym metadata: the transform named from MNI152NLin2009cAsym (h5 and .mat; it maps
+  the other way) and the five DiFuMo images with their tables are removed (rows ``n/a``); the
+  RRID (FSL's, the software) goes; the Harvard-Oxford tables give FSL's reference points as
+  voxels of the RAS ``res-2`` grid (``i = 90 - x``), described as points inside the label, not
+  centroids; the reason of the HOSPA probseg table names the scaling its images had.
+* MNI152NLin2009cAsym metadata: the OASISTRT20 affine and the two head masks are removed (rows
+  ``n/a``), so DiFuMo's own grids take keys 5 and 6; the MASSP20 row names the MASSP 2.0
+  younger atlas (doi 10.21942/uva.27291963.v2), which the image equals; the carpet segmentation
+  takes Harvard-Oxford's CC-BY-SA-4.0 in a sidecar, and its table's ``xyz`` is the rounded centre
+  of mass; the boldref sidecar calls the registration affine; ``ReferencesAndLinks`` drop
+  ANIMAL+INSECT.
+* fsaverage metadata: the FreeSurfer colour table ``seg-aparc_dseg.tsv`` (no image uses it) is
+  removed; fsaverage6's average T1 becomes ``res-1_desc-fsaverage6_T1w``; Lausanne2018 takes the
+  authors and description of its sidecar (Yasser Aleman-Gomez's symmetric version, CC BY 4.0 as
+  TemplateFlow's assertion); the license notes and the table layout say which FreeSurfer files
+  give each colour, and the reason of the ``desc-std`` spheres names HCPpipelines'
+  ``fsaverage_std_sphere`` files.
 
 26.0.0rc14 (December 11, 2026)
 ==============================

@@ -215,7 +215,7 @@ ROW = {
 
 def test_config(write_config):
     config = load_config()
-    assert len(config.atlases) == 35
+    assert len(config.atlases) == 34
     assert {a.atlas for a in config.atlases_for('tpl-SUIT')} == {'Buckner2011', 'Diedrichsen2009'}
     fsaverage = {a.atlas: a for a in config.atlases_for('tpl-fsaverage')}
     assert fsaverage['Schaefer2018'].columns['derived_from_atlas'] == 'Yeo2011'
