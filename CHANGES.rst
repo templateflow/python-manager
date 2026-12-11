@@ -1,3 +1,10 @@
+Unreleased
+==========
+
+* Files that a decision of the config removes take no ``res`` key. Their grids made new blocks
+  that no file used once they were gone (TF330): the two head masks that MNI152NLin2009cAsym
+  removes would have left blocks 5 and 7.
+
 26.0.0rc14 (December 11, 2026)
 ==============================
 The batch-5 metadata (dhcpAsym, dhcpVol, fsLR), a warning for label GIFTI files whose labels

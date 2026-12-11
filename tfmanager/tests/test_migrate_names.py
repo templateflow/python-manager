@@ -392,12 +392,12 @@ def test_v2_only():
         assert not any(r.match(path) for r in V2_ONLY), path
 
 
-def _res(files, grids, res, assign=None):
+def _res(files, grids, res, assign=None, skip=()):
     headers = {}
     for path in files:
         h = header(path, grids.get(path, GRID1))
         headers[h.path] = h
-    return plan_res(snapshot(files, res), HeaderIndex(headers), assign)
+    return plan_res(snapshot(files, res), HeaderIndex(headers), assign, skip=skip)
 
 
 def test_res_keys():
@@ -494,6 +494,17 @@ def test_res_facts():
         ('M110', files[0]),
         ('M111', files[1]),
     ]
+
+
+def test_res_skip():
+    """A file that a decision removes makes no block, even off its grid."""
+    files = [f'{T}_res-1_T1w.nii.gz', f'{T}_res-1_desc-head_mask.nii.gz']
+    big = {**GRID1, 'shape': [20, 20, 20]}
+    result = _res(files, {files[1]: big}, {'1': GRID1})
+    assert sorted(result.blocks) == ['1', '2']
+    result = _res(files, {files[1]: big}, {'1': GRID1}, skip={files[1]})
+    assert sorted(result.blocks) == ['1']
+    assert files[1] not in result.keys
 
 
 def test_zoom_key():

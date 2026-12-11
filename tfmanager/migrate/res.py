@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass, field
 
 from ..naming import VOLUME_EXTENSIONS, parse
@@ -134,11 +135,13 @@ def plan_res(
     snapshot: Snapshot,
     headers: HeaderIndex,
     assign: dict[str, str] | None = None,
+    skip: Collection[str] = (),
 ) -> ResPlan:
     """Decide the ``res`` key of every file of ``snapshot``.
 
     ``assign`` pins the key of some files (the config's ``res_assign``, paths relative to the
-    template), for files whose grid is known to be wrong or whose key is ambiguous.
+    template), for files whose grid is known to be wrong or whose key is ambiguous. ``skip``
+    lists the files that a decision of the config removes: their grids make no block.
     """
     assign = dict(assign or {})
     plan = ResPlan()
@@ -170,7 +173,7 @@ def plan_res(
     # The grid of each volume
     volumes: dict[str, tuple] = {}
     for path, f in sorted(parsed.items()):
-        if not f.is_bids or f.extension not in VOLUME_EXTENSIONS:
+        if not f.is_bids or f.extension not in VOLUME_EXTENSIONS or path in skip:
             continue
         entry = snapshot.entries[path]
         header, state = headers.get(f'{snapshot.name}/{path}', entry.md5)
@@ -316,7 +319,7 @@ def plan_res(
     for p, (f, _, _) in volumes.items():
         by_stem[(f.dirname, f.suffix, tuple(sorted(f.entities.items())))].append(p)
     for path, f in sorted(parsed.items()):
-        if not f.is_bids or 'res' not in f.entities or path in volumes:
+        if not f.is_bids or 'res' not in f.entities or path in volumes or path in skip:
             continue
         twins = by_stem.get((f.dirname, f.suffix, tuple(sorted(f.entities.items()))), [])
         if len(twins) == 1 and twins[0] in plan.keys:
