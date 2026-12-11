@@ -445,6 +445,12 @@ TF715:
   legacy: info
   summary: A discrete segmentation is not stored as int16, or a mask as uint8, without scaling (scl_slope 0, 1 or NaN and scl_inter 0).
   fix: Store segmentations (dseg) as int16 and masks as uint8, without scaling (`tfmgr sanitize --fix`; scaled labels that read off whole numbers are rounded only with `--fix-unsafe`).
+TF716:
+  slug: label-gifti-type
+  severity: warning
+  legacy: info
+  summary: A GIFTI label file (`.label.gii`) has a DataArray that is not stored as labels of type NIFTI_TYPE_INT32 (Intent NIFTI_INTENT_LABEL), as the GIFTI 1.0 format sets for label files (section 13.3).
+  fix: Store each DataArray of the file with Intent NIFTI_INTENT_LABEL and DataType NIFTI_TYPE_INT32, with the same values, and name them in the label table.
 TF801:
   slug: templates-table
   severity: error
