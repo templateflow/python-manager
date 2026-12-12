@@ -1,5 +1,8 @@
-Unreleased
-==========
+26.0.0rc15 (December 12, 2026)
+==============================
+TemplateFlow URIs (``tf:``) with the Archive's shared atlas pages and license texts, the
+metadata of the last three templates to migrate (MNI152NLin6Asym, MNI152NLin2009cAsym,
+fsaverage), and no ``res`` key for files the config removes.
 
 * TemplateFlow URIs: ``tf::<path>`` names a file of the Archive by its path from the Archive's
   root, ``tf:<label>:<path>`` a file of a template, as BIDS URIs do for datasets. New checks:
