@@ -1329,8 +1329,9 @@ tables:
             not the label's centre of mass.
       evidence: &hocpal >-
         HarvardOxford-Cortical-Lateralized.xml (sha256
-        c4dcb7830b9006dc2f1f62ddb29f890122b0638a7418e0f6fb736f85f678f61b) of FSL 5's atlases
-        as nilearn fetches them (www.nitrc.org/frs/download.php/9902/HarvardOxford.tgz,
+        c4dcb7830b9006dc2f1f62ddb29f890122b0638a7418e0f6fb736f85f678f61b) of the Harvard-Oxford
+        archive on NITRC, which nilearn fetches
+        (www.nitrc.org/frs/download.php/9902/HarvardOxford.tgz,
         sha256 43f3cf29ea8b019d15247428c9a26569045f0637d5c40d144da821a6c324cfcf; FSL's
         data_atlases repository has no lateralized atlas). index is FSL's index + 1, the
         value of FSL's maxprob images, to which the 2 mm HOCPAL dseg images of
@@ -1359,7 +1360,7 @@ tables:
         b8eb5ba5e787a4d3b442f75041f533f31b278a83e467bd2ab22438c1cff36581). index is FSL's
         index + 1, the value of FSL's maxprob images, to which the 2 mm HOCPA dseg images of
         MNI152NLin6Asym are voxel-identical (checked 2026-12-05).
-      why: The same rows, with FSL's centres of gravity like the other HO tables of the template.
+      why: The same rows, with FSL's reference points like the other HO tables of the template.
     - id: 6Asym-HOSPA
       template: tpl-MNI152NLin6Asym
       path: tpl-MNI152NLin6Asym_atlas-HOSPA_dseg.tsv
@@ -1372,7 +1373,7 @@ tables:
         index is FSL's index + 1, the value of FSL's maxprob images, to which the 2 mm HOSPA
         dseg images of MNI152NLin6Asym are voxel-identical (checked 2026-12-05).
       why: >-
-        FSL's current names (Brain-Stem; Left Lateral Ventricle, which FSL 5 spelt
+        FSL's current names (Brain-Stem; Left Lateral Ventricle, which the NITRC archive spells
         Ventrical; no trailing spaces), and no Background row, like the other HO tables.
     - id: 6Asym-HOCPAL-probseg
       template: tpl-MNI152NLin6Asym
@@ -1411,7 +1412,7 @@ tables:
         FSL's atlas resampled to MNI152NLin2009cAsym (added 2019-05-12 with no table): the
         same values; each label's centroid lies within 2.65 mm of the same label in
         MNI152NLin6Asym at seg-th0 res-2, 2.97 mm at seg-th0 res-1, 4.22 mm at seg-th25 and
-        5.58 mm at seg-th50 (checked 2026-12-11). FSL's centres of gravity are voxels of
+        5.58 mm at seg-th50 (checked 2026-12-11). FSL's reference points are voxels of
         MNI152NLin6Asym: no xyz here (yours, 2026-12-05).
     - id: 2009cAsym-HOCPA
       template: tpl-MNI152NLin2009cAsym
@@ -2286,7 +2287,7 @@ licenses:
       evidence: [atlas-mni/fsl-docs-license.html, atlas-mni/nitrc-HarvardOxford-9902-listing.txt]
       why: >-
         FSL's current statement for the Harvard-Oxford atlases; the lateralized images exist
-        only in FSL 5's data, which states no license of its own.
+        only in the Harvard-Oxford archive on NITRC, which states no license of its own.
     - id: 2009cAsym-HOSPA
       template: tpl-MNI152NLin2009cAsym
       atlas: HOSPA
@@ -2425,7 +2426,7 @@ licenses:
       evidence: [atlas-mni/fsl-docs-license.html, atlas-mni/nitrc-HarvardOxford-9902-listing.txt]
       why: >-
         FSL's current statement for the Harvard-Oxford atlases; the lateralized images exist
-        only in FSL 5's data, which states no license of its own.
+        only in the Harvard-Oxford archive on NITRC, which states no license of its own.
     - id: 6Asym-HOSPA
       template: tpl-MNI152NLin6Asym
       atlas: HOSPA
@@ -3131,10 +3132,15 @@ atlases:
     description: *row-schaefer
     authors: *row-schaefer-authors
     curators: *row-fsaverage-curators
-    references_and_links: *row-schaefer-refs
+    references_and_links:
+      - https://doi.org/10.1093/cercor/bhx179
+      - https://doi.org/10.1093/cercor/bhab101
+      - https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal
     derived_from_atlas: Yeo2011
     evidence: *row-fsaverage-evidence
-    why: The sidecar said IsDerivedFrom Yeo2011.
+    why: >-
+      The sidecar said IsDerivedFrom Yeo2011. Kong et al. (2021) is cited for the kong17n
+      files, which CBIG's README says come from that paper (yours, 2026-12-12).
   - template: tpl-fsaverage
     atlas: Yeo2011
     name: >-

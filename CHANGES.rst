@@ -31,6 +31,11 @@ Unreleased
   densities the template holds (no ``fsaverage3``); fsaverage's Schaefer2018 sidecar loses its
   em dash; the Schaefer2018 rows link CBIG's repository at commit 634f676; the reason of the
   MNI152NLin2009cAsym Harvard-Oxford tables gives the measured centroid distances per threshold.
+* Big three, after the claim check of their READMEs and atlas pages: fsaverage's Schaefer2018 row
+  also cites Kong et al. (2021), the paper of the ``seg-kong17n`` files; the reasons of the
+  Harvard-Oxford tables call FSL's ``xyz`` reference points, not centres of gravity; the notes on
+  the lateralized atlas name the Harvard-Oxford archive on NITRC instead of FSL 5, whose
+  ``data_atlases`` tags hold no lateralized file.
 
 26.0.0rc14 (December 11, 2026)
 ==============================
