@@ -162,6 +162,11 @@ def test_atlases_table():
     item = changes_item(cfg, T, before, p.content.files, p.content.transforms, 'CC0-1.0')
     assert item == (f'Licenses: License of 1 atlas in {path}; docs/licenses/ has the text of MIT.')
     assert again(p, snap, cfg).content.writes == {}
+    # The Archive holds the texts of SPDX-listed licenses that name no holder
+    cfg_sa = config(entry('A', 'CC-BY-SA-4.0', atlas='A'))
+    p_sa = plan(snap, config=cfg_sa)
+    assert written(p_sa, 'atlas-A_description.json')['License'] == 'CC-BY-SA-4.0'
+    assert not any(k.startswith('docs/licenses/') for k in p_sa.content.files)
     # A table without a license column gets one, after atlas_id and name
     files[path] = 'atlas_id\tname\natlas-A\tA\natlas-B\tB\n'
     p = plan(template(files), config=cfg)

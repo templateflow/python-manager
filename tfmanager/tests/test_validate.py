@@ -8,6 +8,7 @@ from tfmanager.tests.conftest import (
     ATLASES_TSV,
     LABEL,
     LICENSE,
+    README,
     description,
     make_tree,
     with_description,
@@ -318,6 +319,7 @@ LICENSE_CASES = [
     ({'LICENSE': False}, 'TF504'),
     ({'LICENSE': 'Creative Commons Attribution 4.0\n'}, 'TF505'),
     ({'LICENSE': 'SPDX-License-Identifier: CC0-1.0\n'}, 'TF505'),
+    ({f'{T}_desc-SPM_res-1_T1w.json': '{"License": "LicenseRef-Lab"}'}, 'TF506'),
     ({f'{T}_desc-SPM_res-1_T1w.json': '{"License": "MIT"}'}, 'TF506'),
     (
         {
@@ -327,6 +329,9 @@ LICENSE_CASES = [
         'TF508',
     ),
     ({'docs/licenses/MIT.txt': 'MIT'}, 'TF507'),
+    ({'docs/licenses/LicenseRef-Lab.txt': 'Terms'}, 'TF507'),
+    ({'README.md': README + 'See `tf::/docs/atlases/Smith2020.md`.\n'}, 'TF342'),
+    ({'docs/atlases/Smith2020.md': 'Described in tf::docs/../x.md.\n'}, 'TF342'),
 ]
 
 
@@ -339,10 +344,32 @@ def test_part_license_with_text():
     tree = make_tree(
         **{
             f'{T}_res-1_desc-SPM_T1w.nii.gz': None,
-            f'{T}_desc-SPM_T1w.json': '{"License": "MIT"}',
-            'docs/licenses/MIT.txt': 'MIT License\n',
+            f'{T}_desc-SPM_T1w.json': '{"License": "LicenseRef-Lab"}',
+            'docs/licenses/LicenseRef-Lab.txt': 'Terms of the lab\n',
         }
     )
+    assert codes(tree) == set()
+
+
+def test_listed_license_text_is_global():
+    """SPDX-listed licenses whose text names no holder: the Archive holds the text."""
+    tree = make_tree(
+        **{
+            f'{T}_res-1_desc-SPM_T1w.nii.gz': None,
+            f'{T}_desc-SPM_T1w.json': '{"License": "CC-BY-SA-4.0"}',
+        }
+    )
+    assert codes(tree) == set()
+    tree = make_tree(**{'docs/licenses/CC-BY-SA-4.0.txt': 'Attribution-ShareAlike 4.0\n'})
+    found = [i.message for i in validate_template(tree, mode='strict') if i.code == 'TF507']
+    assert found == [
+        'The Archive holds the text of CC-BY-SA-4.0: tf::docs/licenses/CC-BY-SA-4.0.txt.'
+    ]
+
+
+def test_tf_uris_well_formed():
+    text = README + 'Atlas: `tf::docs/atlases/Smith2020.md`; tf:fsLR:README.md.\n'
+    tree = make_tree(**{'README.md': text})
     assert codes(tree) == set()
 
 
@@ -396,9 +423,10 @@ def test_atlases(changes, code):
 
 
 def test_atlas_license_needs_text_when_different():
-    """The fixture's atlas is CC0-1.0 in a CC-BY-4.0 template: its text is required."""
-    issues = validate_template(make_tree(**{'docs/licenses/CC0-1.0.txt': False}), mode='strict')
-    assert [i.path for i in issues if i.code == 'TF506'] == ['docs/licenses/CC0-1.0.txt']
+    """An atlas under a LicenseRef license other than the template's: its text is required."""
+    atlases = ATLASES_TSV.replace('CC0-1.0', 'LicenseRef-Lab')
+    issues = validate_template(make_tree(**{f'{T}_atlases.tsv': atlases}), mode='strict')
+    assert [i.path for i in issues if i.code == 'TF506'] == ['docs/licenses/LicenseRef-Lab.txt']
 
 
 def test_license_header_matches():

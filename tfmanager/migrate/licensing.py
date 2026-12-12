@@ -11,7 +11,8 @@
 * the rows of the atlases table take the license of their atlas's entry (T08 then generates
   the atlas descriptions from them);
 * ``docs/licenses/<id>.txt`` holds the text of each license that the sidecars or the atlases
-  table use and the template's License does not include (M211 when no text is known).
+  table use and the template's License does not include (M211 when no text is known), except
+  those the Archive holds: SPDX-listed licenses whose text names no copyright holder (TF805).
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from ..generate import atlas_label
 from ..naming import FileName, parse, serialize
 from ..ruleset import RuleSet
 from ..tables import NA, dump_json, read_tsv, write_tsv
-from ..validate.licenses import LICENSES_DIR
+from ..validate.licenses import LICENSES_DIR, is_global
 from .config import Config, License
 from .findings import Finding
 from .lookups import Write
@@ -237,7 +238,8 @@ def plan_licenses(
                 columns = [*columns[:2], 'license', *columns[2:]]
             write(atlases, write_tsv(columns, rows).encode(), CODE)
 
-    # docs/licenses: the texts of the licenses that parts of the template use
+    # docs/licenses: the texts of the licenses that parts of the template use, unless they are the
+    # Archive's (SPDX-listed texts that name no copyright holder)
     desc = _json(files, DESCRIPTION)
     template_ids = _ids(desc.get('License')) if isinstance(desc, dict) else set()
     used: set[str] = set()
@@ -250,7 +252,7 @@ def plan_licenses(
         if 'license' in table.columns:
             for value in table.column('license'):
                 used |= _ids(value)
-    for key in sorted(used - template_ids):
+    for key in sorted(k for k in used - template_ids if not is_global(k)):
         path = f'{LICENSES_DIR}{key}.txt'
         text = config.license_text(key)
         if text is not None:

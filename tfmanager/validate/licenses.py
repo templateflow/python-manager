@@ -8,6 +8,27 @@ from .core import Context, check
 LICENSES_DIR = 'docs/licenses/'
 
 
+#: Licenses on the SPDX License List whose text carries the copyright holder's notice, which
+#: copies must keep: their texts stay with the template, as those of LicenseRef licenses do
+NOTICE_LICENSES = frozenset(
+    {'0BSD', 'BSD-2-Clause', 'BSD-3-Clause', 'BSD-3-Clause-Clear', 'BSD-4-Clause', 'ISC', 'MIT'}
+    | {'MIT-0', 'NCSA', 'X11', 'Zlib'}
+)
+
+
+def is_global(key: str) -> bool:
+    """Whether the text of a license is the Archive's (``tf::docs/licenses/<id>.txt``).
+
+    Those of licenses on the SPDX License List are, unless the text names its copyright holder
+    (:data:`NOTICE_LICENSES`); a template holds the texts of the others (``LicenseRef-`` and
+    holder notices) in its own ``docs/licenses/``.
+
+    >>> is_global('CC-BY-4.0'), is_global('MIT'), is_global('LicenseRef-HCPpipelines')
+    (True, False, False)
+    """
+    return not key.startswith(('LicenseRef-', 'DocumentRef-')) and key not in NOTICE_LICENSES
+
+
 def report_expression(
     ctx: Context, path: str, expression, code_invalid: str = 'TF502'
 ) -> licenses.LicenseCheck | None:
@@ -46,6 +67,26 @@ def sidecar_licenses(ctx: Context) -> dict[str, str]:
         if isinstance(data, dict) and 'License' in data:
             found[path] = data['License']
     return found
+
+
+def part_licenses(ctx: Context) -> set[str]:
+    """Identifiers of the licenses that parts of the template use (JSON sidecars, rows of the
+    atlases table) and its own License does not include; malformed expressions give none."""
+
+    def ids(value) -> set[str]:
+        result = licenses.check(value) if isinstance(value, str) else None
+        return set(result.identifiers) if result is not None and result.valid else set()
+
+    used: set[str] = set()
+    for value in sidecar_licenses(ctx).values():
+        used |= ids(value)
+    from .atlases import atlas_table
+
+    table = atlas_table(ctx)
+    if table is not None and 'license' in table.columns:
+        for value in table.column('license'):
+            used |= ids(value)
+    return used - ids((ctx.description or {}).get('License'))
 
 
 @check('metadata')
@@ -104,7 +145,11 @@ def check_licenses(ctx: Context):
         for p in ctx.files
         if p.startswith(LICENSES_DIR) and p.endswith('.txt')
     }
-    for key in sorted(used - template_ids - texts):
+    for key in sorted(k for k in used - template_ids - texts if not is_global(k)):
         ctx.report('TF506', f'{LICENSES_DIR}{key}.txt', f'{key} is used but its text is missing.')
-    for key in sorted(texts - used):
-        ctx.report('TF507', f'{LICENSES_DIR}{key}.txt', f'{key} is not used.')
+    for key in sorted(texts):
+        path = f'{LICENSES_DIR}{key}.txt'
+        if is_global(key):
+            ctx.report('TF507', path, f'The Archive holds the text of {key}: tf::{path}.')
+        elif key not in used:
+            ctx.report('TF507', path, f'{key} is not used.')

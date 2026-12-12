@@ -1,6 +1,20 @@
 Unreleased
 ==========
 
+* TemplateFlow URIs: ``tf::<path>`` names a file of the Archive by its path from the Archive's
+  root, ``tf:<label>:<path>`` a file of a template, as BIDS URIs do for datasets. New checks:
+  TF342 (error; warning for templates that predate 2.0), a malformed URI in a template's
+  Markdown pages or ``LICENSE``; and, on the Archive, TF807 (error; warning while the Archive
+  predates 2.0), a URI that names no file, and TF808 (warning), a page of the Archive's
+  ``docs/atlases/`` that describes an atlas fewer than two templates hold, or that no template
+  page points to. An atlas that two or more templates hold is described once, in the Archive.
+* The Archive holds the texts of the licenses of the SPDX License List whose text names no
+  copyright holder (CC-BY-4.0, CC-BY-SA-4.0, CC0-1.0, GPL-2.0-or-later and the like), in its
+  own ``docs/licenses/``; a template holds the texts of its ``LicenseRef-`` licenses and of
+  licenses that name their holder (MIT, BSD-3-Clause and the like). TF506 asks for those only,
+  TF507 warns about a template's copy of a text the Archive holds, and the Archive gets TF805
+  (error; warning while it predates 2.0), a text it lacks, and TF806 (warning), a text no
+  template uses or that belongs to a template. T07 writes only the texts a template holds.
 * Files that a decision of the config removes take no ``res`` key. Their grids made new blocks
   that no file used once they were gone (TF330): the two head masks that MNI152NLin2009cAsym
   removes would have left blocks 5 and 7. A key that only removed files name is not reserved
