@@ -279,6 +279,17 @@ renames:
       MNI152NLin2009cAsym DiFuMo, most likely with the transform above (redone with it,
       r 0.9985; checked 2026-12-11). DiFuMo stays in MNI152NLin2009cAsym, where its authors
       made it (yours, 2026-12-11).
+  - id: 6Asym-dilated-brain-mask
+    template: tpl-MNI152NLin6Asym
+    match: {atlas: HCP, desc: dilBrain, suffix: mask}
+    set: {atlas: null}
+    count: 1
+    why: >-
+      FSL's MNI152_T1_2mm_brain_mask_dil (the same voxels; the HCP Pipelines redistribute
+      it in global/templates/ as their 2 mm brain mask), not made from the HCP
+      segmentation, 42 of whose brain-stem voxels lie outside it (checked 2026-12-11).
+      Without atlas-HCP it takes the template's license, LicenseRef-FMRIB-FSL, as the
+      template's other FSL masks (yours, 2026-12-12).
   - id: 2009cAsym-from-OASISTRT20
     template: tpl-MNI152NLin2009cAsym
     match: {from: OASISTRT20}
@@ -1016,6 +1027,56 @@ edits:
       RRID:SCR_002823 is the record of FSL, the software ("FSL (RRID:SCR_002823)", SciCrunch
       resolver, retrieved 2026-12-11); no record of the template was found. The README names
       FSL and its page (yours, 2026-12-11; as MNI152NLin6Sym).
+  # fsaverage: the Provenance of the atlas sidecars named fsaverage{,3,4,5,6} for every atlas;
+  # each now names the FreeSurfer subjects of the densities TemplateFlow holds (den-3k
+  # fsaverage4, den-10k fsaverage5, den-41k fsaverage6, den-164k fsaverage; no fsaverage3
+  # file); FreeSurfer 6.0.1 and 7.2.0 hold the annotations in those subjects, and the files
+  # equal them (checked 2026-12-11 and 2026-12-12; yours, 2026-12-11)
+  - id: fsaverage-Desikan2006-provenance
+    template: tpl-fsaverage
+    path: tpl-fsaverage_atlas-Desikan2006_dseg.json
+    set:
+      Provenance: 'Converted with `mris_convert` from `$FREESURFER_HOME/subjects/fsaverage{,4,5,6}/label/{l,r}h.aparc.annot`'
+    why: >-
+      The atlas is held at den-3k, 10k, 41k and 164k; no fsaverage3 file.
+  - id: fsaverage-Destrieux2005-provenance
+    template: tpl-fsaverage
+    path: tpl-fsaverage_atlas-Destrieux2005_dseg.json
+    set:
+      Provenance: 'Converted with `mris_convert` from `$FREESURFER_HOME/subjects/fsaverage/label/{l,r}h.aparc.a2005s.annot`'
+    why: >-
+      Held at den-164k only; FreeSurfer has aparc.a2005s only in fsaverage.
+  - id: fsaverage-Destrieux2009-provenance
+    template: tpl-fsaverage
+    path: tpl-fsaverage_atlas-Destrieux2009_dseg.json
+    set:
+      Provenance: 'Converted with `mris_convert` from `$FREESURFER_HOME/subjects/fsaverage{,4,5,6}/label/{l,r}h.aparc.a2009s.annot`'
+    why: >-
+      The atlas is held at den-3k, 10k, 41k and 164k; no fsaverage3 file.
+  - id: fsaverage-Sabuncu2011-provenance
+    template: tpl-fsaverage
+    path: tpl-fsaverage_atlas-Sabuncu2011_dseg.json
+    set:
+      Provenance: 'Converted with `mris_convert` from `$FREESURFER_HOME/subjects/fsaverage/label/{l,r}h.oasis.chubs.annot`'
+    why: >-
+      Held at den-164k only; FreeSurfer has oasis.chubs only in fsaverage.
+  - id: fsaverage-Yeo2011-provenance
+    template: tpl-fsaverage
+    path: tpl-fsaverage_atlas-Yeo2011_dseg.json
+    set:
+      Provenance: 'Converted with `mris_convert` from `$FREESURFER_HOME/subjects/fsaverage{,5,6}/label/{l,r}h.Yeo2011_{,1}7Networks_N1000.annot`'
+    why: >-
+      Held at den-10k, 41k and 164k; FreeSurfer has the Yeo2011 annotations only in
+      fsaverage, fsaverage5 and fsaverage6.
+  - id: fsaverage-Schaefer2018-description
+    template: tpl-fsaverage
+    path: tpl-fsaverage_atlas-Schaefer2018_dseg.json
+    set:
+      Description: >-
+        Multi-scale cortical parcellation: ten scales going from 100 to 1000 parcels that
+        are matched with Yeo2011's networks.
+    why: >-
+      The same words, with a colon for the dash (TemplateFlow's prose has no em dash).
 
 # Lookup tables (T01): how tables of other columns convert to the BIDS columns (index, name,
 # abbreviation, color, mapping), and what the extra columns they keep mean (written in the
@@ -1268,8 +1329,9 @@ tables:
             not the label's centre of mass.
       evidence: &hocpal >-
         HarvardOxford-Cortical-Lateralized.xml (sha256
-        c4dcb7830b9006dc2f1f62ddb29f890122b0638a7418e0f6fb736f85f678f61b) of FSL 5's atlases
-        as nilearn fetches them (www.nitrc.org/frs/download.php/9902/HarvardOxford.tgz,
+        c4dcb7830b9006dc2f1f62ddb29f890122b0638a7418e0f6fb736f85f678f61b) of the Harvard-Oxford
+        archive on NITRC, which nilearn fetches
+        (www.nitrc.org/frs/download.php/9902/HarvardOxford.tgz,
         sha256 43f3cf29ea8b019d15247428c9a26569045f0637d5c40d144da821a6c324cfcf; FSL's
         data_atlases repository has no lateralized atlas). index is FSL's index + 1, the
         value of FSL's maxprob images, to which the 2 mm HOCPAL dseg images of
@@ -1298,7 +1360,7 @@ tables:
         b8eb5ba5e787a4d3b442f75041f533f31b278a83e467bd2ab22438c1cff36581). index is FSL's
         index + 1, the value of FSL's maxprob images, to which the 2 mm HOCPA dseg images of
         MNI152NLin6Asym are voxel-identical (checked 2026-12-05).
-      why: The same rows, with FSL's centres of gravity like the other HO tables of the template.
+      why: The same rows, with FSL's reference points like the other HO tables of the template.
     - id: 6Asym-HOSPA
       template: tpl-MNI152NLin6Asym
       path: tpl-MNI152NLin6Asym_atlas-HOSPA_dseg.tsv
@@ -1311,7 +1373,7 @@ tables:
         index is FSL's index + 1, the value of FSL's maxprob images, to which the 2 mm HOSPA
         dseg images of MNI152NLin6Asym are voxel-identical (checked 2026-12-05).
       why: >-
-        FSL's current names (Brain-Stem; Left Lateral Ventricle, which FSL 5 spelt
+        FSL's current names (Brain-Stem; Left Lateral Ventricle, which the NITRC archive spells
         Ventrical; no trailing spaces), and no Background row, like the other HO tables.
     - id: 6Asym-HOCPAL-probseg
       template: tpl-MNI152NLin6Asym
@@ -1348,8 +1410,9 @@ tables:
       evidence: *hocpal
       why: &ho2009 >-
         FSL's atlas resampled to MNI152NLin2009cAsym (added 2019-05-12 with no table): the
-        same values, each label's centroid within 2.7 mm of the same label in
-        MNI152NLin6Asym (checked 2026-12-05). FSL's centres of gravity are voxels of
+        same values; each label's centroid lies within 2.65 mm of the same label in
+        MNI152NLin6Asym at seg-th0 res-2, 2.97 mm at seg-th0 res-1, 4.22 mm at seg-th25 and
+        5.58 mm at seg-th50 (checked 2026-12-11). FSL's reference points are voxels of
         MNI152NLin6Asym: no xyz here (yours, 2026-12-05).
     - id: 2009cAsym-HOCPA
       template: tpl-MNI152NLin2009cAsym
@@ -2224,7 +2287,7 @@ licenses:
       evidence: [atlas-mni/fsl-docs-license.html, atlas-mni/nitrc-HarvardOxford-9902-listing.txt]
       why: >-
         FSL's current statement for the Harvard-Oxford atlases; the lateralized images exist
-        only in FSL 5's data, which states no license of its own.
+        only in the Harvard-Oxford archive on NITRC, which states no license of its own.
     - id: 2009cAsym-HOSPA
       template: tpl-MNI152NLin2009cAsym
       atlas: HOSPA
@@ -2363,7 +2426,7 @@ licenses:
       evidence: [atlas-mni/fsl-docs-license.html, atlas-mni/nitrc-HarvardOxford-9902-listing.txt]
       why: >-
         FSL's current statement for the Harvard-Oxford atlases; the lateralized images exist
-        only in FSL 5's data, which states no license of its own.
+        only in the Harvard-Oxford archive on NITRC, which states no license of its own.
     - id: 6Asym-HOSPA
       template: tpl-MNI152NLin6Asym
       atlas: HOSPA
@@ -2544,11 +2607,11 @@ licenses:
       quote: This dataset is licensed under CC BY 4.0.
       evidence: [atlas-other/CMTKLIB-data-v1.1-README.md, atlas-other/CMTKLIB-data-v1.1-LICENSE]
       why: >-
-        Yasser Aleman-Gomez's symmetric version, given to TemplateFlow in 2024 and published
-        nowhere else found: its files differ from CMTKLIB-data v1.1's at about 14,900
-        vertices per hemisphere (checked 2026-12-11). CC BY 4.0 is TemplateFlow's assertion,
-        from the sidecar's 'CC-BY-4' (not an SPDX id) and the license of CMTKLIB-data v1.1,
-        which distributes the 2018 version (yours, 2026-12-11).
+        The Connectome Mapper's symmetric version of the parcellation (CMTKLIB-data v1.1),
+        with the medial wall of this template's Desikan2006 desc-curated, given to
+        TemplateFlow by Yasser Aleman-Gomez in 2024 (checked 2026-12-11). CC BY 4.0 is
+        TemplateFlow's assertion, from the sidecar's 'CC-BY-4' (not an SPDX id) and the
+        license of CMTKLIB-data v1.1 (yours, 2026-12-11).
     - id: fsaverage-Sabuncu2011
       template: tpl-fsaverage
       atlas: Sabuncu2011
@@ -2739,7 +2802,7 @@ atlases:
     curators: [Esteban O]
     references_and_links: &row-schaefer-refs
       - https://doi.org/10.1093/cercor/bhx179
-      - https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal
+      - https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal
     evidence: &row-schaefer-evidence >-
       Name and description: tpl-fsaverage's sidecar of the atlas. Authors: doi
       10.1093/cercor/bhx179 (Crossref). Curator: commit 67528aa2fde7 (2019-05-12) in
@@ -3030,9 +3093,10 @@ atlases:
     atlas: Lausanne2018
     name: Lausanne multi-scale cortical parcellation
     description: >-
-      Symmetric version, by Yasser Aleman-Gomez, of the multi-scale cortical parcellation of
-      Cammoun et al. (2012), given to TemplateFlow in 2024. CMTKLIB-data distributes the
-      2018 version of the original parcellation.
+      The Connectome Mapper's symmetric version of the multi-scale cortical parcellation of
+      Cammoun et al. (2012), as CMTKLIB-data v1.1 distributes it, with the medial wall of
+      this template's Desikan2006 desc-curated; given to TemplateFlow by Yasser
+      Aleman-Gomez in 2024.
     authors: [Aleman-Gomez Y, Cammoun L, Hagmann P]
     curators: *row-fsaverage-curators
     references_and_links:
@@ -3041,13 +3105,16 @@ atlases:
     evidence: >-
       Name, authors and curators: the atlas's sidecar ("Symmetric version of the original
       parcellation by (Cammoun et al., 2012)"); added in 42d355d (2024-03-13) and 82b8a83
-      (2024-03-14) as Yasser Aleman-Gomez's annotations. The ten files differ from
-      CMTKLIB-data v1.1's (doi 10.5281/zenodo.4593058) at about 14,900 vertices per
-      hemisphere, and scale-1 follows the curated Desikan2006 boundaries of this template
-      (checked 2026-12-11).
+      (2024-03-14) as Yasser Aleman-Gomez's annotations. Description: against
+      CMTKLIB-data v1.1 (doi 10.5281/zenodo.4593058; its lausanne2008 scale annotations,
+      equal to the Connectome Mapper's Lausanne2018 files), the ten files mark the medial
+      wall as this template's Desikan2006 desc-curated does (-1 at 13,889 left and 13,916
+      right vertices, where CMTKLIB-data has 14,705 and 14,580 unknown), and relabel 106
+      left and 119 right cortical vertices, the same at every scale; scale-1 equals
+      Desikan2006 desc-curated (checked 2026-12-11).
     why: >-
-      The sidecar's authors and description; CMTKLIB-data's creators made another file
-      (yours, 2026-12-11, superseding 2026-12-05).
+      The sidecar's authors; the description names the Connectome Mapper's version (yours,
+      2026-12-11, superseding 2026-12-05).
   - template: tpl-fsaverage
     atlas: Sabuncu2011
     name: "'Cortical Hubs' (CHubs) from the OASIS template, distributed by FreeSurfer 7"
@@ -3065,10 +3132,15 @@ atlases:
     description: *row-schaefer
     authors: *row-schaefer-authors
     curators: *row-fsaverage-curators
-    references_and_links: *row-schaefer-refs
+    references_and_links:
+      - https://doi.org/10.1093/cercor/bhx179
+      - https://doi.org/10.1093/cercor/bhab101
+      - https://github.com/ThomasYeoLab/CBIG/tree/634f676630929a71297852d01dd92a287103e861/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal
     derived_from_atlas: Yeo2011
     evidence: *row-fsaverage-evidence
-    why: The sidecar said IsDerivedFrom Yeo2011.
+    why: >-
+      The sidecar said IsDerivedFrom Yeo2011. Kong et al. (2021) is cited for the kong17n
+      files, which CBIG's README says come from that paper (yours, 2026-12-12).
   - template: tpl-fsaverage
     atlas: Yeo2011
     name: >-

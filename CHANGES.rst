@@ -23,6 +23,19 @@ Unreleased
   TemplateFlow's assertion); the license notes and the table layout say which FreeSurfer files
   give each colour, and the reason of the ``desc-std`` spheres names HCPpipelines'
   ``fsaverage_std_sphere`` files.
+* Big three, after the review of their atlas pages: MNI152NLin6Asym's dilated brain mask (FSL's
+  ``MNI152_T1_2mm_brain_mask_dil``) leaves ``atlas-HCP`` and becomes ``res-2_desc-dilBrain_mask``,
+  under the template's license; the Lausanne2018 row names the Connectome Mapper's symmetric
+  version (CMTKLIB-data v1.1) with the medial wall of Desikan2006 ``desc-curated``; the
+  Provenance of fsaverage's FreeSurfer atlases names only the FreeSurfer subjects of the
+  densities the template holds (no ``fsaverage3``); fsaverage's Schaefer2018 sidecar loses its
+  em dash; the Schaefer2018 rows link CBIG's repository at commit 634f676; the reason of the
+  MNI152NLin2009cAsym Harvard-Oxford tables gives the measured centroid distances per threshold.
+* Big three, after the claim check of their READMEs and atlas pages: fsaverage's Schaefer2018 row
+  also cites Kong et al. (2021), the paper of the ``seg-kong17n`` files; the reasons of the
+  Harvard-Oxford tables call FSL's ``xyz`` reference points, not centres of gravity; the notes on
+  the lateralized atlas name the Harvard-Oxford archive on NITRC instead of FSL 5, whose
+  ``data_atlases`` tags hold no lateralized file.
 
 26.0.0rc14 (December 11, 2026)
 ==============================

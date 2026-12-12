@@ -233,7 +233,7 @@ tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-128dimensions_p
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-256dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-512dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-64dimensions_probseg.nii.gz	n/a	6Asym-DiFuMo
-tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HCP_desc-dilBrain_mask.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HCP_res-2_desc-dilBrain_mask.nii.gz	R16 R99
+tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HCP_desc-dilBrain_mask.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-2_desc-dilBrain_mask.nii.gz	6Asym-dilated-brain-mask R16
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HCP_dseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HCP_res-2_dseg.nii.gz	R16 R99
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HOCPAL_desc-th0_dseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HOCPAL_seg-th0_res-2_dseg.nii.gz	R06 R16 R99
 tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-02_atlas-HOCPAL_desc-th25_dseg.nii.gz	tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_atlas-HOCPAL_seg-th25_res-2_dseg.nii.gz	R06 R16 R99
