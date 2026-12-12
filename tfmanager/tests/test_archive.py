@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from collections import Counter
 
 import pytest
@@ -256,4 +257,13 @@ def test_docs_with_uninstalled_template(tmp_path):
     (root / 'docs' / 'licenses' / 'CC0-1.0.txt').write_text('CC0\n')
     for path in sorted((root / 'tpl-B').iterdir()):
         path.unlink()
+    assert _docs_issues(root) == []
+
+
+def test_docs_with_absent_template(tmp_path):
+    """A registered template whose folder is absent leaves the Archive incomplete too."""
+    root = _docs_archive(tmp_path)
+    (root / 'docs' / 'licenses' / 'CC0-1.0.txt').write_text('CC0\n')
+    shutil.rmtree(root / 'tpl-B')
+    assert [i.code for i in check_archive(root) if i.code == 'TF802'] == ['TF802']
     assert _docs_issues(root) == []

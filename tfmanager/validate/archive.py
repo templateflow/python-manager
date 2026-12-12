@@ -76,7 +76,8 @@ def check_archive(root: str | Path, legacy: bool = False) -> list[Issue]:
     issues += check_renames(root, legacy)
     trees = [DirectoryTree(root / name) for name in sorted(templates)]
     installed = [tree for tree in trees if next(iter(tree.files()), None) is not None]
-    complete = len(installed) == len(trees)
+    # A registered template without a folder (TF802) is as unknown as an uninstalled one
+    complete = len(installed) == len(trees) and registered <= templates
     issues += check_docs(root, installed, index.atlases, complete, legacy)
     return issues
 
@@ -91,8 +92,8 @@ def check_docs(
     """TF805-TF808: the Archive's ``docs/`` and the TemplateFlow URIs of the templates' pages.
 
     ``trees`` are the installed templates and ``atlases`` the atlas labels of each (by template
-    label). When some templates are not installed (``complete`` false), what no template uses
-    cannot be told, and TF806 and TF808 report nothing of that kind.
+    label). When some templates are not installed or absent (``complete`` false), what no
+    template uses cannot be told, and TF806 and TF808 report nothing of that kind.
     """
     issues: list[Issue] = []
     needed: dict[str, list[str]] = {}
