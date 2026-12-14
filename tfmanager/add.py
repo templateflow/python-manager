@@ -37,6 +37,8 @@ from .tables import dump_json
 STEPS = ('copy', 'validate', 'save', 'gin', 'github', 'pull-request')
 UPSTREAM = 'templateflow/templateflow'
 INTAKE_BRANCH = 'tpl-intake'
+#: Where templateflow/intake-previews publishes the previews of proposed templates
+PREVIEWS = 'https://www.templateflow.org/intake-previews'
 #: Files of the dataset that the copy step writes (not copied from the source)
 GENERATED = ('template_description.json', 'LICENSE', 'CHANGES')
 #: Files of the dataset that are never deleted when mirroring the source
@@ -342,6 +344,12 @@ def pr_message(metadata: dict, template_id: str, gh_user: str, validation: str) 
             '### Validation',
             validation,
             '',
+            '### Preview',
+            f'The preview of this template will be published at '
+            f'{PREVIEWS}/templates/{template_id}/. Previews are built once a day, and go '
+            'online after a TemplateFlow maintainer approves the upload: expect a day or two. '
+            'A comment on this pull request will say when the preview is online.',
+            '',
         ]
     )
 
@@ -570,6 +578,7 @@ class Add:
             env=env,
         ).stdout.strip()  # fmt: skip
         self.echo(f'  Pull request: {url}')
+        self.echo(f'  Preview (within a day or two): {PREVIEWS}/templates/{self.template_id}/')
         state.data['pull_request'] = url
 
 

@@ -1,3 +1,10 @@
+Unreleased
+==========
+* The pull request that ``tfmgr add`` opens gives the address of the template's preview
+  (https://www.templateflow.org/intake-previews/templates/<ID>/), and says that previews are
+  built once a day and go online after a maintainer approves the upload; ``tfmgr add``
+  prints the address too.
+
 26.0.0rc16 (December 14, 2026)
 ==============================
 The Markdown report of ``tfmgr validate`` links each rule to its description on the website.

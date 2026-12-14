@@ -248,6 +248,7 @@ def test_add_resumes_where_it_failed(template, tmp_path, datalad, commands):
     assert create[create.index('--head') + 1] == f'someone:pr/tpl-{LABEL}'
     body = (workdir / 'message.md').read_text()
     assert '**Validation passed**' in body
+    assert f'https://www.templateflow.org/intake-previews/templates/{LABEL}/' in body
 
     # The dataset has the template, its metadata and its LICENSE
     dataset = workdir / f'tpl-{LABEL}'
