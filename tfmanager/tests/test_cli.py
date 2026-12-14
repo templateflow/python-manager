@@ -52,6 +52,17 @@ def test_markdown_format(template):
     assert result.output.startswith('**Validation passed**')
 
 
+def test_markdown_links_rules(template):
+    """Each rule of the Markdown report links to its anchor on the website's validation page."""
+    (template / 'LICENSE').unlink()
+    result = CliRunner().invoke(
+        cli, ['validate', str(template), '--format', 'markdown', '--mode', 'strict']
+    )
+    assert result.output.startswith('**Validation failed**')
+    assert '(https://www.templateflow.org/contributing/validation/#tf' in result.output
+    assert '/docs/' not in result.output
+
+
 def test_usage_error_exit_2(tmp_path):
     result = CliRunner().invoke(cli, ['validate', str(tmp_path / 'missing')])
     assert result.exit_code == 2

@@ -1,3 +1,10 @@
+Unreleased
+==========
+
+* The Markdown report of ``tfmgr validate`` (``--format markdown``) links each rule to
+  https://www.templateflow.org/contributing/validation/, where the website serves its
+  description: the former ``/docs/contributing/validation/`` address does not exist.
+
 26.0.0rc15 (December 12, 2026)
 ==============================
 TemplateFlow URIs (``tf:``) with the Archive's shared atlas pages and license texts, the

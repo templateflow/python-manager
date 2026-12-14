@@ -8,7 +8,8 @@ from collections import Counter
 from .core import Issue, sort_issues
 
 FORMATS = ('human', 'json', 'github', 'markdown')
-DOCS = 'https://www.templateflow.org/docs/contributing/validation/'
+#: The page of the website that describes every rule (one anchor per code, ``#tf504``)
+DOCS = 'https://www.templateflow.org/contributing/validation/'
 
 
 def summary(issues: list[Issue]) -> dict[str, int]:
