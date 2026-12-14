@@ -1,5 +1,6 @@
-Unreleased
-==========
+26.0.0rc16 (December 14, 2026)
+==============================
+The Markdown report of ``tfmgr validate`` links each rule to its description on the website.
 
 * The Markdown report of ``tfmgr validate`` (``--format markdown``) links each rule to
   https://www.templateflow.org/contributing/validation/, where the website serves its
