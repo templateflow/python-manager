@@ -204,11 +204,6 @@ def prepare_license(
     if not result.valid:
         hint = '; '.join(f'{k}: did you mean {licenses.suggest(k)}?' for k in result.invalid)
         raise AddError(f'{expression!r} is not an SPDX license expression. {hint}'.strip())
-    if result.software_only:
-        raise AddError(
-            f'{", ".join(result.software_only)}: GPL licenses are for software, and '
-            'TemplateFlow does not accept them for data.'
-        )
     expression = result.normalized
     header = f'SPDX-License-Identifier: {expression}'
     if text is not None:

@@ -92,13 +92,21 @@ def test_license_is_asked_and_written(tmp_path):
 @pytest.mark.parametrize(
     ('declared', 'message'),
     [
-        ('GPL-2.0-only', 'GPL licenses are for software'),
+        ('GPL-2.0-only', 'Write the text of GPL-2.0-only'),
         ('LicenseRef-Custom', 'Write the text of LicenseRef-Custom'),
     ],
 )
 def test_licenses_refused(tmp_path, declared, message):
     with pytest.raises(AddError, match=message):
         prepare_license(tmp_path, declared, _never)
+
+
+def test_software_license_is_accepted(tmp_path):
+    """GPL on data is a TF508 warning of the strict validation, not a refusal."""
+    (tmp_path / 'LICENSE').write_text('GNU GENERAL PUBLIC LICENSE\n')
+    expression, text = prepare_license(tmp_path, 'GPL-2.0-only', _never)
+    assert expression == 'GPL-2.0-only'
+    assert text == 'SPDX-License-Identifier: GPL-2.0-only\n\nGNU GENERAL PUBLIC LICENSE\n'
 
 
 def test_license_header_disagrees(tmp_path):

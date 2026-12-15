@@ -1810,7 +1810,7 @@ licenses:
       evidence: [mni/spm12_LICENCE.txt, mni/spm12_Contents.m, mni/gh_spm12_OldNorm_tree.html]
       why: >-
         SPM12 r7771's toolbox/OldNorm templates (T1, T2, PD, EPI, PET, SPECT). GPL on data
-        is a TF508 error: MNI152Lin does not flip until the FIL is asked (2026-12-02).
+        is a TF508 warning (an error until 2026-12-15, when MNI152Lin waited for the FIL).
     - id: MNI152NLin2009aAsym
       template: tpl-MNI152NLin2009aAsym
       license: LicenseRef-HPND-MNI
