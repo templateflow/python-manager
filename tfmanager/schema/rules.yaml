@@ -313,9 +313,9 @@ TF507:
   fix: Remove it.
 TF508:
   slug: license-not-for-data
-  severity: error
+  severity: warning
   legacy: warning
-  summary: Software licenses (GPL, LGPL, AGPL) don't fit image data; TemplateFlow does not redistribute data under them.
+  summary: Software licenses (GPL, MIT, BSD, Apache and the like) don't fit image data.
   fix: Ask the authors to release the data under an open data license (e.g. CC-BY-4.0, CC0-1.0).
 TF601:
   slug: missing-atlases-table

@@ -15,8 +15,10 @@ LICENSE_REF = re.compile(r'^LicenseRef-[A-Za-z0-9.-]+$')
 SPDX_ID = re.compile(r'^[A-Za-z0-9.+-]+$')
 #: Header line of LICENSE files
 HEADER = re.compile(r'^SPDX-License-Identifier:\s*(?P<expr>.+?)\s*$')
-#: Software licenses that TemplateFlow does not accept for data (policy of 2026-12-02)
-SOFTWARE_ONLY = re.compile(r'^(A|L)?GPL-')
+#: Software licenses, which don't fit data (TF508): the GPL family, MIT, BSD, Apache and the like
+SOFTWARE_ONLY = re.compile(
+    r'^(?:(?:A|L)?GPL-|MIT$|MIT-|BSD-|0BSD$|Apache-|MPL-|ISC$|Zlib$|EPL-|Artistic-|BSL-1\.0$|EUPL-)'
+)
 
 
 @dataclass(frozen=True)

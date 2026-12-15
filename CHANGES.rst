@@ -4,6 +4,12 @@ Unreleased
   (https://www.templateflow.org/intake-previews/templates/<ID>/), and says that previews are
   built once a day and go online after a maintainer approves the upload; ``tfmgr add``
   prints the address too.
+* TF508 (a software license on image data) is a warning in strict mode too, and covers MIT,
+  BSD, Apache, MPL, ISC, 0BSD, Zlib, EPL, Artistic, BSL-1.0 and EUPL licenses besides GPL, LGPL
+  and AGPL. ``tfmgr add`` no longer refuses such a template: its strict validation reports the
+  warning. MNI152Lin's SPM12 templates (GPL-2.0-or-later) no longer keep it at TemplateFlow
+  1.x; Schaefer2018 (MIT, in MNI152NLin6Asym, MNI152NLin2009cAsym and fsaverage) gets the
+  warning.
 
 26.0.0rc16 (December 14, 2026)
 ==============================

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from tfmanager import licenses
 from tfmanager.tests.conftest import (
     ATLASES_TSV,
     LABEL,
@@ -206,6 +207,37 @@ METADATA_CASES = [
     ({'License': 'GPL-2.0'}, 'TF503'),
     ({'License': 'GPL-2.0-only'}, 'TF508'),
 ]
+
+
+def test_software_license_is_a_warning():
+    tree = with_description(License='GPL-2.0-only')
+    for mode in ('strict', 'legacy'):
+        issues = validate_template(tree, mode=mode)
+        assert {i.severity for i in issues if i.code == 'TF508'} == {'warning'}
+
+
+@pytest.mark.parametrize(
+    ('expression', 'software'),
+    [
+        ('GPL-2.0-or-later', ('GPL-2.0-or-later',)),
+        ('LGPL-2.1-only', ('LGPL-2.1-only',)),
+        ('MIT', ('MIT',)),
+        ('MIT-0', ('MIT-0',)),
+        ('BSD-3-Clause', ('BSD-3-Clause',)),
+        ('0BSD', ('0BSD',)),
+        ('Apache-2.0', ('Apache-2.0',)),
+        ('MPL-2.0', ('MPL-2.0',)),
+        ('ISC', ('ISC',)),
+        ('CC-BY-4.0 AND MIT', ('MIT',)),
+        ('CC-BY-4.0', ()),
+        ('CC0-1.0', ()),
+        ('ODbL-1.0', ()),
+        ('PDDL-1.0', ()),
+        ('LicenseRef-MIT-like', ()),
+    ],
+)
+def test_software_licenses(expression, software):
+    assert licenses.check(expression).software_only == software
 
 
 @pytest.mark.parametrize(('changes', 'code'), METADATA_CASES)
