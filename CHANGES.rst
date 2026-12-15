@@ -1,5 +1,8 @@
-Unreleased
-==========
+26.0.0rc17 (December 15, 2026)
+==============================
+TF508 (a software license on image data) is a warning, so MNI152Lin can migrate, and the pull
+request that ``tfmgr add`` opens gives the address of the template's preview.
+
 * The pull request that ``tfmgr add`` opens gives the address of the template's preview
   (https://www.templateflow.org/intake-previews/templates/<ID>/), and says that previews are
   built once a day and go online after a maintainer approves the upload; ``tfmgr add``
