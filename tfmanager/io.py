@@ -17,10 +17,12 @@ def run_command(
     cwd: str | os.PathLike | None = None,
     check: bool = True,
     timeout: float | None = None,
+    input: str | None = None,  # noqa: A002 (subprocess's name)
 ) -> subprocess.CompletedProcess:
     """Run ``cmd`` (no shell); raise :class:`CommandError` with its output if it fails.
 
-    ``timeout`` (seconds) raises :class:`subprocess.TimeoutExpired` when exceeded.
+    ``timeout`` (seconds) raises :class:`subprocess.TimeoutExpired` when exceeded;
+    ``input`` is written to the command's standard input.
     """
     full_env = {**os.environ, **env} if env else None
     proc = subprocess.run(  # noqa: S603
@@ -31,6 +33,7 @@ def run_command(
         cwd=cwd,
         check=False,
         timeout=timeout,
+        input=input,
     )
     if check and proc.returncode != 0:
         output = (proc.stderr or proc.stdout or '').strip()
