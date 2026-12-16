@@ -17,12 +17,13 @@ from ..ruleset import load_ruleset
 from ..tree import DirectoryTree, Tree, ZipTree
 from .archive import check_archive
 from .core import Context, Issue, is_legacy, run_checks
-from .report import render, summary
+from .report import markdown, render, summary
 
 __all__ = [
     'Issue',
     'NoTemplateError',
     'check_archive',
+    'markdown',
     'render',
     'summary',
     'validate_path',

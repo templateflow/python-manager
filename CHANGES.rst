@@ -1,3 +1,15 @@
+Unreleased
+==========
+
+* ENH: The Markdown report of ``tfmgr validate`` gives each rule found with its summary and
+  how to fix it, then its issues (path, message and suggestion), and stays under 900 KiB
+  (GitHub's step summaries hold 1 MiB) by cutting long lists (``... and N more``). Text
+  taken from templates is shown as code, so it cannot add markup, links or mentions.
+* ENH: ``tfmgr validate --step-summary`` appends that report to ``$GITHUB_STEP_SUMMARY``.
+* ENH: ``tfmanager.validate.markdown()`` builds the report from the JSON of a validation,
+  with an optional list of files not checked and their reasons, for other programs (such
+  as templateflow/intake-previews).
+
 26.0.1 (December 16, 2026)
 ==========================
 First release on PyPI: ``pip install tfmanager``.
