@@ -37,8 +37,8 @@ GIN_SSH_KEYS = f'https://{GIN_HOST}/user/settings/ssh'
 GIN_TOKENS = f'https://{GIN_HOST}/user/settings/applications'
 #: ``git init --initial-branch``
 MIN_GIT = (2, 28)
-#: DataLad's minimum
-MIN_ANNEX = (8, 20200309)
+#: The minimum of DataLad 1.x (when DataLad is installed, its own minimum applies)
+MIN_ANNEX = (10, 20230126)
 #: Without the space ``tfmgr add`` needs, warn below this much free space
 LOW_DISK = 1 << 30
 TIMEOUT = 60
@@ -49,6 +49,15 @@ def parse_version(text: str) -> tuple[int, ...] | None:
     """The first dotted version number of ``text``."""
     match = re.search(r'(\d+)\.(\d+)(?:\.(\d+))?', text)
     return tuple(int(n) for n in match.groups() if n is not None) if match else None
+
+
+def min_annex() -> tuple[int, ...]:
+    """The oldest git-annex that the installed DataLad works with."""
+    try:
+        from datalad.support.annexrepo import AnnexRepo
+    except ImportError:
+        return MIN_ANNEX
+    return parse_version(str(AnnexRepo.GIT_ANNEX_MIN_VERSION)) or MIN_ANNEX
 
 
 def human_size(size: float) -> str:
@@ -163,11 +172,12 @@ class Doctor:
         if proc.returncode or version is None:
             return Finding.error('git-annex', 'git-annex is not installed.', INSTALL['git-annex'])
         text = proc.stdout.strip().split('-')[0]
-        if version < MIN_ANNEX:
+        minimum = min_annex()
+        if version < minimum:
             return Finding.error(
                 'git-annex',
-                f'git-annex {text} is too old (tfmgr needs {MIN_ANNEX[0]}.{MIN_ANNEX[1]} '
-                'or newer).',
+                f'git-annex {text} is too old (DataLad needs '
+                f'{".".join(map(str, minimum))} or newer).',
                 INSTALL['git-annex'],
             )
         return Finding.ok('git-annex', f'git-annex {text}', version=text)

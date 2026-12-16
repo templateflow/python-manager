@@ -135,6 +135,13 @@ def test_missing_tools(run, tmp_path):
     assert not any(c[0] == 'gh' and c[1] == 'auth' for c in run.calls)
 
 
+def test_old_git_annex(run, tmp_path):
+    run.table[('git', 'annex', 'version', '--raw')] = (0, '10.20220504-g35cafb7', '')
+    found = by_check(doctor(run, tmp_path).checks())
+    assert found['git-annex'].status == 'error'
+    assert 'too old (DataLad needs 10.' in found['git-annex'].message
+
+
 def test_old_git(run, tmp_path):
     run.table[('git', '--version')] = (0, 'git version 2.25.1\n', '')
     found = by_check(doctor(run, tmp_path).checks())
