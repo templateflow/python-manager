@@ -19,6 +19,12 @@ and values are only checked with ``--level content``, which needs ``tfmanager[co
 and the images' data. The command exits with 1 when there are errors, and 2 when it
 could not run.
 
+A commit of a template's repository is checked without a checkout, and so are the changes
+of a pull request (rules TF9xx), whose report ``--format json`` writes::
+
+    tfmgr validate --repo tpl-MyTemplate --ref HEAD
+    tfmgr validate --repo tpl-MyTemplate --ref pr-head --base master --format json -o contribution.json
+
 Generating files
 ----------------
 Some files are generated from the metadata, and ``tfmgr validate`` reports them when they

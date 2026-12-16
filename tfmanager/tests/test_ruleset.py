@@ -24,7 +24,8 @@ def test_entity_order_is_pinned():
 def test_codes_used_are_defined():
     rules = load_ruleset().rules
     used = set()
-    for source in [*(PACKAGE / 'validate').glob('*.py'), PACKAGE / 'images.py']:
+    sources = [*(PACKAGE / 'validate').glob('*.py'), PACKAGE / 'images.py']
+    for source in [*sources, PACKAGE / 'contribution.py']:
         used |= set(re.findall(r"'(TF[0-9]{3})'", source.read_text()))
     assert used - set(rules) == set()
     schema = (SCHEMA_DIR / 'template_description.schema.json').read_text()
@@ -35,7 +36,7 @@ def test_codes_used_are_defined():
 
 def test_rules_are_documented():
     for code, rule in load_ruleset().rules.items():
-        assert re.fullmatch(r'TF[1-8][0-9]{2}', code)
+        assert re.fullmatch(r'TF[1-9][0-9]{2}', code)
         assert re.fullmatch(r'[a-z0-9-]+', rule.slug)
         assert rule.severity in ('error', 'warning', 'info')
         assert rule.legacy in ('error', 'warning', 'info')

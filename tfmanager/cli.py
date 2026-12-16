@@ -152,27 +152,98 @@ def add(template_id, gh_user, gh_token, gin_token, path, nprocs, workdir, fix, r
     help='Follow git-annex links to open image data (do not use on untrusted clones).',
 )
 @click.option('-o', '--output', type=click.Path(dir_okay=False, writable=True))
-def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
+@click.option(
+    '--ref',
+    help='Check the template as this commit (or branch, or tag) of --repo records it, '
+    'without a checkout, instead of PATHS.',
+)
+@click.option(
+    '--base',
+    help='With --ref: also check the changes since this commit (TF9xx); --format json '
+    'then writes the contribution report (contribution.json).',
+)
+@click.option(
+    '--repo',
+    type=click.Path(exists=True, file_okay=False),
+    default='.',
+    show_default=True,
+    help='The template repository of --ref.',
+)
+@click.option(
+    '--annex-ref',
+    default='git-annex',
+    show_default=True,
+    help="With --base: the head's git-annex branch, whose remote.log names the GIN "
+    'repositories that hold its content (TF906).',
+)
+@click.option(
+    '--offline',
+    is_flag=True,
+    help='With --base: skip TF906, which asks GIN whether it serves the new content.',
+)
+def validate(
+    paths,
+    mode,
+    level,
+    fmt,
+    archive,
+    show_info,
+    trusted,
+    output,
+    ref,
+    base,
+    repo,
+    annex_ref,
+    offline,
+):
     """Validate templates against the TemplateFlow rule set.
 
     PATHS are template directories (tpl-<label>), Archive checkouts, or skeleton zips
-    (default: the current directory). Exits with 1 if there are errors, 2 on usage errors.
+    (default: the current directory). With --ref, the template is read from a commit of
+    its repository; with --base too, the changes since the base are checked (TF9xx), as
+    in a pull request. Exits with 1 if there are errors, 2 on usage errors.
     """
+    from .contribution import ContributionError
     from .validate import NoTemplateError, render, summary, validate_path
 
-    issues, meta = [], {}
+    if base and not ref:
+        raise click.UsageError('--base needs --ref.')
+    if ref and (paths or archive):
+        raise click.UsageError('--ref checks the template of --repo: give no PATHS or --archive.')
+    issues, meta, document = [], {}, None
     try:
-        for path in paths or (getcwd(),):
-            found, meta = validate_path(
-                path, mode=mode, level=level, archive=archive, trusted=trusted
+        if ref and base:
+            from .annex import head
+            from .contribution import check, diff, report
+
+            result = check(
+                diff(repo, base, ref),
+                mode=mode,
+                level=level,
+                annex_ref=annex_ref,
+                reach=None if offline else head,
             )
-            issues += found
-    except NoTemplateError as exc:
+            issues, document = result.issues, report(result)
+            meta = {k: document['validation'][k] for k in ('ruleset', 'mode', 'level')}
+        elif ref:
+            from .contribution import validate_ref
+
+            issues, meta = validate_ref(repo, ref, mode=mode, level=level)
+        else:
+            for path in paths or (getcwd(),):
+                found, meta = validate_path(
+                    path, mode=mode, level=level, archive=archive, trusted=trusted
+                )
+                issues += found
+    except (NoTemplateError, ContributionError) as exc:
         raise click.UsageError(str(exc)) from exc
     except Exception as exc:  # an internal error must not read as "errors found"
         click.echo(f'tfmgr validate failed: {exc!r}', err=True)
         raise SystemExit(2) from exc
-    text = render(issues, fmt=fmt, meta=meta, show_info=show_info)
+    if document is not None and fmt == 'json':
+        text = json.dumps(document, indent=2, ensure_ascii=False)
+    else:
+        text = render(issues, fmt=fmt, meta=meta, show_info=show_info)
     if output:
         Path(output).write_text(text + '\n')
     else:
@@ -188,7 +259,12 @@ def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
     is_flag=True,
     help='Change nothing: list the files to write, and exit with 1 if there are any.',
 )
-def generate(kind, path, check):
+@click.option(
+    '--ref',
+    help='With --check, in a template: check this commit (or branch, or tag) of the '
+    'repository at PATH, without a checkout.',
+)
+def generate(kind, path, check, ref):
     """Write the files generated from metadata.
 
     In a template (PATH is a tpl-<label> directory): `atlases` writes an atlas
@@ -205,6 +281,8 @@ def generate(kind, path, check):
     from .validate.archive import template_dirs
 
     root = Path(path).resolve()
+    if ref is not None:
+        _generate_check_ref(kind, root, ref, check)
     try:
         if root.name.startswith('tpl-'):
             if kind in gen.ARCHIVE_KINDS:
@@ -234,6 +312,34 @@ def generate(kind, path, check):
     if not found:
         click.echo('Up to date.')
     raise SystemExit(1 if check and found else 0)
+
+
+def _generate_check_ref(kind, root, ref, check):
+    """``tfmgr generate --check --ref``: the generated files of a template's commit."""
+    from . import generate as gen
+    from .contribution import ContributionError, resolve, template_name
+    from .io import CommandError
+    from .tree import GitTree
+
+    if not check:
+        raise click.UsageError('--ref needs --check (a commit is not written to).')
+    if kind in gen.ARCHIVE_KINDS:
+        raise click.UsageError(f'{kind}: generated at the root of the Archive, not with --ref.')
+    try:
+        commit = resolve(root, ref)
+        tree = GitTree(root, commit, name=template_name(root, commit))
+        kinds = gen.TEMPLATE_KINDS if kind == 'all' else (kind,)
+        changes = gen.pending_tree(tree, gen.template_outputs(tree, kinds))
+    except ContributionError as exc:
+        raise click.UsageError(str(exc)) from exc
+    except (gen.GenerateError, CommandError) as exc:
+        click.echo(f'tfmgr generate failed: {exc}', err=True)
+        raise SystemExit(2) from exc
+    for change in changes:
+        click.echo(f'would {change.action} {change.path}')
+    if not changes:
+        click.echo('Up to date.')
+    raise SystemExit(1 if changes else 0)
 
 
 @cli.group()

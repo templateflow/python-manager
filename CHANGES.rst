@@ -6,6 +6,20 @@ Unreleased
   (GIN repositories, registered URLs); checks with one ``HEAD`` request that a URL serves a
   key (``head``); and downloads a key's content (``download``), over HTTPS to public hosts
   only, verified against the key's size and checksum. It needs the standard library only.
+* ENH: ``tfmgr validate --ref <commit> [--repo DIR]`` checks a template as a commit of its
+  repository records it, without a checkout. With ``--base <commit>``, it also checks the
+  changes since the base (from their merge base), as in a pull request on
+  ``templateflow/tpl-<label>``. New rules: TF901 unrecorded-removal (a removed or renamed
+  file without a row of ``.renames.tsv``, or an inconsistent table), TF902 binary-in-git,
+  TF903 annex-backend (keys other than MD5E), TF904 maintained-files (``.github/``,
+  ``.datalad/``, ``.gitattributes``), TF905 missing-changes-entry (a warning) and TF906
+  unreachable-content: new annexed content that neither TemplateFlow's GIN repository of
+  the template nor a GIN repository recorded in the head's ``git-annex`` branch serves
+  (one ``HEAD`` request per key and repository; ``--offline`` skips it, ``--annex-ref``
+  names the branch). ``--format json`` then writes the contribution report,
+  ``contribution.json`` (schema 1, described in ``tfmanager.contribution``).
+* ENH: ``tfmgr generate --check --ref <commit>`` checks the generated files of a template's
+  commit.
 
 26.0.1 (December 16, 2026)
 ==========================

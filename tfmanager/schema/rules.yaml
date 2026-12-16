@@ -4,7 +4,8 @@
 # remedy in the documentation.
 #
 # Ranges: TF1xx names, TF2xx layout, TF3xx metadata, TF4xx lookup tables, TF5xx licenses,
-# TF6xx atlases, TF7xx image content, TF8xx superdataset.
+# TF6xx atlases, TF7xx image content, TF8xx superdataset, TF9xx contributions (the changes
+# of a pull request on a template's repository, checked by `tfmgr validate --ref --base`).
 TF100:
   slug: unparseable-name
   severity: error
@@ -501,3 +502,39 @@ TF808:
   severity: warning
   summary: A page of the Archive's `docs/atlases/` describes an atlas that fewer than two templates hold, or no template page points to it (`tf::docs/atlases/<label>.md`).
   fix: Keep in the Archive's `docs/atlases/` the descriptions of atlases that two or more templates hold, and point to them from each template's `docs/atlases/<label>.md`; move the others into their template.
+TF901:
+  slug: unrecorded-removal
+  severity: error
+  legacy: error
+  summary: A file of the template is removed or renamed, and the template's `.renames.tsv` has no row for its old path, or that table is inconsistent.
+  fix: "Add a row for the old path to `.renames.tsv` (columns `old_path` and `new_path`): its new path when it was renamed, `n/a` when it was removed (the Archive still serves it), or `purge` (the Archive deletes it). Keep every earlier row."
+TF902:
+  slug: binary-in-git
+  severity: error
+  legacy: error
+  summary: A binary file (an image, a GIFTI file, a transform in a binary format) is committed to git instead of git-annex.
+  fix: Add it with git-annex (`datalad save`, or `git annex add`), as the template's `.gitattributes` sets; JSON, TSV and other text files stay in git.
+TF903:
+  slug: annex-backend
+  severity: error
+  legacy: error
+  summary: An annexed file has a git-annex key that is not MD5E (`MD5E-s<size>--<md5><extension>`), the backend of every template.
+  fix: Annex it again with the MD5E backend (`git annex migrate --backend=MD5E <file>`), as the template's `.gitattributes` sets.
+TF904:
+  slug: maintained-files
+  severity: error
+  legacy: error
+  summary: The contribution changes files that TemplateFlow maintains (`.github/`, `.datalad/` or `.gitattributes`).
+  fix: Leave these files out of the pull request, and say in its description if they need a change.
+TF905:
+  slug: missing-changes-entry
+  severity: warning
+  legacy: warning
+  summary: The contribution changes the template without adding an entry to its `CHANGES`.
+  fix: Describe what changed, and why, in a new entry at the top of `CHANGES`.
+TF906:
+  slug: unreachable-content
+  severity: error
+  legacy: error
+  summary: The content of an annexed file is served neither by TemplateFlow's GIN repository of the template nor by a GIN repository that the contribution's `git-annex` branch records.
+  fix: "Upload it to your public GIN repository (`datalad push --to gin`), record that repository as a source of data (`datalad siblings configure -s gin --as-common-datasrc gin-src`), and push the `git-annex` branch to your fork with the pull request."
