@@ -15,9 +15,11 @@ Unreleased
   ``.datalad/``, ``.gitattributes``), TF905 missing-changes-entry (a warning) and TF906
   unreachable-content: new annexed content that neither TemplateFlow's GIN repository of
   the template nor a GIN repository recorded in the head's ``git-annex`` branch serves
-  (one ``HEAD`` request per key and repository; ``--offline`` skips it, ``--annex-ref``
-  names the branch). ``--format json`` then writes the contribution report,
-  ``contribution.json`` (schema 1, described in ``tfmanager.contribution``).
+  (one ``HEAD`` request per key and repository, asked again after 1 s and 3 s when no
+  repository serves the key and the answer was a server or network error; ``--offline``
+  skips it, ``--annex-ref`` names the branch). ``--format json`` then writes the
+  contribution report, ``contribution.json`` (schema 1, described in
+  ``tfmanager.contribution``).
 * ENH: ``tfmgr validate --base ... --same-repo`` does not check TF904 when the head is a
   branch of the template's own repository (a maintainer's pull request). The contribution
   report lists the rules not checked (``validation.skipped``).

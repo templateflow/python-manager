@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 import pytest
 from click.testing import CliRunner
 
+from tfmanager import contribution
 from tfmanager.annex import Presence, gin_object_url
 from tfmanager.cli import cli
 from tfmanager.contribution import (
@@ -188,6 +189,14 @@ def test_maintained_files_and_changes(repo, git):
     assert 'TF905' not in {i.code for i in check(diff(repo, 'master', 'pr')).issues}
 
 
+@pytest.fixture(autouse=True)
+def sleeps(monkeypatch):
+    """The pauses before retries of TF906, recorded instead of waited."""
+    waited = []
+    monkeypatch.setattr(contribution.time, 'sleep', waited.append)
+    return waited
+
+
 class FakeGin:
     """Answers ``reach(url, key)`` from the repositories that hold each key."""
 
@@ -211,7 +220,7 @@ REMOTE_LOG = (
 )
 
 
-def test_reachability(repo, git):
+def test_reachability(repo, git, sleeps):
     """TF906: new content is on TemplateFlow's GIN, or on a GIN the head records."""
     key = annex(repo, T2W, b'T2w')
     entry(repo)
@@ -223,10 +232,10 @@ def test_reachability(repo, git):
     assert codes(result) == []
     assert (result.annexed[0].on_templateflow_gin, result.annexed[0].on_source) == (None, None)
 
-    # Without a git-annex branch, only TemplateFlow's GIN is asked
+    # Without a git-annex branch, only TemplateFlow's GIN is asked (its 500, again twice)
     gin = FakeGin({})
     result = check(changes, reach=gin)
-    assert gin.asked == [gin_object_url(OWN, key)]
+    assert gin.asked == [gin_object_url(OWN, key)] * 3
     assert codes(result) == [('TF906', T2W)]
     assert 'the git-annex branch records no GIN repository' in result.issues[-1].message
     assert result.issues[-1].severity == 'error'
@@ -259,9 +268,11 @@ def test_reachability(repo, git):
         },
     )
     gin = FakeGin({other: {key}})
+    sleeps.clear()
     result = check(changes, reach=gin)
     assert result.annexed[0].on_source == other
     assert gin.asked == [gin_object_url(OWN, key), gin_object_url(other, key)]
+    assert sleeps == []  # served: TemplateFlow's 500 is not asked again
 
     # The fork's git-annex branch, fetched under another name
     write_branch(repo, {'remote.log': ''})
@@ -270,6 +281,58 @@ def test_reachability(repo, git):
         changes, annex_ref='refs/remotes/fork/git-annex', reach=FakeGin({SOURCE: {key}})
     )
     assert result.annexed[0].on_source == SOURCE
+
+
+class Script:
+    """Answers ``reach(url, key)`` with the next reason scripted for its repository
+    (``''``: served), the last one forever."""
+
+    def __init__(self, **answers: list[str]):
+        self.answers = {OWN if name == 'own' else SOURCE: list(a) for name, a in answers.items()}
+        self.asked = []
+
+    def __call__(self, url, key):
+        repo = url.split('/annex/objects/')[0]
+        self.asked.append('own' if repo == OWN else 'source')
+        script = self.answers[repo]
+        reason = script.pop(0) if len(script) > 1 else script[0]
+        return Presence(url, not reason, reason)
+
+
+E500 = 'HTTP 500 from gin.g-node.org'
+E404 = 'HTTP 404 from gin.g-node.org'
+DOWN = 'gin.g-node.org: [Errno 111] Connection refused'
+
+
+@pytest.mark.parametrize(
+    ('script', 'asked', 'waited', 'found'),
+    [
+        # A hiccup of TemplateFlow's GIN: asked again after 1 s, then 3 s
+        (Script(own=[E500, E500, ''], source=[E404]), 'own source own own', [1, 3], (True, None)),
+        # The source serves it: TemplateFlow's 500 (a key GIN lacks) is not asked again
+        (Script(own=[E500], source=['']), 'own source', [], (False, SOURCE)),
+        # Only failures worth another try are asked again
+        (Script(own=[E404], source=[DOWN, '']), 'own source source', [1], (False, SOURCE)),
+        (Script(own=[E404], source=[E404]), 'own source', [], None),
+        (Script(own=[DOWN], source=[DOWN]), 'own source own source own source', [1, 3], None),
+    ],
+)
+def test_reach_retries(repo, git, sleeps, script, asked, waited, found):
+    """TF906 asks again, twice, the repositories that failed on the server or network."""
+    annex(repo, T2W, b'T2w')
+    entry(repo)
+    commit(repo, git)
+    write_branch(repo, {'remote.log': REMOTE_LOG})
+    result = check(diff(repo, 'master', 'pr'), reach=script)
+    assert ' '.join(script.asked) == asked
+    assert sleeps == waited
+    item = result.annexed[0]
+    if found is None:
+        assert codes(result) == [('TF906', T2W)]
+        assert script.answers[SOURCE][-1] in result.issues[-1].message
+    else:
+        assert codes(result) == []
+        assert (item.on_templateflow_gin, item.on_source) == found
 
 
 def test_renamed_content_is_not_new(repo, git):

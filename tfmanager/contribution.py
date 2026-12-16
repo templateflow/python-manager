@@ -46,6 +46,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
@@ -75,6 +76,27 @@ BACKEND = 'MD5E'
 #: Whether a URL serves a key: ``reach(url, key)`` is true when it does, and may have a
 #: ``reason`` (:class:`tfmanager.annex.fetch.Presence`)
 Reach = Callable[[str, str], object]
+#: Seconds to wait before asking again the repositories whose answer was a server error,
+#: a rate limit or a network failure, when no repository served the key (TF906)
+REACH_RETRY_DELAYS = (1, 3)
+#: Reasons of :func:`tfmanager.annex.head` worth another try
+_TRANSIENT = re.compile(r'^(HTTP (5[0-9]{2}|429) from \S+|\S+ does not resolve|\S+: .*)$')
+
+
+def _transient(answer: object) -> bool:
+    """Whether an answer of ``reach`` is a failure worth another try.
+
+    >>> from tfmanager.annex import Presence
+    >>> _transient(Presence('u', False, 'HTTP 500 from gin.g-node.org'))
+    True
+    >>> _transient(Presence('u', False, 'gin.g-node.org: [Errno 111] Connection refused'))
+    True
+    >>> _transient(Presence('u', False, 'HTTP 404 from gin.g-node.org'))
+    False
+    >>> _transient(Presence('u', False, '12 bytes, the annex key says 1100'))
+    False
+    """
+    return not answer and bool(_TRANSIENT.match(getattr(answer, 'reason', '') or ''))
 
 
 class ContributionError(ValueError):
@@ -317,7 +339,12 @@ def _check_changes(ctx: Context, changes: Diff) -> None:
 def _check_reach(
     ctx: Context, changes: Diff, annexed: list[Annexed], sources: Iterable[str], reach: Reach
 ) -> None:
-    """TF906: the content of new keys is served by TemplateFlow's GIN or a source GIN."""
+    """TF906: the content of new keys is served by TemplateFlow's GIN or a source GIN.
+
+    When no repository serves a key, those whose answer was a server error or a network
+    failure are asked again after each of ``REACH_RETRY_DELAYS``. (GIN answers 500 for a
+    key it does not hold, so a key that a repository serves is not asked again.)
+    """
     own = f'{TEMPLATEFLOW_GIN}/{changes.head.name}'
     # Any GIN repository of remote.log but TemplateFlow's, whatever the remote's name
     sources = [s for s in dict.fromkeys(sources) if s.lower() != own.lower()]
@@ -329,8 +356,18 @@ def _check_reach(
         return answers[(repo, key)]
 
     for item in annexed:
-        item.on_templateflow_gin = bool(ask(own, item.key))
-        item.on_source = next((s for s in sources if ask(s, item.key)), None)
+        for delay in (0, *REACH_RETRY_DELAYS):
+            if delay:
+                again = [r for r in (own, *sources) if _transient(answers[(r, item.key)])]
+                if not again:
+                    break
+                time.sleep(delay)
+                for repo in again:
+                    del answers[(repo, item.key)]
+            item.on_templateflow_gin = bool(ask(own, item.key))
+            item.on_source = next((s for s in sources if ask(s, item.key)), None)
+            if item.on_templateflow_gin or item.on_source:
+                break
         if item.on_templateflow_gin or item.on_source:
             continue
         reasons = []
