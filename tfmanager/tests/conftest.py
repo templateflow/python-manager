@@ -104,6 +104,14 @@ def with_description(**changes) -> MappingTree:
     return make_tree(**{'template_description.json': json.dumps(description(**changes))})
 
 
+@pytest.fixture(autouse=True, scope='session')
+def _log_dir(tmp_path_factory):
+    """Internal errors raised in tests are logged here, not in the user's log folder."""
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv('TFMGR_LOG_DIR', str(tmp_path_factory.mktemp('logs')))
+        yield
+
+
 @pytest.fixture
 def git(monkeypatch):
     """Run git in a repository, isolated from the user's and the system's configuration."""
