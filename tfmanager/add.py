@@ -480,6 +480,30 @@ def pr_message(
     )
 
 
+def written_by_26_0(body: str, template_id: str, gh_user: str) -> bool:
+    r"""Whether a pull request's description still starts as tfmanager 26.0 wrote it.
+
+    tfmanager 26.0 wrote no markers; its description opened with the template's name, its
+    identifier and its dataset:
+
+    >>> body = (
+    ...     '## A template\n\nIdentifier: `X`\n'
+    ...     'DataLad dataset: https://github.com/jane/tpl-X\n\n### Authors\n'
+    ... )
+    >>> written_by_26_0(body, 'X', 'jane')
+    True
+    >>> written_by_26_0(f'Thanks for this template!\n\n{body}', 'X', 'jane')
+    False
+    """
+    opening = re.compile(
+        rf'## [^\n]*\n\nIdentifier: `{re.escape(template_id)}`\n'
+        rf'DataLad dataset: https://github\.com/(?i:{re.escape(gh_user)})/'
+        rf'tpl-{re.escape(template_id)}\n'
+    )
+    text = body.replace('\r\n', '\n')
+    return forge.BEGIN not in text and opening.match(text) is not None
+
+
 def preflight(
     workdir: Path,
     need_bytes: int,
@@ -896,7 +920,10 @@ class Add:
         )
         if pull is not None:
             old_body = pull.get('body') or ''
-            new_body = forge.set_block(old_body, body)
+            if written_by_26_0(old_body, self.template_id, self.gh_user):
+                new_body = body  # as tfmanager 26.0 wrote it: tfmgr's block replaces it
+            else:  # tfmgr's block is replaced, or appended; the rest is left alone
+                new_body = forge.set_block(old_body, body)
             if new_body != old_body:
                 self.github.update_body(UPSTREAM, pull['number'], new_body)
                 self.echo('  The description of the pull request is updated.')

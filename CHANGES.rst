@@ -31,7 +31,9 @@ Unreleased
   under ``[github]``, the commit of the dataset pushed to GitHub. Every run updates it on
   the pull request's branch, and refreshes the block of the pull request's description
   between ``<!-- tfmgr:begin -->`` and ``<!-- tfmgr:end -->``, leaving the rest of the
-  description alone. The open pull request is the one from the contributor's account and
+  description alone. A description that tfmanager 26.0 wrote (no markers) is replaced by
+  the block while it still opens as tfmanager 26.0 wrote it; the block is appended to one
+  that was edited there. The open pull request is the one from the contributor's account and
   branch (not any branch of that name); a merged one is left alone.
 * FIX: ``tfmgr add`` finds the contributor's fork of templateflow/templateflow by its
   parent, whatever its name, creates it if there is none, and waits until it is ready

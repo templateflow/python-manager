@@ -489,6 +489,49 @@ def test_rerun_updates_the_pull_request(template, tmp_path, datalad, hub):
     assert hub.calls(f'PATCH /repos/templateflow/templateflow/pulls/{pull["number"]}') == 1
 
 
+#: A description that tfmanager 26.0 wrote (no markers)
+BODY_26_0 = f"""\
+## A test template
+
+Identifier: `{LABEL}`
+DataLad dataset: https://github.com/someone/tpl-{LABEL}
+
+### Authors
+Jane Doe.
+
+### License
+`CC0-1.0`
+
+### Cohorts
+No cohorts.
+
+### References and links
+N/A
+
+### Validation
+**Validation passed**: 0 errors, 0 warnings (rule set 2.0.0, strict mode).
+"""
+
+
+@pytest.mark.parametrize('edited', [False, True])
+def test_description_of_tfmanager_26_0(template, tmp_path, datalad, hub, edited):
+    workdir = tmp_path / 'work'
+    _add(template, workdir).run()
+    pulls = hub.data['pulls']
+    block = pulls[0]['body']
+    old = f'Please review the atlas first.\n\n{BODY_26_0}' if edited else BODY_26_0
+    pulls[0]['body'] = old
+    hub.update(pulls=pulls)
+
+    _add(template, workdir).run()
+    (pull,) = hub.data['pulls']
+    if edited:  # the contributor's text is kept, and tfmgr's block appended
+        assert pull['body'] == f'{old.rstrip()}\n\n{block}'
+    else:  # tfmanager 26.0's text is replaced
+        assert pull['body'] == block
+    assert pull['body'].count(forge.BEGIN) == 1
+
+
 def test_fork_with_another_name(template, tmp_path, datalad, hub):
     upstream = hub.repo('templateflow/templateflow')
     _git(upstream, 'clone', '-q', '--bare', str(upstream), str(hub.repo('someone/tf-fork')))

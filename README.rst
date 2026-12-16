@@ -92,7 +92,8 @@ run that fails resumes where it stopped; answers are saved as soon as they are g
 ``--restart`` forgets them. Run ``tfmgr add`` again after changing the template: the
 intake file gets the new commit, and the part of the pull request's description that
 tfmgr wrote (between ``<!-- tfmgr:begin -->`` and ``<!-- tfmgr:end -->``) is updated; the
-rest of the description is left alone. If the work directory is lost after the dataset
+rest of the description is left alone (a description that tfmanager 26.0 wrote, with no
+such markers, is replaced while its opening lines are as tfmanager 26.0 wrote them). If the work directory is lost after the dataset
 reached GitHub, the next run clones it from there and goes on.
 
 Exit codes: 0 success; 1 a problem you can fix (the message says how); 2 wrong arguments;
