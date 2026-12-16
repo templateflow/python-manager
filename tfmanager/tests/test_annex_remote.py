@@ -6,7 +6,6 @@ import hashlib
 import os
 import shutil
 import subprocess
-from pathlib import Path
 
 import pytest
 
@@ -18,7 +17,7 @@ from tfmanager.annex import (
     read_annex_branch,
 )
 from tfmanager.annex import remote as remote_module
-from tfmanager.io import run_git
+from tfmanager.tests.conftest import write_branch
 from tfmanager.tree import GitTree
 
 CONTENT = b'\x1f\x8b fake nifti' * 50
@@ -36,24 +35,6 @@ REMOTE_LOG = (
     'timestamp=1711458903s\n'
     'a222 location=https://example.org/moved name=gone type=git timestamp=1711458999s\n'
 )
-
-
-def write_branch(repo: Path, files: dict[str, str], ref: str = 'refs/heads/git-annex') -> None:
-    """Commit ``files`` as the only content of ``ref`` (a git-annex branch, by hand)."""
-    work = repo.parent / f'{repo.name}-annex-branch'
-    for path, text in files.items():
-        (work / path).parent.mkdir(parents=True, exist_ok=True)
-        (work / path).write_text(text)
-    env = {
-        'GIT_DIR': str(repo / '.git'),
-        'GIT_WORK_TREE': str(work),
-        'GIT_INDEX_FILE': str(repo / '.git' / 'annex-index'),
-    }
-    run_git(work, 'add', '-A', env=env)
-    tree = run_git(work, 'write-tree', env=env).decode().strip()
-    commit = run_git(work, 'commit-tree', tree, '-m', 'annex', env=env).decode().strip()
-    run_git(repo, 'update-ref', ref, commit)
-    shutil.rmtree(work)
 
 
 @pytest.fixture

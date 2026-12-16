@@ -270,6 +270,10 @@ class GitTree(Tree):
         entry = self._scan().get(path)
         return None if entry is None else entry[0]
 
+    def entry(self, path: str) -> tuple[str, str, int] | None:
+        """``(mode, blob sha, size)`` of a file as git records it, ``None`` if absent."""
+        return self._scan().get(path)
+
     def link_target(self, path: str) -> str | None:
         """Where an annexed file's symbolic link points (its annex key is the last part)."""
         entry = self._scan().get(path)

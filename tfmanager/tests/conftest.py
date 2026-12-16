@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import urllib.request
 from pathlib import Path
 
@@ -117,6 +118,24 @@ def git(monkeypatch):
         return run_git(repo, *args).decode()
 
     return run
+
+
+def write_branch(repo: Path, files: dict[str, str], ref: str = 'refs/heads/git-annex') -> None:
+    """Commit ``files`` as the only content of ``ref`` (a git-annex branch, by hand)."""
+    work = repo.parent / f'{repo.name}-annex-branch'
+    for path, text in files.items():
+        (work / path).parent.mkdir(parents=True, exist_ok=True)
+        (work / path).write_text(text)
+    env = {
+        'GIT_DIR': str(repo / '.git'),
+        'GIT_WORK_TREE': str(work),
+        'GIT_INDEX_FILE': str(repo / '.git' / 'annex-index'),
+    }
+    run_git(work, 'add', '-A', env=env)
+    tree = run_git(work, 'write-tree', env=env).decode().strip()
+    commit = run_git(work, 'commit-tree', tree, '-m', 'annex', env=env).decode().strip()
+    run_git(repo, 'update-ref', ref, commit)
+    shutil.rmtree(work)
 
 
 def pinned(tmp_path_factory, url: str, name: str, md5: str | None = None) -> Path:

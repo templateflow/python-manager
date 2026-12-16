@@ -427,6 +427,24 @@ def pending(root: str | os.PathLike, outputs: Mapping[str, str | None]) -> list[
     return changes
 
 
+def pending_tree(tree: Tree, outputs: Mapping[str, str | None]) -> list[Change]:
+    """What writing ``outputs`` would change in ``tree`` (e.g. a commit, :class:`GitTree`).
+
+    An annexed file is updated whatever its content: generated files stay in git.
+    """
+    changes = []
+    for path, content in sorted(outputs.items()):
+        present = tree.exists(path)
+        if content is None:
+            if present:
+                changes.append(Change(path, 'delete'))
+        elif not present:
+            changes.append(Change(path, 'create'))
+        elif tree.is_annexed(path) or tree.read_bytes(path) != content.encode():
+            changes.append(Change(path, 'update'))
+    return changes
+
+
 def write_outputs(
     root: str | os.PathLike, outputs: Mapping[str, str | None], changes: Iterable[Change]
 ) -> None:
