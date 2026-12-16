@@ -19,6 +19,13 @@ and values are only checked with ``--level content``, which needs ``tfmanager[co
 and the images' data. The command exits with 1 when there are errors, and 2 when it
 could not run.
 
+In GitHub Actions, ``--step-summary`` also appends the Markdown report to the summary page
+of the run: each rule found, with what it means and how to fix it, and its issues::
+
+    tfmgr validate --format github --step-summary tpl-MyTemplate
+
+Other programs build the same report with ``tfmanager.validate.markdown()``.
+
 Generating files
 ----------------
 Some files are generated from the metadata, and ``tfmgr validate`` reports them when they

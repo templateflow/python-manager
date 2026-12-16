@@ -152,7 +152,13 @@ def add(template_id, gh_user, gh_token, gin_token, path, nprocs, workdir, fix, r
     help='Follow git-annex links to open image data (do not use on untrusted clones).',
 )
 @click.option('-o', '--output', type=click.Path(dir_okay=False, writable=True))
-def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
+@click.option(
+    '--step-summary',
+    is_flag=True,
+    help='Also append the Markdown report to $GITHUB_STEP_SUMMARY (the summary page of '
+    'a GitHub Actions run), whatever the format.',
+)
+def validate(paths, mode, level, fmt, archive, show_info, trusted, output, step_summary):
     """Validate templates against the TemplateFlow rule set.
 
     PATHS are template directories (tpl-<label>), Archive checkouts, or skeleton zips
@@ -177,7 +183,25 @@ def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
         Path(output).write_text(text + '\n')
     else:
         click.echo(text)
+    if step_summary:
+        _append_step_summary({**meta, 'issues': issues}, show_info)
     raise SystemExit(1 if summary(issues)['error'] else 0)
+
+
+def _append_step_summary(result: dict, show_info: bool) -> None:
+    """Append the Markdown report to ``$GITHUB_STEP_SUMMARY``, within what is left of
+    the size limit (the file may hold the summaries of earlier commands of the step)."""
+    from .validate.report import MAX_BYTES, markdown
+
+    target = os.getenv('GITHUB_STEP_SUMMARY')
+    if not target:
+        click.echo('--step-summary: GITHUB_STEP_SUMMARY is not set; no summary written.', err=True)
+        return
+    path = Path(target)
+    used = path.stat().st_size if path.exists() else 0
+    report = markdown(result, show_info=show_info, max_bytes=max(MAX_BYTES - used, 4096))
+    with path.open('a', encoding='utf-8') as fh:
+        fh.write(report + '\n')
 
 
 @cli.command()
