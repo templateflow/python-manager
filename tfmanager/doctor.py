@@ -35,6 +35,16 @@ GIN_HOST = 'gin.g-node.org'
 GIN_API = f'https://{GIN_HOST}/api/v1'
 GIN_SSH_KEYS = f'https://{GIN_HOST}/user/settings/ssh'
 GIN_TOKENS = f'https://{GIN_HOST}/user/settings/applications'
+GIN_CONTACT = f'https://{GIN_HOST}/G-Node/Info/wiki/contact'
+#: GIN's own client, whose ``HostKey`` is the SSH host key of gin.g-node.org
+GIN_CLIENT_CONFIG = 'https://github.com/G-Node/gin-cli/blob/master/ginclient/config/config.go'
+#: How to trust GIN's SSH host key, once it is checked (tfmgr doctor changes nothing)
+TRUST_GIN = (
+    f'Connect once with `ssh -o HostKeyAlgorithms=ecdsa-sha2-nistp256 -T git@{GIN_HOST}`, '
+    "and answer yes only if the fingerprint it shows is that of the host key GIN's own "
+    f'client trusts: copy the HostKey value of {GIN_CLIENT_CONFIG} into a file, and '
+    '`ssh-keygen -lf <that file>` shows its fingerprint. Then run tfmgr doctor again.'
+)
 #: ``git init --initial-branch``
 MIN_GIT = (2, 28)
 #: The minimum of DataLad 1.x (when DataLad is installed, its own minimum applies)
@@ -315,12 +325,18 @@ class Doctor:
         output = _output(proc, both=True)
         if 'successfully authenticated' in output:
             return Finding.ok('gin-ssh', f'GIN accepts your SSH key ({GIN_HOST})')
+        if 'IDENTIFICATION HAS CHANGED' in output:
+            return Finding.error(
+                'gin-ssh',
+                f'The SSH host key of {GIN_HOST} is not the one this machine knows.',
+                f'Do not connect until GIN confirms a new key (ask at {GIN_CONTACT}). Once '
+                f'it does, `ssh-keygen -R {GIN_HOST}` forgets the old key. {TRUST_GIN}',
+            )
         if 'Host key verification failed' in output:
             return Finding.error(
                 'gin-ssh',
-                f'The SSH host key of {GIN_HOST} is not known on this machine (or it changed).',
-                f'Run `ssh -T git@{GIN_HOST}` once, and accept its key if its fingerprint is '
-                f"the one GIN publishes; if ssh warns that it changed, ask GIN's support.",
+                f'The SSH host key of {GIN_HOST} is not known on this machine.',
+                TRUST_GIN,
             )
         if 'Permission denied' in output:
             return Finding.error(

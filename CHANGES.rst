@@ -10,7 +10,8 @@ Unreleased
   the git identity, SSH access to GIN, the GIN token (``--gin-token`` or ``GIN_TOKEN``, if
   given) and the free disk space. Output as text or JSON (``--format json``); the exit code
   is that of the worst finding (3 for the environment, 4 when GitHub or GIN could not be
-  reached).
+  reached). It accepts no SSH host key: when GIN's is unknown or changed, it gives the steps
+  to check it against the key that GIN's own client trusts.
 * ENH: Exit codes say what went wrong: 1 a problem the user can fix, 2 usage, 3 the
   environment (a tool, a credential, the disk), 4 a remote service (worth retrying), 70 an
   internal error. An internal error prints a short message and the path of a log file with
