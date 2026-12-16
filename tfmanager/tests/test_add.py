@@ -1,19 +1,29 @@
-"""``tfmgr add``: metadata, the mirror copy, and resuming (DataLad, git and gh mocked)."""
+"""``tfmgr add``: metadata, the mirror copy, resuming, and the pull request.
+
+git is real; DataLad is replaced by git alone (no git-annex: the ``annex`` tests at the end
+use both), GitHub by bare repositories and a fake ``gh`` (``fake_gh.py``), GIN by an object.
+"""
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import types
 from pathlib import Path
 
 import pytest
+from click.testing import CliRunner
 
 from tfmanager import add as add_mod
+from tfmanager import errors, forge
+from tfmanager import gin as gin_mod
 from tfmanager.add import Add, AddError, State, mirror, prepare_license, prepare_metadata
+from tfmanager.cli import cli
 from tfmanager.tests import test_content
 from tfmanager.tests.conftest import LABEL
 
@@ -133,16 +143,192 @@ def test_mirror(tmp_path):
     key = f'MD5E-s5--{md5}.nii.gz'
     (dest / 'sub' / 'b.nii.gz').unlink()
     os.symlink(f'../.git/annex/objects/x/y/{key}/{key}', dest / 'sub' / 'b.nii.gz')
-    (dest / '.git').mkdir()
+    (dest / '.git' / 'annex' / 'objects' / 'x' / 'y' / key).mkdir(parents=True)
+    (dest / '.git' / 'annex' / 'objects' / 'x' / 'y' / key / key).write_bytes(b'image')
     (dest / 'stale.txt').write_text('removed from the source')
     assert mirror(source, dest) == ['stale.txt']
     assert (dest / '.git').exists()
 
+    # Without its content (a clone), the file is copied, to be validated and annexed again
+    shutil.rmtree(dest / '.git' / 'annex')
+    assert mirror(source, dest) == ['sub/b.nii.gz']
+    assert (dest / 'sub' / 'b.nii.gz').read_bytes() == b'image'
 
-# Steps ---------------------------------------------------------------------------------
+
+def test_hashes_are_kept_while_files_are_unchanged(tmp_path, monkeypatch):
+    monkeypatch.setattr(add_mod.Hashes, 'RACY', -1.0)  # files written now count as settled
+    source = tmp_path / 'source'
+    source.mkdir()
+    (source / 'a.nii.gz').write_bytes(b'first')
+    (source / 'b.nii.gz').write_bytes(b'second')
+    hashes = add_mod.Hashes(tmp_path / 'hashes.json')
+    before = add_mod.fingerprint(source, hashes)
+    assert hashes.hashed == 2
+    hashes.save()
+
+    again = add_mod.Hashes(tmp_path / 'hashes.json')
+    assert add_mod.fingerprint(source, again) == before
+    assert again.hashed == 0
+
+    # An edit that keeps the size and the modification time changes the change time
+    stat = (source / 'a.nii.gz').stat()
+    (source / 'a.nii.gz').write_bytes(b'other')
+    os.utime(source / 'a.nii.gz', ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    assert add_mod.fingerprint(source, again) != before
+    assert again.hashed == 1
+
+
+def test_recent_files_are_hashed_again(tmp_path):
+    (tmp_path / 'a.txt').write_text('first')
+    hashes = add_mod.Hashes()
+    hashes.md5(tmp_path / 'a.txt')
+    hashes.md5(tmp_path / 'a.txt')
+    assert hashes.hashed == 2  # modified within Hashes.RACY seconds: not kept
+
+
+def test_fingerprint_sees_content(tmp_path):
+    """An edit that keeps the size and the modification time still counts."""
+    (tmp_path / 'a.txt').write_text('first')
+    before = add_mod.fingerprint(tmp_path)
+    stat = (tmp_path / 'a.txt').stat()
+    (tmp_path / 'a.txt').write_text('other')
+    os.utime(tmp_path / 'a.txt', ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    assert add_mod.fingerprint(tmp_path) != before
+
+
+def test_identifier_is_checked_offline():
+    assert add_mod.check_identifier('tpl-Test') == 'Test'
+    with pytest.raises(errors.UsageError):
+        add_mod.check_identifier('tpl-Bad_Name')
+    result = CliRunner().invoke(cli, ['add', 'Bad_Name', '--skip-checks'])
+    assert result.exit_code == 2
+    assert 'not a template identifier' in result.output
+
+
+def test_answers_are_saved_as_soon_as_given(template, tmp_path):
+    desc = json.loads((template / 'template_description.json').read_text())
+    del desc['Authors'], desc['ReferencesAndLinks']
+    (template / 'template_description.json').write_text(json.dumps(desc))
+    state = State(tmp_path / '.git' / 'tfmanager' / 'state.json')
+
+    def ask(key, question):
+        if key == 'Authors':
+            return 'Esteban O'
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        prepare_metadata(template, LABEL, ask, state.answers())
+    saved = json.loads(state.path.read_text())
+    assert saved['answers'] == {'Authors': 'Esteban O'}
+
+
+# GitHub, GIN and DataLad stand-ins -------------------------------------------------------
+
+FAKE_GH = Path(__file__).with_name('fake_gh.py')
+
+
+def _git(repo, *args) -> str:
+    return subprocess.run(
+        ['git', '-C', str(repo), *args], check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+
+class Hub:
+    """GitHub: bare repositories under ``root``, and the state of the fake gh."""
+
+    def __init__(self, root: Path, state: Path):
+        self.root, self.state = root, state
+
+    @property
+    def data(self) -> dict:
+        return json.loads(self.state.read_text())
+
+    def update(self, **changes) -> None:
+        self.state.write_text(json.dumps({**self.data, **changes}))
+
+    def repo(self, full_name: str) -> Path:
+        return self.root / f'{full_name}.git'
+
+    def show(self, full_name: str, rev: str) -> str:
+        return _git(self.repo(full_name), 'show', rev)
+
+    def calls(self, call: str) -> int:
+        return self.data.get('calls', []).count(call)
+
+
+@pytest.fixture
+def hub(tmp_path, monkeypatch):
+    """A GitHub stand-in, reached by git through insteadOf and by tfmgr through gh."""
+    root = tmp_path / 'github'
+    root.mkdir()
+    bin_dir = tmp_path / 'bin'
+    bin_dir.mkdir()
+    shim = bin_dir / 'gh'
+    shim.write_text(
+        f'#!{sys.executable}\nimport runpy, sys\nsys.argv[0] = "gh"\n'
+        f'runpy.run_path({str(FAKE_GH)!r}, run_name="__main__")\n'
+    )
+    shim.chmod(0o755)
+    monkeypatch.setenv('PATH', f'{bin_dir}{os.pathsep}{os.environ["PATH"]}')
+    config = tmp_path / 'gitconfig'
+    config.write_text(
+        f'[url "{root}/"]\n\tinsteadOf = https://github.com/\n'
+        '[user]\n\tname = TemplateFlow tests\n\temail = tests@templateflow.invalid\n'
+        '[init]\n\tdefaultBranch = main\n'
+        # GitHub holds no annex: git-annex leaves these remotes alone (it would initialize
+        # a local repository; it finds none on GitHub, and leaves it alone the same way)
+        '[remote "origin"]\n\tannex-ignore = true\n'
+        '[remote "github"]\n\tannex-ignore = true\n'
+    )
+    monkeypatch.setenv('GIT_CONFIG_GLOBAL', str(config))
+    monkeypatch.setenv('GIT_CONFIG_NOSYSTEM', '1')
+    for var in ('GH_TOKEN', 'GITHUB_TOKEN', 'GITHUB_USER', 'GIN_TOKEN'):
+        monkeypatch.delenv(var, raising=False)
+    state = tmp_path / 'gh.json'
+    state.write_text(json.dumps({'login': 'someone'}))
+    monkeypatch.setenv('FAKE_GH_STATE', str(state))
+    monkeypatch.setenv('FAKE_GH_ROOT', str(root))
+
+    work = tmp_path / 'upstream'
+    work.mkdir()
+    _git(work, 'init', '-q', '-b', 'master')
+    (work / 'README.md').write_text('TemplateFlow\n')
+    _git(work, 'add', '.')
+    _git(work, 'commit', '-q', '-m', 'init')
+    _git(work, 'checkout', '-q', '-b', 'tpl-intake')
+    (work / 'tpl-Other.toml').write_text('[github]\nuser = "other"\n')
+    _git(work, 'add', '.')
+    _git(work, 'commit', '-q', '-m', 'intake')
+    _git(work, 'clone', '-q', '--bare', str(work), str(root / 'templateflow/templateflow.git'))
+    shutil.rmtree(work)
+    return Hub(root, state)
+
+
+class FakeGin:
+    """GIN's API; ``token=None`` refuses to create repositories."""
+
+    def __init__(self, token='gin-token'):
+        self.token = token
+        self.repos = set()
+        self.calls = []
+
+    def user(self):
+        self.calls.append('user')
+        if not self.token:
+            raise errors.EnvironmentProblem('A GIN token is needed to create the GIN repository.')
+        return 'ginuser'
+
+    def exists(self, user, name):
+        return (user, name) in self.repos
+
+    def create(self, name, description):
+        self.calls.append(f'create {name}')
+        self.repos.add(('ginuser', name))
 
 
 class FakeDataLad:
+    """DataLad, as git alone (no annex)."""
+
     def __init__(self):
         self.calls = []
         self.fail = None
@@ -150,21 +336,26 @@ class FakeDataLad:
     def _call(self, _op, **kwargs):
         self.calls.append((_op, kwargs))
         if self.fail and self.fail(_op, kwargs):
-            raise RuntimeError(f'{_op} failed')
+            raise RuntimeError(f'{_op} failed: Connection timed out')
 
     def create(self, path, **kwargs):
         self._call('create', path=path, **kwargs)
         Path(path, '.datalad').mkdir(parents=True)
+        Path(path, '.datalad', 'config').write_text('[datalad "dataset"]\n\tid = x\n')
         Path(path, '.gitattributes').write_text('* annex.backend=MD5E\n')
+        _git(path, 'init', '-q', '-b', kwargs['initopts']['initial-branch'])
+        _git(path, 'add', '-A')
+        _git(path, 'commit', '-q', '-m', '[DATALAD] new dataset')
 
-    def save(self, **kwargs):
-        self._call('save', **kwargs)
+    def clone(self, source, path, **kwargs):
+        self._call('clone', source=source, path=path, **kwargs)
+        subprocess.run(['git', 'clone', '-q', source, path], check=True)
 
-    def create_sibling_gin(self, reponame, **kwargs):
-        self._call('create_sibling_gin', reponame=reponame, **kwargs)
-
-    def create_sibling_github(self, **kwargs):
-        self._call('create_sibling_github', **kwargs)
+    def save(self, dataset, message, **kwargs):
+        self._call('save', dataset=dataset, message=message, **kwargs)
+        _git(dataset, 'add', '-A')
+        if _git(dataset, 'status', '--porcelain'):
+            _git(dataset, 'commit', '-q', '-m', message)
 
     def push(self, **kwargs):
         self._call('push', **kwargs)
@@ -186,91 +377,240 @@ def datalad(monkeypatch):
     return fake
 
 
-@pytest.fixture
-def commands(monkeypatch):
-    calls = []
-    state = {'open': ''}
-
-    def run(cmd, env=None, cwd=None, check=True):
-        calls.append(list(cmd))
-        out = ''
-        if cmd[:3] == ['gh', 'pr', 'list']:
-            out = state['open']
-        elif cmd[:2] == ['git', 'clone']:
-            Path(cmd[-1]).mkdir(parents=True)
-        elif cmd[:3] == ['gh', 'pr', 'create']:
-            out = 'https://github.com/templateflow/templateflow/pull/300\n'
-        assert env is None or 'GH_TOKEN' in env
-        return subprocess.CompletedProcess(cmd, 0, out, '')
-
-    monkeypatch.setattr(add_mod, 'run_command', run)
-    run.calls = calls
-    run.state = state
-    return run
-
-
-def _add(template, workdir, fix=None):
+def _add(template, workdir, gin=None, fix=None, sleep=None, head=None, echo=None):
     metadata, text = prepare_metadata(template, LABEL, _never)
     return Add(
         template_id=LABEL,
         source=template,
         workdir=workdir,
+        gh_user='someone',
         metadata=metadata,
         license_text=text,
-        gh_user='someone',
-        gh_token='token',
         nprocs=3,
         fix=fix,
-        echo=lambda line: None,
+        echo=echo or (lambda line: None),
+        github=forge.GitHub(sleep=sleep or (lambda seconds: None)),
+        gin=gin or FakeGin(),
+        head=head or (lambda url, key: True),
     )
 
 
-def test_add_resumes_where_it_failed(template, tmp_path, datalad, commands):
+INTAKE = f'pr/tpl-{LABEL}:tpl-{LABEL}.toml'
+
+
+def _toml(commit):
+    return f'[github]\nuser = "someone"\ncommit = "{commit}"\n'
+
+
+# Steps ---------------------------------------------------------------------------------
+
+
+def test_add(template, tmp_path, datalad, hub):
     workdir = tmp_path / 'work'
-    datalad.fail = lambda name, kw: name == 'push' and kw['to'] == 'gin'
-    with pytest.raises(RuntimeError, match='push failed'):
-        _add(template, workdir).run()
-    assert State.load(workdir).data['done'] == ['copy', 'validate', 'save']
-
-    datalad.fail = None
-    datalad.calls.clear()
-    state = _add(template, workdir).run()
-    assert datalad.names() == [
-        'create_sibling_gin',
-        'push:gin',
-        'siblings',
-        'create_sibling_github',
-        'push:github',
-    ]
-    assert all(kw.get('on_failure') == 'stop' for _, kw in datalad.calls)
-    assert all(kw.get('jobs') == 3 for name, kw in datalad.calls if name == 'push')
-    github = dict(datalad.calls)['create_sibling_github']
-    assert github['existing'] == 'reconfigure'
-    assert dict(datalad.calls)['create_sibling_gin']['existing'] == 'reconfigure'
-
-    assert state.data['pull_request'].endswith('/pull/300')
-    repo = workdir / 'templateflow'
-    assert (repo / f'tpl-{LABEL}.toml').read_text() == '[github]\nuser = "someone"\n'
-    create = next(c for c in commands.calls if c[:3] == ['gh', 'pr', 'create'])
-    assert create[create.index('--base') + 1] == 'tpl-intake'
-    assert create[create.index('--head') + 1] == f'someone:pr/tpl-{LABEL}'
-    body = (workdir / 'message.md').read_text()
-    assert '**Validation passed**' in body
-    assert f'https://www.templateflow.org/intake-previews/templates/{LABEL}/' in body
-
-    # The dataset has the template, its metadata and its LICENSE
+    gin = FakeGin()
+    state = _add(template, workdir, gin=gin).run()
     dataset = workdir / f'tpl-{LABEL}'
-    assert (dataset / 'README.md').read_text() == (template / 'README.md').read_text()
-    assert json.loads((dataset / 'template_description.json').read_text())['Identifier'] == LABEL
-    assert '*.gii annex.largefiles=anything' in (dataset / '.gitattributes').read_text()
+    head = _git(dataset, 'rev-parse', 'HEAD')
 
-    # Nothing left to do
+    # State lives with the dataset
+    assert state.path == dataset / '.git' / 'tfmanager' / 'state.json'
+    assert not (workdir / 'state.json').exists()
+    assert state.data['github'] == {'user': 'someone', 'commit': head}
+    assert state.data['gin'] == {'url': f'https://gin.g-node.org/ginuser/tpl-{LABEL}'}
+    assert state.data['done'] == list(add_mod.STEPS)
+
+    # GIN: created with the token, pushed over SSH, recorded as the common data source
+    assert gin.calls == ['user', f'create tpl-{LABEL}']
+    assert datalad.names() == ['create', 'save', 'push:gin', 'siblings']
+    assert all(kw.get('on_failure') == 'stop' for _, kw in datalad.calls)
+    assert dict(datalad.calls)['push']['jobs'] == 3
+    remote = {k: _git(dataset, 'config', f'remote.gin.{k}') for k in ('url', 'pushurl')}
+    assert remote == {
+        'url': f'https://gin.g-node.org/ginuser/tpl-{LABEL}',
+        'pushurl': f'git@gin.g-node.org:/ginuser/tpl-{LABEL}.git',
+    }
+    assert _git(dataset, 'config', 'remote.gin.annexurl') == remote['pushurl']
+
+    # GitHub: the dataset, over HTTPS
+    assert _git(dataset, 'config', 'remote.github.url') == (
+        f'https://github.com/someone/tpl-{LABEL}.git'
+    )
+    assert _git(hub.repo(f'someone/tpl-{LABEL}'), 'rev-parse', 'main') == head
+    assert (dataset / '.gitattributes').read_text().endswith('*.gii annex.largefiles=anything\n')
+
+    # The intake file pins the commit, on a branch of the new fork
+    assert hub.calls('POST /repos/templateflow/templateflow/forks') == 1
+    assert hub.show('someone/templateflow', INTAKE) == _toml(head).rstrip('\n')
+    (pull,) = hub.data['pulls']
+    assert (pull['base'], pull['head_owner'], pull['head_ref']) == (
+        'tpl-intake',
+        'someone',
+        f'pr/tpl-{LABEL}',
+    )
+    assert pull['body'].startswith(forge.BEGIN) and pull['body'].rstrip().endswith(forge.END)
+    assert f'Commit to review: [`{head[:12]}`]' in pull['body']
+    assert '**Validation passed**' in pull['body']
+    assert state.data['pull_request'] == 'https://github.com/templateflow/templateflow/pull/300'
+
+    # Nothing changed: a rerun only looks at the pull request
     datalad.calls.clear()
-    _add(template, workdir).run()
+    calls = len(hub.data['calls'])
+    _add(template, workdir, gin=gin).run()
     assert datalad.calls == []
+    assert hub.data['calls'][calls:] == ['GET /repos/templateflow/templateflow/pulls']
+    assert _git(hub.repo('someone/templateflow'), 'rev-list', '--count', f'pr/tpl-{LABEL}') == '3'
 
 
-def test_generated_files_are_written(template, tmp_path, datalad, commands):
+def test_rerun_updates_the_pull_request(template, tmp_path, datalad, hub):
+    workdir = tmp_path / 'work'
+    _add(template, workdir).run()
+    first = hub.data['pulls'][0]['body']
+    # A maintainer writes in the body, outside tfmgr's block
+    pulls = hub.data['pulls']
+    pulls[0]['body'] = f'Thanks! Please check the atlas.\n\n{first}\nReviewed-by: someone else\n'
+    hub.update(pulls=pulls)
+
+    (template / 'CHANGES').write_text('2.0.1: fixed\n')
+    state = _add(template, workdir).run()
+    head = state.data['github']['commit']
+    assert head == _git(workdir / f'tpl-{LABEL}', 'rev-parse', 'HEAD')
+    assert hub.show('someone/templateflow', INTAKE) == _toml(head).rstrip('\n')
+    log = _git(hub.repo('someone/templateflow'), 'log', '--format=%s', f'pr/tpl-{LABEL}')
+    assert log.splitlines()[:2] == [
+        f'add(tpl-{LABEL}): review commit {head[:12]}',
+        f'add(tpl-{LABEL}): create intake file',
+    ]
+    (pull,) = hub.data['pulls']
+    assert pull['body'].startswith('Thanks! Please check the atlas.\n\n')
+    assert pull['body'].endswith('\nReviewed-by: someone else\n')
+    assert pull['body'].count(forge.BEGIN) == 1
+    assert f'Commit to review: [`{head[:12]}`]' in pull['body']
+    assert hub.calls(f'PATCH /repos/templateflow/templateflow/pulls/{pull["number"]}') == 1
+
+
+def test_fork_with_another_name(template, tmp_path, datalad, hub):
+    upstream = hub.repo('templateflow/templateflow')
+    _git(upstream, 'clone', '-q', '--bare', str(upstream), str(hub.repo('someone/tf-fork')))
+    hub.update(forks={'templateflow/templateflow': ['first/templateflow', 'someone/tf-fork']})
+    _add(template, tmp_path / 'work').run()
+    assert hub.calls('POST /repos/templateflow/templateflow/forks') == 0
+    assert '[github]' in hub.show('someone/tf-fork', INTAKE)
+    assert not hub.repo('someone/templateflow').exists()
+
+
+def test_new_fork_is_awaited(template, tmp_path, datalad, hub):
+    hub.update(fork_delay=2)
+    waited = []
+    _add(template, tmp_path / 'work', sleep=waited.append).run()
+    assert waited == list(forge.FORK_WAIT[:2])
+
+    hub.update(fork_delay=99)
+    shutil.rmtree(hub.repo('someone/templateflow'))
+    hub.update(forks={}, pulls=[])
+    with pytest.raises(errors.RemoteError, match='still creating your fork'):
+        _add(template, tmp_path / 'other').run()
+
+
+def test_pull_request_of_another_owner_is_not_taken(template, tmp_path, datalad, hub):
+    hub.update(
+        pulls=[
+            {
+                'number': 299,
+                'repo': 'templateflow/templateflow',
+                'state': 'open',
+                'title': 'theirs',
+                'body': 'theirs',
+                'base': 'tpl-intake',
+                'head_owner': 'other',
+                'head_ref': f'pr/tpl-{LABEL}',
+            }
+        ]
+    )
+    state = _add(template, tmp_path / 'work').run()
+    assert state.data['pull_request'].endswith('/pull/301')
+    assert hub.data['pulls'][0]['body'] == 'theirs'
+
+
+def test_merged_pull_request_is_left_alone(template, tmp_path, datalad, hub):
+    workdir = tmp_path / 'work'
+    _add(template, workdir).run()
+    pulls = hub.data['pulls']
+    pulls[0].update(state='closed', merged_at='2026-12-20T00:00:00Z')
+    hub.update(pulls=pulls)
+    lines = []
+    _add(template, workdir, echo=lines.append).run()
+    assert len(hub.data['pulls']) == 1
+    assert any('was merged: nothing left to do' in line for line in lines)
+
+
+def _fail_copy(monkeypatch, datalad, hub):
+    def full(*args, **kwargs):
+        raise OSError(errno.ENOSPC, 'No space left on device')
+
+    monkeypatch.setattr(add_mod, 'mirror', full)
+    return lambda: monkeypatch.setattr(add_mod, 'mirror', mirror)
+
+
+def _fail_save(monkeypatch, datalad, hub):
+    datalad.fail = lambda name, kw: name == 'save'
+    return lambda: setattr(datalad, 'fail', None)
+
+
+def _fail_gin(monkeypatch, datalad, hub):
+    datalad.fail = lambda name, kw: name == 'push'
+    return lambda: setattr(datalad, 'fail', None)
+
+
+def _fail_api(call):
+    def fail(monkeypatch, datalad, hub):
+        hub.update(fail={call: 'HTTP 502: Bad Gateway'})
+        return lambda: hub.update(fail={})
+
+    return fail
+
+
+@pytest.mark.parametrize(
+    ('failure', 'step', 'code'),
+    [
+        (_fail_copy, 'copy', errors.ENVIRONMENT),
+        (_fail_save, 'save', errors.REMOTE),
+        (_fail_gin, 'gin', errors.REMOTE),
+        (_fail_api('POST /user/repos'), 'github', errors.REMOTE),
+        (_fail_api('POST /repos/templateflow/templateflow/forks'), 'pull-request', errors.REMOTE),
+        (_fail_api('POST /repos/templateflow/templateflow/pulls'), 'pull-request', errors.REMOTE),
+    ],
+)
+def test_resume_after_a_failure(
+    template, tmp_path, datalad, hub, monkeypatch, failure, step, code
+):
+    workdir = tmp_path / 'work'
+    repair = failure(monkeypatch, datalad, hub)
+    with pytest.raises(errors.TfmgrError) as caught:
+        _add(template, workdir).run()
+    assert caught.value.exit_code == code
+    state = State.load(workdir / f'tpl-{LABEL}')
+    assert state.data['done'] == list(add_mod.STEPS[: add_mod.STEPS.index(step)])
+
+    repair()
+    state = _add(template, workdir).run()
+    assert state.data['done'] == list(add_mod.STEPS)
+    head = _git(workdir / f'tpl-{LABEL}', 'rev-parse', 'HEAD')
+    assert hub.show('someone/templateflow', INTAKE) == _toml(head).rstrip('\n')
+    assert len(hub.data['pulls']) == 1
+    assert hub.calls('POST /user/repos') == 1 + (step == 'github')
+
+
+def test_validation_errors_stop_before_uploading(template, tmp_path, datalad, hub):
+    (template / f'tpl-{LABEL}_T1w_res-1.nii.gz').write_bytes(b'')
+    with pytest.raises(AddError, match='TF100'):
+        _add(template, tmp_path / 'work').run()
+    assert datalad.names() == ['create']
+    assert hub.data.get('calls', []) == [f'GET /repos/someone/tpl-{LABEL}'] + [
+        f'GET /repos/templateflow/tpl-{LABEL}'
+    ]
+
+
+def test_generated_files_are_written(template, tmp_path, datalad, hub):
     (template / 'atlas-Smith2020_description.json').unlink()
     _add(template, tmp_path / 'work').run()  # strict validation fails without it (TF607)
     dataset = tmp_path / 'work' / f'tpl-{LABEL}'
@@ -279,36 +619,306 @@ def test_generated_files_are_written(template, tmp_path, datalad, commands):
     )
 
 
-def test_validation_errors_stop_before_uploading(template, tmp_path, datalad, commands):
-    (template / f'tpl-{LABEL}_T1w_res-1.nii.gz').write_bytes(b'')
-    with pytest.raises(AddError, match='TF100'):
-        _add(template, tmp_path / 'work').run()
-    assert datalad.names() == ['create']
-    assert commands.calls == []
-
-
-def test_open_pull_request_is_not_duplicated(template, tmp_path, datalad, commands):
-    commands.state['open'] = 'https://github.com/templateflow/templateflow/pull/299\n'
-    state = _add(template, tmp_path / 'work').run()
-    assert state.data['pull_request'].endswith('/pull/299')
-    assert [c[:3] for c in commands.calls] == [['gh', 'pr', 'list']]
-
-
-def test_source_changes_restart_from_the_copy(template, tmp_path, datalad, commands):
+def test_source_changes_restart_from_the_copy(template, tmp_path, datalad, hub):
     workdir = tmp_path / 'work'
     _add(template, workdir).run()
     (template / 'CHANGES').write_text('2.0.1: fixed\n')
     datalad.calls.clear()
     _add(template, workdir).run()
-    assert datalad.names()[0] == 'save'
+    assert datalad.names() == ['save', 'push:gin', 'siblings']
     assert (workdir / f'tpl-{LABEL}' / 'CHANGES').read_text() == '2.0.1: fixed\n'
 
 
-def test_fingerprint_sees_content(tmp_path):
-    """An edit that keeps the size and the modification time still counts."""
-    (tmp_path / 'a.txt').write_text('first')
-    before = add_mod.fingerprint(tmp_path)
-    stat = (tmp_path / 'a.txt').stat()
-    (tmp_path / 'a.txt').write_text('other')
-    os.utime(tmp_path / 'a.txt', ns=(stat.st_atime_ns, stat.st_mtime_ns))
-    assert add_mod.fingerprint(tmp_path) != before
+def test_lost_work_directory_goes_on_from_github(template, tmp_path, datalad, hub):
+    """Without its state, a dataset already on GitHub is cloned, not created again."""
+    workdir = tmp_path / 'work'
+    first = _add(template, workdir).run().data['github']['commit']
+    shutil.rmtree(workdir)
+    datalad.calls.clear()
+    lines = []
+    state = _add(template, workdir, echo=lines.append).run()
+    assert datalad.names()[0] == 'clone'
+    assert 'create' not in datalad.names()
+    assert any('cloning it, to go on from there' in line for line in lines)
+    assert state.data['github']['commit'] == first  # same content: no new commit
+    assert hub.calls('POST /user/repos') == 1
+    assert len(hub.data['pulls']) == 1
+    assert hub.calls('PATCH /repos/templateflow/templateflow/pulls/300') == 0
+
+
+def test_state_of_tfmanager_26_0_is_taken_over(template, tmp_path, datalad, hub):
+    workdir = tmp_path / 'work'
+    workdir.mkdir()
+    legacy = {'answers': {'License': 'CC-BY-4.0'}, 'done': ['copy', 'validate']}
+    (workdir / 'state.json').write_text(json.dumps(legacy))
+    lines = []
+    state = _add(template, workdir, echo=lines.append).prepare()
+    assert not (workdir / 'state.json').exists()
+    assert state.data['answers'] == {'License': 'CC-BY-4.0'}
+    assert 'done' not in state.data  # its dataset is gone
+    assert any('is now kept with the dataset' in line for line in lines)
+
+
+def test_work_of_tfmanager_26_0_goes_on(template, tmp_path, datalad, hub):
+    """A work directory of tfmanager 26.0: its state is moved, and the run resumes."""
+    workdir = tmp_path / 'work'
+    state = _add(template, workdir).run()
+    dataset = workdir / f'tpl-{LABEL}'
+    legacy = {k: v for k, v in state.data.items() if k not in ('github', 'gin')}
+    legacy['done'] = list(add_mod.STEPS)
+    (workdir / 'state.json').write_text(json.dumps(legacy))
+    state.path.unlink()
+    _git(dataset, 'remote', 'set-url', 'github', f'git@github.com:someone/tpl-{LABEL}.git')
+    _git(dataset, 'config', 'remote.github.pushurl', f'git@github.com:someone/tpl-{LABEL}.git')
+    datalad.calls.clear()
+    state = _add(template, workdir).run()
+    assert not (workdir / 'state.json').exists()
+    assert datalad.calls == []  # copy to gin were done
+    # The github step runs again, to record the commit it pushed, over HTTPS
+    assert state.data['github']['commit'] == _git(dataset, 'rev-parse', 'HEAD')
+    assert _git(dataset, 'config', 'remote.github.url').startswith('https://github.com/')
+    assert (
+        subprocess.run(
+            ['git', '-C', str(dataset), 'config', 'remote.github.pushurl'], capture_output=True
+        ).returncode
+        == 1
+    )
+    assert len(hub.data['pulls']) == 1
+
+
+def test_fork_named_like_the_dataset(template, tmp_path, datalad, hub):
+    _git(hub.root, 'init', '-q', '--bare', str(hub.repo(f'someone/tpl-{LABEL}')))
+    hub.update(forks={f'templateflow/tpl-{LABEL}': [f'someone/tpl-{LABEL}']})
+    with pytest.raises(AddError, match='is a fork of another repository'):
+        _add(template, tmp_path / 'work').run()
+    assert datalad.calls == []
+
+
+def test_archive_name_is_a_warning(template, tmp_path, datalad, hub):
+    _git(hub.root, 'init', '-q', '--bare', str(hub.repo(f'templateflow/tpl-{LABEL}')))
+    lines = []
+    state = _add(template, tmp_path / 'work', echo=lines.append).run()
+    assert any('the Archive has a template named' in line for line in lines)
+    assert state.data['done'] == list(add_mod.STEPS)
+
+
+def test_gin_must_serve_every_key(template, tmp_path, datalad, hub, monkeypatch):
+    keys = ['MD5E-s1--0cc175b9c0f1b6a831c399e269772661.nii.gz']
+    monkeypatch.setattr(Add, 'annexed_keys', lambda self: keys)
+    from tfmanager.annex.fetch import Presence
+
+    absent = Presence('url', False, 'HTTP 500 from gin.g-node.org')
+    with pytest.raises(AddError, match='GIN does not serve 1 of the 1') as caught:
+        _add(template, tmp_path / 'work', head=lambda url, key: absent).run()
+    assert 'is public' in caught.value.fix
+    unreachable = Presence('url', False, 'gin.g-node.org: timed out')
+    with pytest.raises(errors.RemoteError):
+        _add(template, tmp_path / 'work', head=lambda url, key: unreachable).run()
+    asked = []
+    _add(template, tmp_path / 'work', head=lambda url, key: asked.append(url) or True).run()
+    assert asked == [
+        f'https://gin.g-node.org/ginuser/tpl-{LABEL}/annex/objects/'
+        f'{gin_mod_object_dirs(keys[0])}/{keys[0]}/{keys[0]}'
+    ]
+
+
+def gin_mod_object_dirs(key):
+    digest = hashlib.md5(key.encode()).hexdigest()  # noqa: S324
+    return f'{digest[:3]}/{digest[3:6]}'
+
+
+def test_gin_token_is_needed_to_create_the_repository(template, tmp_path, datalad, hub):
+    with pytest.raises(errors.EnvironmentProblem, match='GIN token'):
+        _add(template, tmp_path / 'work', gin=FakeGin(token=None)).run()
+    # Once the repository is known, no token is needed
+    state = State.load(tmp_path / 'work' / f'tpl-{LABEL}')
+    state.data['gin'] = {'url': f'https://gin.g-node.org/ginuser/tpl-{LABEL}'}
+    state.save()
+    assert _add(template, tmp_path / 'work', gin=FakeGin(token=None)).run().done('gin')
+
+
+def test_github_pushes_with_gh_credentials(tmp_path):
+    calls = []
+
+    def run(cmd, env=None, check=True, **kwargs):
+        calls.append((cmd, env))
+        return subprocess.CompletedProcess(cmd, 0, '', '')
+
+    forge.GitHub(env={'GH_TOKEN': 't'}, run=run).push(tmp_path, 'github', ['HEAD:refs/heads/main'])
+    ((cmd, env),) = calls
+    assert cmd[:7] == [
+        'git', '-C', str(tmp_path),
+        '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
+    ]  # fmt: skip
+    assert env == {'GH_TOKEN': 't', 'GIT_TERMINAL_PROMPT': '0'}
+
+
+@pytest.mark.parametrize(
+    ('message', 'kind'),
+    [
+        ('! [rejected] main -> main (fetch first)', errors.UserError),
+        ('refusing to allow an OAuth App to create or update workflow without `workflow` scope',
+         errors.EnvironmentProblem),
+    ],
+)  # fmt: skip
+def test_github_push_failures(tmp_path, message, kind):
+    def run(cmd, env=None, check=True, **kwargs):
+        return subprocess.CompletedProcess(cmd, 1, '', message)
+
+    with pytest.raises(kind):
+        forge.GitHub(run=run).push(tmp_path, 'github', ['HEAD:refs/heads/main'])
+
+
+def test_preflight(tmp_path, monkeypatch):
+    from tfmanager import doctor
+
+    found = [
+        doctor.Finding.ok('github', 'Logged in', login='someone', scopes=['repo']),
+        doctor.Finding.warning('disk', 'Only a little space.'),
+    ]
+
+    class Doctor:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+        def checks(self):
+            return found
+
+    monkeypatch.setattr(doctor, 'Doctor', Doctor)
+    lines = []
+    assert add_mod.preflight(tmp_path, 10, None, None, lines.append) == 'someone'
+    assert lines == ['Warning: Only a little space.']
+    found.append(doctor.Finding.error('gin-ssh', 'GIN refused your SSH key.'))
+    with pytest.raises(errors.TfmgrError) as caught:
+        add_mod.preflight(tmp_path, 10, None, None, lines.append)
+    assert caught.value.exit_code == errors.ENVIRONMENT
+
+
+def test_cli(template, tmp_path, datalad, hub, monkeypatch):
+    """The command: metadata and the GIN token are asked for, and the work is done."""
+    desc = json.loads((template / 'template_description.json').read_text())
+    del desc['Authors']
+    (template / 'template_description.json').write_text(json.dumps(desc))
+    gin = FakeGin(token=None)
+
+    def make_gin(token=None):
+        gin.token = token
+        return gin
+
+    monkeypatch.setattr(gin_mod, 'Gin', make_gin)
+    monkeypatch.setattr(Add, 'head', staticmethod(lambda url, key: True))
+    args = ['add', LABEL, '--path', str(template), '--workdir', str(tmp_path / 'w')]
+    result = CliRunner().invoke(cli, [*args, '--skip-checks'], input='Esteban O\ngin-token\n')
+    assert result.exit_code == 0, result.output
+    assert 'Done: https://github.com/templateflow/templateflow/pull/300' in result.output
+    assert gin.calls == ['user', f'create tpl-{LABEL}']
+
+    # gh says who the user is
+    result = CliRunner().invoke(cli, [*args, '--skip-checks', '--gh-user', 'nobody'])
+    assert result.exit_code == errors.USAGE
+    assert 'gh is logged in to GitHub as someone' in result.output
+
+
+# With DataLad and git-annex ------------------------------------------------------------
+
+
+class AnnexGin(FakeGin):
+    """GIN: bare annex repositories, served over HTTP from ``root`` (the GIN layout)."""
+
+    def __init__(self, root: Path):
+        super().__init__()
+        self.root = root
+
+    def exists(self, user, name):
+        return (self.root / user / name).exists()
+
+    def create(self, name, description):
+        super().create(name, description)
+        bare = self.root / 'ginuser' / f'{name}.git'
+        _git(self.root, 'init', '-q', '--bare', str(bare))
+        _git(bare, 'annex', 'init', '-q', 'gin')
+        shutil.copy(bare / 'hooks' / 'post-update.sample', bare / 'hooks' / 'post-update')
+        _git(bare, 'update-server-info')
+        (self.root / 'ginuser' / name).symlink_to(f'{name}.git')
+
+
+@pytest.fixture
+def gin_server(tmp_path, monkeypatch, hub):
+    """GIN's anonymous HTTP side; its SSH side is the local path of the repositories."""
+    import functools
+    import http.server
+    import threading
+
+    with open(os.environ['GIT_CONFIG_GLOBAL'], 'a') as config:
+        config.write('[annex "security"]\n\tallowed-ip-addresses = 127.0.0.1\n')
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    root = tmp_path / 'gin'
+    (root / 'ginuser').mkdir(parents=True)
+    handler = functools.partial(Quiet, directory=str(root))
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    monkeypatch.setattr(gin_mod, 'GIN_URL', f'http://127.0.0.1:{server.server_port}')
+    monkeypatch.setattr(gin_mod, 'GIN_SSH', str(root))
+    yield root
+    server.shutdown()
+    server.server_close()
+
+
+def local_head(url, key):
+    """``tfmanager.annex.fetch.head`` refuses loopback addresses: the same, for tests."""
+    import urllib.error
+    import urllib.request
+
+    from tfmanager.annex.fetch import Presence
+
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method='HEAD')) as response:
+            return Presence(url, response.status == 200)
+    except urllib.error.HTTPError as exc:
+        return Presence(url, False, f'HTTP {exc.code} from 127.0.0.1')
+
+
+@pytest.mark.annex
+def test_add_with_git_annex(template, tmp_path, hub, gin_server):
+    """The whole run with DataLad and git-annex; then a reviewer's clone gets the data."""
+    pytest.importorskip('datalad')
+    from tfmanager.doctor import Doctor
+
+    annex = Doctor().git_annex()
+    if annex.status != 'ok':
+        pytest.skip(annex.message)
+    workdir = tmp_path / 'work'
+    gin = AnnexGin(gin_server)
+    state = _add(template, workdir, gin=gin, head=local_head).run()
+    dataset = workdir / f'tpl-{LABEL}'
+    head = state.data['github']['commit']
+    keys = Add(LABEL, template, workdir, 'someone').annexed_keys()
+    assert len(keys) == 4  # the images
+    assert _git(hub.repo(f'someone/tpl-{LABEL}'), 'rev-parse', 'main') == head
+    assert hub.show('someone/templateflow', INTAKE) == _toml(head).rstrip('\n')
+    url = state.data['gin']['url']
+    assert url == f'{gin_mod.GIN_URL}/ginuser/tpl-{LABEL}'
+    github_log = hub.show(f'someone/tpl-{LABEL}', 'git-annex:remote.log')
+    assert gin_mod.source_url(github_log) == url
+
+    # A reviewer clones from GitHub, and gets the data from GIN, anonymously
+    clone = tmp_path / 'clone'
+    _git(tmp_path, 'clone', '-q', f'https://github.com/someone/tpl-{LABEL}.git', str(clone))
+    _git(clone, 'annex', 'init', '-q', 'reviewer')
+    _git(clone, 'annex', 'get', '-q', '.')
+    for path in template.glob('*.nii.gz'):
+        assert (clone / path.name).read_bytes() == path.read_bytes()
+
+    # The work directory is lost: the run goes on from GitHub, and changes nothing
+    subprocess.run(['chmod', '-R', 'u+w', str(workdir)], check=True)  # annexed objects
+    shutil.rmtree(workdir)
+    state = _add(template, workdir, gin=gin, head=local_head).run()
+    assert state.data['github']['commit'] == head
+    assert _git(dataset, 'annex', 'find', '--in', 'here') != ''  # copied again, then annexed
+    assert len(hub.data['pulls']) == 1
+    assert gin.calls == ['user', f'create tpl-{LABEL}']

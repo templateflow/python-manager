@@ -56,8 +56,9 @@ files (``datalad save`` annexes them again).
 
 Adding a template
 -----------------
-Adding a template needs DataLad, the GitHub CLI (``gh``) and the TemplateFlow client:
-``pip install tfmanager[add]``. First check that everything is ready::
+Adding a template needs DataLad and git-annex, and the GitHub CLI (``gh``) logged in to
+GitHub (``gh auth login``): ``pip install tfmanager[add]``. First check that everything is
+ready::
 
     tfmgr doctor
 
@@ -67,14 +68,31 @@ token if one is given (``GIN_TOKEN``), and the free disk space. It changes nothi
 
     tfmgr add MyTemplate --path tpl-MyTemplate
 
-``tfmgr add`` asks for the metadata that template_description.json misses (with an SPDX
-license identifier), copies the template into a DataLad dataset without changing it
-(``--fix`` and ``--fix-unsafe`` apply ``tfmgr sanitize`` fixes to the copies), writes the
-generated files (as ``tfmgr generate all``), and checks it with ``tfmgr validate --mode strict --level content``: errors stop it before anything
-is uploaded. The data then go to GIN, the dataset to GitHub, and a pull request proposes
-the template to the Archive. Each step is recorded in a work directory (by default in
-the user's cache directory; ``--workdir`` sets another one), so a run that fails resumes
-where it stopped; ``--restart`` starts again.
+``tfmgr add`` runs the checks of ``tfmgr doctor`` first (``--skip-checks`` skips them),
+asks for the metadata that template_description.json misses (with an SPDX license
+identifier), copies the template into a DataLad dataset without changing it (``--fix`` and
+``--fix-unsafe`` apply ``tfmgr sanitize`` fixes to the copies), writes the generated files
+(as ``tfmgr generate all``), and checks it with
+``tfmgr validate --mode strict --level content``: errors stop it before anything is
+uploaded. The data then go to your repository on GIN, over SSH (a GIN token is needed once,
+to create that repository: ``--gin-token``, ``GIN_TOKEN``, or asked for), and tfmgr checks
+that GIN serves every annexed file to anyone. The dataset goes to your GitHub account over
+HTTPS, with the GitHub CLI's login (no token is asked for), and a pull request proposes the
+template to the Archive: its intake file, ``tpl-<ID>.toml``, names your GitHub account and
+the commit to review::
+
+    [github]
+    user = "<login>"
+    commit = "<the commit of the dataset that was pushed>"
+
+Each step is recorded with the dataset (``.git/tfmanager/state.json``), in a work
+directory (by default in the user's cache directory; ``--workdir`` sets another one), so a
+run that fails resumes where it stopped; answers are saved as soon as they are given, and
+``--restart`` forgets them. Run ``tfmgr add`` again after changing the template: the
+intake file gets the new commit, and the part of the pull request's description that
+tfmgr wrote (between ``<!-- tfmgr:begin -->`` and ``<!-- tfmgr:end -->``) is updated; the
+rest of the description is left alone. If the work directory is lost after the dataset
+reached GitHub, the next run clones it from there and goes on.
 
 Exit codes: 0 success; 1 a problem you can fix (the message says how); 2 wrong arguments;
 3 the environment (a missing tool or credential, the disk); 4 GitHub or GIN failed (run
