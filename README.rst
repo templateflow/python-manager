@@ -75,7 +75,8 @@ identifier), copies the template into a DataLad dataset without changing it (``-
 (as ``tfmgr generate all``), and checks it with
 ``tfmgr validate --mode strict --level content``: errors stop it before anything is
 uploaded. The data then go to your repository on GIN, over SSH (a GIN token is needed once,
-to create that repository: ``--gin-token``, ``GIN_TOKEN``, or asked for), and tfmgr checks
+to create that repository: ``--gin-token``, ``GIN_TOKEN``, or asked for), which the dataset
+records as its common data source ``gin-<login>`` (your GitHub login), and tfmgr checks
 that GIN serves every annexed file to anyone. The dataset goes to your GitHub account over
 HTTPS, with the GitHub CLI's login (no token is asked for), and a pull request proposes the
 template to the Archive: its intake file, ``tpl-<ID>.toml``, names your GitHub account and

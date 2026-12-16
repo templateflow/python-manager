@@ -37,7 +37,12 @@ Unreleased
   parent, whatever its name, creates it if there is none, and waits until it is ready
   (templateflow/python-manager#11).
 * ENH: After the upload, ``tfmgr add`` checks that GIN serves every annexed file to anyone
-  (one HTTP ``HEAD`` per file).
+  (one HTTP ``HEAD`` per file), asking again a few times before it stops.
+* FIX: ``tfmgr add`` records the contributor's GIN repository as the dataset's common data
+  source ``gin-<login>`` (their GitHub login), where it used ``gin-src``, the name of
+  TemplateFlow's GIN once the template is in the Archive. A run on a dataset that recorded
+  ``gin-src`` renames it (``git annex renameremote``), and pushes the new name to GIN and
+  GitHub.
 * ENH: ``tfmgr add`` keeps its progress with the dataset (``.git/tfmanager/state.json``),
   and takes over the state that tfmanager 26.0 kept in the work directory. When the work
   directory is lost but the dataset is on GitHub, the next run clones it from there and

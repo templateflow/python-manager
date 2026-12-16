@@ -13,8 +13,9 @@ cache directory), and each step is recorded with the dataset, in its
    run here, before anything is uploaded;
 3. ``save``: ``datalad save``;
 4. ``gin``: the data go to the contributor's repository on GIN (over SSH), which the
-   dataset records as its common data source; then every annexed file must be served
-   anonymously by GIN;
+   dataset records as its common data source ``gin-<login>`` (``<login>`` is the GitHub
+   login; ``gin-src`` is the name of TemplateFlow's GIN, once the template is in the
+   Archive); then every annexed file must be served anonymously by GIN;
 5. ``github``: the dataset goes to the contributor's GitHub account (over HTTPS, with the
    GitHub CLI's login);
 6. ``pull-request``: ``tpl-<ID>.toml``, with the GitHub account and the commit to review,
@@ -25,7 +26,9 @@ cache directory), and each step is recorded with the dataset, in its
 
 When the source folder changes, the steps run again from ``copy``. Answers to questions
 are saved as soon as they are given. When the work directory is gone but the dataset is
-on GitHub already, the dataset is cloned from GitHub and the run goes on.
+on GitHub already, the dataset is cloned from GitHub and the run goes on. A dataset that
+tfmanager 26.0 made, which named the contributor's GIN ``gin-src``, has it renamed to
+``gin-<login>``.
 """
 
 from __future__ import annotations
@@ -58,6 +61,8 @@ GENERATED = ('template_description.json', 'LICENSE', 'CHANGES')
 #: Files of the dataset that are never deleted when mirroring the source
 PROTECTED = ('.datalad', '.git', '.gitattributes', '.github', '.gitmodules')
 ANNEX_KEY = re.compile(r'^MD5E-s(?P<size>[0-9]+)--(?P<md5>[0-9a-f]{32})')
+#: Pauses (seconds) before GIN is asked again for the files it does not serve yet
+SERVE_WAIT = (3, 10, 30)
 #: Where tfmgr keeps its records, in the dataset
 STATE_DIR = Path('.git', 'tfmanager')
 #: Identifiers of templates (``Identifier`` in template_description.json)
@@ -522,7 +527,8 @@ class Add:
     github: forge.GitHub = field(default_factory=forge.GitHub)
     gin: gin_mod.Gin = field(default_factory=gin_mod.Gin)
     head: Callable | None = None
-    """How GIN is asked for a key (default: :func:`tfmanager.annex.fetch.head`)."""
+    """How GIN is asked for a key (default: :func:`tfmanager.annex.head`)."""
+    sleep: Callable[[float], None] = time.sleep
 
     def __post_init__(self):
         self.hashes = Hashes()
@@ -567,10 +573,12 @@ class Add:
         state = State.load(dataset)
         if legacy.data:
             self._adopt(state, legacy, fresh)
-        if not (state.data.get('gin') or {}).get('url'):
-            url = self.recorded_gin()
-            if url:
-                state.data['gin'] = {'url': url}
+        recorded = self.recorded_gin()
+        if recorded and recorded[0] == gin_mod.TEMPLATEFLOW_SOURCE:
+            self._rename_source(recorded[0])
+            state.reset_from('gin')  # GIN and GitHub get the new name
+        if recorded and not (state.data.get('gin') or {}).get('url'):
+            state.data['gin'] = {'url': recorded[1]}
         if restart:
             state.data.pop('answers', None)
             state.data.pop('done', None)
@@ -621,30 +629,42 @@ class Add:
 
         self.workdir.mkdir(parents=True, exist_ok=True)
         dl.clone(source=url, path=str(self.dataset), on_failure='stop')
-        source = self.recorded_gin()
-        if source and source.startswith(f'{gin_mod.GIN_URL}/') and source.endswith(self.name):
-            self._verify_source()
+        recorded = self.recorded_gin()
+        if recorded:
+            self._verify_source(recorded[0])
 
-    def _verify_source(self) -> None:
+    def _verify_source(self, name: str) -> None:
         """Accept the GIN source that the clone records, as git-annex asks before a push.
 
         Recent git-annex refuses to push a clone's git-annex branch until its special
         remotes are verified (``git annex verifyremote``): this one is the contributor's
         own GIN repository for this template.
         """
-        cmd = ['git', '-C', str(self.dataset), 'annex', 'verifyremote', gin_mod.SOURCE]
+        cmd = ['git', '-C', str(self.dataset), 'annex', 'verifyremote', name]
         proc = run_command(cmd, check=False)
         safe = re.search(r'--safe (\S+)', f'{proc.stdout}\n{proc.stderr}')
         if safe:  # older git-annex has no verifyremote, and needs none
             run_command([*cmd, '--safe', safe[1]])
 
-    def recorded_gin(self) -> str | None:
-        """The GIN repository the dataset records as its common data source."""
+    def _rename_source(self, old: str) -> None:
+        """Give the contributor's GIN, recorded as ``old``, its name ``gin-<login>``."""
+        new = gin_mod.source_name(self.gh_user)
+        run_command(['git', '-C', str(self.dataset), 'annex', 'renameremote', old, new])
+        config = ['git', '-C', str(self.dataset), 'config', '--get', f'remote.{old}.url']
+        if run_command(config, check=False).returncode == 0:  # the remote git-annex enabled
+            self._git('remote', 'rename', old, new)
+        self.echo(
+            f"The dataset named its GIN repository {old}, the name of TemplateFlow's GIN "
+            f'once the template is in the Archive: it is now {new}.'
+        )
+
+    def recorded_gin(self) -> tuple[str, str] | None:
+        """``(name, url)`` of the contributor's GIN, as the dataset records it."""
         try:
             text = run_git(self.dataset, 'show', 'git-annex:remote.log').decode()
         except CommandError:
             return None
-        return gin_mod.source_url(text)
+        return gin_mod.contributor_source(gin_mod.sources(text), self.gh_user, self.name)
 
     def _git(self, *args: str) -> str:
         return run_git(self.dataset, *args).decode().strip()
@@ -806,7 +826,7 @@ class Add:
                 action='configure',
                 dataset=str(self.dataset),
                 name='gin',
-                as_common_datasrc=gin_mod.SOURCE,
+                as_common_datasrc=gin_mod.source_name(self.gh_user),
                 on_failure='stop',
             )
         self.check_served(url)
@@ -815,6 +835,15 @@ class Add:
         """Every annexed file must be downloadable from GIN without an account."""
         keys = self.annexed_keys()
         missing = gin_mod.unserved(url, keys, self.head)
+        for pause in SERVE_WAIT:  # GIN may take a moment to serve what it just received
+            if not missing:
+                break
+            self.echo(
+                f'  GIN does not serve {len(missing)} of the {len(keys)} annexed files yet; '
+                'asking again.'
+            )
+            self.sleep(pause)
+            missing = gin_mod.unserved(url, missing, self.head)
         if missing and all(gin_mod.unreachable(r) for r in missing.values()):
             reason = next(iter(missing.values()))
             raise errors.RemoteError(f'GIN could not be asked for the data: {reason}')

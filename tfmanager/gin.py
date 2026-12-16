@@ -8,10 +8,22 @@ repository.
 'https://gin.g-node.org/jane/tpl-X'
 >>> ssh_url('jane', 'tpl-X')
 'git@gin.g-node.org:/jane/tpl-X.git'
->>> source_url('''
-... 1f2e uuid=1 name=gin-src type=git location=https://gin.g-node.org/jane/tpl-X timestamp=1s
+
+A dataset records the contributor's GIN as its common data source ``gin-<login>`` (their
+GitHub login): ``gin-src`` is TemplateFlow's GIN, once the template is in the Archive.
+tfmanager 26.0 named the contributor's ``gin-src``:
+
+>>> log = sources('''
+... 1f2e autoenable=true location=https://gin.g-node.org/jane/tpl-X name=gin-src type=git
 ... 3c4d name=other type=web timestamp=1s''')
-'https://gin.g-node.org/jane/tpl-X'
+>>> log
+{'gin-src': 'https://gin.g-node.org/jane/tpl-X'}
+>>> contributor_source(log, 'jane', 'tpl-X')
+('gin-src', 'https://gin.g-node.org/jane/tpl-X')
+>>> contributor_source({'gin-jane': 'https://gin.g-node.org/jane/tpl-X'}, 'jane', 'tpl-X')
+('gin-jane', 'https://gin.g-node.org/jane/tpl-X')
+>>> contributor_source({'gin-src': f'{GIN_URL}/templateflow/tpl-X'}, 'jane', 'tpl-X') is None
+True
 """
 
 from __future__ import annotations
@@ -27,8 +39,8 @@ from . import errors
 GIN_URL = 'https://gin.g-node.org'
 GIN_SSH = 'git@gin.g-node.org:'
 TOKENS = 'https://gin.g-node.org/user/settings/applications'
-#: The common data source that ``datalad siblings --as-common-datasrc`` records
-SOURCE = 'gin-src'
+#: The common data source of a template of the Archive: TemplateFlow's GIN
+TEMPLATEFLOW_SOURCE = 'gin-src'
 
 
 def https_url(user: str, name: str) -> str:
@@ -45,12 +57,34 @@ def split_url(url: str) -> tuple[str, str]:
     return user, name
 
 
-def source_url(remote_log: str) -> str | None:
-    """The location of the ``gin-src`` special remote, in a ``remote.log`` of git-annex."""
+def source_name(login: str) -> str:
+    """The name of a contributor's GIN as a dataset's common data source."""
+    return f'gin-{login}'
+
+
+def sources(remote_log: str) -> dict[str, str]:
+    """``{name: location}`` of the git remotes recorded in a ``remote.log`` of git-annex."""
+    found = {}
     for line in remote_log.splitlines():
         fields = dict(f.split('=', 1) for f in line.split()[1:] if '=' in f)
-        if fields.get('name') == SOURCE and fields.get('location', '').startswith('http'):
-            return fields['location']
+        location = fields.get('location', '')
+        if fields.get('type') == 'git' and location.startswith('http') and 'name' in fields:
+            found[fields['name']] = location
+    return found
+
+
+def contributor_source(
+    recorded: dict[str, str], login: str, template: str
+) -> tuple[str, str] | None:
+    """``(name, location)`` of the contributor's GIN repository of ``template``, if recorded.
+
+    ``gin-<login>``, or a ``gin-src`` that tfmanager 26.0 recorded (not TemplateFlow's).
+    """
+    for name in (source_name(login), TEMPLATEFLOW_SOURCE):
+        url = recorded.get(name, '')
+        if url.startswith(f'{GIN_URL}/') and url.rstrip('/').endswith(f'/{template}'):
+            if not url.startswith(f'{GIN_URL}/templateflow/'):
+                return name, url
     return None
 
 
@@ -122,10 +156,10 @@ def unserved(url: str, keys: Iterable[str], head: Callable | None = None) -> dic
     """``{key: reason}`` of the annex keys the GIN repository at ``url`` does not serve.
 
     Each key is asked for anonymously, with one HTTP ``HEAD``
-    (:func:`tfmanager.annex.fetch.head`).
+    (:func:`tfmanager.annex.head`).
     """
-    from .annex.fetch import head as _head
-    from .annex.remote import gin_object_url
+    from .annex import gin_object_url
+    from .annex import head as _head
 
     head = head or _head
     missing = {}

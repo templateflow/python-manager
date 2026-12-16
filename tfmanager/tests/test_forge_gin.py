@@ -8,6 +8,7 @@ import subprocess
 import pytest
 
 from tfmanager import errors, forge
+from tfmanager import gin as gin_mod
 from tfmanager.gin import Gin
 from tfmanager.io import CommandError
 
@@ -127,3 +128,24 @@ def test_gin_repository_that_exists_is_fine():
 def test_gin_token_is_needed_to_create():
     with pytest.raises(errors.EnvironmentProblem, match='GIN token'):
         Gin(http=http({})).create('tpl-X', '')
+
+
+def test_contributor_source_in_remote_log():
+    url = 'https://gin.g-node.org/jdoe/tpl-X'
+    log = (
+        f'1a autoenable=true location={url} name=gin-jane type=git timestamp=1s\n'
+        '2b location=https://gin.g-node.org/templateflow/tpl-X name=gin-src type=git\n'
+        '3c location=/data/elsewhere name=local type=git\n'
+        '4d name=web type=web\n'
+    )
+    recorded = gin_mod.sources(log)
+    assert recorded == {'gin-jane': url, 'gin-src': 'https://gin.g-node.org/templateflow/tpl-X'}
+    # GIN's login may differ from GitHub's: the name is the GitHub login's
+    assert gin_mod.contributor_source(recorded, 'jane', 'tpl-X') == ('gin-jane', url)
+    # TemplateFlow's GIN is never the contributor's; nor another template's repository
+    assert gin_mod.contributor_source(recorded, 'john', 'tpl-X') is None
+    assert gin_mod.contributor_source({'gin-src': url}, 'jane', 'tpl-Y') is None
+    # tfmanager 26.0 named the contributor's gin-src; gin-<login> comes first
+    assert gin_mod.contributor_source({'gin-src': url}, 'jane', 'tpl-X') == ('gin-src', url)
+    both = {'gin-src': url, 'gin-jane': f'{url}/'}
+    assert gin_mod.contributor_source(both, 'jane', 'tpl-X') == ('gin-jane', f'{url}/')

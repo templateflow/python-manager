@@ -392,6 +392,7 @@ def _add(template, workdir, gin=None, fix=None, sleep=None, head=None, echo=None
         github=forge.GitHub(sleep=sleep or (lambda seconds: None)),
         gin=gin or FakeGin(),
         head=head or (lambda url, key: True),
+        sleep=lambda seconds: None,
     )
 
 
@@ -705,18 +706,22 @@ def test_archive_name_is_a_warning(template, tmp_path, datalad, hub):
 def test_gin_must_serve_every_key(template, tmp_path, datalad, hub, monkeypatch):
     keys = ['MD5E-s1--0cc175b9c0f1b6a831c399e269772661.nii.gz']
     monkeypatch.setattr(Add, 'annexed_keys', lambda self: keys)
-    from tfmanager.annex.fetch import Presence
+    from tfmanager.annex import Presence
 
     absent = Presence('url', False, 'HTTP 500 from gin.g-node.org')
+    asked = []
     with pytest.raises(AddError, match='GIN does not serve 1 of the 1') as caught:
-        _add(template, tmp_path / 'work', head=lambda url, key: absent).run()
+        _add(template, tmp_path / 'work', head=lambda url, key: asked.append(url) or absent).run()
     assert 'is public' in caught.value.fix
+    assert len(asked) == 1 + len(add_mod.SERVE_WAIT)  # GIN is asked again before the stop
     unreachable = Presence('url', False, 'gin.g-node.org: timed out')
     with pytest.raises(errors.RemoteError):
         _add(template, tmp_path / 'work', head=lambda url, key: unreachable).run()
-    asked = []
-    _add(template, tmp_path / 'work', head=lambda url, key: asked.append(url) or True).run()
-    assert asked == [
+    asked, answers, lines = [], [absent, True], []
+    head = lambda url, key: asked.append(url) or answers.pop(0)  # noqa: E731
+    assert _add(template, tmp_path / 'work', head=head, echo=lines.append).run().done('gin')
+    assert '  GIN does not serve 1 of the 1 annexed files yet; asking again.' in lines
+    assert asked == 2 * [
         f'https://gin.g-node.org/ginuser/tpl-{LABEL}/annex/objects/'
         f'{gin_mod_object_dirs(keys[0])}/{keys[0]}/{keys[0]}'
     ]
@@ -870,17 +875,25 @@ def gin_server(tmp_path, monkeypatch, hub):
 
 
 def local_head(url, key):
-    """``tfmanager.annex.fetch.head`` refuses loopback addresses: the same, for tests."""
+    """``tfmanager.annex.head`` refuses loopback addresses: the same, for tests."""
     import urllib.error
     import urllib.request
 
-    from tfmanager.annex.fetch import Presence
+    from tfmanager.annex import Presence
 
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method='HEAD')) as response:
             return Presence(url, response.status == 200)
     except urllib.error.HTTPError as exc:
         return Presence(url, False, f'HTTP {exc.code} from 127.0.0.1')
+
+
+def _name_gin_as_tfmanager_26_0(dataset):
+    """Name the contributor's GIN ``gin-src``, as tfmanager 26.0 did, on GitHub too."""
+    _git(dataset, 'annex', 'renameremote', 'gin-someone', 'gin-src')
+    if 'gin-someone' in _git(dataset, 'remote').split():
+        _git(dataset, 'remote', 'rename', 'gin-someone', 'gin-src')
+    _git(dataset, 'push', '-q', 'github', 'git-annex')
 
 
 @pytest.mark.annex
@@ -903,8 +916,8 @@ def test_add_with_git_annex(template, tmp_path, hub, gin_server):
     assert hub.show('someone/templateflow', INTAKE) == _toml(head).rstrip('\n')
     url = state.data['gin']['url']
     assert url == f'{gin_mod.GIN_URL}/ginuser/tpl-{LABEL}'
-    github_log = hub.show(f'someone/tpl-{LABEL}', 'git-annex:remote.log')
-    assert gin_mod.source_url(github_log) == url
+    recorded = {'gin-someone': url}  # the contributor's GIN, named after their GitHub login
+    assert gin_mod.sources(hub.show(f'someone/tpl-{LABEL}', 'git-annex:remote.log')) == recorded
 
     # A reviewer clones from GitHub, and gets the data from GIN, anonymously
     clone = tmp_path / 'clone'
@@ -914,11 +927,26 @@ def test_add_with_git_annex(template, tmp_path, hub, gin_server):
     for path in template.glob('*.nii.gz'):
         assert (clone / path.name).read_bytes() == path.read_bytes()
 
-    # The work directory is lost: the run goes on from GitHub, and changes nothing
+    # tfmanager 26.0 named it gin-src, the name of TemplateFlow's GIN: a run renames it
+    _name_gin_as_tfmanager_26_0(dataset)
+    lines = []
+    state = _add(template, workdir, gin=gin, head=local_head, echo=lines.append).run()
+    assert any('it is now gin-someone' in line for line in lines)
+    assert state.data['github']['commit'] == head
+    assert gin_mod.sources(hub.show(f'someone/tpl-{LABEL}', 'git-annex:remote.log')) == recorded
+    assert 'gin-src' not in _git(dataset, 'remote').split()
+
+    # The work directory is lost: the run goes on from GitHub, and changes nothing (but the
+    # name of the contributor's GIN, which the clone records as gin-src)
+    _name_gin_as_tfmanager_26_0(dataset)
     subprocess.run(['chmod', '-R', 'u+w', str(workdir)], check=True)  # annexed objects
     shutil.rmtree(workdir)
-    state = _add(template, workdir, gin=gin, head=local_head).run()
+    lines = []
+    state = _add(template, workdir, gin=gin, head=local_head, echo=lines.append).run()
+    assert any('it is now gin-someone' in line for line in lines)
     assert state.data['github']['commit'] == head
     assert _git(dataset, 'annex', 'find', '--in', 'here') != ''  # copied again, then annexed
+    assert gin_mod.sources(hub.show(f'someone/tpl-{LABEL}', 'git-annex:remote.log')) == recorded
+    assert 'gin-src' not in _git(dataset, 'remote').split()
     assert len(hub.data['pulls']) == 1
     assert gin.calls == ['user', f'create tpl-{LABEL}']
