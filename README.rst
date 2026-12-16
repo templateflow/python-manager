@@ -87,14 +87,20 @@ the commit to review::
     commit = "<the commit of the dataset that was pushed>"
 
 Each step is recorded with the dataset (``.git/tfmanager/state.json``), in a work
-directory (by default in the user's cache directory; ``--workdir`` sets another one), so a
-run that fails resumes where it stopped; answers are saved as soon as they are given, and
-``--restart`` forgets them. Run ``tfmgr add`` again after changing the template: the
-intake file gets the new commit, and the part of the pull request's description that
-tfmgr wrote (between ``<!-- tfmgr:begin -->`` and ``<!-- tfmgr:end -->``) is updated; the
-rest of the description is left alone (a description that tfmanager 26.0 wrote, with no
-such markers, is replaced while its opening lines are as tfmanager 26.0 wrote them). If the work directory is lost after the dataset
-reached GitHub, the next run clones it from there and goes on.
+directory, so a run that fails resumes where it stopped. The work directory is in the user's
+cache directory unless ``--workdir`` gives another one; systems may clear caches (macOS and
+HPC clusters do), so on those give a ``--workdir`` of your own, the same one on every run::
+
+    tfmgr add MyTemplate --path tpl-MyTemplate --workdir ~/tfmgr-work
+
+Answers are saved as soon as they are given, and ``--restart`` forgets them. Run
+``tfmgr add`` again after changing the template: the intake file gets the new commit, and
+the part of the pull request's description that tfmgr wrote (between
+``<!-- tfmgr:begin -->`` and ``<!-- tfmgr:end -->``) is updated; the rest of the
+description is left alone (a description that tfmanager 26.0 wrote, with no such markers,
+is replaced while its opening lines are as tfmanager 26.0 wrote them). If the work
+directory is lost after the dataset reached GitHub, the next run clones it from there and
+goes on.
 
 Exit codes: 0 success; 1 a problem you can fix (the message says how); 2 wrong arguments;
 3 the environment (a missing tool or credential, the disk); 4 GitHub or GIN failed (run

@@ -588,7 +588,11 @@ class Add:
             if found is not None:
                 self.echo(
                     f'No dataset in {dataset}, but an earlier run published it at '
-                    f'{forge.GITHUB}/{published}: cloning it, to go on from there.'
+                    f'{forge.GITHUB}/{published}: cloning it, to go on from there. If an '
+                    'earlier run had another work directory, run tfmgr add with that '
+                    '--workdir to go on from its records. Without --workdir, tfmgr add works '
+                    'in your cache directory, which the system may clear: give the same '
+                    '--workdir on every run to keep the work elsewhere.'
                 )
                 self._clone(forge.repo_url(published))
             else:

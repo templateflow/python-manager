@@ -80,7 +80,8 @@ def doctor(workdir, gin_token, fmt):
     '--workdir',
     type=click.Path(file_okay=False),
     help='Where the dataset is prepared, and progress recorded '
-    "(default: tfmanager's cache directory). Run again to resume.",
+    "(default: tfmanager's cache directory, which the system may clear). Give the same one "
+    'on every run: a run resumes the work it finds there.',
 )
 @click.option(
     '--fix',

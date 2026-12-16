@@ -49,8 +49,9 @@ Unreleased
 * ENH: ``tfmgr add`` keeps its progress with the dataset (``.git/tfmanager/state.json``),
   and takes over the state that tfmanager 26.0 kept in the work directory. When the work
   directory is lost but the dataset is on GitHub, the next run clones it from there and
-  goes on, where it created a new dataset whose history GitHub refused. Answers are saved
-  as soon as each is given.
+  goes on, where it created a new dataset whose history GitHub refused, and says how
+  ``--workdir`` keeps the work out of the cache directory, which the system may clear.
+  Answers are saved as soon as each is given.
 * ENH: ``tfmgr add`` checks the template identifier offline (letters and digits); a
   template of that name in the Archive is a warning, on the first run only. The TemplateFlow
   client is no longer needed, and ``tfmanager[add]`` no longer installs it.

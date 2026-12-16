@@ -683,7 +683,8 @@ def test_lost_work_directory_goes_on_from_github(template, tmp_path, datalad, hu
     state = _add(template, workdir, echo=lines.append).run()
     assert datalad.names()[0] == 'clone'
     assert 'create' not in datalad.names()
-    assert any('cloning it, to go on from there' in line for line in lines)
+    (lost,) = [line for line in lines if 'cloning it, to go on from there' in line]
+    assert 'run tfmgr add with that --workdir' in lost
     assert state.data['github']['commit'] == first  # same content: no new commit
     assert hub.calls('POST /user/repos') == 1
     assert len(hub.data['pulls']) == 1
