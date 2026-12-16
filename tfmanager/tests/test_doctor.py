@@ -215,6 +215,22 @@ def test_gin_ssh(run, tmp_path, answer, code, text):
     assert doc.exit_code(findings) == code
 
 
+@pytest.mark.parametrize('changed', [False, True])
+def test_gin_host_key(run, tmp_path, changed):
+    """tfmgr doctor accepts no host key: it says how to check GIN's, and trust it."""
+    error = 'No ED25519 host key is known for gin.g-node.org.\nHost key verification failed.'
+    if changed:
+        error = f'@@@ WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! @@@\n{error}'
+    run.table[SSH] = (255, '', error)
+    finding = by_check(doctor(run, tmp_path).checks())['gin-ssh']
+    assert (finding.status, finding.code) == ('error', errors.ENVIRONMENT)
+    assert finding.fix.endswith(doc.TRUST_GIN)
+    assert '-o HostKeyAlgorithms=ecdsa-sha2-nistp256 -T git@gin.g-node.org' in finding.fix
+    assert doc.GIN_CLIENT_CONFIG in finding.fix and 'ssh-keygen -lf' in finding.fix
+    assert ('ssh-keygen -R gin.g-node.org' in finding.fix) is changed
+    assert 'accept-new' not in ' '.join(next(c for c in run.calls if c[0] == 'ssh'))
+
+
 def test_worst_finding_wins(run, tmp_path):
     """A problem of the environment comes before one of a remote service."""
     unreachable = 'ssh: connect to host gin.g-node.org port 22: Network is unreachable'

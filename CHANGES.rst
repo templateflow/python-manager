@@ -10,7 +10,8 @@ Unreleased
   the git identity, SSH access to GIN, the GIN token (``--gin-token`` or ``GIN_TOKEN``, if
   given) and the free disk space. Output as text or JSON (``--format json``); the exit code
   is that of the worst finding (3 for the environment, 4 when GitHub or GIN could not be
-  reached).
+  reached). It accepts no SSH host key: when GIN's is unknown or changed, it gives the steps
+  to check it against the key that GIN's own client trusts.
 * ENH: Exit codes say what went wrong: 1 a problem the user can fix, 2 usage, 3 the
   environment (a tool, a credential, the disk), 4 a remote service (worth retrying), 70 an
   internal error. An internal error prints a short message and the path of a log file with
@@ -19,6 +20,43 @@ Unreleased
   (3 for refused credentials, 4 for network failures). ``tfmgr validate``, ``generate`` and
   ``migrate`` keep their codes; ``tfmgr validate`` logs its internal errors (still exit code
   2).
+* FIX: ``tfmgr add`` pushes to GitHub over HTTPS with the GitHub CLI's login (as git's
+  credential helper, ``gh auth git-credential``), and asks for no GitHub token
+  (templateflow/python-manager#7): the account is the one ``gh`` is logged in to
+  (``--gh-user`` and ``--gh-token`` are hidden and deprecated). Data go to GIN over SSH,
+  which is checked before any work; a GIN token is asked for only when the GIN repository
+  has to be created.
+* ENH: ``tfmgr add`` runs the checks of ``tfmgr doctor`` before any work (``--skip-checks``
+  skips them).
+* ENH: The intake file of ``tfmgr add`` names the commit to review: ``commit = "<sha>"``
+  under ``[github]``, the commit of the dataset pushed to GitHub. Every run updates it on
+  the pull request's branch, and refreshes the block of the pull request's description
+  between ``<!-- tfmgr:begin -->`` and ``<!-- tfmgr:end -->``, leaving the rest of the
+  description alone. A description that tfmanager 26.0 wrote (no markers) is replaced by
+  the block while it still opens as tfmanager 26.0 wrote it; the block is appended to one
+  that was edited there. The open pull request is the one from the contributor's account and
+  branch (not any branch of that name); a merged one is left alone.
+* FIX: ``tfmgr add`` finds the contributor's fork of templateflow/templateflow by its
+  parent, whatever its name, creates it if there is none, and waits until it is ready
+  (templateflow/python-manager#11).
+* ENH: After the upload, ``tfmgr add`` checks that GIN serves every annexed file to anyone
+  (one HTTP ``HEAD`` per file), asking again a few times before it stops.
+* FIX: ``tfmgr add`` records the contributor's GIN repository as the dataset's common data
+  source ``gin-<login>`` (their GitHub login), where it used ``gin-src``, the name of
+  TemplateFlow's GIN once the template is in the Archive. A run on a dataset that recorded
+  ``gin-src`` renames it (``git annex renameremote``), and pushes the new name to GIN and
+  GitHub.
+* ENH: ``tfmgr add`` keeps its progress with the dataset (``.git/tfmanager/state.json``),
+  and takes over the state that tfmanager 26.0 kept in the work directory. When the work
+  directory is lost but the dataset is on GitHub, the next run clones it from there and
+  goes on, where it created a new dataset whose history GitHub refused, and says how
+  ``--workdir`` keeps the work out of the cache directory, which the system may clear.
+  Answers are saved as soon as each is given.
+* ENH: ``tfmgr add`` checks the template identifier offline (letters and digits); a
+  template of that name in the Archive is a warning, on the first run only. The TemplateFlow
+  client is no longer needed, and ``tfmanager[add]`` no longer installs it.
+* ENH: ``tfmgr add`` keeps the checksums of the source files between runs while their size,
+  inode and times are unchanged, instead of reading every file on every run.
 
 26.0.1 (December 16, 2026)
 ==========================

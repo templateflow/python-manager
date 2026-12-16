@@ -1,7 +1,6 @@
 """CLI."""
 
 import json
-import os
 from os import cpu_count, getcwd
 from pathlib import Path
 
@@ -11,13 +10,13 @@ from . import errors
 
 
 def validate_name(ctx, param, value):
-    """Check whether this template already exists in the Archive."""
-    from templateflow.api import templates
+    """Check that the identifier follows the naming rules (offline)."""
+    from .add import check_identifier
 
-    value = value[4:] if value.startswith('tpl-') else value
-    if value in templates():
-        raise click.BadParameter(f'A template with name {value} already exists in the Archive.')
-    return value
+    try:
+        return check_identifier(value)
+    except errors.UsageError as exc:
+        raise click.BadParameter(str(exc)) from exc
 
 
 @click.group(cls=errors.Group)
@@ -70,20 +69,10 @@ def doctor(workdir, gin_token, fmt):
 @cli.command()
 @click.argument('template_id', callback=validate_name)
 @click.option(
-    '--gh-user',
-    envvar='GITHUB_USER',
-)
-@click.password_option(
-    '--gh-token',
-    prompt='GitHub personal authentication token',
-    confirmation_prompt=False,
-    envvar='GITHUB_TOKEN',
-)
-@click.password_option(
     '--gin-token',
-    prompt='GIN access token (https://gin.g-node.org/user/settings/applications)',
-    confirmation_prompt=False,
     envvar='GIN_TOKEN',
+    help='GIN access token (https://gin.g-node.org/user/settings/applications), needed '
+    'only to create the GIN repository; asked for when needed (default: $GIN_TOKEN).',
 )
 @click.option('--path', type=click.Path(exists=True, file_okay=False))
 @click.option('-j', '--nprocs', type=click.IntRange(min=1), default=cpu_count())
@@ -91,7 +80,8 @@ def doctor(workdir, gin_token, fmt):
     '--workdir',
     type=click.Path(file_okay=False),
     help='Where the dataset is prepared, and progress recorded '
-    "(default: tfmanager's cache directory). Run again to resume.",
+    "(default: tfmanager's cache directory, which the system may clear). Give the same one "
+    'on every run: a run resumes the work it finds there.',
 )
 @click.option(
     '--fix',
@@ -106,56 +96,80 @@ def doctor(workdir, gin_token, fmt):
     flag_value='unsafe',
     help='Apply all the fixes of `tfmgr sanitize` (rescaling, rounding) to the copies.',
 )
-@click.option('--restart', is_flag=True, help='Forget earlier progress and start again.')
-def add(template_id, gh_user, gh_token, gin_token, path, nprocs, workdir, fix, restart):
+@click.option('--restart', is_flag=True, help='Forget earlier answers and progress.')
+@click.option('--skip-checks', is_flag=True, help='Do not run the checks of `tfmgr doctor` first.')
+@click.option(
+    '--gh-user',
+    envvar='GITHUB_USER',
+    hidden=True,
+    help='Deprecated: the GitHub account is the one gh is logged in to.',
+)
+@click.option(
+    '--gh-token',
+    envvar='GITHUB_TOKEN',
+    hidden=True,
+    help='A GitHub token for gh, instead of its login (as GH_TOKEN).',
+)
+def add(
+    template_id, gin_token, path, nprocs, workdir, fix, restart, skip_checks, gh_user, gh_token
+):
     """Add a new template.
 
     The template is copied into a DataLad dataset and checked against the TemplateFlow
-    rules; its data are uploaded to GIN (https://gin.g-node.org), the dataset is
-    published on GitHub, and a pull request proposes it to the TemplateFlow Archive.
-    Each step is recorded, so a run that fails resumes where it stopped.
+    rules; its data are uploaded to GIN (https://gin.g-node.org) over SSH, the dataset is
+    published on GitHub with the GitHub CLI's login (`gh auth login`), and a pull request
+    proposes it to the TemplateFlow Archive. The checks of `tfmgr doctor` run first.
+    Each step is recorded with the dataset, so a run that fails resumes where it stopped;
+    later runs update the pull request.
     """
-    from .add import Add, State, default_workdir, prepare_metadata
-
-    if not gh_user or not gh_token:
-        raise click.BadParameter('Insufficient secrets to login into GitHub')
-    if not gin_token:
-        raise click.BadParameter('A GIN access token is needed to upload the data')
+    from .add import Add, default_workdir, preflight, prepare_metadata, source_size
+    from .forge import GitHub
+    from .gin import Gin
 
     source = Path(path or f'tpl-{template_id}').absolute()
     if not source.is_dir():
         raise click.UsageError(f'<{source}> does not exist.')
     workdir = Path(workdir).absolute() if workdir else default_workdir(template_id)
-    state = State.load(workdir)
-    if restart:
-        state.data.pop('answers', None)
-        state.reset_from('copy')
-    answers = state.data.setdefault('answers', {})
+    gh_env = {'GH_TOKEN': gh_token} if gh_token else None
+    github = GitHub(env=gh_env)
+    if skip_checks:
+        login = github.login()
+    else:
+        fresh = not (workdir / f'tpl-{template_id}' / '.git').is_dir()
+        need = int(source_size(source) * 1.1) + (64 << 20) if fresh else 0
+        login = preflight(workdir, need, gin_token, gh_env, click.echo)
+    if gh_user and gh_user.lower() != login.lower():
+        raise errors.UsageError(
+            f'gh is logged in to GitHub as {login}, but --gh-user (or GITHUB_USER) says '
+            f'{gh_user}.',
+            f'Log gh in as {gh_user} (`gh auth switch` or `gh auth login`), or unset GITHUB_USER.',
+        )
+
+    job = Add(
+        template_id=template_id,
+        source=source,
+        workdir=workdir,
+        gh_user=login,
+        nprocs=nprocs,
+        fix=fix,
+        echo=click.echo,
+        github=github,
+        gin=Gin(token=gin_token),
+    )
+    click.echo(f'Work directory: {workdir}')
+    state = job.prepare(restart=restart)
 
     def ask(key, question):
         return click.prompt(question, type=str)
 
-    os.environ['DATALAD_CREDENTIAL_GITHUB_TOKEN'] = gh_token
-    os.environ['DATALAD_CREDENTIAL_GIN_TOKEN'] = gin_token
-    try:
-        metadata, license_text = prepare_metadata(source, template_id, ask, answers)
-        state.save()
-        click.echo(f'Work directory: {workdir}')
-        state = Add(
-            template_id=template_id,
-            source=source,
-            workdir=workdir,
-            metadata=metadata,
-            license_text=license_text,
-            gh_user=gh_user,
-            gh_token=gh_token,
-            nprocs=nprocs,
-            fix=fix,
-            echo=click.echo,
-        ).run()
-    finally:
-        os.environ.pop('DATALAD_CREDENTIAL_GITHUB_TOKEN', None)
-        os.environ.pop('DATALAD_CREDENTIAL_GIN_TOKEN', None)
+    job.metadata, job.license_text = prepare_metadata(source, template_id, ask, state.answers())
+    if not (state.data.get('gin') or {}).get('url') and not gin_token:
+        job.gin.token = click.prompt(
+            'GIN access token, to create the GIN repository '
+            '(https://gin.g-node.org/user/settings/applications)',
+            hide_input=True,
+        )
+    state = job.run(state)
     click.echo(f'Done: {state.data.get("pull_request", "")}')
 
 
