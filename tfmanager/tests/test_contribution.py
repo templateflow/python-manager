@@ -199,9 +199,11 @@ class FakeGin:
         return Presence(url, False, 'HTTP 500 from gin.g-node.org')
 
 
+# The fork's git-annex branch: TemplateFlow's GIN is gin-src, the contributor's is
+# gin-<login> (sources count by location, whatever their name)
 REMOTE_LOG = (
-    f'f333 autoenable=true location={SOURCE} name=gin-src type=git timestamp=1711458903s\n'
-    f'f334 autoenable=true location={OWN} name=gin type=git timestamp=1711458903s\n'
+    f'f333 autoenable=true location={SOURCE} name=gin-someone type=git timestamp=1711458903s\n'
+    f'f334 autoenable=true location={OWN} name=gin-src type=git timestamp=1711458903s\n'
 )
 
 
@@ -239,6 +241,23 @@ def test_reachability(repo, git):
         f'Not served: gin.g-node.org/templateflow/{T}: HTTP 500 from gin.g-node.org; '
         f'gin.g-node.org/someone/{T}: HTTP 500 from gin.g-node.org.'
     )
+
+    # A source under any name; TemplateFlow's GIN under any name or spelling is not one
+    other = f'https://gin.g-node.org/other/{T}'
+    write_branch(
+        repo,
+        {
+            'remote.log': (
+                f'a1 location={other}.git name=mirror type=git timestamp=1s\n'
+                f'a2 location={OWN.replace("templateflow", "TemplateFlow")}/ name=x type=git '
+                'timestamp=1s\n'
+            )
+        },
+    )
+    gin = FakeGin({other: {key}})
+    result = check(changes, reach=gin)
+    assert result.annexed[0].on_source == other
+    assert gin.asked == [gin_object_url(OWN, key), gin_object_url(other, key)]
 
     # The fork's git-annex branch, fetched under another name
     write_branch(repo, {'remote.log': ''})

@@ -318,7 +318,8 @@ def _check_reach(
 ) -> None:
     """TF906: the content of new keys is served by TemplateFlow's GIN or a source GIN."""
     own = f'{TEMPLATEFLOW_GIN}/{changes.head.name}'
-    sources = [s for s in dict.fromkeys(sources) if s != own]
+    # Any GIN repository of remote.log but TemplateFlow's, whatever the remote's name
+    sources = [s for s in dict.fromkeys(sources) if s.lower() != own.lower()]
     answers: dict[tuple[str, str], object] = {}
 
     def ask(repo: str, key: str) -> object:

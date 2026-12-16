@@ -537,4 +537,4 @@ TF906:
   severity: error
   legacy: error
   summary: The content of an annexed file is served neither by TemplateFlow's GIN repository of the template nor by a GIN repository that the contribution's `git-annex` branch records.
-  fix: "Upload it to your public GIN repository (`datalad push --to gin`), record that repository as a source of data (`datalad siblings configure -s gin --as-common-datasrc gin-src`), and push the `git-annex` branch to your fork with the pull request."
+  fix: "Upload it to your public GIN repository (`datalad push --to gin`), record that repository as a source of data (`datalad siblings configure -s gin --as-common-datasrc gin-<your GitHub login>`), and push the `git-annex` branch to your fork with the pull request."
