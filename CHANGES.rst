@@ -1,3 +1,12 @@
+Unreleased
+==========
+
+* ENH: New ``tfmanager.annex``, moved from templateflow/intake-previews: it reads where
+  annexed content lives from a git-annex branch, with a hardened git and without git-annex
+  (GIN repositories, registered URLs); checks with one ``HEAD`` request that a URL serves a
+  key (``head``); and downloads a key's content (``download``), over HTTPS to public hosts
+  only, verified against the key's size and checksum. It needs the standard library only.
+
 26.0.1 (December 16, 2026)
 ==========================
 First release on PyPI: ``pip install tfmanager``.
