@@ -7,6 +7,8 @@ from pathlib import Path
 
 import click
 
+from . import errors
+
 
 def validate_name(ctx, param, value):
     """Check whether this template already exists in the Archive."""
@@ -18,11 +20,51 @@ def validate_name(ctx, param, value):
     return value
 
 
-@click.group()
+@click.group(cls=errors.Group)
 @click.version_option(message='TF Archive manager %(version)s')
 def cli():
-    """The TemplateFlow Archive manager assists you in adding and updating templates."""
+    """The TemplateFlow Archive manager assists you in adding and updating templates.
+
+    Exit codes: 0 success; 1 a problem you can fix (the message says how); 2 wrong
+    arguments; 3 the environment (a missing tool or credential, the disk); 4 GitHub or GIN
+    failed (run again later); 70 an internal error, whose details go to a log file.
+    `tfmgr validate`, `generate` and `migrate` keep their own codes (see their help).
+    """
     pass
+
+
+@cli.command()
+@click.option(
+    '--workdir',
+    type=click.Path(file_okay=False),
+    help="Where tfmgr add will work, for the disk space check (default: tfmanager's cache "
+    'directory, or the current directory).',
+)
+@click.option(
+    '--gin-token', envvar='GIN_TOKEN', help='Also check this GIN token (default: $GIN_TOKEN).'
+)
+@click.option(
+    '--format', 'fmt', type=click.Choice(('human', 'json')), default='human', show_default=True
+)
+def doctor(workdir, gin_token, fmt):
+    """Check what `tfmgr add` needs: git, git-annex, gh and its login to GitHub, your git
+    identity, SSH access to GIN, the GIN token (if given) and the free disk space.
+
+    Changes nothing. Exits with 0 when tfmgr add can go on (warnings included), 3 when the
+    environment needs fixing, and 4 when GitHub or GIN could not be reached.
+    """
+    from .doctor import Doctor, exit_code, render
+
+    if workdir is None:
+        try:
+            from platformdirs import user_cache_dir
+        except ImportError:
+            workdir = getcwd()
+        else:
+            workdir = user_cache_dir('tfmanager')
+    findings = Doctor(workdir=Path(workdir), gin_token=gin_token).checks()
+    click.echo(render(findings, fmt))
+    raise SystemExit(exit_code(findings))
 
 
 @cli.command()
@@ -73,7 +115,7 @@ def add(template_id, gh_user, gh_token, gin_token, path, nprocs, workdir, fix, r
     published on GitHub, and a pull request proposes it to the TemplateFlow Archive.
     Each step is recorded, so a run that fails resumes where it stopped.
     """
-    from .add import Add, AddError, State, default_workdir, prepare_metadata
+    from .add import Add, State, default_workdir, prepare_metadata
 
     if not gh_user or not gh_token:
         raise click.BadParameter('Insufficient secrets to login into GitHub')
@@ -111,9 +153,6 @@ def add(template_id, gh_user, gh_token, gin_token, path, nprocs, workdir, fix, r
             fix=fix,
             echo=click.echo,
         ).run()
-    except AddError as exc:
-        click.echo(str(exc), err=True)
-        raise SystemExit(1) from exc
     finally:
         os.environ.pop('DATALAD_CREDENTIAL_GITHUB_TOKEN', None)
         os.environ.pop('DATALAD_CREDENTIAL_GIN_TOKEN', None)
@@ -170,7 +209,7 @@ def validate(paths, mode, level, fmt, archive, show_info, trusted, output):
     except NoTemplateError as exc:
         raise click.UsageError(str(exc)) from exc
     except Exception as exc:  # an internal error must not read as "errors found"
-        click.echo(f'tfmgr validate failed: {exc!r}', err=True)
+        errors.report_internal(exc, what='tfmgr validate')
         raise SystemExit(2) from exc
     text = render(issues, fmt=fmt, meta=meta, show_info=show_info)
     if output:

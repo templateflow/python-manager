@@ -16,11 +16,21 @@ def run_command(
     env: Mapping[str, str] | None = None,
     cwd: str | os.PathLike | None = None,
     check: bool = True,
+    timeout: float | None = None,
 ) -> subprocess.CompletedProcess:
-    """Run ``cmd`` (no shell); raise :class:`CommandError` with its output if it fails."""
+    """Run ``cmd`` (no shell); raise :class:`CommandError` with its output if it fails.
+
+    ``timeout`` (seconds) raises :class:`subprocess.TimeoutExpired` when exceeded.
+    """
     full_env = {**os.environ, **env} if env else None
     proc = subprocess.run(  # noqa: S603
-        list(cmd), capture_output=True, text=True, env=full_env, cwd=cwd, check=False
+        list(cmd),
+        capture_output=True,
+        text=True,
+        env=full_env,
+        cwd=cwd,
+        check=False,
+        timeout=timeout,
     )
     if check and proc.returncode != 0:
         output = (proc.stderr or proc.stdout or '').strip()

@@ -57,7 +57,13 @@ files (``datalad save`` annexes them again).
 Adding a template
 -----------------
 Adding a template needs DataLad, the GitHub CLI (``gh``) and the TemplateFlow client:
-``pip install tfmanager[add]``::
+``pip install tfmanager[add]``. First check that everything is ready::
+
+    tfmgr doctor
+
+``tfmgr doctor`` checks git and git-annex, the GitHub CLI and its login (``gh auth
+login``), your git identity, SSH access to GIN (the data are uploaded over SSH), the GIN
+token if one is given (``GIN_TOKEN``), and the free disk space. It changes nothing. Then::
 
     tfmgr add MyTemplate --path tpl-MyTemplate
 
@@ -69,3 +75,9 @@ is uploaded. The data then go to GIN, the dataset to GitHub, and a pull request 
 the template to the Archive. Each step is recorded in a work directory (by default in
 the user's cache directory; ``--workdir`` sets another one), so a run that fails resumes
 where it stopped; ``--restart`` starts again.
+
+Exit codes: 0 success; 1 a problem you can fix (the message says how); 2 wrong arguments;
+3 the environment (a missing tool or credential, the disk); 4 GitHub or GIN failed (run
+again later); 70 an internal error, whose traceback goes to a log file (its path is
+printed; ``TFMGR_DEBUG=1`` also prints it). ``tfmgr validate`` exits with 1 when it finds
+errors and with 2 on usage and internal errors.

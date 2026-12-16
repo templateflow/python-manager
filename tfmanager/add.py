@@ -31,6 +31,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .errors import UserError
 from .io import run_command
 from .tables import dump_json
 
@@ -46,7 +47,7 @@ PROTECTED = ('.datalad', '.git', '.gitattributes', '.github', '.gitmodules')
 ANNEX_KEY = re.compile(r'^MD5E-s(?P<size>[0-9]+)--(?P<md5>[0-9a-f]{32})')
 
 
-class AddError(RuntimeError):
+class AddError(UserError):
     """``tfmgr add`` cannot go on (the message says why and what to do)."""
 
 

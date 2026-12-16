@@ -197,7 +197,8 @@ def test_plan_all_or_nothing(repo, tmp_path, monkeypatch):
 
     monkeypatch.setattr(report, 'pr_md', too_long)
     result = _plan(repo, tmp_path / 'plans')
-    assert isinstance(result.exception, ValueError)
+    assert result.exit_code == 70  # an internal error
+    assert 'internal error: ValueError' in result.output
     assert not (tmp_path / 'plans' / T).exists()
 
 

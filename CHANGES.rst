@@ -1,11 +1,24 @@
 Unreleased
 ==========
-
 * ENH: New ``tfmanager.annex``, moved from templateflow/intake-previews: it reads where
   annexed content lives from a git-annex branch, with a hardened git and without git-annex
   (GIN repositories, registered URLs); checks with one ``HEAD`` request that a URL serves a
   key (``head``); and downloads a key's content (``download``), over HTTPS to public hosts
   only, verified against the key's size and checksum. It needs the standard library only.
+* NEW: ``tfmgr doctor`` checks what ``tfmgr add`` needs, and changes nothing: the versions
+  of git and git-annex, the GitHub CLI, its login to github.com and the scopes of its token,
+  the git identity, SSH access to GIN, the GIN token (``--gin-token`` or ``GIN_TOKEN``, if
+  given) and the free disk space. Output as text or JSON (``--format json``); the exit code
+  is that of the worst finding (3 for the environment, 4 when GitHub or GIN could not be
+  reached).
+* ENH: Exit codes say what went wrong: 1 a problem the user can fix, 2 usage, 3 the
+  environment (a tool, a credential, the disk), 4 a remote service (worth retrying), 70 an
+  internal error. An internal error prints a short message and the path of a log file with
+  its traceback, where it printed the traceback and exited with 1 before; ``TFMGR_DEBUG=1``
+  prints the traceback too. Failed git, gh and ssh commands are recognized by their messages
+  (3 for refused credentials, 4 for network failures). ``tfmgr validate``, ``generate`` and
+  ``migrate`` keep their codes; ``tfmgr validate`` logs its internal errors (still exit code
+  2).
 
 26.0.1 (December 16, 2026)
 ==========================
