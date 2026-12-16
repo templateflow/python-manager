@@ -35,7 +35,8 @@ The report holds:
     The rows that the head adds to ``.renames.tsv``: ``{old_path, new_path}``.
 ``validation``
     ``{ruleset, mode, level, summary, issues}``, as ``tfmgr validate --format json``
-    writes them, TF9xx included.
+    writes them, TF9xx included, and ``skipped``: the codes of the rules not checked
+    (TF904 for a head from the template's own repository, TF906 without the network).
 ``generated_up_to_date``
     Whether ``tfmgr generate`` would change nothing in the head.
 """
@@ -351,6 +352,8 @@ class Result:
     annexed: list[Annexed]
     generated: list | None
     """The changes ``tfmgr generate`` would make (``None``: the files cannot be generated)."""
+    skipped: list[str] = field(default_factory=list)
+    """Codes of the rules not checked."""
 
 
 def check(
@@ -360,6 +363,7 @@ def check(
     *,
     annex_ref: str = 'git-annex',
     reach: Reach | None = None,
+    same_repo: bool = False,
 ) -> Result:
     """Validate the head of a contribution, and its changes (TF901 to TF906).
 
@@ -375,6 +379,9 @@ def check(
     reach
         ``reach(url, key)``, true when ``url`` serves ``key``; ``None`` skips TF906 (no
         network). Use :func:`tfmanager.annex.head` to ask the servers.
+    same_repo
+        The head is a branch of the template's own repository, which only maintainers
+        push to: TF904 (changes to the files TemplateFlow maintains) is not checked.
 
     """
     from .annex.remote import read_annex_branch
@@ -384,17 +391,23 @@ def check(
     run_checks(ctx)
     _check_renames(ctx, changes)
     _check_storage(ctx, changes)
-    _check_maintained(ctx, changes)
+    skipped = []
+    if same_repo:
+        skipped.append('TF904')
+    else:
+        _check_maintained(ctx, changes)
     _check_changes(ctx, changes)
     annexed = new_annexed(changes)
-    if reach is not None and annexed:
+    if reach is None:
+        skipped.append('TF906')
+    elif annexed:
         sources = read_annex_branch(changes.head.repo, annex_ref).gin_repos
         _check_reach(ctx, changes, annexed, sources, reach)
     try:
         generated = pending_tree(changes.head, template_outputs(changes.head))
     except GenerateError:
         generated = None
-    return Result(changes, ctx.mode, level, ctx.issues, annexed, generated)
+    return Result(changes, ctx.mode, level, ctx.issues, annexed, generated, skipped)
 
 
 def report(result: Result, repo: str | None = None) -> dict:
@@ -425,6 +438,7 @@ def report(result: Result, repo: str | None = None) -> dict:
             'level': result.level,
             'summary': summary(result.issues),
             'issues': [i.as_dict() for i in sort_issues(result.issues)],
+            'skipped': result.skipped,
         },
         'generated_up_to_date': result.generated == [],
     }

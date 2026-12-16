@@ -181,6 +181,12 @@ def add(template_id, gh_user, gh_token, gin_token, path, nprocs, workdir, fix, r
     is_flag=True,
     help='With --base: skip TF906, which asks GIN whether it serves the new content.',
 )
+@click.option(
+    '--same-repo',
+    is_flag=True,
+    help="With --base: the head is a branch of the template's own repository (a "
+    "maintainer's pull request), so TF904 is not checked.",
+)
 def validate(
     paths,
     mode,
@@ -195,6 +201,7 @@ def validate(
     repo,
     annex_ref,
     offline,
+    same_repo,
 ):
     """Validate templates against the TemplateFlow rule set.
 
@@ -222,6 +229,7 @@ def validate(
                 level=level,
                 annex_ref=annex_ref,
                 reach=None if offline else head,
+                same_repo=same_repo,
             )
             issues, document = result.issues, report(result)
             meta = {k: document['validation'][k] for k in ('ruleset', 'mode', 'level')}

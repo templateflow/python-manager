@@ -525,7 +525,7 @@ TF904:
   severity: error
   legacy: error
   summary: The contribution changes files that TemplateFlow maintains (`.github/`, `.datalad/` or `.gitattributes`).
-  fix: Leave these files out of the pull request, and say in its description if they need a change.
+  fix: Leave these files out of the pull request, and say in its description if they need a change. Maintainers change them from branches of the template's own repository, which this rule does not check.
 TF905:
   slug: missing-changes-entry
   severity: warning

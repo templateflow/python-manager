@@ -171,6 +171,10 @@ def test_maintained_files_and_changes(repo, git):
         ('TF904', '.github/workflows/x.yml'),
     ]
     assert 'Deleted.' in str(result.issues)
+    # A maintainer's branch of the template's own repository may change them
+    result = check(diff(repo, 'master', 'pr'), same_repo=True)
+    assert codes(result) == []
+    assert result.skipped == ['TF904', 'TF906']
 
     write(repo, 'README.md', (repo / 'README.md').read_text() + '\nMore.\n')
     commit(repo, git)
@@ -309,7 +313,8 @@ def test_report(repo, git, monkeypatch):
         }
     ]
     assert doc['renames'] == [{'old_path': SULC, 'new_path': CURV}]
-    assert set(doc['validation']) == {'ruleset', 'mode', 'level', 'summary', 'issues'}
+    assert set(doc['validation']) == {'ruleset', 'mode', 'level', 'summary', 'issues', 'skipped'}
+    assert doc['validation']['skipped'] == ['TF906']
     assert doc['validation']['mode'] == 'strict'
     assert doc['generated_up_to_date'] is True
     monkeypatch.setenv('GITHUB_REPOSITORY', f'templateflow/{T}')
@@ -369,6 +374,20 @@ def test_cli_contribution_json(repo, git, tmp_path):
     result = run('validate', '--repo', repo, '--ref', 'pr', '--base', 'master', '--offline')
     assert result.exit_code == 1
     assert 'TF901 unrecorded-removal' in result.output
+
+
+def test_cli_same_repo(repo, git, tmp_path):
+    write(repo, '.github/workflows/x.yml', 'on: push\n')
+    commit(repo, git)
+    args = ['validate', '--repo', repo, '--ref', 'pr', '--base', 'master', '--offline']
+    result = run(*args, '--format', 'json')
+    assert result.exit_code == 1
+    assert 'TF904' in {i['code'] for i in json.loads(result.output)['validation']['issues']}
+    result = run(*args, '--same-repo', '--format', 'json')
+    assert result.exit_code == 0, result.output
+    doc = json.loads(result.output)
+    assert doc['validation']['skipped'] == ['TF904', 'TF906']
+    assert 'TF904' not in {i['code'] for i in doc['validation']['issues']}
 
 
 def test_cli_ref_without_base(repo, git):

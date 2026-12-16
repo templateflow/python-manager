@@ -18,6 +18,9 @@ Unreleased
   (one ``HEAD`` request per key and repository; ``--offline`` skips it, ``--annex-ref``
   names the branch). ``--format json`` then writes the contribution report,
   ``contribution.json`` (schema 1, described in ``tfmanager.contribution``).
+* ENH: ``tfmgr validate --base ... --same-repo`` does not check TF904 when the head is a
+  branch of the template's own repository (a maintainer's pull request). The contribution
+  report lists the rules not checked (``validation.skipped``).
 * ENH: ``tfmgr generate --check --ref <commit>`` checks the generated files of a template's
   commit.
 
