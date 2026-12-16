@@ -1,5 +1,5 @@
-# This workflow will install Python dependencies, run tests and lint with a single version of Python
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
+# Tests and lints, builds the sdist and wheel once, and installs each on every supported Python.
+# Tags publish the built files to PyPI by trusted publishing (environment "pypi", tags only).
 name: Python package
 
 on:
@@ -8,6 +8,13 @@ on:
     tags: [ '*' ]
   pull_request:
     branches: [ master ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -48,59 +55,87 @@ jobs:
       run: python -m pytest -o addopts="" -m annex -rs tfmanager
 
   build:
-
     runs-on: ubuntu-26.04
-    strategy:
-      matrix:
-        python-version: ['3.13', '3.14', '3.15']
-
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
     - uses: actions/checkout@v7
       with:
-        ssh-key: "${{ secrets.NIPREPS_BOT }}"
-    - name: Fetch all tags (for setuptools_scm to work)
-      if: github.ref == 'refs/heads/master'
+        fetch-depth: 0  # setuptools_scm reads the version from the tags
+    - name: Set up Python 3.13
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+    - name: Build the sdist and wheel
       run: |
-        /usr/bin/git -c protocol.version=2 fetch --tags --prune --unshallow origin
+        python -m pip install build twine
+        python -m build
+        python -m twine check --strict dist/*
+    - name: Read the version
+      id: version
+      run: |
+        VERSION=$( basename dist/tfmanager-*.tar.gz .tar.gz )
+        VERSION=${VERSION#tfmanager-}
+        echo "Built version: \"${VERSION}\""
+        if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+          test "${VERSION}" = "${GITHUB_REF_NAME}"
+        fi
+        echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+    - uses: actions/upload-artifact@v7
+      with:
+        name: dist
+        path: dist/
+
+  test-install:
+    runs-on: ubuntu-26.04
+    needs: build
+    strategy:
+      matrix:
+        python-version: ['3.13', '3.14', '3.15']
+        package: ['sdist', 'wheel']
+    env:
+      THISVERSION: ${{ needs.build.outputs.version }}
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: dist
+        path: dist/
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
-    - name: Build in confined environment and interpolate version
+    - name: Install the ${{ matrix.package }} in a fresh environment
       run: |
-        python -m venv /tmp/buildenv
-        source /tmp/buildenv/bin/activate
-        python -m pip install "setuptools >= 64" wheel "setuptools_scm[toml] >= 8" \
-                              setuptools_scm_git_archive "pip>=10.0.1" twine docutils
-        python setup.py sdist bdist_wheel
-        python -m twine check dist/tfmanager*
-        # Interpolate version
-        if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-          TAG=${GITHUB_REF##*/}
-        fi
-        THISVERSION=$( python setup.py --version )
-        THISVERSION=${TAG:-$THISVERSION}
-        echo "Expected VERSION: \"${THISVERSION}\""
-        echo "THISVERSION=${THISVERSION}" >> $GITHUB_ENV
-    - name: Install in confined environment [sdist]
+        python -m venv /tmp/install
+        source /tmp/install/bin/activate
+        python -m pip install --upgrade pip
+        case ${{ matrix.package }} in
+          sdist) python -m pip install dist/tfmanager-*.tar.gz ;;
+          wheel) python -m pip install dist/tfmanager-*.whl ;;
+        esac
+    - name: Check the version and the bundled data
+      working-directory: /tmp
       run: |
-        python -m venv /tmp/install_sdist
-        source /tmp/install_sdist/bin/activate
-        python -m pip install "setuptools >= 64" "pip>=10.0.1"
-        python -m pip install dist/tfmanager*.tar.gz
+        source /tmp/install/bin/activate
         INSTALLED_VERSION=$( tfmgr --version )
         INSTALLED_VERSION=${INSTALLED_VERSION##* }
         echo "VERSION: \"${THISVERSION}\""
         echo "INSTALLED: \"${INSTALLED_VERSION}\""
         test "${INSTALLED_VERSION}" = "${THISVERSION}"
-    - name: Install in confined environment [wheel]
-      run: |
-        python -m venv /tmp/install_wheel
-        source /tmp/install_wheel/bin/activate
-        # CRUCIAL: pip does not install console scripts from wheels before 20.1b1
-        python -m pip install "setuptools >= 64" "pip>=20.1b1"
-        python -m pip install dist/tfmanager*.whl
-        INSTALLED_VERSION=$( tfmgr --version )
-        INSTALLED_VERSION=${INSTALLED_VERSION##* }
-        echo "INSTALLED: \"${INSTALLED_VERSION}\""
-        test "${INSTALLED_VERSION}" = "${THISVERSION}"
+        python -c 'from tfmanager.ruleset import load_ruleset; from tfmanager.migrate.config import load_config; load_ruleset(); load_config()'
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    needs: [build, test, annex, test-install]
+    runs-on: ubuntu-26.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/tfmanager/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write  # trusted publishing
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: dist
+        path: dist/
+    - uses: pypa/gh-action-pypi-publish@v1.14.3

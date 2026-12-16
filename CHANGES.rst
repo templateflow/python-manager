@@ -1,3 +1,11 @@
+26.0.1 (December 16, 2026)
+==========================
+First release on PyPI: ``pip install tfmanager``.
+
+* FIX: The package metadata gave a BSD license classifier; tfmanager is Apache-2.0.
+* MAINT: Tags publish to PyPI from GitHub Actions (trusted publishing), after the tests
+  and an install check of the built sdist and wheel.
+
 26.0.0 (December 15, 2026)
 ==========================
 TemplateFlow 2.0: its rule set and validator, the files generated from metadata, and the tools
